@@ -87,6 +87,12 @@
 > Usage de Cgi_286_quater
 > Usage de Cibs_l216_42
 > Usage de Cibs_l216_43
+> Usage de Cgi_1649_quater_b_quater
+> Usage de Cgi_1695_quater
+> Usage de Cibs_d161_10
+> Usage de Cibs_d171_2
+> Usage de Cgi_266
+> Usage de Cibs_l213_59
 
 ## Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49
 
@@ -601,6 +607,57 @@ déclaration champ d'application RegistreDesBiensCirculant:
   résultat dû_article_286_quater contenu booléen
   résultat dû_article_l216_42 contenu booléen
   résultat dû_article_l216_43 contenu booléen
+
+déclaration champ d'application DéclarationTVAÉlectronique:
+  # Jour du dépôt de la déclaration.
+  entrée date_appréciation contenu date
+  # Assujetti en franchise (articles 293 B ou 293 B bis, jusqu'en 2026).
+  entrée franchise contenu booléen
+  # La situation particulière du déclarant justifie la voie postale
+  # (article D161-10, second alinéa, à compter de 2027).
+  entrée situation_particulière contenu booléen
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  # La déclaration de taxe sur la valeur ajoutée est souscrite par voie
+  # électronique.
+  résultat électronique contenu booléen
+
+déclaration champ d'application TaxeDétentionÀLaCessation:
+  # Jour de la cessation de l'activité économique taxable.
+  entrée date_appréciation contenu date
+  # Taxe déduite des biens détenus ; les biens ont ouvert droit à déduction
+  # quand elle n'est pas nulle.
+  entrée taxe_déduite contenu argent
+  # Prix d'achat des biens (code général des impôts : au moment de la
+  # cessation ; code des impositions : contrevaleur de l'achat corrigée de la
+  # dépréciation ou de la valorisation) ; Absent sans achat.
+  entrée prix_d_achat contenu optionnel de argent
+  # Prix d'achat ou valeur de biens similaires ; Absent sans biens
+  # similaires.
+  entrée valeur_biens_similaires contenu optionnel de argent
+  entrée prix_de_revient contenu argent
+  # À compter de 2027 : valeur des éléments grevés d'une taxe intégralement
+  # non déductible (L213-60).
+  entrée valeur_éléments_non_déductibles contenu argent
+  # Taux de la taxe applicable aux biens (0,2 pour 20 %).
+  entrée taux contenu décimal
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  # La détention est assimilée à une livraison de biens à titre onéreux.
+  résultat livraison_assimilée contenu booléen
+  résultat base contenu argent
+  résultat taxe contenu argent
+
+déclaration champ d'application TélérèglementTVA:
+  # Jour du paiement.
+  entrée date_appréciation contenu date
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  # La taxe sur la valeur ajoutée est acquittée par télérèglement.
+  résultat obligatoire contenu booléen
 ```
 
 ### Texte applicable
@@ -2633,6 +2690,129 @@ champ d'application RegistreDesBiensCirculant:
     dû_article_286_quater ou dû_article_l216_42 ou dû_article_l216_43
 ```
 
+#### Taxe due sur les biens détenus à la cessation
+
+Article 257, II, 1, 4° et base de l'article 266, 1, c jusqu'au 31 décembre
+2026, puis article L211-45, 2° et base des articles L213-59 et L213-60.
+Lectures retenues : les biens ont ouvert droit à déduction quand la taxe
+déduite n'est pas nulle (comme pour le champ RégularisationAutresBiens) ;
+pour l'article 266, le « prix d'achat [...] de biens similaires » est celui
+de valeur_biens_similaires, retenu à défaut du prix d'achat des biens ; la
+taxe est la base multipliée par le taux des biens, que l'appelant donne,
+arrondie au centime le plus proche ; sans livraison assimilée, base et taxe
+sont nulles.
+
+```catala
+champ d'application TaxeDétentionÀLaCessation:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_257.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_257.Texte.AucunTexte)
+    et non ((résultat de Cgi_266.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_266.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition livraison_assimilée égal à
+    si cibs alors
+      (résultat de Cibs_l211_45.ConsommationFinale avec {
+        -- date_appréciation: date_appréciation
+        -- évènement: Cibs_l211_45.Évènement.CessationDesActivités
+        -- ouvert_droit_à_déduction: taxe_déduite > 0 € }).consommation_finale
+    sinon cgi et
+      (résultat de Cgi_257.DétentionÀLaCessation avec {
+        -- date_appréciation: date_appréciation
+        -- ouvert_droit_à_déduction: taxe_déduite > 0 € }).livraison_assimilée
+  définition base égal à
+    si non livraison_assimilée alors 0 €
+    sinon si cibs alors
+      (résultat de Cibs_l213_59.BaseOpérationAssimilée avec {
+        -- date_appréciation: date_appréciation
+        -- valeur_d_achat: prix_d_achat
+        -- valeur_biens_similaires: valeur_biens_similaires
+        -- prix_de_revient: prix_de_revient
+        -- valeur_éléments_non_déductibles: valeur_éléments_non_déductibles
+      }).base
+    sinon
+      (résultat de Cgi_266.BaseLivraisonÀSoiMême avec {
+        -- date_appréciation: date_appréciation
+        -- prix_d_achat:
+          (selon prix_d_achat sous forme
+           -- Présent contenu p: Présent contenu p
+           -- Absent: valeur_biens_similaires)
+        -- prix_de_revient: prix_de_revient }).base
+  définition taxe égal à base * taux
+```
+
+#### Déclaration et paiement de la taxe par voie électronique
+
+Déclaration : article 1649 quater B quater, III, jusqu'au 31 décembre 2026,
+puis article D161-10 (pris pour l'article L161-3), qui vaut pour les
+impositions du code des impositions sur les biens et services, dont la taxe
+sur la valeur ajoutée à compter de 2027. Paiement : article 1695 quater
+jusqu'au 31 décembre 2026, puis article D171-2. Lectures retenues : la taxe
+sur la valeur ajoutée est, à compter de 2027, une imposition constatée par
+déclaration (article L161-1) auprès des services de la direction générale des
+finances publiques, et acquittée auprès d'eux ; les dispositions communes du
+livre Ier du code s'y appliquent faute de disposition réglementaire propre à
+la taxe dans la base LEGI.
+
+```catala
+champ d'application DéclarationTVAÉlectronique:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+    et non ((résultat de Cibs_d161_10.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cibs_d161_10.Texte.AucunTexte)
+  définition cgi égal à
+    non ((résultat de Cgi_1649_quater_b_quater.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_1649_quater_b_quater.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition électronique égal à
+    si cibs alors
+      (résultat de Cibs_d161_10.DéclarationÉlectronique avec {
+        -- date_appréciation: date_appréciation
+        -- situation_particulière: situation_particulière }).électronique
+    sinon cgi et
+      (résultat de Cgi_1649_quater_b_quater.DéclarationÉlectronique avec {
+        -- date_appréciation: date_appréciation
+        -- type_de_déclaration:
+          Cgi_1649_quater_b_quater.Déclaration.TaxeSurLaValeurAjoutée
+        -- franchise: franchise }).obligatoire
+
+champ d'application TélérèglementTVA:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+    et non ((résultat de Cibs_d171_2.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cibs_d171_2.Texte.AucunTexte)
+  définition cgi égal à
+    non ((résultat de Cgi_1695_quater.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_1695_quater.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition obligatoire égal à
+    si cibs alors
+      (résultat de Cibs_d171_2.Télérèglement avec {
+        -- date_appréciation: date_appréciation
+        -- services_des_finances_publiques: vrai }).obligatoire
+    sinon cgi et
+      (résultat de Cgi_1695_quater.Télérèglement avec {
+        -- date_appréciation: date_appréciation
+        -- taxe_sur_le_chiffre_d_affaires: vrai }).obligatoire
+```
+
 ### Tests
 
 ```catala
@@ -3881,4 +4061,97 @@ champ d'application TestPreneurAssujetti:
   assertion particulier_assujetti_janvier.considéré_comme_assujetti
   assertion non particulier_janvier.considéré_comme_assujetti
   assertion avant.code sous forme AucunCode et non avant.considéré_comme_assujetti
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVoieÉlectronique:
+  résultat avant contenu DéclarationTVAÉlectronique
+  résultat d2026 contenu DéclarationTVAÉlectronique
+  résultat d2027 contenu DéclarationTVAÉlectronique
+  résultat d2027_postale contenu DéclarationTVAÉlectronique
+  résultat p2026 contenu TélérèglementTVA
+  résultat p2027 contenu TélérèglementTVA
+  résultat p_avant contenu TélérèglementTVA
+
+champ d'application TestVoieÉlectronique:
+  définition avant égal à résultat de DéclarationTVAÉlectronique avec {
+    -- date_appréciation: |2021-12-31| -- franchise: faux
+    -- situation_particulière: faux }
+  définition d2026 égal à résultat de DéclarationTVAÉlectronique avec {
+    -- date_appréciation: |2026-12-31| -- franchise: faux
+    -- situation_particulière: faux }
+  définition d2027 égal à résultat de DéclarationTVAÉlectronique avec {
+    -- date_appréciation: |2027-01-01| -- franchise: faux
+    -- situation_particulière: faux }
+  définition d2027_postale égal à résultat de DéclarationTVAÉlectronique avec {
+    -- date_appréciation: |2027-01-01| -- franchise: faux
+    -- situation_particulière: vrai }
+  définition p2026 égal à résultat de TélérèglementTVA avec {
+    -- date_appréciation: |2026-12-31| }
+  définition p2027 égal à résultat de TélérèglementTVA avec {
+    -- date_appréciation: |2027-01-01| }
+  définition p_avant égal à résultat de TélérèglementTVA avec {
+    -- date_appréciation: |2014-09-30| }
+  assertion avant.code sous forme AucunCode et non avant.électronique
+  assertion d2026.code sous forme CodeGénéralDesImpôts et d2026.électronique
+  assertion d2027.code sous forme CodeDesImpositionsSurLesBiensEtServices
+    et d2027.électronique
+  assertion non d2027_postale.électronique
+  assertion p2026.code sous forme CodeGénéralDesImpôts et p2026.obligatoire
+  assertion p2027.code sous forme CodeDesImpositionsSurLesBiensEtServices
+    et p2027.obligatoire
+  assertion p_avant.code sous forme AucunCode et non p_avant.obligatoire
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaxeDétentionÀLaCessation:
+  résultat avant contenu TaxeDétentionÀLaCessation
+  résultat c2026 contenu TaxeDétentionÀLaCessation
+  résultat similaires_2026 contenu TaxeDétentionÀLaCessation
+  résultat sans_déduction contenu TaxeDétentionÀLaCessation
+  résultat c2027 contenu TaxeDétentionÀLaCessation
+  résultat grand contenu TaxeDétentionÀLaCessation
+
+champ d'application TestTaxeDétentionÀLaCessation:
+  définition avant égal à résultat de TaxeDétentionÀLaCessation avec {
+    -- date_appréciation: |2017-12-31| -- taxe_déduite: 200 €
+    -- prix_d_achat: Présent contenu 1 000 € -- valeur_biens_similaires: Absent
+    -- prix_de_revient: 0 € -- valeur_éléments_non_déductibles: 0 €
+    -- taux: 0,2 }
+  définition c2026 égal à résultat de TaxeDétentionÀLaCessation avec {
+    -- date_appréciation: |2026-12-31| -- taxe_déduite: 200 €
+    -- prix_d_achat: Présent contenu 900 € -- valeur_biens_similaires: Absent
+    -- prix_de_revient: 1 200 € -- valeur_éléments_non_déductibles: 100 €
+    -- taux: 0,2 }
+  définition similaires_2026 égal à résultat de TaxeDétentionÀLaCessation avec {
+    -- date_appréciation: |2026-06-30| -- taxe_déduite: 55 €
+    -- prix_d_achat: Absent -- valeur_biens_similaires: Présent contenu 950 €
+    -- prix_de_revient: 1 200 € -- valeur_éléments_non_déductibles: 0 €
+    -- taux: 0,055 }
+  définition sans_déduction égal à résultat de TaxeDétentionÀLaCessation avec {
+    -- date_appréciation: |2026-12-31| -- taxe_déduite: 0 €
+    -- prix_d_achat: Présent contenu 900 € -- valeur_biens_similaires: Absent
+    -- prix_de_revient: 0 € -- valeur_éléments_non_déductibles: 0 €
+    -- taux: 0,2 }
+  définition c2027 égal à résultat de TaxeDétentionÀLaCessation avec {
+    -- date_appréciation: |2027-01-01| -- taxe_déduite: 200 €
+    -- prix_d_achat: Présent contenu 900 € -- valeur_biens_similaires: Absent
+    -- prix_de_revient: 1 200 € -- valeur_éléments_non_déductibles: 100 €
+    -- taux: 0,2 }
+  définition grand égal à résultat de TaxeDétentionÀLaCessation avec {
+    -- date_appréciation: |2027-03-31| -- taxe_déduite: 1 €
+    -- prix_d_achat: Présent contenu 25 000 000 € -- valeur_biens_similaires: Absent
+    -- prix_de_revient: 0 € -- valeur_éléments_non_déductibles: 0 €
+    -- taux: 0,2 }
+  assertion avant.code sous forme AucunCode et non avant.livraison_assimilée
+    et avant.taxe = 0 €
+  assertion c2026.code sous forme CodeGénéralDesImpôts
+    et c2026.livraison_assimilée et c2026.base = 900 € et c2026.taxe = 180 €
+  assertion similaires_2026.base = 950 € et similaires_2026.taxe = 52,25 €
+  assertion non sans_déduction.livraison_assimilée et sans_déduction.taxe = 0 €
+  assertion c2027.code sous forme CodeDesImpositionsSurLesBiensEtServices
+    et c2027.base = 800 € et c2027.taxe = 160 €
+  assertion grand.taxe = 5 000 000 €
 ```

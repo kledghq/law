@@ -1,0 +1,178 @@
+> Module Cibs_l213_59
+
+> Usage de Cibs_l213_60
+
+## Code des impositions sur les biens et services, article L213-59
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre III : MONTANT DE LA TAXE SUR LA VALEUR AJOUTÉE ; Section 2 : Base d'imposition ; Sous-section 1 : Eléments constitutifs ; Paragraphe 2 : Opérations assimilées aux opérations effectuées à titre onéreux_
+
+**Base d'imposition d'une opération assimilée à une livraison de biens.** Le
+champ BaseOpérationAssimilée donne la base d'une opération assimilée à une
+livraison ou à une acquisition intra-européenne de biens, dont la
+consommation finale de l'article L211-45 (détention des biens à la
+cessation des activités, module Cibs_l211_45) : la valeur d'achat des biens,
+contrevaleur de leur achat corrigée de la dépréciation ou de la valorisation
+intervenue depuis, ou, quand le bien n'a pas été acheté, la valeur de biens
+similaires, ou à défaut le prix de revient déterminé à partir des coûts
+supportés ; diminuée de la valeur des éléments grevés d'une taxe
+intégralement non déductible (article L213-60, module Cibs_l213_60). La
+substitution de l'article L213-61 (bien qui n'a pas ouvert droit à déduction)
+n'est pas écrite. Une rédaction, à compter du 1er janvier 2027 (LEGI tient
+une rédaction du 1er septembre 2026 qui n'est jamais entrée en vigueur) ;
+avant, pas de règle : TexteApplicable donne AucunTexte. Jusqu'au 31 décembre
+2026, l'article 266, 1, c du code général des impôts (module Cgi_266) ; le
+choix par la date est fait par le module Ordonnance_2025_1247_49 (champ
+TaxeDétentionÀLaCessation).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl21359_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application BaseOpérationAssimilée:
+  # Jour de l'opération.
+  entrée date_appréciation contenu date
+  # Contrevaleur de l'achat du bien, corrigée de la dépréciation ou de la
+  # valorisation intervenue depuis ; Absent quand le bien n'a pas été acheté.
+  entrée valeur_d_achat contenu optionnel de argent
+  # Valeur de biens similaires ; Absent sans biens similaires.
+  entrée valeur_biens_similaires contenu optionnel de argent
+  # Prix de revient déterminé à partir des coûts supportés.
+  entrée prix_de_revient contenu argent
+  # Valeur des éléments grevés d'une taxe intégralement non déductible
+  # (article L213-60).
+  entrée valeur_éléments_non_déductibles contenu argent
+  interne texte contenu Texte
+  interne valeur contenu argent
+  résultat applicable contenu booléen
+  résultat base contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl21359_2027_01_01
+```
+
+### Version du 2026-09-01 au 2026-07-29 | LEGIARTI000053105624
+
+La base d'imposition d'une opération assimilée à une livraison ou acquisition
+intra-européenne de biens est constituée par la valeur d'achat des biens, le
+cas échéant modifiée dans les conditions prévues à l'article L. 213-60 ou à
+l'article L. 213-61.
+
+La valeur d'achat est égale à la contrevaleur de l'achat du bien, le cas
+échéant corrigée de la dépréciation ou valorisation intervenue depuis cet
+achat.
+
+Lorsque le bien n'a pas été acheté, est retenue la valeur de biens similaires.
+
+Lorsque le bien n'a pas été acheté et en l'absence de biens similaires, est
+retenu le prix de revient déterminé à partir des coûts supportés.
+
+### Version à compter du 2027-01-01 | LEGIARTI000054526326
+
+La base d'imposition d'une opération assimilée à une livraison ou acquisition
+intra-européenne de biens est constituée par la valeur d'achat des biens, le
+cas échéant modifiée dans les conditions prévues à l'article L. 213-60 ou à
+l'article L. 213-61.
+
+La valeur d'achat est égale à la contrevaleur de l'achat du bien, le cas
+échéant corrigée de la dépréciation ou valorisation intervenue depuis cet
+achat.
+
+Lorsque le bien n'a pas été acheté, la valeur de biens similaires est retenue.
+
+Lorsque le bien n'a pas été acheté et en l'absence de biens similaires, le
+prix de revient déterminé à partir des coûts supportés est retenu comme valeur
+d'achat.
+
+```catala
+champ d'application BaseOpérationAssimilée:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « La valeur d'achat est égale à la contrevaleur de l'achat du bien » ;
+  # « Lorsque le bien n'a pas été acheté, la valeur de biens similaires est
+  # retenue » ; « [...] en l'absence de biens similaires, le prix de revient
+  # [...] est retenu comme valeur d'achat »
+  définition valeur égal à
+    selon valeur_d_achat sous forme
+    -- Présent contenu v: v
+    -- Absent:
+      (selon valeur_biens_similaires sous forme
+       -- Présent contenu v: v
+       -- Absent: prix_de_revient)
+  # « le cas échéant modifiée dans les conditions prévues à l'article
+  # L. 213-60 »
+  définition base égal à
+    si non applicable alors 0 €
+    sinon (résultat de Cibs_l213_60.ValeurRetirée avec {
+      -- date_appréciation: date_appréciation
+      -- valeur_d_achat: valeur
+      -- valeur_éléments_non_déductibles: valeur_éléments_non_déductibles }).valeur
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestBase:
+  résultat avant contenu BaseOpérationAssimilée
+  résultat achat contenu BaseOpérationAssimilée
+  résultat similaires contenu BaseOpérationAssimilée
+  résultat revient contenu BaseOpérationAssimilée
+  résultat grand contenu BaseOpérationAssimilée
+
+champ d'application TestBase:
+  définition avant égal à résultat de BaseOpérationAssimilée avec {
+    -- date_appréciation: |2026-12-31| -- valeur_d_achat: Présent contenu 800 €
+    -- valeur_biens_similaires: Absent -- prix_de_revient: 900 €
+    -- valeur_éléments_non_déductibles: 0 € }
+  définition achat égal à résultat de BaseOpérationAssimilée avec {
+    -- date_appréciation: |2027-01-01| -- valeur_d_achat: Présent contenu 800 €
+    -- valeur_biens_similaires: Présent contenu 850 € -- prix_de_revient: 900 €
+    -- valeur_éléments_non_déductibles: 100 € }
+  définition similaires égal à résultat de BaseOpérationAssimilée avec {
+    -- date_appréciation: |2027-01-01| -- valeur_d_achat: Absent
+    -- valeur_biens_similaires: Présent contenu 850 € -- prix_de_revient: 900 €
+    -- valeur_éléments_non_déductibles: 0 € }
+  définition revient égal à résultat de BaseOpérationAssimilée avec {
+    -- date_appréciation: |2027-01-01| -- valeur_d_achat: Absent
+    -- valeur_biens_similaires: Absent -- prix_de_revient: 900 €
+    -- valeur_éléments_non_déductibles: 0 € }
+  définition grand égal à résultat de BaseOpérationAssimilée avec {
+    -- date_appréciation: |2027-06-30|
+    -- valeur_d_achat: Présent contenu 25 000 000 €
+    -- valeur_biens_similaires: Absent -- prix_de_revient: 0 €
+    -- valeur_éléments_non_déductibles: 0 € }
+  assertion non avant.applicable et avant.base = 0 €
+  assertion achat.base = 700 €
+  assertion similaires.base = 850 €
+  assertion revient.base = 900 €
+  assertion grand.base = 25 000 000 €
+```

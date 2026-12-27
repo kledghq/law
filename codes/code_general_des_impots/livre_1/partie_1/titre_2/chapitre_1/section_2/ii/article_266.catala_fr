@@ -1,0 +1,460 @@
+> Module Cgi_266
+
+## Code général des impôts, article 266
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section II : Assiette de la taxe ; II : Régime du chiffre d'affaires réel_
+
+**Base d'imposition des livraisons à soi-même de biens (1, c).** Le champ
+BaseLivraisonÀSoiMême donne la base d'une livraison à soi-même qui porte
+sur des biens, dont la détention de biens à la cessation de l'activité
+taxable que l'article 257, II, 1, 4° assimile à une livraison (module
+Cgi_257) : le prix d'achat de ces biens ou de biens similaires ou, à défaut
+de prix d'achat, le prix de revient, déterminés dans le lieu et au moment où
+la taxe devient exigible. Lecture retenue : l'appelant donne le prix d'achat,
+des biens ou de biens similaires, déterminé à ce moment, quand il en existe
+un, et le prix de revient. Les autres dispositions de l'article ne sont pas
+écrites. Trois rédactions depuis le 1er janvier 2019, de même 1, c ; LEGI ne
+donne pas de fin à la dernière (l'article 15 de l'ordonnance n° 2025-1247
+reporte l'abrogation de certaines parties de l'article) : le passage aux
+articles L213-59 et L213-60 du code des impositions sur les biens et services
+le 1er janvier 2027 est fait par le module Ordonnance_2025_1247_49 (champ
+TaxeDétentionÀLaCessation). Avant le 1er janvier 2019, pas de règle :
+TexteApplicable donne AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi266_2019_01_01
+  -- Cgi266_2020_12_31
+  -- Cgi266_2022_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application BaseLivraisonÀSoiMême:
+  # Jour où la taxe devient exigible.
+  entrée date_appréciation contenu date
+  # Prix d'achat des biens ou de biens similaires, dans le lieu et au moment
+  # où la taxe devient exigible ; Absent sans prix d'achat.
+  entrée prix_d_achat contenu optionnel de argent
+  # Prix de revient des biens, au même moment.
+  entrée prix_de_revient contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat base contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Cgi266_2019_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-12-31|
+  conséquence égal à Cgi266_2020_12_31
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2022-07-01|
+  conséquence égal à Cgi266_2022_07_01
+
+  exception version_3
+  définition texte sous condition date_appréciation >= |2222-02-22|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2019-01-01 au 2020-12-31 | LEGIARTI000037989005
+
+1. La base d'imposition est constituée :
+
+a. Pour les livraisons de biens, les prestations de services et les
+acquisitions intracommunautaires, par toutes les sommes, valeurs, biens ou
+services reçus ou à recevoir par le fournisseur ou le prestataire en
+contrepartie de ces opérations, de la part de l'acheteur, du preneur ou d'un
+tiers, y compris les subventions directement liées au prix de ces opérations ;
+
+a bis. Sans préjudice de l'application du a, la base d'imposition de la
+livraison de biens ou de la prestation de services effectuée en lien avec un
+bon à usages multiples est égale à la contrepartie payée en échange du bon,
+diminuée du montant de la taxe sur la valeur ajoutée afférente aux biens
+livrés ou aux services fournis ;
+
+b. Pour les opérations ci-après, par le montant total de la transaction :
+
+Opérations réalisées par un intermédiaire mentionné au V de l'article 256 et
+au III de l'article 256 bis ;
+
+Opérations réalisées par les personnes établies en France qui s'entremettent
+dans la livraison de biens ou l'exécution de services par des redevables qui
+n'ont pas établi dans l'Union européenne le siège de leur activité, un
+établissement stable, leur domicile ou leur résidence habituelle ;
+
+b bis. (Abrogé) ;
+
+b ter. Pour les opérations visées au e du 1° de l'article 261 C qui ont fait
+l'objet de l'option prévue à l'article 260 B, par le montant des profits et
+autres rémunérations ;
+
+c. Pour les livraisons à soi-même et les acquisitions intracommunautaires
+mentionnées au 2° du II de l'article 256 bis :
+
+lorsqu'elles portent sur des biens, par le prix d'achat de ces biens ou de
+biens similaires ou, à défaut de prix d'achat, par le prix de revient,
+déterminés dans le lieu et au moment où la taxe devient exigible ;
+
+lorsqu'il s'agit de services, par les dépenses engagées pour leur exécution ;
+
+d. Pour les achats, par le prix d'achat majoré, le cas échéant, des impôts à
+la charge de la marchandise ;
+
+e. Pour les opérations d'entremise effectuées par les agences de voyages et
+les organisateurs de circuits touristiques, par la différence entre le prix
+total payé par le client et le prix effectif facturé à l'agence ou à
+l'organisateur par les entrepreneurs de transports, les hôteliers, les
+restaurateurs, les entrepreneurs de spectacles et les autres assujettis qui
+exécutent matériellement les services utilisés par le client ;
+
+f. Pour les travaux immobiliers, par le montant des marchés, mémoires ou
+factures ;
+
+f bis. Pour les prestations effectuées par un fiduciaire, par la rémunération
+versée par le constituant ou retenue sur les recettes de l'exploitation des
+droits et biens du patrimoine fiduciaire ;
+
+g. (Abrogé) ;
+
+h. (Abrogé à compter du 1er janvier 2001).
+
+Des décrets peuvent fixer des bases minimales ou forfaitaires d'imposition
+pour les achats imposables.
+
+1 bis. Lorsque les éléments servant à déterminer la base d'imposition sont
+exprimés dans une monnaie autre que l'euro, le taux de change à appliquer est
+celui du dernier taux publié par la Banque centrale européenne, au jour de
+l'exigibilité de la taxe prévue au 2 de l'article 269.
+
+1 ter a. (Abrogé).
+
+b. (dispositions devenues sans objet).
+
+2. En ce qui concerne les opérations mentionnées au I de l'article 257, la
+taxe sur la valeur ajoutée est assise :
+
+a. Pour les livraisons à soi-même, sur le prix de revient total des immeubles,
+y compris le coût des terrains ou leur valeur d'apport ;
+
+b. Pour les mutations à titre onéreux ou les apports en société sur :
+
+Le prix de la cession, le montant de l'indemnité ou la valeur des droits
+sociaux rémunérant l'apport, augmenté des charges qui s'y ajoutent ;
+
+La valeur vénale réelle des biens, établie dans les conditions prévues à
+l'article L17 du livre des procédures fiscales, si cette valeur vénale est
+supérieure au prix, au montant de l'indemnité ou à la valeur des droits
+sociaux, augmenté des charges.
+
+b bis. (Abrogé).
+
+3. (dispositions devenues sans objet).
+
+4. (Abrogé).
+
+5. Lorsque le bail à construction est soumis à la taxe sur la valeur ajoutée,
+la base d'imposition est constituée par la valeur du droit de reprise des
+immeubles qui doivent revenir au bailleur abstraction faite, le cas échéant,
+de l'indemnité de reprise stipulée au profit du preneur et du montant des
+loyers, lesquels sont imposés par ailleurs dans les conditions du a du 1.
+
+6. En ce qui concerne les livraisons à soi-même de travaux immobiliers
+mentionnées au 1° du 3 du I de l'article 257, la taxe sur la valeur ajoutée
+est assise sur le prix de revient total des travaux.
+
+7. (Abrogé).
+
+```catala
+champ d'application BaseLivraisonÀSoiMême:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # 1, c : « par le prix d'achat de ces biens ou de biens similaires ou, à
+  # défaut de prix d'achat, par le prix de revient »
+  définition base égal à
+    si non applicable alors 0 €
+    sinon selon prix_d_achat sous forme
+      -- Présent contenu prix: prix
+      -- Absent: prix_de_revient
+```
+
+### Version du 2020-12-31 au 2022-07-01 | LEGIARTI000042910044
+
+1. La base d'imposition est constituée :
+
+a. Pour les livraisons de biens, les prestations de services et les
+acquisitions intracommunautaires, par toutes les sommes, valeurs, biens ou
+services reçus ou à recevoir par le fournisseur ou le prestataire en
+contrepartie de ces opérations, de la part de l'acheteur, du preneur ou d'un
+tiers, y compris les subventions directement liées au prix de ces opérations ;
+
+a bis. Sans préjudice de l'application du a, la base d'imposition de la
+livraison de biens ou de la prestation de services effectuée en lien avec un
+bon à usages multiples est égale à la contrepartie payée en échange du bon,
+diminuée du montant de la taxe sur la valeur ajoutée afférente aux biens
+livrés ou aux services fournis ;
+
+b. Pour les opérations ci-après, par le montant total de la transaction :
+
+Opérations réalisées par un intermédiaire mentionné au V de l'article 256 et
+au III de l'article 256 bis ;
+
+Opérations réalisées par les personnes établies en France qui s'entremettent
+dans la livraison de biens ou l'exécution de services par des redevables qui
+n'ont pas établi dans l'Union européenne le siège de leur activité, un
+établissement stable, leur domicile ou leur résidence habituelle ;
+
+b bis. (Abrogé) ;
+
+b ter. Pour les opérations visées au e du 1° de l'article 261 C qui ont fait
+l'objet de l'option prévue à l'article 260 B, par le montant des profits et
+autres rémunérations ;
+
+c. Pour les livraisons à soi-même et les acquisitions intracommunautaires
+mentionnées au 2° du II de l'article 256 bis :
+
+lorsqu'elles portent sur des biens, par le prix d'achat de ces biens ou de
+biens similaires ou, à défaut de prix d'achat, par le prix de revient,
+déterminés dans le lieu et au moment où la taxe devient exigible ;
+
+lorsqu'il s'agit de services, par les dépenses engagées pour leur exécution ;
+
+d. Pour les achats, par le prix d'achat majoré, le cas échéant, des impôts à
+la charge de la marchandise ;
+
+e. Pour la prestation de services unique mentionnée au III de l'article 257
+ter, par la différence entre le prix total payé par le client et le prix
+effectif facturé à l'agence ou à l'organisateur par les entrepreneurs de
+transports, les hôteliers, les restaurateurs, les entrepreneurs de spectacles
+et les autres assujettis qui exécutent matériellement les services utilisés
+par le client ;
+
+f. Pour les travaux immobiliers, par le montant des marchés, mémoires ou
+factures ;
+
+f bis. Pour les prestations effectuées par un fiduciaire, par la rémunération
+versée par le constituant ou retenue sur les recettes de l'exploitation des
+droits et biens du patrimoine fiduciaire ;
+
+g. (Abrogé) ;
+
+h. (Abrogé à compter du 1er janvier 2001).
+
+Des décrets peuvent fixer des bases minimales ou forfaitaires d'imposition
+pour les achats imposables.
+
+1 bis. Lorsque les éléments servant à déterminer la base d'imposition sont
+exprimés dans une monnaie autre que l'euro, le taux de change à appliquer est
+celui du dernier taux publié par la Banque centrale européenne, au jour de
+l'exigibilité de la taxe prévue au 2 de l'article 269.
+
+1 ter a. (Abrogé).
+
+b. (dispositions devenues sans objet).
+
+2. En ce qui concerne les opérations mentionnées au I de l'article 257, la
+taxe sur la valeur ajoutée est assise :
+
+a. Pour les livraisons à soi-même, sur le prix de revient total des immeubles,
+y compris le coût des terrains ou leur valeur d'apport ;
+
+b. Pour les mutations à titre onéreux ou les apports en société sur :
+
+Le prix de la cession, le montant de l'indemnité ou la valeur des droits
+sociaux rémunérant l'apport, augmenté des charges qui s'y ajoutent ;
+
+La valeur vénale réelle des biens, établie dans les conditions prévues à
+l'article L17 du livre des procédures fiscales, si cette valeur vénale est
+supérieure au prix, au montant de l'indemnité ou à la valeur des droits
+sociaux, augmenté des charges.
+
+b bis. (Abrogé).
+
+3. (dispositions devenues sans objet).
+
+4. (Abrogé).
+
+5. Lorsque le bail à construction est soumis à la taxe sur la valeur ajoutée,
+la base d'imposition est constituée par la valeur du droit de reprise des
+immeubles qui doivent revenir au bailleur abstraction faite, le cas échéant,
+de l'indemnité de reprise stipulée au profit du preneur et du montant des
+loyers, lesquels sont imposés par ailleurs dans les conditions du a du 1.
+
+6. En ce qui concerne les livraisons à soi-même de travaux immobiliers
+mentionnées au 1° du 3 du I de l'article 257, la taxe sur la valeur ajoutée
+est assise sur le prix de revient total des travaux.
+
+7. (Abrogé).
+
+### Version du 2022-07-01 au 2222-02-22 | LEGIARTI000044983835
+
+1. La base d'imposition est constituée :
+
+a. Pour les livraisons de biens, les prestations de services et les
+acquisitions intracommunautaires, par toutes les sommes, valeurs, biens ou
+services reçus ou à recevoir par le fournisseur ou le prestataire en
+contrepartie de ces opérations, de la part de l'acheteur, du preneur ou d'un
+tiers, y compris les subventions directement liées au prix de ces opérations ;
+
+a bis. Sans préjudice de l'application du a, la base d'imposition de la
+livraison de biens ou de la prestation de services effectuée en lien avec un
+bon à usages multiples est égale à la contrepartie payée en échange du bon ou,
+en l'absence d'information sur cette contrepartie, à la valeur monétaire
+indiquée sur le bon à usages multiples ou dans la documentation
+correspondante, diminuée du montant de la taxe sur la valeur ajoutée afférente
+aux biens livrés ou aux services fournis ;
+
+b. Pour les opérations ci-après, par le montant total de la transaction :
+
+Opérations réalisées par un intermédiaire mentionné au V de l'article 256 et
+au III de l'article 256 bis ;
+
+Opérations réalisées par les personnes établies en France qui s'entremettent
+dans la livraison de biens ou l'exécution de services par des redevables qui
+n'ont pas établi dans l'Union européenne le siège de leur activité, un
+établissement stable, leur domicile ou leur résidence habituelle ;
+
+b bis. (Abrogé) ;
+
+b ter. Pour les opérations visées au e du 1° de l'article 261 C qui ont fait
+l'objet de l'option prévue à l'article 260 B, par le montant des profits et
+autres rémunérations ;
+
+c. Pour les livraisons à soi-même et les acquisitions intracommunautaires
+mentionnées au 2° du II de l'article 256 bis :
+
+lorsqu'elles portent sur des biens, par le prix d'achat de ces biens ou de
+biens similaires ou, à défaut de prix d'achat, par le prix de revient,
+déterminés dans le lieu et au moment où la taxe devient exigible ;
+
+lorsqu'il s'agit de services, par les dépenses engagées pour leur exécution ;
+
+d. Pour les achats, par le prix d'achat majoré, le cas échéant, des impôts à
+la charge de la marchandise ;
+
+e. Pour la prestation de services unique mentionnée au III de l'article 257
+ter, par la différence entre le prix total payé par le client et le prix
+effectif facturé à l'agence ou à l'organisateur par les entrepreneurs de
+transports, les hôteliers, les restaurateurs, les entrepreneurs de spectacles
+et les autres assujettis qui exécutent matériellement les services utilisés
+par le client ;
+
+f. Pour les travaux immobiliers, par le montant des marchés, mémoires ou
+factures ;
+
+f bis. Pour les prestations effectuées par un fiduciaire, par la rémunération
+versée par le constituant ou retenue sur les recettes de l'exploitation des
+droits et biens du patrimoine fiduciaire ;
+
+g. (Abrogé) ;
+
+h. (Abrogé à compter du 1er janvier 2001).
+
+Des décrets peuvent fixer des bases minimales ou forfaitaires d'imposition
+pour les achats imposables.
+
+1 bis. Lorsque les éléments servant à déterminer la base d'imposition sont
+exprimés dans une monnaie autre que l'euro, le taux de change à appliquer est
+celui du dernier taux publié par la Banque centrale européenne, au jour de
+l'exigibilité de la taxe prévue au 2 de l'article 269.
+
+1 ter a. (Abrogé).
+
+b. (dispositions devenues sans objet).
+
+2. En ce qui concerne les opérations mentionnées au I de l'article 257, la
+taxe sur la valeur ajoutée est assise :
+
+a. Pour les livraisons à soi-même, sur le prix de revient total des immeubles,
+y compris le coût des terrains ou leur valeur d'apport ;
+
+b. Pour les mutations à titre onéreux ou les apports en société sur :
+
+Le prix de la cession, le montant de l'indemnité ou la valeur des droits
+sociaux rémunérant l'apport, augmenté des charges qui s'y ajoutent ;
+
+La valeur vénale réelle des biens, établie dans les conditions prévues à
+l'article L17 du livre des procédures fiscales, si cette valeur vénale est
+supérieure au prix, au montant de l'indemnité ou à la valeur des droits
+sociaux, augmenté des charges.
+
+b bis. (Abrogé).
+
+3. (dispositions devenues sans objet).
+
+4. (Abrogé).
+
+5. Lorsque le bail à construction est soumis à la taxe sur la valeur ajoutée,
+la base d'imposition est constituée par la valeur du droit de reprise des
+immeubles qui doivent revenir au bailleur abstraction faite, le cas échéant,
+de l'indemnité de reprise stipulée au profit du preneur et du montant des
+loyers, lesquels sont imposés par ailleurs dans les conditions du a du 1.
+
+6. En ce qui concerne les livraisons à soi-même de travaux immobiliers
+mentionnées au 1° du 3 du I de l'article 257, la taxe sur la valeur ajoutée
+est assise sur le prix de revient total des travaux.
+
+7. (Abrogé).
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestBase:
+  résultat avant contenu BaseLivraisonÀSoiMême
+  résultat achat contenu BaseLivraisonÀSoiMême
+  résultat revient contenu BaseLivraisonÀSoiMême
+  résultat r2026 contenu BaseLivraisonÀSoiMême
+  résultat grand contenu BaseLivraisonÀSoiMême
+
+champ d'application TestBase:
+  définition avant égal à résultat de BaseLivraisonÀSoiMême avec {
+    -- date_appréciation: |2018-12-31| -- prix_d_achat: Présent contenu 800 €
+    -- prix_de_revient: 900 € }
+  définition achat égal à résultat de BaseLivraisonÀSoiMême avec {
+    -- date_appréciation: |2019-01-01| -- prix_d_achat: Présent contenu 800 €
+    -- prix_de_revient: 900 € }
+  définition revient égal à résultat de BaseLivraisonÀSoiMême avec {
+    -- date_appréciation: |2022-07-01| -- prix_d_achat: Absent
+    -- prix_de_revient: 900 € }
+  définition r2026 égal à résultat de BaseLivraisonÀSoiMême avec {
+    -- date_appréciation: |2026-12-31| -- prix_d_achat: Présent contenu 800 €
+    -- prix_de_revient: 900 € }
+  définition grand égal à résultat de BaseLivraisonÀSoiMême avec {
+    -- date_appréciation: |2026-12-31|
+    -- prix_d_achat: Présent contenu 25 000 000 € -- prix_de_revient: 0 € }
+  assertion non avant.applicable et avant.base = 0 €
+  assertion achat.applicable et achat.base = 800 €
+  assertion revient.base = 900 €
+  assertion r2026.base = 800 €
+  assertion grand.base = 25 000 000 €
+```
