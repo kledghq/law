@@ -1,0 +1,308 @@
+> Module Ordonnance_2023_77_40
+
+> Usage de Ccom_l232_10
+> Usage de Loi_90_1258_1
+
+## Ordonnance n° 2023-77 du 8 février 2023 relative à l'exercice en société des professions libérales réglementées, article 40
+
+_Livre III : DES SOCIÉTÉS D'EXERCICE LIBÉRAL ; Chapitre Ier : Dispositions communes ; Section 1 : Dispositions générales_
+
+**Forme du livre II du code de commerce qui régit une société d'exercice
+libéral (premier alinéa), et le texte qui le dit au jour examiné.** Le champ
+FormeDuLivreII dit si une société d'exercice libéral (à responsabilité
+limitée, à forme anonyme, par actions simplifiée, en commandite par actions)
+est « régie par les dispositions du livre II du code de commerce, sous
+réserve des dispositions du présent livre », et donne la forme de ce livre
+dont elle suit les règles. Un appelant applique alors l'article du livre II
+de cette forme (par exemple l'article L227-9-1, commissaire aux comptes
+d'une société par actions simplifiée). Le champ FormeDuLivreIIDuJour donne
+la même réponse selon le texte en vigueur au jour examiné : l'article 1er de
+la loi n° 90-1258 du 31 décembre 1990 jusqu'au 31 août 2024, le présent
+article à compter du 1er septembre 2024 (article 134, I : entrée en vigueur
+de l'ordonnance ; article 134, II, b : les sociétés régies par le titre Ier
+de la loi le sont désormais par le livre III), avec le résultat `texte`.
+
+Versions tenues : la rédaction d'origine, en vigueur à compter du 1er
+septembre 2024 (LEGIARTI000047107232). Avant le 1er septembre 2024, pas de
+règle ici : TexteApplicable donne AucunTexte (FormeDuLivreIIDuJour répond
+alors par la loi n° 90-1258).
+
+Lectures retenues : la réserve des dispositions du livre III n'est pas
+écrite (l'appelant dit si une disposition de ce livre déroge à l'article du
+livre II qu'il applique ; aucune ne porte sur la désignation d'un commissaire
+aux comptes). La forme de la société d'exercice libéral est celle de la
+dénomination de l'article 41 (« société d'exercice libéral par actions
+simplifiée », etc.), donnée par l'énumération FormeDExerciceLibéral de la loi
+n° 90-1258. Le délai d'un an de mise en conformité de l'article 134, II, b
+ne retarde pas l'application du livre III (« le sont désormais »). La date
+d'appréciation est le jour où la règle du livre II s'applique (la clôture de
+l'exercice pour les comptes et le commissaire aux comptes).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ordonnance20237740_2024_09_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application FormeDuLivreII:
+  entrée date_appréciation contenu date
+  entrée forme contenu Loi_90_1258_1.FormeDExerciceLibéral
+  interne texte contenu Texte
+  # Une rédaction de l'article est en vigueur ce jour-là.
+  résultat applicable contenu booléen
+  # « régies par les dispositions du livre II du code de commerce »
+  résultat régie_par_le_livre_ii contenu booléen
+  # La forme du livre II dont la société suit les règles (absente sans
+  # rédaction en vigueur).
+  résultat forme_du_livre_ii contenu optionnel de Ccom_l232_10.FormeSociale
+
+# Le texte qui donne la forme au jour examiné ; AucunTexteEnVigueur avant la
+# première rédaction tenue de l'article 1er de la loi n° 90-1258.
+déclaration énumération TexteDuRégime:
+  -- AucunTexteEnVigueur
+  -- Loi9012581
+  -- Ordonnance202377Article40
+
+déclaration champ d'application FormeDuLivreIIDuJour:
+  entrée date_appréciation contenu date
+  entrée forme contenu Loi_90_1258_1.FormeDExerciceLibéral
+  interne loi contenu Loi_90_1258_1.FormeDuLivreII
+  interne ordonnance contenu FormeDuLivreII
+  résultat texte contenu TexteDuRégime
+  résultat applicable contenu booléen
+  résultat régie_par_le_livre_ii contenu booléen
+  résultat forme_du_livre_ii contenu optionnel de Ccom_l232_10.FormeSociale
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2024-09-01|
+  conséquence égal à Ordonnance20237740_2024_09_01
+```
+
+### Version à compter du 2024-09-01 | LEGIARTI000047107232
+
+Il peut être constitué, pour l'exercice d'une profession libérale réglementée,
+des sociétés à responsabilité limitée, des sociétés anonymes, des sociétés par
+actions simplifiées ou des sociétés en commandite par actions régies par les
+dispositions du livre II du code de commerce, sous réserve des dispositions du
+présent livre.
+
+Ces sociétés ne peuvent exercer la profession qui constitue leur objet social
+que par l'intermédiaire d'un de leurs membres ayant qualité pour exercer cette
+profession.
+
+Au moins un professionnel exerçant au sein de la société en est associé,
+directement ou par l'intermédiaire d'une société de participations financières
+de professions libérales.
+
+Les dispositions du présent livre ne font pas obstacle à l'exercice des
+professions libérales réglementées en société selon les modalités prévues par
+les textes particuliers à chacune d'elles.
+
+```catala
+champ d'application FormeDuLivreII:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # Premier alinéa : « des sociétés à responsabilité limitée, des sociétés
+  # anonymes, des sociétés par actions simplifiées ou des sociétés en
+  # commandite par actions régies par les dispositions du livre II du code de
+  # commerce »
+  définition régie_par_le_livre_ii égal à applicable
+  définition forme_du_livre_ii égal à
+    si non applicable alors Absent
+    sinon Présent contenu (selon forme sous forme
+    -- Loi_90_1258_1.FormeDExerciceLibéral.SociétéDExerciceLibéralÀResponsabilitéLimitée:
+      Ccom_l232_10.FormeSociale.SociétéÀResponsabilitéLimitée
+    -- Loi_90_1258_1.FormeDExerciceLibéral.SociétéDExerciceLibéralÀFormeAnonyme: Ccom_l232_10.FormeSociale.SociétéAnonyme
+    -- Loi_90_1258_1.FormeDExerciceLibéral.SociétéDExerciceLibéralParActionsSimplifiée:
+      Ccom_l232_10.FormeSociale.SociétéParActionsSimplifiée
+    -- Loi_90_1258_1.FormeDExerciceLibéral.SociétéDExerciceLibéralEnCommanditeParActions:
+      Ccom_l232_10.FormeSociale.SociétéEnCommanditeParActions)
+```
+
+### Le texte du jour : loi n° 90-1258, article 1er, puis le présent article
+
+```catala
+champ d'application FormeDuLivreIIDuJour:
+  définition loi égal à résultat de Loi_90_1258_1.FormeDuLivreII avec {
+    -- date_appréciation: date_appréciation
+    -- forme: forme }
+  définition ordonnance égal à résultat de FormeDuLivreII avec {
+    -- date_appréciation: date_appréciation
+    -- forme: forme }
+  définition texte égal à
+    si ordonnance.applicable alors Ordonnance202377Article40
+    sinon (si loi.applicable alors Loi9012581 sinon AucunTexteEnVigueur)
+  définition applicable égal à ordonnance.applicable ou loi.applicable
+  définition régie_par_le_livre_ii égal à
+    si ordonnance.applicable alors ordonnance.régie_par_le_livre_ii
+    sinon loi.régie_par_le_livre_ii
+  définition forme_du_livre_ii égal à
+    si ordonnance.applicable alors ordonnance.forme_du_livre_ii
+    sinon loi.forme_du_livre_ii
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2024-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestFormes:
+  résultat selas_2024 contenu FormeDuLivreII
+  résultat selas_veille contenu FormeDuLivreII
+  résultat selarl_2026 contenu FormeDuLivreII
+  résultat selca_2025 contenu FormeDuLivreII
+  résultat selafa_2025 contenu FormeDuLivreII
+
+champ d'application TestFormes:
+  # Exercice clos le 31 décembre 2024 : la SELAS suit les règles de la
+  # société par actions simplifiée (article L227-9-1 pour le commissaire aux
+  # comptes).
+  définition selas_2024 égal à résultat de FormeDuLivreII avec {
+    -- date_appréciation: |2024-12-31|
+    -- forme: Loi_90_1258_1.FormeDExerciceLibéral.SociétéDExerciceLibéralParActionsSimplifiée }
+  assertion selas_2024.applicable
+  assertion selas_2024.régie_par_le_livre_ii
+  assertion selon selas_2024.forme_du_livre_ii sous forme
+    -- Présent contenu f:
+      f sous forme Ccom_l232_10.FormeSociale.SociétéParActionsSimplifiée
+    -- Absent: faux
+  # Veille de l'entrée en vigueur : pas de règle ici.
+  définition selas_veille égal à résultat de FormeDuLivreII avec {
+    -- date_appréciation: |2024-08-31|
+    -- forme: Loi_90_1258_1.FormeDExerciceLibéral.SociétéDExerciceLibéralParActionsSimplifiée }
+  assertion non selas_veille.applicable
+  assertion non selas_veille.régie_par_le_livre_ii
+  assertion selas_veille.forme_du_livre_ii sous forme Absent
+  définition selarl_2026 égal à résultat de FormeDuLivreII avec {
+    -- date_appréciation: |2026-12-31|
+    -- forme: Loi_90_1258_1.FormeDExerciceLibéral.SociétéDExerciceLibéralÀResponsabilitéLimitée }
+  assertion selon selarl_2026.forme_du_livre_ii sous forme
+    -- Présent contenu f:
+      f sous forme Ccom_l232_10.FormeSociale.SociétéÀResponsabilitéLimitée
+    -- Absent: faux
+  définition selca_2025 égal à résultat de FormeDuLivreII avec {
+    -- date_appréciation: |2025-06-30|
+    -- forme: Loi_90_1258_1.FormeDExerciceLibéral.SociétéDExerciceLibéralEnCommanditeParActions }
+  assertion selon selca_2025.forme_du_livre_ii sous forme
+    -- Présent contenu f:
+      f sous forme Ccom_l232_10.FormeSociale.SociétéEnCommanditeParActions
+    -- Absent: faux
+  définition selafa_2025 égal à résultat de FormeDuLivreII avec {
+    -- date_appréciation: |2025-06-30|
+    -- forme: Loi_90_1258_1.FormeDExerciceLibéral.SociétéDExerciceLibéralÀFormeAnonyme }
+  assertion selon selafa_2025.forme_du_livre_ii sous forme
+    -- Présent contenu f:
+      f sous forme Ccom_l232_10.FormeSociale.SociétéAnonyme
+    -- Absent: faux
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDuJour:
+  résultat avant contenu FormeDuLivreIIDuJour
+  résultat premier_jour_loi contenu FormeDuLivreIIDuJour
+  résultat selas_2009 contenu FormeDuLivreIIDuJour
+  résultat selas_2016_04_01 contenu FormeDuLivreIIDuJour
+  résultat selas_2016_04_02 contenu FormeDuLivreIIDuJour
+  résultat selas_2023 contenu FormeDuLivreIIDuJour
+  résultat selas_2024_08_31 contenu FormeDuLivreIIDuJour
+  résultat selas_2024_09_01 contenu FormeDuLivreIIDuJour
+  résultat selas_2025 contenu FormeDuLivreIIDuJour
+
+champ d'application TestDuJour:
+  # Avant le 16 mai 2001 : aucun texte tenu, pas de règle.
+  définition avant égal à résultat de FormeDuLivreIIDuJour avec {
+    -- date_appréciation: |2001-05-15|
+    -- forme: Loi_90_1258_1.FormeDExerciceLibéral.SociétéDExerciceLibéralParActionsSimplifiée }
+  assertion avant.texte sous forme AucunTexteEnVigueur
+  assertion non avant.applicable
+  assertion non avant.régie_par_le_livre_ii
+  assertion avant.forme_du_livre_ii sous forme Absent
+  définition premier_jour_loi égal à résultat de FormeDuLivreIIDuJour avec {
+    -- date_appréciation: |2001-05-16|
+    -- forme: Loi_90_1258_1.FormeDExerciceLibéral.SociétéDExerciceLibéralParActionsSimplifiée }
+  assertion premier_jour_loi.texte sous forme Loi9012581
+  assertion premier_jour_loi.régie_par_le_livre_ii
+  # Exercice clos le 31 décembre 2009 : la loi n° 90-1258 (rédaction du 12
+  # décembre 2001) ; la société suit les règles de la SAS.
+  définition selas_2009 égal à résultat de FormeDuLivreIIDuJour avec {
+    -- date_appréciation: |2009-12-31|
+    -- forme: Loi_90_1258_1.FormeDExerciceLibéral.SociétéDExerciceLibéralParActionsSimplifiée }
+  assertion selas_2009.texte sous forme Loi9012581
+  assertion selas_2009.applicable
+  assertion selon selas_2009.forme_du_livre_ii sous forme
+    -- Présent contenu f:
+      f sous forme Ccom_l232_10.FormeSociale.SociétéParActionsSimplifiée
+    -- Absent: faux
+  définition selas_2016_04_01 égal à résultat de FormeDuLivreIIDuJour avec {
+    -- date_appréciation: |2016-04-01|
+    -- forme: Loi_90_1258_1.FormeDExerciceLibéral.SociétéDExerciceLibéralParActionsSimplifiée }
+  assertion selas_2016_04_01.texte sous forme Loi9012581
+  assertion selas_2016_04_01.régie_par_le_livre_ii
+  définition selas_2016_04_02 égal à résultat de FormeDuLivreIIDuJour avec {
+    -- date_appréciation: |2016-04-02|
+    -- forme: Loi_90_1258_1.FormeDExerciceLibéral.SociétéDExerciceLibéralParActionsSimplifiée }
+  assertion selas_2016_04_02.texte sous forme Loi9012581
+  assertion selas_2016_04_02.régie_par_le_livre_ii
+  # Ce que donne aujourd'hui l'article 1er de la loi pour un exercice clos le
+  # 31 décembre 2023 : le dispatch donne la même réponse.
+  définition selas_2023 égal à résultat de FormeDuLivreIIDuJour avec {
+    -- date_appréciation: |2023-12-31|
+    -- forme: Loi_90_1258_1.FormeDExerciceLibéral.SociétéDExerciceLibéralParActionsSimplifiée }
+  assertion selas_2023.texte sous forme Loi9012581
+  assertion selas_2023.applicable et selas_2023.régie_par_le_livre_ii
+  assertion selon selas_2023.forme_du_livre_ii sous forme
+    -- Présent contenu f:
+      f sous forme Ccom_l232_10.FormeSociale.SociétéParActionsSimplifiée
+    -- Absent: faux
+  # Bascule du 31 août au 1er septembre 2024.
+  définition selas_2024_08_31 égal à résultat de FormeDuLivreIIDuJour avec {
+    -- date_appréciation: |2024-08-31|
+    -- forme: Loi_90_1258_1.FormeDExerciceLibéral.SociétéDExerciceLibéralParActionsSimplifiée }
+  assertion selas_2024_08_31.texte sous forme Loi9012581
+  assertion selas_2024_08_31.régie_par_le_livre_ii
+  définition selas_2024_09_01 égal à résultat de FormeDuLivreIIDuJour avec {
+    -- date_appréciation: |2024-09-01|
+    -- forme: Loi_90_1258_1.FormeDExerciceLibéral.SociétéDExerciceLibéralParActionsSimplifiée }
+  assertion selas_2024_09_01.texte sous forme Ordonnance202377Article40
+  assertion selas_2024_09_01.régie_par_le_livre_ii
+  assertion selon selas_2024_09_01.forme_du_livre_ii sous forme
+    -- Présent contenu f:
+      f sous forme Ccom_l232_10.FormeSociale.SociétéParActionsSimplifiée
+    -- Absent: faux
+  # Exercice clos le 31 décembre 2025 : la SELAS suit les règles de la SAS.
+  définition selas_2025 égal à résultat de FormeDuLivreIIDuJour avec {
+    -- date_appréciation: |2025-12-31|
+    -- forme: Loi_90_1258_1.FormeDExerciceLibéral.SociétéDExerciceLibéralParActionsSimplifiée }
+  assertion selas_2025.texte sous forme Ordonnance202377Article40
+  assertion selas_2025.applicable
+  assertion selon selas_2025.forme_du_livre_ii sous forme
+    -- Présent contenu f:
+      f sous forme Ccom_l232_10.FormeSociale.SociétéParActionsSimplifiée
+    -- Absent: faux
+```
