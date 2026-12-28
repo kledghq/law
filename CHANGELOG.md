@@ -8,6 +8,13 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+## 0.67.0 - 2026-12-28
+
+### Changed
+- `Cgi_293_b` holds its versions from 2002-03-31, so `Ordonnance_2025_1247_49.franchise` answers from that day (ceilings of each period, the avocats, auteurs and artistes-interprètes, the activité occulte from 2003-12-31).
+- `Cgi_287` holds its versions from 2002-03-31, so `declarationDue` answers from that day.
+- `Cgi_293_d` holds its versions of 1999 and 2006.
+
 ## 0.66.0 - 2026-12-28
 
 ### Added
