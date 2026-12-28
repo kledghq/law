@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../README.md) › [Partie Arrêtés](../../README.md) › [LIVRE Ier : Du commerce en général.](../README.md)
 
-11 articles, 2 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
+11 articles, 3 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
@@ -12,7 +12,7 @@
 - [Article Annexe III](article_annexe_iii.catala_fr): in Catala, module Ccom_annexe_iii
 - [Article Annexe IV](article_annexe_iv.catala_fr): in Catala, module Ccom_annexe_iv
 - [Article Annexe IX](article_annexe_ix.md)
-- [Article Annexe V](article_annexe_v.md)
+- [Article Annexe V](article_annexe_v.catala_fr): in Catala, module Ccom_annexe_v
 - [Article Annexe VI](article_annexe_vi.md)
 - [Article Annexe VII](article_annexe_vii.md)
 - [Article Annexe VIII](article_annexe_viii.md)

@@ -20,49 +20,70 @@ import * as stdlibFr from "./Stdlib_fr.js"
 import * as ccomR123_105 from "./Ccom_r123_105.js"
 import * as ccomAnnexeIii from "./Ccom_annexe_iii.js"
 import * as ccomAnnexeIv from "./Ccom_annexe_iv.js"
+import * as ccomAnnexeV from "./Ccom_annexe_v.js"
 
-const $P0 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 34, 12, 34, 17, ["Code de commerce, article A123-45"])
-const $P1 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 70, 12, 70, 22, ["Code de commerce, article A123-45"])
-const $P2 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 71, 12, 71, 21, ["Code de commerce, article A123-45"])
-const $P3 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 79, 27, 79, 37, ["Texte applicable", "Code de commerce, article A123-45"])
-const $P4 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 84, 22, 84, 43, ["Texte applicable", "Code de commerce, article A123-45"])
-const $P5 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 106, 5, 107, 57, ["Version à compter du 2009-01-21", "Code de commerce, article A123-45"])
-const $P6 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 108, 32, 108, 65, ["Version à compter du 2009-01-21", "Code de commerce, article A123-45"])
-const $P7 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 108, 37, 108, 42, ["Version à compter du 2009-01-21", "Code de commerce, article A123-45"])
-const $P8 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 110, 5, 110, 54, ["Version à compter du 2009-01-21", "Code de commerce, article A123-45"])
-const $P9 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 111, 27, 113, 50, ["Version à compter du 2009-01-21", "Code de commerce, article A123-45"])
-const $P10 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 113, 29, 113, 48, ["Version à compter du 2009-01-21", "Code de commerce, article A123-45"])
-const $P11 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 117, 28, 127, 50, ["Version à compter du 2009-01-21", "Code de commerce, article A123-45"])
-const $P12 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 129, 31, 129, 33, ["Version à compter du 2009-01-21", "Code de commerce, article A123-45"])
-const $P13 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 131, 39, 131, 44, ["Version à compter du 2009-01-21", "Code de commerce, article A123-45"])
-const $P14 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 133, 5, 135, 81, ["Version à compter du 2009-01-21", "Code de commerce, article A123-45"])
-const $P15 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 133, 9, 133, 14, ["Version à compter du 2009-01-21", "Code de commerce, article A123-45"])
-const $P16 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 134, 12, 134, 17, ["Version à compter du 2009-01-21", "Code de commerce, article A123-45"])
-const $P17 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 135, 35, 135, 41, ["Version à compter du 2009-01-21", "Code de commerce, article A123-45"])
-const $P18 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 143, 12, 143, 17, ["Tests", "Code de commerce, article A123-45"])
-const $P19 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 147, 5, 148, 52, ["Tests", "Code de commerce, article A123-45"])
-const $P20 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 149, 3, 149, 40, ["Tests", "Code de commerce, article A123-45"])
-const $P21 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 155, 12, 155, 17, ["Tests", "Code de commerce, article A123-45"])
-const $P22 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 156, 12, 156, 21, ["Tests", "Code de commerce, article A123-45"])
-const $P23 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 157, 12, 157, 17, ["Tests", "Code de commerce, article A123-45"])
-const $P24 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 158, 12, 158, 19, ["Tests", "Code de commerce, article A123-45"])
-const $P25 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 159, 12, 159, 21, ["Tests", "Code de commerce, article A123-45"])
-const $P26 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 162, 27, 165, 56, ["Tests", "Code de commerce, article A123-45"])
-const $P27 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 167, 31, 171, 56, ["Tests", "Code de commerce, article A123-45"])
-const $P28 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 172, 27, 176, 56, ["Tests", "Code de commerce, article A123-45"])
-const $P29 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 177, 29, 180, 56, ["Tests", "Code de commerce, article A123-45"])
-const $P30 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 182, 31, 185, 56, ["Tests", "Code de commerce, article A123-45"])
-const $P31 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 186, 3, 186, 57, ["Tests", "Code de commerce, article A123-45"])
-const $P32 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 186, 37, 186, 57, ["Tests", "Code de commerce, article A123-45"])
-const $P33 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 187, 3, 196, 101, ["Tests", "Code de commerce, article A123-45"])
-const $P34 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 187, 13, 196, 101, ["Tests", "Code de commerce, article A123-45"])
-const $P35 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 197, 3, 202, 72, ["Tests", "Code de commerce, article A123-45"])
-const $P36 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 197, 13, 202, 72, ["Tests", "Code de commerce, article A123-45"])
-const $P37 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 203, 3, 203, 31, ["Tests", "Code de commerce, article A123-45"])
-const $P38 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 206, 3, 206, 67, ["Tests", "Code de commerce, article A123-45"])
-const $P39 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 206, 13, 206, 67, ["Tests", "Code de commerce, article A123-45"])
-const $P40 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 207, 3, 209, 80, ["Tests", "Code de commerce, article A123-45"])
-const $P41 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 207, 13, 209, 80, ["Tests", "Code de commerce, article A123-45"])
+const $P0 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 39, 12, 39, 17, ["Code de commerce, article A123-45"])
+const $P1 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 89, 12, 89, 22, ["Code de commerce, article A123-45"])
+const $P2 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 90, 12, 90, 21, ["Code de commerce, article A123-45"])
+const $P3 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 98, 27, 98, 37, ["Texte applicable", "Code de commerce, article A123-45"])
+const $P4 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 103, 22, 103, 43, ["Texte applicable", "Code de commerce, article A123-45"])
+const $P5 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 125, 5, 126, 57, ["Version à compter du 2009-01-21", "Code de commerce, article A123-45"])
+const $P6 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 127, 32, 127, 65, ["Version à compter du 2009-01-21", "Code de commerce, article A123-45"])
+const $P7 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 127, 37, 127, 42, ["Version à compter du 2009-01-21", "Code de commerce, article A123-45"])
+const $P8 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 129, 5, 129, 54, ["Version à compter du 2009-01-21", "Code de commerce, article A123-45"])
+const $P9 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 130, 27, 132, 50, ["Version à compter du 2009-01-21", "Code de commerce, article A123-45"])
+const $P10 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 132, 29, 132, 48, ["Version à compter du 2009-01-21", "Code de commerce, article A123-45"])
+const $P11 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 136, 28, 146, 50, ["Version à compter du 2009-01-21", "Code de commerce, article A123-45"])
+const $P12 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 148, 5, 151, 30, ["Version à compter du 2009-01-21", "Code de commerce, article A123-45"])
+const $P13 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 153, 5, 161, 52, ["Version à compter du 2009-01-21", "Code de commerce, article A123-45"])
+const $P14 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 163, 31, 163, 33, ["Version à compter du 2009-01-21", "Code de commerce, article A123-45"])
+const $P15 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 165, 39, 165, 44, ["Version à compter du 2009-01-21", "Code de commerce, article A123-45"])
+const $P16 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 167, 5, 173, 47, ["Version à compter du 2009-01-21", "Code de commerce, article A123-45"])
+const $P17 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 167, 9, 167, 14, ["Version à compter du 2009-01-21", "Code de commerce, article A123-45"])
+const $P18 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 168, 12, 168, 17, ["Version à compter du 2009-01-21", "Code de commerce, article A123-45"])
+const $P19 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 169, 12, 169, 24, ["Version à compter du 2009-01-21", "Code de commerce, article A123-45"])
+const $P20 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 170, 41, 170, 60, ["Version à compter du 2009-01-21", "Code de commerce, article A123-45"])
+const $P21 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 172, 41, 172, 47, ["Version à compter du 2009-01-21", "Code de commerce, article A123-45"])
+const $P22 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 181, 12, 181, 17, ["Tests", "Code de commerce, article A123-45"])
+const $P23 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 185, 5, 186, 52, ["Tests", "Code de commerce, article A123-45"])
+const $P24 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 187, 3, 187, 40, ["Tests", "Code de commerce, article A123-45"])
+const $P25 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 193, 12, 193, 17, ["Tests", "Code de commerce, article A123-45"])
+const $P26 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 194, 12, 194, 21, ["Tests", "Code de commerce, article A123-45"])
+const $P27 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 195, 12, 195, 17, ["Tests", "Code de commerce, article A123-45"])
+const $P28 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 196, 12, 196, 19, ["Tests", "Code de commerce, article A123-45"])
+const $P29 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 197, 12, 197, 21, ["Tests", "Code de commerce, article A123-45"])
+const $P30 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 198, 12, 198, 32, ["Tests", "Code de commerce, article A123-45"])
+const $P31 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 199, 12, 199, 32, ["Tests", "Code de commerce, article A123-45"])
+const $P32 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 200, 12, 200, 30, ["Tests", "Code de commerce, article A123-45"])
+const $P33 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 201, 12, 201, 32, ["Tests", "Code de commerce, article A123-45"])
+const $P34 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 204, 27, 209, 46, ["Tests", "Code de commerce, article A123-45"])
+const $P35 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 211, 31, 217, 46, ["Tests", "Code de commerce, article A123-45"])
+const $P36 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 218, 27, 224, 46, ["Tests", "Code de commerce, article A123-45"])
+const $P37 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 225, 29, 230, 46, ["Tests", "Code de commerce, article A123-45"])
+const $P38 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 232, 31, 237, 46, ["Tests", "Code de commerce, article A123-45"])
+const $P39 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 242, 42, 248, 46, ["Tests", "Code de commerce, article A123-45"])
+const $P40 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 251, 42, 257, 46, ["Tests", "Code de commerce, article A123-45"])
+const $P41 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 260, 40, 266, 46, ["Tests", "Code de commerce, article A123-45"])
+const $P42 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 268, 42, 273, 46, ["Tests", "Code de commerce, article A123-45"])
+const $P43 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 274, 3, 274, 57, ["Tests", "Code de commerce, article A123-45"])
+const $P44 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 274, 37, 274, 57, ["Tests", "Code de commerce, article A123-45"])
+const $P45 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 275, 3, 284, 101, ["Tests", "Code de commerce, article A123-45"])
+const $P46 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 275, 13, 284, 101, ["Tests", "Code de commerce, article A123-45"])
+const $P47 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 285, 3, 290, 72, ["Tests", "Code de commerce, article A123-45"])
+const $P48 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 285, 13, 290, 72, ["Tests", "Code de commerce, article A123-45"])
+const $P49 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 291, 3, 291, 31, ["Tests", "Code de commerce, article A123-45"])
+const $P50 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 294, 3, 294, 67, ["Tests", "Code de commerce, article A123-45"])
+const $P51 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 294, 13, 294, 67, ["Tests", "Code de commerce, article A123-45"])
+const $P52 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 295, 3, 297, 80, ["Tests", "Code de commerce, article A123-45"])
+const $P53 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 295, 13, 297, 80, ["Tests", "Code de commerce, article A123-45"])
+const $P54 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 298, 3, 303, 79, ["Tests", "Code de commerce, article A123-45"])
+const $P55 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 298, 13, 303, 79, ["Tests", "Code de commerce, article A123-45"])
+const $P56 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 304, 3, 315, 79, ["Tests", "Code de commerce, article A123-45"])
+const $P57 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 304, 13, 315, 79, ["Tests", "Code de commerce, article A123-45"])
+const $P58 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 316, 3, 316, 79, ["Tests", "Code de commerce, article A123-45"])
+const $P59 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 316, 46, 316, 79, ["Tests", "Code de commerce, article A123-45"])
+const $P60 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 317, 3, 320, 80, ["Tests", "Code de commerce, article A123-45"])
+const $P61 = R.pos("codes/code_de_commerce/partie_arretes/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_2/sous_paragraphe_1/article_a123_45.catala_fr", 317, 13, 320, 80, ["Tests", "Code de commerce, article A123-45"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -93,11 +114,13 @@ export const ChangementDeLaSociete = {
 export type Document =
   | R.Enum<"ActeModificatif", R.Unit>
   | R.Enum<"StatutsMisAJour", R.Unit>
-  | R.Enum<"PieceJustificative", ccomAnnexeIv.Piece>;
+  | R.Enum<"PieceJustificative", ccomAnnexeIv.Piece>
+  | R.Enum<"PieceDuTransfertDansUnAutreGreffe", ccomAnnexeV.Piece>;
 export const Document = {
   ActeModificatif: (v: R.Unit): Document => R.inj("ActeModificatif", v, 0),
   StatutsMisAJour: (v: R.Unit): Document => R.inj("StatutsMisAJour", v, 1),
   PieceJustificative: (v: ccomAnnexeIv.Piece): Document => R.inj("PieceJustificative", v, 2),
+  PieceDuTransfertDansUnAutreGreffe: (v: ccomAnnexeV.Piece): Document => R.inj("PieceDuTransfertDansUnAutreGreffe", v, 3),
 } as const
 
 export interface TexteApplicable {
@@ -119,6 +142,10 @@ export interface TestDocuments {
   readonly siege: DocumentsDeLInscriptionModificative;
   readonly capital: DocumentsDeLInscriptionModificative;
   readonly acte2012: DocumentsDeLInscriptionModificative;
+  readonly autreGreffeCourant: DocumentsDeLInscriptionModificative;
+  readonly autreGreffeExtrait: DocumentsDeLInscriptionModificative;
+  readonly autreGreffeAvant: DocumentsDeLInscriptionModificative;
+  readonly capitalAutreGreffe: DocumentsDeLInscriptionModificative;
 }
 
 export interface TexteApplicableIn {
@@ -131,6 +158,8 @@ export interface DocumentsDeLInscriptionModificativeIn {
   readonly changementIn: ChangementDeLaSociete;
   readonly avisPublieIn: boolean;
   readonly actesDeposesAvantIn: boolean;
+  readonly nouveauSiegeDansUnAutreGreffeIn: boolean;
+  readonly extraitTransmisEntreGreffesIn: boolean;
 }
 
 export interface TestAvantIn {
@@ -139,7 +168,7 @@ export interface TestAvantIn {
 export interface TestDocumentsIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -177,12 +206,17 @@ export function documentsDeLInscriptionModificative(documentsDeLInscriptionModif
   let changement!: ChangementDeLaSociete;
   let avisPublie!: boolean;
   let actesDeposesAvant!: boolean;
+  let nouveauSiegeDansUnAutreGreffe!: boolean;
+  let extraitTransmisEntreGreffes!: boolean;
   let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
   let result!: TexteApplicable;
   let result1!: TexteApplicable;
+  let autreGreffe!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let autreGreffe__1!: boolean;
+  let x!: any;
+  let locaux!: ccomAnnexeIv.LocauxDuSiege;
   let modifieLesStatuts!: R.Option<readonly [boolean, R.SourcePosition]>;
   let modifieLesStatuts__1!: boolean;
-  let x!: any;
   let depot!: R.Option<readonly [ccomR123_105.DepotDesActesModificatifs, R.SourcePosition]>;
   let result__1!: ccomR123_105.DepotDesActesModificatifs;
   let result1__1!: boolean;
@@ -192,8 +226,11 @@ export function documentsDeLInscriptionModificative(documentsDeLInscriptionModif
   let result__2!: ccomAnnexeIv.PiecesDeLaDemande;
   let result2!: ccomAnnexeIv.Modification;
   let situation!: ccomAnnexeIii.SituationDuDirigeant;
-  let locaux!: ccomAnnexeIv.LocauxDuSiege;
   let result1__3!: ccomAnnexeIv.PiecesDeLaDemande;
+  let piecesDuTransfert!: R.Option<readonly [ccomAnnexeV.PiecesDuTransfertDuSiege, R.SourcePosition]>;
+  let result__3!: ccomAnnexeV.PiecesDuTransfertDuSiege;
+  let result3!: ccomAnnexeIv.LocauxDuSiege;
+  let result1__4!: ccomAnnexeV.PiecesDuTransfertDuSiege;
   let applicable!: boolean;
   let applicable__1!: boolean;
   let applicable1!: Texte;
@@ -207,16 +244,44 @@ export function documentsDeLInscriptionModificative(documentsDeLInscriptionModif
   let documents12!: ccomR123_105.DepotDesActesModificatifs;
   let documents1__3!: readonly (Document)[];
   let documents13!: ccomR123_105.DepotDesActesModificatifs;
-  let documents1__4!: ((a0: ccomAnnexeIv.Piece) => Document);
-  let documents1__5!: ccomAnnexeIv.PiecesDeLaDemande;
+  let documents1__4!: readonly (Document)[];
+  let documents14!: boolean;
+  let documents14__1!: any;
+  let documents14__2!: any;
   dateAppreciation = documentsDeLInscriptionModificativeIn.dateAppreciationIn;
   dateDeLActe = documentsDeLInscriptionModificativeIn.dateDeLActeIn;
   changement = documentsDeLInscriptionModificativeIn.changementIn;
   avisPublie = documentsDeLInscriptionModificativeIn.avisPublieIn;
   actesDeposesAvant = documentsDeLInscriptionModificativeIn.actesDeposesAvantIn;
+  nouveauSiegeDansUnAutreGreffe = documentsDeLInscriptionModificativeIn.nouveauSiegeDansUnAutreGreffeIn;
+  extraitTransmisEntreGreffes = documentsDeLInscriptionModificativeIn.extraitTransmisEntreGreffesIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
   texte = R.present([result1.texte, loc[5]] as const);
+  if (changement.tag === "ChangementDeDirigeant") {
+    x = changement.value;
+    autreGreffe__1 = false;
+  }
+  else if (changement.tag === "TransfertDuSiege") {
+    locaux = changement.value;
+    autreGreffe__1 = true;
+  }
+  else if (changement.tag === "AugmentationDuCapital") {
+    autreGreffe__1 = false;
+  }
+  else if (changement.tag === "ReductionDuCapital") {
+    autreGreffe__1 = false;
+  }
+  else if (changement.tag === "ChangementDeDenomination") {
+    autreGreffe__1 = false;
+  }
+  else if (changement.tag === "ChangementDObjet") {
+    autreGreffe__1 = false;
+  }
+  else if (changement.tag === "AutreModificationDesStatuts") {
+    autreGreffe__1 = false;
+  }
+  autreGreffe = R.present([(nouveauSiegeDansUnAutreGreffe && autreGreffe__1), loc[12]] as const);
   if (changement.tag === "ChangementDeDirigeant") {
     x = changement.value;
     modifieLesStatuts__1 = true;
@@ -277,6 +342,32 @@ export function documentsDeLInscriptionModificative(documentsDeLInscriptionModif
   result__2 = ccomAnnexeIv.piecesDeLaDemande({ dateAppreciationIn: dateAppreciation, modificationIn: result2, avisPublieIn: avisPublie, actesDeposesAvantIn: actesDeposesAvant });
   result1__3 = { applicable: result__2.applicable, pieces: result__2.pieces };
   pieces = R.present([result1__3, loc[11]] as const);
+  if (changement.tag === "ChangementDeDirigeant") {
+    x = changement.value;
+    result3 = R.inj("LocauxDeLaSociete", R.UNIT, 0);
+  }
+  else if (changement.tag === "TransfertDuSiege") {
+    locaux = changement.value;
+    result3 = locaux;
+  }
+  else if (changement.tag === "AugmentationDuCapital") {
+    result3 = R.inj("LocauxDeLaSociete", R.UNIT, 0);
+  }
+  else if (changement.tag === "ReductionDuCapital") {
+    result3 = R.inj("LocauxDeLaSociete", R.UNIT, 0);
+  }
+  else if (changement.tag === "ChangementDeDenomination") {
+    result3 = R.inj("LocauxDeLaSociete", R.UNIT, 0);
+  }
+  else if (changement.tag === "ChangementDObjet") {
+    result3 = R.inj("LocauxDeLaSociete", R.UNIT, 0);
+  }
+  else if (changement.tag === "AutreModificationDesStatuts") {
+    result3 = R.inj("LocauxDeLaSociete", R.UNIT, 0);
+  }
+  result__3 = ccomAnnexeV.piecesDuTransfertDuSiege({ dateAppreciationIn: dateAppreciation, locauxIn: result3, extraitTransmisEntreGreffesIn: extraitTransmisEntreGreffes, avisPublieIn: avisPublie, actesDeposesAvantIn: actesDeposesAvant });
+  result1__4 = { applicable: result__3.applicable, pieces: result__3.pieces };
+  piecesDuTransfert = R.present([result1__4, loc[13]] as const);
   if (texte.tag === "Absent") {
     R.error("NoValue", loc[7]);
   }
@@ -299,7 +390,7 @@ export function documentsDeLInscriptionModificative(documentsDeLInscriptionModif
     applicable = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[15]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -313,7 +404,7 @@ export function documentsDeLInscriptionModificative(documentsDeLInscriptionModif
   }
   if (documents1__1) {
     if (depot.tag === "Absent") {
-      R.error("NoValue", loc[15]);
+      R.error("NoValue", loc[17]);
     }
     else if (depot.tag === "Present") {
       arg = depot.value;
@@ -325,7 +416,7 @@ export function documentsDeLInscriptionModificative(documentsDeLInscriptionModif
        documents1__2 = [];
     }
     if (depot.tag === "Absent") {
-      R.error("NoValue", loc[16]);
+      R.error("NoValue", loc[18]);
     }
     else if (depot.tag === "Present") {
       arg = depot.value;
@@ -336,22 +427,44 @@ export function documentsDeLInscriptionModificative(documentsDeLInscriptionModif
     } else {
        documents1__3 = [];
     }
-    documents1__4 = (p: ccomAnnexeIv.Piece): Document => {
-                      return R.inj("PieceJustificative", p, 2);
-    };
-    if (pieces.tag === "Absent") {
-      R.error("NoValue", loc[17]);
+    if (autreGreffe.tag === "Absent") {
+      R.error("NoValue", loc[19]);
     }
-    else if (pieces.tag === "Present") {
-      arg = pieces.value;
-      documents1__5 = arg[0];
+    else if (autreGreffe.tag === "Present") {
+      arg = autreGreffe.value;
+      documents14 = arg[0];
     }
-    documents1 = R.present([R.concat(R.concat(documents1__2, documents1__3), R.map(documents1__4, documents1__5.pieces)), loc[14]] as const);
+    if (documents14) {
+      documents14__1 = (p: ccomAnnexeV.Piece): Document => {
+                         return R.inj("PieceDuTransfertDansUnAutreGreffe", p, 3);
+      };
+      if (piecesDuTransfert.tag === "Absent") {
+        R.error("NoValue", loc[20]);
+      }
+      else if (piecesDuTransfert.tag === "Present") {
+        arg = piecesDuTransfert.value;
+        documents14__2 = arg[0];
+      }
+      documents1__4 = R.map(documents14__1, documents14__2.pieces);
+    } else {
+       documents14__1 = (p: ccomAnnexeIv.Piece): Document => {
+                          return R.inj("PieceJustificative", p, 2);
+       };
+       if (pieces.tag === "Absent") {
+         R.error("NoValue", loc[21]);
+       }
+       else if (pieces.tag === "Present") {
+         arg = pieces.value;
+         documents14__2 = arg[0];
+       }
+       documents1__4 = R.map(documents14__1, documents14__2.pieces);
+    }
+    documents1 = R.present([R.concat(R.concat(documents1__2, documents1__3), documents1__4), loc[16]] as const);
   } else {
      documents1 = R.absent;
   }
   if (documents1.tag === "Absent") {
-    documents__1 = R.present([[], loc[12]] as const);
+    documents__1 = R.present([[], loc[14]] as const);
   }
   else if (documents1.tag === "Present") {
     x = documents1.value;
@@ -376,9 +489,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2009, 1, 20) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[19]] as const);
+  texte__1 = R.present([result1.texte, loc[23]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[22]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -392,7 +505,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[20]);
+    R.error("AssertionFailed", loc[24]);
   }
   return { texte: texte };
 }
@@ -419,81 +532,153 @@ export function testDocuments(testDocumentsIn: TestDocumentsIn): TestDocuments {
   let result__4!: DocumentsDeLInscriptionModificative;
   let result1__4!: DocumentsDeLInscriptionModificative;
   let acte2012__1!: R.Option<readonly [DocumentsDeLInscriptionModificative, R.SourcePosition]>;
-  result = documentsDeLInscriptionModificative({ dateAppreciationIn: R.date(2009, 1, 20), dateDeLActeIn: R.date(2009, 1, 2), changementIn: R.inj("ChangementDObjet", R.UNIT, 5), avisPublieIn: true, actesDeposesAvantIn: false });
+  let autreGreffeCourant!: DocumentsDeLInscriptionModificative;
+  let result__5!: DocumentsDeLInscriptionModificative;
+  let result1__5!: DocumentsDeLInscriptionModificative;
+  let autreGreffeCourant__1!: R.Option<readonly [DocumentsDeLInscriptionModificative, R.SourcePosition]>;
+  let autreGreffeExtrait!: DocumentsDeLInscriptionModificative;
+  let result__6!: DocumentsDeLInscriptionModificative;
+  let result1__6!: DocumentsDeLInscriptionModificative;
+  let autreGreffeExtrait__1!: R.Option<readonly [DocumentsDeLInscriptionModificative, R.SourcePosition]>;
+  let autreGreffeAvant!: DocumentsDeLInscriptionModificative;
+  let result__7!: DocumentsDeLInscriptionModificative;
+  let result1__7!: DocumentsDeLInscriptionModificative;
+  let autreGreffeAvant__1!: R.Option<readonly [DocumentsDeLInscriptionModificative, R.SourcePosition]>;
+  let capitalAutreGreffe!: DocumentsDeLInscriptionModificative;
+  let result__8!: DocumentsDeLInscriptionModificative;
+  let result1__8!: DocumentsDeLInscriptionModificative;
+  let capitalAutreGreffe__1!: R.Option<readonly [DocumentsDeLInscriptionModificative, R.SourcePosition]>;
+  result = documentsDeLInscriptionModificative({ dateAppreciationIn: R.date(2009, 1, 20), dateDeLActeIn: R.date(2009, 1, 2), changementIn: R.inj("ChangementDObjet", R.UNIT, 5), avisPublieIn: true, actesDeposesAvantIn: false, nouveauSiegeDansUnAutreGreffeIn: false, extraitTransmisEntreGreffesIn: false });
   result1 = { applicable: result.applicable, documents: result.documents };
-  avant__1 = R.present([result1, loc[26]] as const);
+  avant__1 = R.present([result1, loc[34]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[25]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
     avant = arg[0];
   }
-  result__1 = documentsDeLInscriptionModificative({ dateAppreciationIn: R.date(2026, 12, 28), dateDeLActeIn: R.date(2026, 12, 1), changementIn: R.inj("ChangementDeDirigeant", R.inj("FrancaisOuRessortissantDeLUnion", R.UNIT, 2), 0), avisPublieIn: true, actesDeposesAvantIn: false });
+  result__1 = documentsDeLInscriptionModificative({ dateAppreciationIn: R.date(2026, 12, 28), dateDeLActeIn: R.date(2026, 12, 1), changementIn: R.inj("ChangementDeDirigeant", R.inj("FrancaisOuRessortissantDeLUnion", R.UNIT, 2), 0), avisPublieIn: true, actesDeposesAvantIn: false, nouveauSiegeDansUnAutreGreffeIn: false, extraitTransmisEntreGreffesIn: false });
   result1__1 = { applicable: result__1.applicable, documents: result__1.documents };
-  president__1 = R.present([result1__1, loc[27]] as const);
+  president__1 = R.present([result1__1, loc[35]] as const);
   if (president__1.tag === "Absent") {
-    R.error("NoValue", loc[22]);
+    R.error("NoValue", loc[26]);
   }
   else if (president__1.tag === "Present") {
     arg = president__1.value;
     president = arg[0];
   }
-  result__2 = documentsDeLInscriptionModificative({ dateAppreciationIn: R.date(2026, 12, 28), dateDeLActeIn: R.date(2026, 12, 1), changementIn: R.inj("TransfertDuSiege", R.inj("LocauxDeLaSociete", R.UNIT, 0), 1), avisPublieIn: true, actesDeposesAvantIn: false });
+  result__2 = documentsDeLInscriptionModificative({ dateAppreciationIn: R.date(2026, 12, 28), dateDeLActeIn: R.date(2026, 12, 1), changementIn: R.inj("TransfertDuSiege", R.inj("LocauxDeLaSociete", R.UNIT, 0), 1), avisPublieIn: true, actesDeposesAvantIn: false, nouveauSiegeDansUnAutreGreffeIn: false, extraitTransmisEntreGreffesIn: false });
   result1__2 = { applicable: result__2.applicable, documents: result__2.documents };
-  siege__1 = R.present([result1__2, loc[28]] as const);
+  siege__1 = R.present([result1__2, loc[36]] as const);
   if (siege__1.tag === "Absent") {
-    R.error("NoValue", loc[23]);
+    R.error("NoValue", loc[27]);
   }
   else if (siege__1.tag === "Present") {
     arg = siege__1.value;
     siege = arg[0];
   }
-  result__3 = documentsDeLInscriptionModificative({ dateAppreciationIn: R.date(2009, 1, 21), dateDeLActeIn: R.date(2026, 12, 1), changementIn: R.inj("AugmentationDuCapital", R.UNIT, 2), avisPublieIn: true, actesDeposesAvantIn: false });
+  result__3 = documentsDeLInscriptionModificative({ dateAppreciationIn: R.date(2009, 1, 21), dateDeLActeIn: R.date(2026, 12, 1), changementIn: R.inj("AugmentationDuCapital", R.UNIT, 2), avisPublieIn: true, actesDeposesAvantIn: false, nouveauSiegeDansUnAutreGreffeIn: false, extraitTransmisEntreGreffesIn: false });
   result1__3 = { applicable: result__3.applicable, documents: result__3.documents };
-  capital__1 = R.present([result1__3, loc[29]] as const);
+  capital__1 = R.present([result1__3, loc[37]] as const);
   if (capital__1.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[28]);
   }
   else if (capital__1.tag === "Present") {
     arg = capital__1.value;
     capital = arg[0];
   }
-  result__4 = documentsDeLInscriptionModificative({ dateAppreciationIn: R.date(2012, 9, 3), dateDeLActeIn: R.date(2012, 8, 31), changementIn: R.inj("ChangementDeDenomination", R.UNIT, 4), avisPublieIn: true, actesDeposesAvantIn: false });
+  result__4 = documentsDeLInscriptionModificative({ dateAppreciationIn: R.date(2012, 9, 3), dateDeLActeIn: R.date(2012, 8, 31), changementIn: R.inj("ChangementDeDenomination", R.UNIT, 4), avisPublieIn: true, actesDeposesAvantIn: false, nouveauSiegeDansUnAutreGreffeIn: false, extraitTransmisEntreGreffesIn: false });
   result1__4 = { applicable: result__4.applicable, documents: result__4.documents };
-  acte2012__1 = R.present([result1__4, loc[30]] as const);
+  acte2012__1 = R.present([result1__4, loc[38]] as const);
   if (acte2012__1.tag === "Absent") {
-    R.error("NoValue", loc[25]);
+    R.error("NoValue", loc[29]);
   }
   else if (acte2012__1.tag === "Present") {
     arg = acte2012__1.value;
     acte2012 = arg[0];
   }
-  if ((!((!avant.applicable) && R.eq(loc[32], avant.documents, [])))) {
+  result__5 = documentsDeLInscriptionModificative({ dateAppreciationIn: R.date(2026, 12, 28), dateDeLActeIn: R.date(2026, 12, 1), changementIn: R.inj("TransfertDuSiege", R.inj("LocauxDeLaSociete", R.UNIT, 0), 1), avisPublieIn: true, actesDeposesAvantIn: false, nouveauSiegeDansUnAutreGreffeIn: true, extraitTransmisEntreGreffesIn: true });
+  result1__5 = { applicable: result__5.applicable, documents: result__5.documents };
+  autreGreffeCourant__1 = R.present([result1__5, loc[39]] as const);
+  if (autreGreffeCourant__1.tag === "Absent") {
+    R.error("NoValue", loc[30]);
+  }
+  else if (autreGreffeCourant__1.tag === "Present") {
+    arg = autreGreffeCourant__1.value;
+    autreGreffeCourant = arg[0];
+  }
+  result__6 = documentsDeLInscriptionModificative({ dateAppreciationIn: R.date(2026, 12, 28), dateDeLActeIn: R.date(2026, 12, 1), changementIn: R.inj("TransfertDuSiege", R.inj("LocauxOccupesEnCommun", false, 2), 1), avisPublieIn: true, actesDeposesAvantIn: true, nouveauSiegeDansUnAutreGreffeIn: true, extraitTransmisEntreGreffesIn: false });
+  result1__6 = { applicable: result__6.applicable, documents: result__6.documents };
+  autreGreffeExtrait__1 = R.present([result1__6, loc[40]] as const);
+  if (autreGreffeExtrait__1.tag === "Absent") {
+    R.error("NoValue", loc[31]);
+  }
+  else if (autreGreffeExtrait__1.tag === "Present") {
+    arg = autreGreffeExtrait__1.value;
+    autreGreffeExtrait = arg[0];
+  }
+  result__7 = documentsDeLInscriptionModificative({ dateAppreciationIn: R.date(2012, 8, 31), dateDeLActeIn: R.date(2012, 8, 1), changementIn: R.inj("TransfertDuSiege", R.inj("LocauxDeLaSociete", R.UNIT, 0), 1), avisPublieIn: true, actesDeposesAvantIn: false, nouveauSiegeDansUnAutreGreffeIn: true, extraitTransmisEntreGreffesIn: false });
+  result1__7 = { applicable: result__7.applicable, documents: result__7.documents };
+  autreGreffeAvant__1 = R.present([result1__7, loc[41]] as const);
+  if (autreGreffeAvant__1.tag === "Absent") {
+    R.error("NoValue", loc[32]);
+  }
+  else if (autreGreffeAvant__1.tag === "Present") {
+    arg = autreGreffeAvant__1.value;
+    autreGreffeAvant = arg[0];
+  }
+  result__8 = documentsDeLInscriptionModificative({ dateAppreciationIn: R.date(2026, 12, 28), dateDeLActeIn: R.date(2026, 12, 1), changementIn: R.inj("AugmentationDuCapital", R.UNIT, 2), avisPublieIn: true, actesDeposesAvantIn: false, nouveauSiegeDansUnAutreGreffeIn: true, extraitTransmisEntreGreffesIn: false });
+  result1__8 = { applicable: result__8.applicable, documents: result__8.documents };
+  capitalAutreGreffe__1 = R.present([result1__8, loc[42]] as const);
+  if (capitalAutreGreffe__1.tag === "Absent") {
+    R.error("NoValue", loc[33]);
+  }
+  else if (capitalAutreGreffe__1.tag === "Present") {
+    arg = capitalAutreGreffe__1.value;
+    capitalAutreGreffe = arg[0];
+  }
+  if ((!((!avant.applicable) && R.eq(loc[44], avant.documents, [])))) {
     avant;
-    R.error("AssertionFailed", loc[31]);
+    R.error("AssertionFailed", loc[43]);
   }
-  if ((!R.eq(loc[34], president.documents, [R.inj("ActeModificatif", R.UNIT, 0), R.inj("PieceJustificative", R.inj("AttestationDeParutionDansUnJournalDAnnoncesLegales", R.UNIT, 0), 2), R.inj("PieceJustificative", R.inj("PieceDUnDirigeant", R.inj("CopieDeLaCarteNationaleDIdentiteOuDuPasseport", R.UNIT, 1), 2), 2), R.inj("PieceJustificative", R.inj("PieceDUnDirigeant", R.inj("AttestationSurLHonneurDeNonCondamnationFaisantApparaitreLaFiliation", R.UNIT, 2), 2), 2)]))) {
+  if ((!R.eq(loc[46], president.documents, [R.inj("ActeModificatif", R.UNIT, 0), R.inj("PieceJustificative", R.inj("AttestationDeParutionDansUnJournalDAnnoncesLegales", R.UNIT, 0), 2), R.inj("PieceJustificative", R.inj("PieceDUnDirigeant", R.inj("CopieDeLaCarteNationaleDIdentiteOuDuPasseport", R.UNIT, 1), 2), 2), R.inj("PieceJustificative", R.inj("PieceDUnDirigeant", R.inj("AttestationSurLHonneurDeNonCondamnationFaisantApparaitreLaFiliation", R.UNIT, 2), 2), 2)]))) {
     president;
-    R.error("AssertionFailed", loc[33]);
+    R.error("AssertionFailed", loc[45]);
   }
-  if ((!R.eq(loc[36], siege.documents, [R.inj("ActeModificatif", R.UNIT, 0), R.inj("StatutsMisAJour", R.UNIT, 1), R.inj("PieceJustificative", R.inj("AttestationDeParutionDansUnJournalDAnnoncesLegales", R.UNIT, 0), 2), R.inj("PieceJustificative", R.inj("JustificatifDeLaJouissanceDesLocauxDuSiege", R.UNIT, 3), 2)]))) {
+  if ((!R.eq(loc[48], siege.documents, [R.inj("ActeModificatif", R.UNIT, 0), R.inj("StatutsMisAJour", R.UNIT, 1), R.inj("PieceJustificative", R.inj("AttestationDeParutionDansUnJournalDAnnoncesLegales", R.UNIT, 0), 2), R.inj("PieceJustificative", R.inj("JustificatifDeLaJouissanceDesLocauxDuSiege", R.UNIT, 3), 2)]))) {
     siege;
-    R.error("AssertionFailed", loc[35]);
+    R.error("AssertionFailed", loc[47]);
   }
   if ((!capital.applicable)) {
     capital;
-    R.error("AssertionFailed", loc[37]);
+    R.error("AssertionFailed", loc[49]);
   }
-  if ((!R.eq(loc[39], capital.documents, [R.inj("ActeModificatif", R.UNIT, 0), R.inj("StatutsMisAJour", R.UNIT, 1)]))) {
+  if ((!R.eq(loc[51], capital.documents, [R.inj("ActeModificatif", R.UNIT, 0), R.inj("StatutsMisAJour", R.UNIT, 1)]))) {
     capital;
-    R.error("AssertionFailed", loc[38]);
+    R.error("AssertionFailed", loc[50]);
   }
-  if ((!R.eq(loc[41], acte2012.documents, [R.inj("PieceJustificative", R.inj("AttestationDeParutionDansUnJournalDAnnoncesLegales", R.UNIT, 0), 2)]))) {
+  if ((!R.eq(loc[53], acte2012.documents, [R.inj("PieceJustificative", R.inj("AttestationDeParutionDansUnJournalDAnnoncesLegales", R.UNIT, 0), 2)]))) {
     acte2012;
-    R.error("AssertionFailed", loc[40]);
+    R.error("AssertionFailed", loc[52]);
   }
-  return { avant: avant, president: president, siege: siege, capital: capital, acte2012: acte2012 };
+  if ((!R.eq(loc[55], autreGreffeCourant.documents, [R.inj("ActeModificatif", R.UNIT, 0), R.inj("StatutsMisAJour", R.UNIT, 1), R.inj("PieceDuTransfertDansUnAutreGreffe", R.inj("JustificatifDeLaJouissanceDesLocauxDuSiege", R.UNIT, 1), 3), R.inj("PieceDuTransfertDansUnAutreGreffe", R.inj("AttestationDeParutionDansUnJournalDAnnoncesLegales", R.UNIT, 6), 3)]))) {
+    autreGreffeCourant;
+    R.error("AssertionFailed", loc[54]);
+  }
+  if ((!R.eq(loc[57], autreGreffeExtrait.documents, [R.inj("ActeModificatif", R.UNIT, 0), R.inj("StatutsMisAJour", R.UNIT, 1), R.inj("PieceDuTransfertDansUnAutreGreffe", R.inj("ExtraitDImmatriculationDuPrecedentSiege", R.UNIT, 0), 3), R.inj("PieceDuTransfertDansUnAutreGreffe", R.inj("CopieDuContratDeDomiciliation", R.UNIT, 3), 3), R.inj("PieceDuTransfertDansUnAutreGreffe", R.inj("ExtraitDuDomiciliataire", R.UNIT, 4), 3), R.inj("PieceDuTransfertDansUnAutreGreffe", R.inj("CopieDuRecepisseDuDepotDesActes", R.UNIT, 5), 3), R.inj("PieceDuTransfertDansUnAutreGreffe", R.inj("AttestationDeParutionDansUnJournalDAnnoncesLegales", R.UNIT, 6), 3)]))) {
+    autreGreffeExtrait;
+    R.error("AssertionFailed", loc[56]);
+  }
+  if ((!(autreGreffeAvant.applicable && R.eq(loc[59], autreGreffeAvant.documents, [])))) {
+    autreGreffeAvant;
+    R.error("AssertionFailed", loc[58]);
+  }
+  if ((!R.eq(loc[61], capitalAutreGreffe.documents, [R.inj("ActeModificatif", R.UNIT, 0), R.inj("StatutsMisAJour", R.UNIT, 1), R.inj("PieceJustificative", R.inj("AttestationDeParutionDansUnJournalDAnnoncesLegales", R.UNIT, 0), 2)]))) {
+    capitalAutreGreffe;
+    R.error("AssertionFailed", loc[60]);
+  }
+  return { avant: avant, president: president, siege: siege, capital: capital, acte2012: acte2012, autreGreffeCourant: autreGreffeCourant, autreGreffeExtrait: autreGreffeExtrait, autreGreffeAvant: autreGreffeAvant, capitalAutreGreffe: capitalAutreGreffe };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -502,9 +687,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[18], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[22], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[18], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[22], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -550,6 +735,38 @@ export const __tests: Record<string, () => unknown> = {
       R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!R.eq(loc[2], testDocuments1.acte2012.documents, [R.inj("PieceJustificative", R.inj("AttestationDeParutionDansUnJournalDAnnoncesLegales", R.UNIT, 0), 2)]))) {
+      testDocuments1;
+      R.error("AssertionFailed", loc[2], "Automatic test for documents: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDocuments1.autreGreffeCourant.applicable === true))) {
+      testDocuments1;
+      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testDocuments1.autreGreffeCourant.documents, [R.inj("ActeModificatif", R.UNIT, 0), R.inj("StatutsMisAJour", R.UNIT, 1), R.inj("PieceDuTransfertDansUnAutreGreffe", R.inj("JustificatifDeLaJouissanceDesLocauxDuSiege", R.UNIT, 1), 3), R.inj("PieceDuTransfertDansUnAutreGreffe", R.inj("AttestationDeParutionDansUnJournalDAnnoncesLegales", R.UNIT, 6), 3)]))) {
+      testDocuments1;
+      R.error("AssertionFailed", loc[2], "Automatic test for documents: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDocuments1.autreGreffeExtrait.applicable === true))) {
+      testDocuments1;
+      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testDocuments1.autreGreffeExtrait.documents, [R.inj("ActeModificatif", R.UNIT, 0), R.inj("StatutsMisAJour", R.UNIT, 1), R.inj("PieceDuTransfertDansUnAutreGreffe", R.inj("ExtraitDImmatriculationDuPrecedentSiege", R.UNIT, 0), 3), R.inj("PieceDuTransfertDansUnAutreGreffe", R.inj("CopieDuContratDeDomiciliation", R.UNIT, 3), 3), R.inj("PieceDuTransfertDansUnAutreGreffe", R.inj("ExtraitDuDomiciliataire", R.UNIT, 4), 3), R.inj("PieceDuTransfertDansUnAutreGreffe", R.inj("CopieDuRecepisseDuDepotDesActes", R.UNIT, 5), 3), R.inj("PieceDuTransfertDansUnAutreGreffe", R.inj("AttestationDeParutionDansUnJournalDAnnoncesLegales", R.UNIT, 6), 3)]))) {
+      testDocuments1;
+      R.error("AssertionFailed", loc[2], "Automatic test for documents: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDocuments1.autreGreffeAvant.applicable === true))) {
+      testDocuments1;
+      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testDocuments1.autreGreffeAvant.documents, []))) {
+      testDocuments1;
+      R.error("AssertionFailed", loc[2], "Automatic test for documents: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDocuments1.capitalAutreGreffe.applicable === true))) {
+      testDocuments1;
+      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testDocuments1.capitalAutreGreffe.documents, [R.inj("ActeModificatif", R.UNIT, 0), R.inj("StatutsMisAJour", R.UNIT, 1), R.inj("PieceJustificative", R.inj("AttestationDeParutionDansUnJournalDAnnoncesLegales", R.UNIT, 0), 2)]))) {
       testDocuments1;
       R.error("AssertionFailed", loc[2], "Automatic test for documents: inconsistency between interpreter and runtime detected");
     }
