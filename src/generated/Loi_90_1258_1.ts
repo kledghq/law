@@ -19,56 +19,85 @@ import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 import * as ccomL232_10 from "./Ccom_l232_10.js"
 
-const $P0 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 43, 12, 43, 17, ["Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P1 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 56, 12, 56, 22, ["Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P2 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 58, 12, 58, 33, ["Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P3 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 61, 12, 61, 29, ["Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P4 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 69, 27, 69, 37, ["Texte applicable", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P5 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 74, 22, 74, 43, ["Texte applicable", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P6 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 79, 22, 79, 43, ["Texte applicable", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P7 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 83, 22, 83, 32, ["Texte applicable", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P8 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 135, 5, 136, 57, ["Version du 2022-07-01 au 2024-09-01", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P9 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 137, 32, 137, 65, ["Version du 2022-07-01 au 2024-09-01", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P10 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 137, 37, 137, 42, ["Version du 2022-07-01 au 2024-09-01", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P11 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 142, 43, 142, 53, ["Version du 2022-07-01 au 2024-09-01", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P12 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 144, 5, 152, 63, ["Version du 2022-07-01 au 2024-09-01", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P13 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 160, 12, 160, 17, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P14 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 164, 5, 165, 52, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P15 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 166, 3, 166, 40, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P16 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 172, 12, 172, 22, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P17 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 173, 12, 173, 23, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P18 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 174, 12, 174, 24, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P19 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 175, 12, 175, 25, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P20 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 176, 12, 176, 24, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P21 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 177, 12, 177, 22, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P22 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 178, 12, 178, 32, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P23 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 183, 32, 185, 60, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P24 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 186, 3, 186, 34, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P25 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 187, 3, 187, 45, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P26 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 188, 3, 191, 20, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P27 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 192, 33, 194, 62, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P28 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 195, 3, 198, 20, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P29 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 199, 34, 201, 60, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P30 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 202, 3, 202, 47, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P31 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 204, 35, 206, 60, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P32 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 207, 3, 207, 41, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P33 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 208, 3, 208, 52, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P34 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 209, 3, 209, 62, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P35 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 210, 34, 212, 53, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P36 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 213, 3, 213, 40, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P37 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 215, 5, 216, 52, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P38 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 218, 5, 219, 52, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P39 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 220, 3, 220, 56, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
-const $P40 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 221, 3, 221, 66, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P0 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 49, 12, 49, 17, ["Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P1 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 62, 12, 62, 22, ["Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P2 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 64, 12, 64, 33, ["Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P3 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 67, 12, 67, 29, ["Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P4 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 75, 27, 75, 37, ["Texte applicable", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P5 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 80, 22, 80, 43, ["Texte applicable", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P6 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 85, 22, 85, 43, ["Texte applicable", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P7 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 90, 22, 90, 43, ["Texte applicable", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P8 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 95, 22, 95, 43, ["Texte applicable", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P9 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 99, 22, 99, 32, ["Texte applicable", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P10 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 185, 5, 186, 57, ["Version du 2022-07-01 au 2024-09-01", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P11 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 187, 32, 187, 65, ["Version du 2022-07-01 au 2024-09-01", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P12 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 187, 37, 187, 42, ["Version du 2022-07-01 au 2024-09-01", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P13 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 192, 43, 192, 53, ["Version du 2022-07-01 au 2024-09-01", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P14 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 194, 5, 202, 63, ["Version du 2022-07-01 au 2024-09-01", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P15 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 210, 12, 210, 17, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P16 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 214, 5, 215, 52, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P17 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 216, 3, 216, 40, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P18 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 222, 12, 222, 22, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P19 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 223, 12, 223, 23, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P20 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 224, 12, 224, 24, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P21 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 225, 12, 225, 25, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P22 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 226, 12, 226, 24, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P23 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 227, 12, 227, 30, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P24 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 228, 12, 228, 22, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P25 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 229, 12, 229, 28, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P26 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 230, 12, 230, 22, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P27 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 231, 12, 231, 32, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P28 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 232, 12, 232, 27, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P29 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 233, 12, 233, 37, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P30 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 234, 12, 234, 27, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P31 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 235, 12, 235, 37, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P32 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 240, 32, 242, 60, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P33 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 243, 3, 243, 34, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P34 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 244, 3, 244, 45, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P35 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 245, 3, 248, 20, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P36 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 249, 33, 251, 62, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P37 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 252, 3, 255, 20, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P38 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 256, 34, 258, 60, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P39 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 259, 3, 259, 47, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P40 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 261, 35, 263, 60, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P41 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 264, 3, 264, 41, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P42 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 265, 3, 265, 52, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P43 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 266, 3, 266, 62, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P44 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 268, 34, 270, 53, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P45 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 271, 3, 271, 40, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P46 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 272, 3, 272, 61, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P47 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 273, 40, 275, 60, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P48 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 276, 3, 276, 53, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P49 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 278, 32, 280, 60, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P50 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 281, 3, 281, 34, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P51 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 282, 3, 285, 20, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P52 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 286, 38, 288, 60, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P53 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 289, 3, 289, 51, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P54 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 291, 5, 292, 52, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P55 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 294, 5, 295, 52, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P56 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 296, 3, 296, 61, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P57 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 297, 3, 297, 71, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P58 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 299, 5, 300, 52, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P59 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 302, 5, 303, 52, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P60 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 304, 3, 304, 61, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P61 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 305, 3, 305, 71, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P62 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 307, 5, 308, 52, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P63 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 310, 5, 311, 52, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P64 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 312, 3, 312, 56, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
+const $P65 = R.pos("codes/textes_non_codifies/lois/loi_90_1258/titre_1/article_1.catala_fr", 313, 3, 313, 66, ["Tests", "Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
+  | R.Enum<"Loi9012581_2001_05_16", R.Unit>
+  | R.Enum<"Loi9012581_2001_12_12", R.Unit>
   | R.Enum<"Loi9012581_2016_04_02", R.Unit>
   | R.Enum<"Loi9012581_2022_07_01", R.Unit>;
 export const Texte = {
   AucunTexte: (v: R.Unit): Texte => R.inj("AucunTexte", v, 0),
-  Loi9012581_2016_04_02: (v: R.Unit): Texte => R.inj("Loi9012581_2016_04_02", v, 1),
-  Loi9012581_2022_07_01: (v: R.Unit): Texte => R.inj("Loi9012581_2022_07_01", v, 2),
+  Loi9012581_2001_05_16: (v: R.Unit): Texte => R.inj("Loi9012581_2001_05_16", v, 1),
+  Loi9012581_2001_12_12: (v: R.Unit): Texte => R.inj("Loi9012581_2001_12_12", v, 2),
+  Loi9012581_2016_04_02: (v: R.Unit): Texte => R.inj("Loi9012581_2016_04_02", v, 3),
+  Loi9012581_2022_07_01: (v: R.Unit): Texte => R.inj("Loi9012581_2022_07_01", v, 4),
 } as const
 
 export type FormeDExerciceLiberal =
@@ -103,8 +132,15 @@ export interface TestFormes {
   readonly selasVeille: FormeDuLivreII;
   readonly selasAbrogee: FormeDuLivreII;
   readonly selafaAvant: FormeDuLivreII;
+  readonly selasPremierJour: FormeDuLivreII;
+  readonly selas2009: FormeDuLivreII;
+  readonly selas2016_04_01: FormeDuLivreII;
   readonly changement: Texte;
   readonly veilleDuChangement: Texte;
+  readonly changement2001: Texte;
+  readonly veilleDuChangement2001: Texte;
+  readonly changement2016: Texte;
+  readonly veilleDuChangement2016: Texte;
 }
 
 export interface TexteApplicableIn {
@@ -122,7 +158,7 @@ export interface TestAvantIn {
 export interface TestFormesIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -131,17 +167,41 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let texte1!: R.Option<readonly [Texte, R.SourcePosition]>;
   let texte1__1!: R.Option<readonly [Texte, R.SourcePosition]>;
   let texte11!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let texte11__1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let texte111!: R.Option<readonly [Texte, R.SourcePosition]>;
   let x!: readonly [Texte, R.SourcePosition];
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2024, 9, 1)) >= 0)) {
-    texte11 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[7]] as const);
+    texte111 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[9]] as const);
   } else {
-     texte11 = R.absent;
+     texte111 = R.absent;
+  }
+  if (texte111.tag === "Absent") {
+    if ((R.compareDate(dateAppreciation, R.date(2022, 7, 1)) >= 0)) {
+      texte11__1 = R.present([R.inj("Loi9012581_2022_07_01", R.UNIT, 4), loc[8]] as const);
+    } else {
+       texte11__1 = R.absent;
+    }
+  }
+  else if (texte111.tag === "Present") {
+    x = texte111.value;
+    texte11__1 = R.present(x);
+  }
+  if (texte11__1.tag === "Absent") {
+    if ((R.compareDate(dateAppreciation, R.date(2016, 4, 2)) >= 0)) {
+      texte11 = R.present([R.inj("Loi9012581_2016_04_02", R.UNIT, 3), loc[7]] as const);
+    } else {
+       texte11 = R.absent;
+    }
+  }
+  else if (texte11__1.tag === "Present") {
+    x = texte11__1.value;
+    texte11 = R.present(x);
   }
   if (texte11.tag === "Absent") {
-    if ((R.compareDate(dateAppreciation, R.date(2022, 7, 1)) >= 0)) {
-      texte1__1 = R.present([R.inj("Loi9012581_2022_07_01", R.UNIT, 2), loc[6]] as const);
+    if ((R.compareDate(dateAppreciation, R.date(2001, 12, 12)) >= 0)) {
+      texte1__1 = R.present([R.inj("Loi9012581_2001_12_12", R.UNIT, 2), loc[6]] as const);
     } else {
        texte1__1 = R.absent;
     }
@@ -151,8 +211,8 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1__1 = R.present(x);
   }
   if (texte1__1.tag === "Absent") {
-    if ((R.compareDate(dateAppreciation, R.date(2016, 4, 2)) >= 0)) {
-      texte1 = R.present([R.inj("Loi9012581_2016_04_02", R.UNIT, 1), loc[5]] as const);
+    if ((R.compareDate(dateAppreciation, R.date(2001, 5, 16)) >= 0)) {
+      texte1 = R.present([R.inj("Loi9012581_2001_05_16", R.UNIT, 1), loc[5]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -199,9 +259,9 @@ export function formeDuLivreII(formeDuLivreIIIn: FormeDuLivreIIIn): FormeDuLivre
   forme = formeDuLivreIIIn.formeIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[8]] as const);
+  texte = R.present([result1.texte, loc[10]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+    R.error("NoValue", loc[12]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -210,13 +270,19 @@ export function formeDuLivreII(formeDuLivreIIIn: FormeDuLivreIIIn): FormeDuLivre
   if (applicable1.tag === "AucunTexte") {
     applicable__1 = true;
   }
+  else if (applicable1.tag === "Loi9012581_2001_05_16") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Loi9012581_2001_12_12") {
+    applicable__1 = false;
+  }
   else if (applicable1.tag === "Loi9012581_2016_04_02") {
     applicable__1 = false;
   }
   else if (applicable1.tag === "Loi9012581_2022_07_01") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[9]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[11]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -224,7 +290,7 @@ export function formeDuLivreII(formeDuLivreIIIn: FormeDuLivreIIIn): FormeDuLivre
     arg = applicable__2.value;
     applicable = arg[0];
   }
-  regieParLeLivreIi__1 = R.present([applicable, loc[11]] as const);
+  regieParLeLivreIi__1 = R.present([applicable, loc[13]] as const);
   if (regieParLeLivreIi__1.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -249,7 +315,7 @@ export function formeDuLivreII(formeDuLivreIIIn: FormeDuLivreIIIn): FormeDuLivre
      }
      formeDuLivreIi__1 = R.present(formeDuLivreIi1);
   }
-  formeDuLivreIi__2 = R.present([formeDuLivreIi__1, loc[12]] as const);
+  formeDuLivreIi__2 = R.present([formeDuLivreIi__1, loc[14]] as const);
   if (formeDuLivreIi__2.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -267,11 +333,11 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let texte__1!: R.Option<readonly [Texte, R.SourcePosition]>;
   let arg!: readonly [Texte, R.SourcePosition];
   let testAvant__1!: boolean;
-  result = texteApplicable({ dateAppreciationIn: R.date(2016, 4, 1) });
+  result = texteApplicable({ dateAppreciationIn: R.date(2001, 5, 15) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[14]] as const);
+  texte__1 = R.present([result1.texte, loc[16]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[15]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -279,6 +345,12 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if (texte.tag === "AucunTexte") {
     testAvant__1 = true;
+  }
+  else if (texte.tag === "Loi9012581_2001_05_16") {
+    testAvant__1 = false;
+  }
+  else if (texte.tag === "Loi9012581_2001_12_12") {
+    testAvant__1 = false;
   }
   else if (texte.tag === "Loi9012581_2016_04_02") {
     testAvant__1 = false;
@@ -288,7 +360,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[15]);
+    R.error("AssertionFailed", loc[17]);
   }
   return { texte: texte };
 }
@@ -315,14 +387,42 @@ export function testFormes(testFormesIn: TestFormesIn): TestFormes {
   let result__4!: FormeDuLivreII;
   let result1__4!: FormeDuLivreII;
   let selafaAvant__1!: R.Option<readonly [FormeDuLivreII, R.SourcePosition]>;
+  let selasPremierJour!: FormeDuLivreII;
+  let result__5!: FormeDuLivreII;
+  let result1__5!: FormeDuLivreII;
+  let selasPremierJour__1!: R.Option<readonly [FormeDuLivreII, R.SourcePosition]>;
+  let selas2009!: FormeDuLivreII;
+  let result__6!: FormeDuLivreII;
+  let result1__6!: FormeDuLivreII;
+  let selas2009__1!: R.Option<readonly [FormeDuLivreII, R.SourcePosition]>;
+  let selas2016_04_01!: FormeDuLivreII;
+  let result__7!: FormeDuLivreII;
+  let result1__7!: FormeDuLivreII;
+  let selas2016_04_01__1!: R.Option<readonly [FormeDuLivreII, R.SourcePosition]>;
   let changement!: Texte;
-  let result__5!: TexteApplicable;
-  let result1__5!: TexteApplicable;
+  let result__8!: TexteApplicable;
+  let result1__8!: TexteApplicable;
   let changement__1!: R.Option<readonly [Texte, R.SourcePosition]>;
   let veilleDuChangement!: Texte;
-  let result__6!: TexteApplicable;
-  let result1__6!: TexteApplicable;
+  let result__9!: TexteApplicable;
+  let result1__9!: TexteApplicable;
   let veilleDuChangement__1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let changement2001!: Texte;
+  let result__10!: TexteApplicable;
+  let result1__10!: TexteApplicable;
+  let changement2001__1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let veilleDuChangement2001!: Texte;
+  let result__11!: TexteApplicable;
+  let result1__11!: TexteApplicable;
+  let veilleDuChangement2001__1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let changement2016!: Texte;
+  let result__12!: TexteApplicable;
+  let result1__12!: TexteApplicable;
+  let changement2016__1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let veilleDuChangement2016!: Texte;
+  let result__13!: TexteApplicable;
+  let result1__13!: TexteApplicable;
+  let veilleDuChangement2016__1!: R.Option<readonly [Texte, R.SourcePosition]>;
   let testFormes__1!: boolean;
   let testFormes1!: R.Option<ccomL232_10.FormeSociale>;
   let f!: ccomL232_10.FormeSociale;
@@ -332,12 +432,20 @@ export function testFormes(testFormesIn: TestFormesIn): TestFormes {
   let testFormes3!: R.Option<ccomL232_10.FormeSociale>;
   let x!: ccomL232_10.FormeSociale;
   let testFormes__4!: boolean;
+  let testFormes4!: R.Option<ccomL232_10.FormeSociale>;
   let testFormes__5!: boolean;
+  let testFormes5!: R.Option<ccomL232_10.FormeSociale>;
+  let testFormes__6!: boolean;
+  let testFormes__7!: boolean;
+  let testFormes__8!: boolean;
+  let testFormes__9!: boolean;
+  let testFormes__10!: boolean;
+  let testFormes__11!: boolean;
   result = formeDuLivreII({ dateAppreciationIn: R.date(2023, 12, 31), formeIn: R.inj("SocieteDExerciceLiberalParActionsSimplifiee", R.UNIT, 2) });
   result1 = { applicable: result.applicable, regieParLeLivreIi: result.regieParLeLivreIi, formeDuLivreIi: result.formeDuLivreIi };
-  selas2023__1 = R.present([result1, loc[23]] as const);
+  selas2023__1 = R.present([result1, loc[32]] as const);
   if (selas2023__1.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[18]);
   }
   else if (selas2023__1.tag === "Present") {
     arg = selas2023__1.value;
@@ -345,9 +453,9 @@ export function testFormes(testFormesIn: TestFormesIn): TestFormes {
   }
   result__1 = formeDuLivreII({ dateAppreciationIn: R.date(2019, 1, 1), formeIn: R.inj("SocieteDExerciceLiberalAResponsabiliteLimitee", R.UNIT, 0) });
   result1__1 = { applicable: result__1.applicable, regieParLeLivreIi: result__1.regieParLeLivreIi, formeDuLivreIi: result__1.formeDuLivreIi };
-  selarl2019__1 = R.present([result1__1, loc[27]] as const);
+  selarl2019__1 = R.present([result1__1, loc[36]] as const);
   if (selarl2019__1.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[19]);
   }
   else if (selarl2019__1.tag === "Present") {
     arg = selarl2019__1.value;
@@ -355,9 +463,9 @@ export function testFormes(testFormesIn: TestFormesIn): TestFormes {
   }
   result__2 = formeDuLivreII({ dateAppreciationIn: R.date(2024, 8, 31), formeIn: R.inj("SocieteDExerciceLiberalParActionsSimplifiee", R.UNIT, 2) });
   result1__2 = { applicable: result__2.applicable, regieParLeLivreIi: result__2.regieParLeLivreIi, formeDuLivreIi: result__2.formeDuLivreIi };
-  selasVeille__1 = R.present([result1__2, loc[29]] as const);
+  selasVeille__1 = R.present([result1__2, loc[38]] as const);
   if (selasVeille__1.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[20]);
   }
   else if (selasVeille__1.tag === "Present") {
     arg = selasVeille__1.value;
@@ -365,51 +473,121 @@ export function testFormes(testFormesIn: TestFormesIn): TestFormes {
   }
   result__3 = formeDuLivreII({ dateAppreciationIn: R.date(2024, 9, 1), formeIn: R.inj("SocieteDExerciceLiberalParActionsSimplifiee", R.UNIT, 2) });
   result1__3 = { applicable: result__3.applicable, regieParLeLivreIi: result__3.regieParLeLivreIi, formeDuLivreIi: result__3.formeDuLivreIi };
-  selasAbrogee__1 = R.present([result1__3, loc[31]] as const);
+  selasAbrogee__1 = R.present([result1__3, loc[40]] as const);
   if (selasAbrogee__1.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[21]);
   }
   else if (selasAbrogee__1.tag === "Present") {
     arg = selasAbrogee__1.value;
     selasAbrogee = arg[0];
   }
-  result__4 = formeDuLivreII({ dateAppreciationIn: R.date(2016, 4, 1), formeIn: R.inj("SocieteDExerciceLiberalAFormeAnonyme", R.UNIT, 1) });
+  result__4 = formeDuLivreII({ dateAppreciationIn: R.date(2001, 5, 15), formeIn: R.inj("SocieteDExerciceLiberalAFormeAnonyme", R.UNIT, 1) });
   result1__4 = { applicable: result__4.applicable, regieParLeLivreIi: result__4.regieParLeLivreIi, formeDuLivreIi: result__4.formeDuLivreIi };
-  selafaAvant__1 = R.present([result1__4, loc[35]] as const);
+  selafaAvant__1 = R.present([result1__4, loc[44]] as const);
   if (selafaAvant__1.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[22]);
   }
   else if (selafaAvant__1.tag === "Present") {
     arg = selafaAvant__1.value;
     selafaAvant = arg[0];
   }
-  result__5 = texteApplicable({ dateAppreciationIn: R.date(2022, 7, 1) });
-  result1__5 = { texte: result__5.texte };
-  changement__1 = R.present([result1__5.texte, loc[37]] as const);
+  result__5 = formeDuLivreII({ dateAppreciationIn: R.date(2001, 5, 16), formeIn: R.inj("SocieteDExerciceLiberalParActionsSimplifiee", R.UNIT, 2) });
+  result1__5 = { applicable: result__5.applicable, regieParLeLivreIi: result__5.regieParLeLivreIi, formeDuLivreIi: result__5.formeDuLivreIi };
+  selasPremierJour__1 = R.present([result1__5, loc[47]] as const);
+  if (selasPremierJour__1.tag === "Absent") {
+    R.error("NoValue", loc[23]);
+  }
+  else if (selasPremierJour__1.tag === "Present") {
+    arg = selasPremierJour__1.value;
+    selasPremierJour = arg[0];
+  }
+  result__6 = formeDuLivreII({ dateAppreciationIn: R.date(2009, 12, 31), formeIn: R.inj("SocieteDExerciceLiberalParActionsSimplifiee", R.UNIT, 2) });
+  result1__6 = { applicable: result__6.applicable, regieParLeLivreIi: result__6.regieParLeLivreIi, formeDuLivreIi: result__6.formeDuLivreIi };
+  selas2009__1 = R.present([result1__6, loc[49]] as const);
+  if (selas2009__1.tag === "Absent") {
+    R.error("NoValue", loc[24]);
+  }
+  else if (selas2009__1.tag === "Present") {
+    arg = selas2009__1.value;
+    selas2009 = arg[0];
+  }
+  result__7 = formeDuLivreII({ dateAppreciationIn: R.date(2016, 4, 1), formeIn: R.inj("SocieteDExerciceLiberalParActionsSimplifiee", R.UNIT, 2) });
+  result1__7 = { applicable: result__7.applicable, regieParLeLivreIi: result__7.regieParLeLivreIi, formeDuLivreIi: result__7.formeDuLivreIi };
+  selas2016_04_01__1 = R.present([result1__7, loc[52]] as const);
+  if (selas2016_04_01__1.tag === "Absent") {
+    R.error("NoValue", loc[25]);
+  }
+  else if (selas2016_04_01__1.tag === "Present") {
+    arg = selas2016_04_01__1.value;
+    selas2016_04_01 = arg[0];
+  }
+  result__8 = texteApplicable({ dateAppreciationIn: R.date(2022, 7, 1) });
+  result1__8 = { texte: result__8.texte };
+  changement__1 = R.present([result1__8.texte, loc[62]] as const);
   if (changement__1.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[26]);
   }
   else if (changement__1.tag === "Present") {
     arg = changement__1.value;
     changement = arg[0];
   }
-  result__6 = texteApplicable({ dateAppreciationIn: R.date(2022, 6, 30) });
-  result1__6 = { texte: result__6.texte };
-  veilleDuChangement__1 = R.present([result1__6.texte, loc[38]] as const);
+  result__9 = texteApplicable({ dateAppreciationIn: R.date(2022, 6, 30) });
+  result1__9 = { texte: result__9.texte };
+  veilleDuChangement__1 = R.present([result1__9.texte, loc[63]] as const);
   if (veilleDuChangement__1.tag === "Absent") {
-    R.error("NoValue", loc[22]);
+    R.error("NoValue", loc[27]);
   }
   else if (veilleDuChangement__1.tag === "Present") {
     arg = veilleDuChangement__1.value;
     veilleDuChangement = arg[0];
   }
+  result__10 = texteApplicable({ dateAppreciationIn: R.date(2001, 12, 12) });
+  result1__10 = { texte: result__10.texte };
+  changement2001__1 = R.present([result1__10.texte, loc[54]] as const);
+  if (changement2001__1.tag === "Absent") {
+    R.error("NoValue", loc[28]);
+  }
+  else if (changement2001__1.tag === "Present") {
+    arg = changement2001__1.value;
+    changement2001 = arg[0];
+  }
+  result__11 = texteApplicable({ dateAppreciationIn: R.date(2001, 12, 11) });
+  result1__11 = { texte: result__11.texte };
+  veilleDuChangement2001__1 = R.present([result1__11.texte, loc[55]] as const);
+  if (veilleDuChangement2001__1.tag === "Absent") {
+    R.error("NoValue", loc[29]);
+  }
+  else if (veilleDuChangement2001__1.tag === "Present") {
+    arg = veilleDuChangement2001__1.value;
+    veilleDuChangement2001 = arg[0];
+  }
+  result__12 = texteApplicable({ dateAppreciationIn: R.date(2016, 4, 2) });
+  result1__12 = { texte: result__12.texte };
+  changement2016__1 = R.present([result1__12.texte, loc[58]] as const);
+  if (changement2016__1.tag === "Absent") {
+    R.error("NoValue", loc[30]);
+  }
+  else if (changement2016__1.tag === "Present") {
+    arg = changement2016__1.value;
+    changement2016 = arg[0];
+  }
+  result__13 = texteApplicable({ dateAppreciationIn: R.date(2016, 4, 1) });
+  result1__13 = { texte: result__13.texte };
+  veilleDuChangement2016__1 = R.present([result1__13.texte, loc[59]] as const);
+  if (veilleDuChangement2016__1.tag === "Absent") {
+    R.error("NoValue", loc[31]);
+  }
+  else if (veilleDuChangement2016__1.tag === "Present") {
+    arg = veilleDuChangement2016__1.value;
+    veilleDuChangement2016 = arg[0];
+  }
   if ((!selas2023.applicable)) {
     selas2023;
-    R.error("AssertionFailed", loc[24]);
+    R.error("AssertionFailed", loc[33]);
   }
   if ((!selas2023.regieParLeLivreIi)) {
     selas2023;
-    R.error("AssertionFailed", loc[25]);
+    R.error("AssertionFailed", loc[34]);
   }
   testFormes1 = selas2023.formeDuLivreIi;
   if (testFormes1.tag === "Absent") {
@@ -456,7 +634,7 @@ export function testFormes(testFormesIn: TestFormesIn): TestFormes {
   }
   if ((!testFormes__1)) {
     selas2023;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[35]);
   }
   testFormes2 = selarl2019.formeDuLivreIi;
   if (testFormes2.tag === "Absent") {
@@ -503,19 +681,19 @@ export function testFormes(testFormesIn: TestFormesIn): TestFormes {
   }
   if ((!testFormes__2)) {
     selarl2019;
-    R.error("AssertionFailed", loc[28]);
+    R.error("AssertionFailed", loc[37]);
   }
   if ((!selasVeille.regieParLeLivreIi)) {
     selasVeille;
-    R.error("AssertionFailed", loc[30]);
+    R.error("AssertionFailed", loc[39]);
   }
   if ((!(!selasAbrogee.applicable))) {
     selasAbrogee;
-    R.error("AssertionFailed", loc[32]);
+    R.error("AssertionFailed", loc[41]);
   }
   if ((!(!selasAbrogee.regieParLeLivreIi))) {
     selasAbrogee;
-    R.error("AssertionFailed", loc[33]);
+    R.error("AssertionFailed", loc[42]);
   }
   testFormes3 = selasAbrogee.formeDuLivreIi;
   if (testFormes3.tag === "Absent") {
@@ -527,39 +705,198 @@ export function testFormes(testFormesIn: TestFormesIn): TestFormes {
   }
   if ((!testFormes__3)) {
     selasAbrogee;
-    R.error("AssertionFailed", loc[34]);
+    R.error("AssertionFailed", loc[43]);
   }
   if ((!(!selafaAvant.applicable))) {
     selafaAvant;
-    R.error("AssertionFailed", loc[36]);
+    R.error("AssertionFailed", loc[45]);
   }
-  if (changement.tag === "AucunTexte") {
-    testFormes__4 = false;
-  }
-  else if (changement.tag === "Loi9012581_2016_04_02") {
-    testFormes__4 = false;
-  }
-  else if (changement.tag === "Loi9012581_2022_07_01") {
+  testFormes4 = selafaAvant.formeDuLivreIi;
+  if (testFormes4.tag === "Absent") {
     testFormes__4 = true;
   }
+  else if (testFormes4.tag === "Present") {
+    x = testFormes4.value;
+    testFormes__4 = false;
+  }
   if ((!testFormes__4)) {
-    changement;
-    R.error("AssertionFailed", loc[39]);
+    selafaAvant;
+    R.error("AssertionFailed", loc[46]);
   }
-  if (veilleDuChangement.tag === "AucunTexte") {
+  if ((!selasPremierJour.regieParLeLivreIi)) {
+    selasPremierJour;
+    R.error("AssertionFailed", loc[48]);
+  }
+  if ((!selas2009.applicable)) {
+    selas2009;
+    R.error("AssertionFailed", loc[50]);
+  }
+  testFormes5 = selas2009.formeDuLivreIi;
+  if (testFormes5.tag === "Absent") {
     testFormes__5 = false;
   }
-  else if (veilleDuChangement.tag === "Loi9012581_2016_04_02") {
-    testFormes__5 = true;
-  }
-  else if (veilleDuChangement.tag === "Loi9012581_2022_07_01") {
-    testFormes__5 = false;
+  else if (testFormes5.tag === "Present") {
+    f = testFormes5.value;
+    if (f.tag === "SocieteAResponsabiliteLimitee") {
+      testFormes__5 = false;
+    }
+    else if (f.tag === "EntrepriseUnipersonnelleAResponsabiliteLimitee") {
+      testFormes__5 = false;
+    }
+    else if (f.tag === "SocieteDExerciceLiberalAResponsabiliteLimitee") {
+      testFormes__5 = false;
+    }
+    else if (f.tag === "SocieteAnonyme") {
+      testFormes__5 = false;
+    }
+    else if (f.tag === "SocieteParActionsSimplifiee") {
+      testFormes__5 = true;
+    }
+    else if (f.tag === "SocieteParActionsSimplifieeUnipersonnelle") {
+      testFormes__5 = false;
+    }
+    else if (f.tag === "SocieteDExerciceLiberalParActionsSimplifiee") {
+      testFormes__5 = false;
+    }
+    else if (f.tag === "SocieteEnCommanditeParActions") {
+      testFormes__5 = false;
+    }
+    else if (f.tag === "SocieteEnNomCollectif") {
+      testFormes__5 = false;
+    }
+    else if (f.tag === "SocieteEnCommanditeSimple") {
+      testFormes__5 = false;
+    }
+    else if (f.tag === "SocieteCivile") {
+      testFormes__5 = false;
+    }
+    else if (f.tag === "EntrepreneurIndividuel") {
+      testFormes__5 = false;
+    }
   }
   if ((!testFormes__5)) {
-    veilleDuChangement;
-    R.error("AssertionFailed", loc[40]);
+    selas2009;
+    R.error("AssertionFailed", loc[51]);
   }
-  return { selas2023: selas2023, selarl2019: selarl2019, selasVeille: selasVeille, selasAbrogee: selasAbrogee, selafaAvant: selafaAvant, changement: changement, veilleDuChangement: veilleDuChangement };
+  if ((!selas2016_04_01.regieParLeLivreIi)) {
+    selas2016_04_01;
+    R.error("AssertionFailed", loc[53]);
+  }
+  if (changement2001.tag === "AucunTexte") {
+    testFormes__6 = false;
+  }
+  else if (changement2001.tag === "Loi9012581_2001_05_16") {
+    testFormes__6 = false;
+  }
+  else if (changement2001.tag === "Loi9012581_2001_12_12") {
+    testFormes__6 = true;
+  }
+  else if (changement2001.tag === "Loi9012581_2016_04_02") {
+    testFormes__6 = false;
+  }
+  else if (changement2001.tag === "Loi9012581_2022_07_01") {
+    testFormes__6 = false;
+  }
+  if ((!testFormes__6)) {
+    changement2001;
+    R.error("AssertionFailed", loc[56]);
+  }
+  if (veilleDuChangement2001.tag === "AucunTexte") {
+    testFormes__7 = false;
+  }
+  else if (veilleDuChangement2001.tag === "Loi9012581_2001_05_16") {
+    testFormes__7 = true;
+  }
+  else if (veilleDuChangement2001.tag === "Loi9012581_2001_12_12") {
+    testFormes__7 = false;
+  }
+  else if (veilleDuChangement2001.tag === "Loi9012581_2016_04_02") {
+    testFormes__7 = false;
+  }
+  else if (veilleDuChangement2001.tag === "Loi9012581_2022_07_01") {
+    testFormes__7 = false;
+  }
+  if ((!testFormes__7)) {
+    veilleDuChangement2001;
+    R.error("AssertionFailed", loc[57]);
+  }
+  if (changement2016.tag === "AucunTexte") {
+    testFormes__8 = false;
+  }
+  else if (changement2016.tag === "Loi9012581_2001_05_16") {
+    testFormes__8 = false;
+  }
+  else if (changement2016.tag === "Loi9012581_2001_12_12") {
+    testFormes__8 = false;
+  }
+  else if (changement2016.tag === "Loi9012581_2016_04_02") {
+    testFormes__8 = true;
+  }
+  else if (changement2016.tag === "Loi9012581_2022_07_01") {
+    testFormes__8 = false;
+  }
+  if ((!testFormes__8)) {
+    changement2016;
+    R.error("AssertionFailed", loc[60]);
+  }
+  if (veilleDuChangement2016.tag === "AucunTexte") {
+    testFormes__9 = false;
+  }
+  else if (veilleDuChangement2016.tag === "Loi9012581_2001_05_16") {
+    testFormes__9 = false;
+  }
+  else if (veilleDuChangement2016.tag === "Loi9012581_2001_12_12") {
+    testFormes__9 = true;
+  }
+  else if (veilleDuChangement2016.tag === "Loi9012581_2016_04_02") {
+    testFormes__9 = false;
+  }
+  else if (veilleDuChangement2016.tag === "Loi9012581_2022_07_01") {
+    testFormes__9 = false;
+  }
+  if ((!testFormes__9)) {
+    veilleDuChangement2016;
+    R.error("AssertionFailed", loc[61]);
+  }
+  if (changement.tag === "AucunTexte") {
+    testFormes__10 = false;
+  }
+  else if (changement.tag === "Loi9012581_2001_05_16") {
+    testFormes__10 = false;
+  }
+  else if (changement.tag === "Loi9012581_2001_12_12") {
+    testFormes__10 = false;
+  }
+  else if (changement.tag === "Loi9012581_2016_04_02") {
+    testFormes__10 = false;
+  }
+  else if (changement.tag === "Loi9012581_2022_07_01") {
+    testFormes__10 = true;
+  }
+  if ((!testFormes__10)) {
+    changement;
+    R.error("AssertionFailed", loc[64]);
+  }
+  if (veilleDuChangement.tag === "AucunTexte") {
+    testFormes__11 = false;
+  }
+  else if (veilleDuChangement.tag === "Loi9012581_2001_05_16") {
+    testFormes__11 = false;
+  }
+  else if (veilleDuChangement.tag === "Loi9012581_2001_12_12") {
+    testFormes__11 = false;
+  }
+  else if (veilleDuChangement.tag === "Loi9012581_2016_04_02") {
+    testFormes__11 = true;
+  }
+  else if (veilleDuChangement.tag === "Loi9012581_2022_07_01") {
+    testFormes__11 = false;
+  }
+  if ((!testFormes__11)) {
+    veilleDuChangement;
+    R.error("AssertionFailed", loc[65]);
+  }
+  return { selas2023: selas2023, selarl2019: selarl2019, selasVeille: selasVeille, selasAbrogee: selasAbrogee, selafaAvant: selafaAvant, selasPremierJour: selasPremierJour, selas2009: selas2009, selas2016_04_01: selas2016_04_01, changement: changement, veilleDuChangement: veilleDuChangement, changement2001: changement2001, veilleDuChangement2001: veilleDuChangement2001, changement2016: changement2016, veilleDuChangement2016: veilleDuChangement2016 };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -568,9 +905,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[13], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[15], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[13], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -639,13 +976,65 @@ export const __tests: Record<string, () => unknown> = {
       testFormes1;
       R.error("AssertionFailed", loc[3], "Automatic test for forme_du_livre_ii: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[21], testFormes1.changement, R.inj("Loi9012581_2022_07_01", R.UNIT, 2)))) {
+    if ((!(testFormes1.selasPremierJour.applicable === true))) {
       testFormes1;
-      R.error("AssertionFailed", loc[21], "Automatic test for changement: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[22], testFormes1.veilleDuChangement, R.inj("Loi9012581_2016_04_02", R.UNIT, 1)))) {
+    if ((!(testFormes1.selasPremierJour.regieParLeLivreIi === true))) {
       testFormes1;
-      R.error("AssertionFailed", loc[22], "Automatic test for veille_du_changement: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[2], "Automatic test for régie_par_le_livre_ii: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testFormes1.selasPremierJour.formeDuLivreIi, R.present(R.inj("SocieteParActionsSimplifiee", R.UNIT, 4))))) {
+      testFormes1;
+      R.error("AssertionFailed", loc[3], "Automatic test for forme_du_livre_ii: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFormes1.selas2009.applicable === true))) {
+      testFormes1;
+      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFormes1.selas2009.regieParLeLivreIi === true))) {
+      testFormes1;
+      R.error("AssertionFailed", loc[2], "Automatic test for régie_par_le_livre_ii: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testFormes1.selas2009.formeDuLivreIi, R.present(R.inj("SocieteParActionsSimplifiee", R.UNIT, 4))))) {
+      testFormes1;
+      R.error("AssertionFailed", loc[3], "Automatic test for forme_du_livre_ii: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFormes1.selas2016_04_01.applicable === true))) {
+      testFormes1;
+      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFormes1.selas2016_04_01.regieParLeLivreIi === true))) {
+      testFormes1;
+      R.error("AssertionFailed", loc[2], "Automatic test for régie_par_le_livre_ii: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testFormes1.selas2016_04_01.formeDuLivreIi, R.present(R.inj("SocieteParActionsSimplifiee", R.UNIT, 4))))) {
+      testFormes1;
+      R.error("AssertionFailed", loc[3], "Automatic test for forme_du_livre_ii: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[26], testFormes1.changement, R.inj("Loi9012581_2022_07_01", R.UNIT, 4)))) {
+      testFormes1;
+      R.error("AssertionFailed", loc[26], "Automatic test for changement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[27], testFormes1.veilleDuChangement, R.inj("Loi9012581_2016_04_02", R.UNIT, 3)))) {
+      testFormes1;
+      R.error("AssertionFailed", loc[27], "Automatic test for veille_du_changement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[28], testFormes1.changement2001, R.inj("Loi9012581_2001_12_12", R.UNIT, 2)))) {
+      testFormes1;
+      R.error("AssertionFailed", loc[28], "Automatic test for changement_2001: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[29], testFormes1.veilleDuChangement2001, R.inj("Loi9012581_2001_05_16", R.UNIT, 1)))) {
+      testFormes1;
+      R.error("AssertionFailed", loc[29], "Automatic test for veille_du_changement_2001: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[30], testFormes1.changement2016, R.inj("Loi9012581_2016_04_02", R.UNIT, 3)))) {
+      testFormes1;
+      R.error("AssertionFailed", loc[30], "Automatic test for changement_2016: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[31], testFormes1.veilleDuChangement2016, R.inj("Loi9012581_2001_12_12", R.UNIT, 2)))) {
+      testFormes1;
+      R.error("AssertionFailed", loc[31], "Automatic test for veille_du_changement_2016: inconsistency between interpreter and runtime detected");
     }
     testFormesTest = testFormes1;
     return testFormesTest;
