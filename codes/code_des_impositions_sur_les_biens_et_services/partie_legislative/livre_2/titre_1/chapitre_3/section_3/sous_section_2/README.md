@@ -2,13 +2,13 @@
 
 [Code des impositions sur les biens et services](../../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../../README.md) › [Livre II : TAXE SUR LA VALEUR AJOUTÉE](../../../../README.md) › [Titre Ier : RÉGIME GÉNÉRAL / Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE](../../../README.md) › [Chapitre III : MONTANT DE LA TAXE SUR LA VALEUR AJOUTÉE](../../README.md) › [Section 3 : Exonérations dérogatoires](../README.md)
 
-48 articles, 8 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
+48 articles, 9 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
 - [Paragraphe 1 : Critères d'exonération communs à certaines activités](paragraphe_1/README.md): 6 articles
 - [Paragraphe 2 : Enseignement et formation](paragraphe_2/README.md): 8 articles, 5 in Catala
-- [Paragraphe 3 : Santé](paragraphe_3/README.md): 7 articles, 1 in Catala
+- [Paragraphe 3 : Santé](paragraphe_3/README.md): 7 articles, 2 in Catala
 - [Paragraphe 4 : Aide sociale](paragraphe_4/README.md): 12 articles
 - [Paragraphe 5 : Sport et culture](paragraphe_5/README.md): 5 articles
 - [Paragraphe 6 : Représentation d'intérêts collectifs](paragraphe_6/README.md): 2 articles

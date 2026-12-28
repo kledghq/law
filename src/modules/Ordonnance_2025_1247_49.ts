@@ -49,6 +49,7 @@ export type {
   AutoliquidationInterne,
   AutoliquidationInterneIn,
   ConditionsDeLExportation,
+  ConditionsDeLHospitalisation,
   ConditionsDeLaPrestationALExportation,
   ConditionsDesSoins,
   ConditionsIntracommunautaires,
