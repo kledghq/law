@@ -1,0 +1,339 @@
+> Module Ccom_annexe_v
+
+> Usage de Ccom_annexe_iv
+
+## Code de commerce, article Annexe V
+
+_Partie Arrêtés ; LIVRE Ier : Du commerce en général. ; ANNEXE 1-1 (ANNEXE AUX ARTICLES A. 123-45, A. 123-47, A. 123-50, A. 134-2)_
+
+**Pièces justificatives de l'immatriculation dans le ressort d'un nouveau
+greffe d'une personne morale déjà immatriculée, après le transfert de son
+siège.** Le champ PiècesDuTransfertDuSiège donne les pièces présentées
+avec la demande (rubrique 1.1) : l'extrait d'immatriculation du précédent
+siège, sauf application du deuxième alinéa de l'article A. 123-46 ; selon
+les locaux du nouveau siège, le justificatif de la jouissance des locaux,
+du domicile du représentant légal ou le contrat de domiciliation et
+l'extrait du domiciliataire ; la copie du récépissé quand les actes ont été
+déposés avant la déclaration ; l'attestation de parution quand un avis a
+été publié (« le cas échéant »). Lectures retenues : les locaux du siège
+sont ceux de l'annexe IV (module Ccom_annexe_iv), aux mêmes rubriques
+exclusives, et « le même greffe » du domiciliataire est celui du nouveau
+siège ; l'appelant dit si le deuxième alinéa de l'article A. 123-46
+s'applique (l'ancien et le nouveau siège sont tous deux dans le ressort
+d'un tribunal dont le greffe est tenu selon les articles L. 741-1 et
+suivants : l'extrait passe alors d'un greffe à l'autre) ; la durée de
+moins de trois mois de l'extrait n'est pas calculée. Les rubriques 1.2
+(personne physique) et 2 (immatriculation secondaire) ne sont pas
+écrites. Une rédaction, du 1er septembre 2012 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomannexev_2012_09_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Pièce:
+  -- ExtraitDImmatriculationDuPrécédentSiège
+  -- JustificatifDeLaJouissanceDesLocauxDuSiège
+  -- JustificatifDuDomicileDuReprésentantLégal
+  -- CopieDuContratDeDomiciliation
+  -- ExtraitDuDomiciliataire
+  -- CopieDuRécépisséDuDépôtDesActes
+  -- AttestationDeParutionDansUnJournalDAnnoncesLégales
+
+déclaration champ d'application PiècesDuTransfertDuSiège:
+  # Jour du dépôt du dossier (article A. 123-45, dernier alinéa).
+  entrée date_appréciation contenu date
+  # Les locaux du nouveau siège.
+  entrée locaux contenu Ccom_annexe_iv.LocauxDuSiège
+  # Le deuxième alinéa de l'article A. 123-46 s'applique : l'ancien et le
+  # nouveau siège sont dans le ressort de tribunaux dont le greffe est tenu
+  # selon les articles L. 741-1 et suivants.
+  entrée extrait_transmis_entre_greffes contenu booléen
+  # Un avis a été publié dans un journal d'annonces légales.
+  entrée avis_publié contenu booléen
+  # Les actes décidant le transfert ont été déposés avant la déclaration.
+  entrée actes_déposés_avant contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat pièces contenu liste de Pièce
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2012-09-01|
+  conséquence égal à Ccomannexev_2012_09_01
+```
+
+### Version à compter du 2012-09-01 | LEGIARTI000026249731
+
+DEMANDE D'IMMATRICULATION DANS LE RESSORT D'UN NOUVEAU GREFFE D'UNE PERSONNE
+PHYSIQUE OU MORALE DÉJÀ IMMATRICULÉE AU RCS
+
+1. Immatriculation principale suite au transfert
+
+1.1. Transfert du siège d'une personne morale :
+
+― extrait d'immatriculation du précédent siège datant de moins de trois mois
+sauf application du deuxième alinéa de l'article A. 123-46 ;
+
+― justificatif de la jouissance des locaux où est installé le siège par tout
+document établi au nom de la société permettant de justifier la réalité de
+l'adresse déclarée ;
+
+― si le représentant légal use de la faculté d'installer le siège à son
+domicile pour une durée limitée, justificatif de son domicile par tout
+document établi à son nom permettant de justifier la réalité de l'adresse
+déclarée ;
+
+― occupation de locaux en commun : si le siège social est situé dans les
+locaux occupés en commun par une ou plusieurs entreprises, copie du contrat de
+domiciliation mentionné aux articles R. 123-167 et suivants indiquant les
+références de l'agrément préfectoral prévu par l'article L. 123-11-3 et
+extrait du RCS ou du répertoire des métiers du domiciliataire, sauf si
+celui-ci est immatriculé dans le même greffe ou s'il est une personne morale
+française de droit public ou une association regroupant des personnes morales
+françaises de droit public ;
+
+― lorsque le dépôt des actes décidant le transfert a été effectué avant la
+déclaration de modification, copie du récépissé de dépôt ;
+
+― le cas échéant, attestation de parution dans un journal d'annonces légales
+ou copie de celui-ci.
+
+```catala
+champ d'application PiècesDuTransfertDuSiège:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  étiquette aucune_version
+  définition pièces égal à []
+  exception aucune_version
+  définition pièces sous condition texte sous forme Ccomannexev_2012_09_01
+  conséquence égal à
+    # 1.1 : « extrait d'immatriculation du précédent siège datant de moins
+    # de trois mois sauf application du deuxième alinéa de l'article
+    # A. 123-46 ».
+    (si extrait_transmis_entre_greffes alors []
+     sinon [ExtraitDImmatriculationDuPrécédentSiège])
+    ++ (selon locaux sous forme
+        -- LocauxDeLaSociété: [JustificatifDeLaJouissanceDesLocauxDuSiège]
+        -- DomicileDuReprésentantLégal:
+          [JustificatifDuDomicileDuReprésentantLégal]
+        -- LocauxOccupésEnCommun contenu dispensé:
+          si dispensé alors [CopieDuContratDeDomiciliation]
+          sinon [CopieDuContratDeDomiciliation; ExtraitDuDomiciliataire])
+    # « lorsque le dépôt des actes décidant le transfert a été effectué
+    # avant la déclaration de modification, copie du récépissé de dépôt ».
+    ++ (si actes_déposés_avant alors [CopieDuRécépisséDuDépôtDesActes]
+        sinon [])
+    # « le cas échéant, attestation de parution dans un journal d'annonces
+    # légales ou copie de celui-ci ».
+    ++ (si avis_publié
+        alors [AttestationDeParutionDansUnJournalDAnnoncesLégales] sinon [])
+```
+
+1.2. Transfert de l'établissement principal pour une personne physique :
+
+― extrait de la précédente immatriculation principale datant de moins de trois
+mois sauf application du deuxième alinéa de l'article A. 123-46 ;
+
+― justificatif de la jouissance des locaux ou justificatif de l'adresse de
+l'entreprise fixée au local d'habitation, par tout document établi au nom de
+la personne tenue à l'immatriculation permettant de justifier la réalité de
+l'adresse déclarée ;
+
+― origine d'un fonds de commerce acquis ou reçu :
+
+― par achat, licitation, attribution par voie de partage : copie de l'acte
+enregistré et attestation de parution dans un journal d'annonces légales ou
+copie de celui-ci ;
+
+― par voie de donation : copie de l'acte de donation ;
+
+― par dévolution successorale, sans partage ni licitation, copie de l'acte de
+notoriété ou de l'intitulé d'inventaire ;
+
+― par location-gérance : pour le locataire-gérant, copie du contrat de
+location-gérance et attestation de parution dans un journal d'annonces légales
+ou copie de celui-ci ;
+
+― par gérance-mandat : pour le mandataire, copie du contrat de gérance-mandat
+et attestation de parution dans un journal d'annonces légales ou copie de
+celui-ci ;
+
+― dans le cadre d'un plan de cession, pour la gestion du fonds de commerce
+cédé, copie du jugement ordonnant le plan de cession.
+
+2. Immatriculation secondaire
+
+2.1. Ouverture d'un établissement secondaire :
+
+― extrait de l'immatriculation principale datant de moins de trois mois ;
+
+― origine du fonds de commerce acquis ou reçu :
+
+― par achat, licitation, attribution par voie de partage : copie de l'acte
+enregistré et attestation de parution dans un journal d'annonces légales ou
+copie de celui-ci ;
+
+― par voie de donation : copie de l'acte de donation ;
+
+― par dévolution successorale, sans partage ni licitation ; copie de l'acte de
+notoriété ou de l'intitulé d'inventaire ;
+
+― par location-gérance : pour le locataire-gérant, copie du contrat de
+location-gérance et attestation de parution dans un journal d'annonces légales
+ou copie de celui-ci ;
+
+― par gérance-mandat : pour le mandataire, copie du contrat de gérance-mandat
+et attestation de parution dans un journal d'annonces légales ou copie de
+celui-ci ;
+
+― dans le cadre d'un plan de cession, pour la gestion du fonds de commerce
+cédé : copie du jugement ordonnant le plan de cession.
+
+2.2. Ouverture d'un établissement sur transfert.
+
+2.2.1. Transfert d'un établissement principal :
+
+― extrait d'immatriculation du précédent établissement principal datant de
+moins de trois mois ;
+
+― origine du fonds de commerce acquis ou reçu :
+
+― par achat, licitation, attribution par voie de partage : copie de l'acte
+enregistré et attestation de parution dans un journal d'annonces légales ou
+copie de celui-ci ;
+
+― par voie de donation : copie de l'acte de donation ;
+
+― par dévolution successorale, sans partage ni licitation : copie de l'acte de
+notoriété ou de l'intitulé d'inventaire ;
+
+― par location-gérance : pour le locataire-gérant, copie du contrat de
+location-gérance et attestation de parution dans un journal d'annonces légales
+ou copie de celui-ci ;
+
+― par gérance-mandat : pour le mandataire, copie du contrat de gérance-mandat
+et attestation de parution dans un journal d'annonces légales ou copie de
+celui-ci ;
+
+― dans le cadre d'un plan de cession, pour la gestion du fonds de commerce
+cédé : copie du jugement ordonnant le plan de cession.
+
+2.2.2. Transfert d'un établissement secondaire :
+
+― extrait de l'immatriculation du précédent établissement secondaire datant de
+moins de trois mois ;
+
+― origine du fonds de commerce acquis ou reçu :
+
+― par achat, licitation, attribution par voie de partage : copie de l'acte
+enregistré et attestation de parution dans un journal d'annonces légales ou
+copie de celui-ci ;
+
+― par voie de donation : copie de l'acte de donation ;
+
+― par apport : copie de l'acte et attestation de parution dans un journal
+d'annonces légales ou copie de celui-ci ;
+
+― par location-gérance : pour le locataire-gérant, copie du contrat de
+location-gérance et attestation de parution dans un journal d'annonces légales
+ou copie de celui-ci ;
+
+― par gérance-mandat : pour le mandataire, copie du contrat de gérance-mandat
+et attestation de parution dans un journal d'annonces légales ou copie de
+celui-ci ;
+
+― dans le cadre d'un plan de cession, pour la gestion du fonds de commerce
+cédé : copie du jugement ordonnant le plan de cession.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2012-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPièces:
+  résultat avant contenu PiècesDuTransfertDuSiège
+  résultat premier_jour contenu PiècesDuTransfertDuSiège
+  résultat siège contenu PiècesDuTransfertDuSiège
+  résultat domicile contenu PiècesDuTransfertDuSiège
+  résultat domiciliation contenu PiècesDuTransfertDuSiège
+  résultat domiciliation_dispensée contenu PiècesDuTransfertDuSiège
+
+champ d'application TestPièces:
+  définition avant égal à résultat de PiècesDuTransfertDuSiège avec {
+    -- date_appréciation: |2012-08-31|
+    -- locaux: Ccom_annexe_iv.LocauxDuSiège.LocauxDeLaSociété
+    -- extrait_transmis_entre_greffes: faux
+    -- avis_publié: vrai -- actes_déposés_avant: faux }
+  définition premier_jour égal à résultat de PiècesDuTransfertDuSiège avec {
+    -- date_appréciation: |2012-09-01|
+    -- locaux: Ccom_annexe_iv.LocauxDuSiège.LocauxDeLaSociété
+    -- extrait_transmis_entre_greffes: faux
+    -- avis_publié: vrai -- actes_déposés_avant: vrai }
+  # Le cas courant : deux greffes de tribunal de commerce, l'extrait passe
+  # de l'un à l'autre.
+  définition siège égal à résultat de PiècesDuTransfertDuSiège avec {
+    -- date_appréciation: |2026-12-28|
+    -- locaux: Ccom_annexe_iv.LocauxDuSiège.LocauxDeLaSociété
+    -- extrait_transmis_entre_greffes: vrai
+    -- avis_publié: vrai -- actes_déposés_avant: faux }
+  définition domicile égal à résultat de PiècesDuTransfertDuSiège avec {
+    -- date_appréciation: |2026-12-28|
+    -- locaux: Ccom_annexe_iv.LocauxDuSiège.DomicileDuReprésentantLégal
+    -- extrait_transmis_entre_greffes: faux
+    -- avis_publié: faux -- actes_déposés_avant: faux }
+  définition domiciliation égal à résultat de PiècesDuTransfertDuSiège avec {
+    -- date_appréciation: |2026-12-28|
+    -- locaux: Ccom_annexe_iv.LocauxDuSiège.LocauxOccupésEnCommun contenu faux
+    -- extrait_transmis_entre_greffes: vrai
+    -- avis_publié: vrai -- actes_déposés_avant: faux }
+  définition domiciliation_dispensée égal à résultat de PiècesDuTransfertDuSiège avec {
+    -- date_appréciation: |2026-12-28|
+    -- locaux: Ccom_annexe_iv.LocauxDuSiège.LocauxOccupésEnCommun contenu vrai
+    -- extrait_transmis_entre_greffes: vrai
+    -- avis_publié: vrai -- actes_déposés_avant: faux }
+  assertion non avant.applicable et avant.pièces = []
+  assertion premier_jour.applicable
+  assertion premier_jour.pièces =
+    [ExtraitDImmatriculationDuPrécédentSiège;
+     JustificatifDeLaJouissanceDesLocauxDuSiège;
+     CopieDuRécépisséDuDépôtDesActes;
+     AttestationDeParutionDansUnJournalDAnnoncesLégales]
+  assertion siège.pièces =
+    [JustificatifDeLaJouissanceDesLocauxDuSiège;
+     AttestationDeParutionDansUnJournalDAnnoncesLégales]
+  assertion domicile.pièces =
+    [ExtraitDImmatriculationDuPrécédentSiège;
+     JustificatifDuDomicileDuReprésentantLégal]
+  assertion domiciliation.pièces =
+    [CopieDuContratDeDomiciliation; ExtraitDuDomiciliataire;
+     AttestationDeParutionDansUnJournalDAnnoncesLégales]
+  assertion domiciliation_dispensée.pièces =
+    [CopieDuContratDeDomiciliation;
+     AttestationDeParutionDansUnJournalDAnnoncesLégales]
+```
