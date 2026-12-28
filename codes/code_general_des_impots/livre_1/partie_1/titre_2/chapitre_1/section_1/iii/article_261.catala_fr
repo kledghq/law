@@ -35,7 +35,13 @@ membre d'une profession médicale ou paramédicale réglementée, pharmacien
 (dans les rédactions à compter du 1er janvier 2020), ostéopathe,
 chiropracteur, psychologue, psychothérapeute, psychanalyste titulaire d'un
 des diplômes requis ; les analyses de biologie médicale et les prothèses
-dentaires ne sont pas écrites. Le champ ExonérationDeLEnseignement dit si un
+dentaires ne sont pas écrites. Le champ FraisDHospitalisation dit si des
+frais d'hospitalisation et de traitement, chambre individuelle comprise,
+sont exonérés (4, 1° bis) : ceux d'un établissement de santé privé, à but
+lucratif ou non, titulaire de l'autorisation de l'article L. 6122-1 du code
+de la santé publique ; ce 1° bis est le même dans toutes les rédactions
+tenues, et ne vise pas les établissements publics. Le champ
+ExonérationDeLEnseignement dit si un
 enseignement est exonéré (4, 4°, a, autres alinéas que la formation
 professionnelle continue, et b) : enseignement primaire, secondaire et
 supérieur, universitaire, agricole ou à distance dispensé par un
@@ -46,7 +52,7 @@ mêmes dans toutes les rédactions tenues depuis le 15 avril 2018, et
 l'appelant dit si l'établissement est l'un de ceux que vise la rédaction en
 vigueur. Les opérations étroitement liées à l'enseignement ne sont pas
 écrites. À compter du 1er janvier 2027, ces règles sont aux articles
-L213-87 à L213-91 et L213-98 du code des impositions sur les biens et
+L213-87 à L213-91, L213-96 et L213-98 du code des impositions sur les biens et
 services. Les organismes d'utilité générale du 7 (organismes sans but
 lucratif) n'ont que leurs limites chiffrées. Les recettes comptées (hors
 opérations du I de l'article 257 et revenus patrimoniaux) et les ressources
@@ -157,6 +163,19 @@ déclaration champ d'application SoinsAuxPersonnes:
   entrée praticien contenu Praticien
   interne texte contenu Texte
   interne pharmaciens_visés contenu booléen
+  résultat applicable contenu booléen
+  résultat exonérés contenu booléen
+
+déclaration champ d'application FraisDHospitalisation:
+  # Date de l'opération (fait générateur).
+  entrée date_appréciation contenu date
+  # Établissement de santé privé (à but lucratif ou non) ; faux pour un
+  # établissement public.
+  entrée établissement_de_santé_privé contenu booléen
+  # Titulaire de l'autorisation de l'article L. 6122-1 du code de la santé
+  # publique.
+  entrée titulaire_de_l_autorisation contenu booléen
+  interne texte contenu Texte
   résultat applicable contenu booléen
   résultat exonérés contenu booléen
 
@@ -7669,9 +7688,9 @@ champ d'application ExonérationsDuQuatre:
     applicable et service_universel_postal et prestataire_du_service_universel
 ```
 
-### Soins et enseignement (4, 1° et 4°)
+### Soins, hospitalisation et enseignement (4, 1°, 1° bis et 4°)
 
-Le 1° du 4 vise les pharmaciens à compter de la rédaction du 1er janvier 2020
+Le 1° bis du 4 est le même dans toutes les rédactions tenues. Le 1° du 4 vise les pharmaciens à compter de la rédaction du 1er janvier 2020
 (« par les pharmaciens ») ; le reste du 1° et les alinéas du 4° écrits ici
 sont les mêmes dans les rédactions tenues, à la liste des articles du code de
 l'éducation près.
@@ -7708,6 +7727,18 @@ champ d'application SoinsAuxPersonnes:
      -- Pharmacien: pharmaciens_visés
      -- AutrePraticien: faux
      -- n'importe quel: vrai)
+
+champ d'application FraisDHospitalisation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # 1° bis « les frais d'hospitalisation et de traitement, y compris les frais
+  # de mise à disposition d'une chambre individuelle, dans les établissements
+  # de santé privés titulaires de l'autorisation mentionnée à l'article
+  # L. 6122-1 du code de la santé publique »
+  définition exonérés égal à
+    applicable et établissement_de_santé_privé et titulaire_de_l_autorisation
 
 champ d'application ExonérationDeLEnseignement:
   définition texte égal à
@@ -8059,4 +8090,41 @@ champ d'application TestSoinsEtEnseignement:
   assertion leçons_personne_physique
   assertion non leçons_société
   assertion en_2027
+```
+
+```catala
+#[test]
+déclaration champ d'application TestFraisDHospitalisation:
+  résultat clinique_2019 contenu FraisDHospitalisation
+  résultat clinique_2026 contenu FraisDHospitalisation
+  résultat sans_autorisation contenu FraisDHospitalisation
+  résultat hôpital_public contenu FraisDHospitalisation
+  résultat avant contenu FraisDHospitalisation
+
+champ d'application TestFraisDHospitalisation:
+  définition clinique_2019 égal à résultat de FraisDHospitalisation avec {
+    -- date_appréciation: |2019-01-01|
+    -- établissement_de_santé_privé: vrai
+    -- titulaire_de_l_autorisation: vrai }
+  définition clinique_2026 égal à résultat de FraisDHospitalisation avec {
+    -- date_appréciation: |2026-12-31|
+    -- établissement_de_santé_privé: vrai
+    -- titulaire_de_l_autorisation: vrai }
+  définition sans_autorisation égal à résultat de FraisDHospitalisation avec {
+    -- date_appréciation: |2024-03-01|
+    -- établissement_de_santé_privé: vrai
+    -- titulaire_de_l_autorisation: faux }
+  définition hôpital_public égal à résultat de FraisDHospitalisation avec {
+    -- date_appréciation: |2024-03-01|
+    -- établissement_de_santé_privé: faux
+    -- titulaire_de_l_autorisation: vrai }
+  définition avant égal à résultat de FraisDHospitalisation avec {
+    -- date_appréciation: |2013-07-23|
+    -- établissement_de_santé_privé: vrai
+    -- titulaire_de_l_autorisation: vrai }
+  assertion clinique_2019.applicable et clinique_2019.exonérés
+  assertion clinique_2026.exonérés
+  assertion non sans_autorisation.exonérés
+  assertion non hôpital_public.exonérés
+  assertion non avant.applicable et non avant.exonérés
 ```

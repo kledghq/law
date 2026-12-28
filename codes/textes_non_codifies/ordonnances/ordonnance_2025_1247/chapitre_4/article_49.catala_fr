@@ -47,6 +47,7 @@
 > Usage de Cibs_l213_89
 > Usage de Cibs_l213_91
 > Usage de Cibs_l213_98
+> Usage de Cibs_l213_96
 > Usage de Cibs_l213_93
 > Usage de Cibs_l213_121
 > Usage de Cibs_l213_123
@@ -2770,10 +2771,11 @@ champ d'application TélérèglementTVA:
         -- taxe_sur_le_chiffre_d_affaires: vrai }).obligatoire
 ```
 
-#### Autres motifs d'exonération : soins, enseignement, exportations, livraisons intracommunautaires
+#### Autres motifs d'exonération : soins, hospitalisation, enseignement, exportations, livraisons intracommunautaires
 
 Soins dispensés aux personnes : article 261, 4, 1° jusqu'au 31 décembre 2026,
-puis L213-98. Enseignement : 261, 4, 4°, a (premier, deuxième, troisième et
+puis L213-98. Soins en établissement de santé : 261, 4, 1° bis, puis
+L213-96, 1°. Enseignement : 261, 4, 4°, a (premier, deuxième, troisième et
 cinquième alinéas) et b, puis L213-87 (primaire, secondaire et supérieur, à
 distance compris), L213-88 (universitaire), L213-89 (agricole) et L213-91
 (leçons). Exportations : 262, I, 1° et 2°, puis L213-12, 2° et 3°, L213-14 et
@@ -2789,9 +2791,15 @@ médicales et paramédicales réglementées et les pharmaciens sont des
 professions de santé de la quatrième partie du code de la santé publique
 (L213-98, 1°), l'ostéopathe et le chiropracteur relèvent du 2°, a, et les
 soins sont ceux qui ne relèvent pas de l'article L213-96 (soins en
-établissement de santé, non écrits ici). La finalité thérapeutique, condition
-de L213-98, n'est pas dans le texte de l'article 261 : elle n'est pas
-appliquée avant 2027. Pour l'enseignement, le contenu du motif dit si
+établissement de santé : motif SoinsEnÉtablissementDeSanté). La finalité
+thérapeutique, condition de L213-98 et de L213-96, n'est pas dans le texte de
+l'article 261 : elle n'est pas appliquée avant 2027. Pour les soins en
+établissement de santé, jusqu'au 31 décembre 2026 seuls les frais
+d'hospitalisation et de traitement d'un établissement de santé privé, à but
+lucratif ou non, titulaire de l'autorisation de l'article L. 6122-1 du code
+de la santé publique sont exonérés par le 1° bis (l'établissement public n'y
+est pas visé) ; à compter de 2027, les soins de tout établissement de santé
+ainsi autorisé, public ou privé, qui ont une finalité thérapeutique. Pour l'enseignement, le contenu du motif dit si
 l'établissement est public ou l'un des organismes privés que vise le texte en
 vigueur ; pour les leçons, s'il s'agit d'une personne physique, rémunérée
 directement par ses élèves (261, 4, 4°, b) et donnant les leçons à titre
@@ -2809,6 +2817,16 @@ déclaration au guichet unique ne joue qu'à compter du 1er juillet 2028
 ```catala-metadata
 déclaration structure ConditionsDesSoins:
   donnée praticien contenu Cgi_261.Praticien
+  # Soins ayant une finalité thérapeutique (L213-95), à compter de 2027.
+  donnée finalité_thérapeutique contenu booléen
+
+déclaration structure ConditionsDeLHospitalisation:
+  # Établissement de santé privé, à but lucratif ou non ; faux pour un
+  # établissement public (visé à compter de 2027 seulement).
+  donnée établissement_privé contenu booléen
+  # Établissement titulaire de l'autorisation de l'article L. 6122-1 du code
+  # de la santé publique.
+  donnée titulaire_de_l_autorisation contenu booléen
   # Soins ayant une finalité thérapeutique (L213-95), à compter de 2027.
   donnée finalité_thérapeutique contenu booléen
 
@@ -2845,6 +2863,8 @@ déclaration structure ConditionsIntracommunautaires:
 
 déclaration énumération MotifDExonération:
   -- SoinsAuxPersonnes contenu ConditionsDesSoins
+  # Hospitalisation et soins dispensés au sein d'un établissement de santé.
+  -- SoinsEnÉtablissementDeSanté contenu ConditionsDeLHospitalisation
   # Contenu : l'établissement est public ou un organisme privé visé.
   -- EnseignementScolaireOuSupérieur contenu booléen
   -- EnseignementUniversitaire contenu booléen
@@ -2919,6 +2939,16 @@ champ d'application ExonérationDuMotif:
              -- AutrePraticien: Cibs_l213_98.Qualification.AucuneQualification)
            -- finalité_thérapeutique: s.finalité_thérapeutique
            -- relève_de_l_article_l213_96: faux }).exonérée
+       # L213-96, 1° : « dispensés au sein des établissements de santé
+       # autorisés », publics ou privés.
+       -- SoinsEnÉtablissementDeSanté contenu h:
+         (résultat de Cibs_l213_96.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- soins:
+             si h.titulaire_de_l_autorisation alors
+               Cibs_l213_96.Soins.DansUnÉtablissementDeSantéAutorisé
+             sinon Cibs_l213_96.Soins.AutresSoins
+           -- finalité_thérapeutique: h.finalité_thérapeutique }).exonérés
        -- EnseignementScolaireOuSupérieur contenu visé:
          (résultat de Cibs_l213_87.Exonération avec {
            -- date_appréciation: date_appréciation
@@ -2985,6 +3015,12 @@ champ d'application ExonérationDuMotif:
          (résultat de Cgi_261.SoinsAuxPersonnes avec {
            -- date_appréciation: date_appréciation
            -- praticien: s.praticien }).exonérés
+       -- SoinsEnÉtablissementDeSanté contenu h:
+         (résultat de Cgi_261.FraisDHospitalisation avec {
+           -- date_appréciation: date_appréciation
+           -- établissement_de_santé_privé: h.établissement_privé
+           -- titulaire_de_l_autorisation: h.titulaire_de_l_autorisation
+         }).exonérés
        -- EnseignementScolaireOuSupérieur contenu visé:
          (résultat de Cgi_261.ExonérationDeLEnseignement avec {
            -- date_appréciation: date_appréciation
@@ -4483,6 +4519,88 @@ champ d'application TestTaxeDétentionÀLaCessation:
   assertion c2027.code sous forme CodeDesImpositionsSurLesBiensEtServices
     et c2027.base = 800 € et c2027.taxe = 160 €
   assertion grand.taxe = 5 000 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSoinsEnÉtablissementDeSanté:
+  résultat avant contenu ExonérationDuMotif
+  résultat clinique_2019 contenu ExonérationDuMotif
+  résultat clinique_2026 contenu ExonérationDuMotif
+  résultat clinique_2027 contenu ExonérationDuMotif
+  résultat clinique_esthétique_2026 contenu ExonérationDuMotif
+  résultat clinique_esthétique_2027 contenu ExonérationDuMotif
+  résultat public_2026 contenu ExonérationDuMotif
+  résultat public_2027 contenu ExonérationDuMotif
+  résultat sans_autorisation_2026 contenu ExonérationDuMotif
+  résultat sans_autorisation_2027 contenu ExonérationDuMotif
+
+champ d'application TestSoinsEnÉtablissementDeSanté:
+  définition avant égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2013-07-23|
+    -- motif: SoinsEnÉtablissementDeSanté contenu ConditionsDeLHospitalisation {
+      -- établissement_privé: vrai -- titulaire_de_l_autorisation: vrai
+      -- finalité_thérapeutique: vrai } }
+  # Clinique privée constituée en société (une SASU), autorisée.
+  définition clinique_2019 égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2019-01-01|
+    -- motif: SoinsEnÉtablissementDeSanté contenu ConditionsDeLHospitalisation {
+      -- établissement_privé: vrai -- titulaire_de_l_autorisation: vrai
+      -- finalité_thérapeutique: vrai } }
+  définition clinique_2026 égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2026-12-31|
+    -- motif: SoinsEnÉtablissementDeSanté contenu ConditionsDeLHospitalisation {
+      -- établissement_privé: vrai -- titulaire_de_l_autorisation: vrai
+      -- finalité_thérapeutique: vrai } }
+  définition clinique_2027 égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2027-01-01|
+    -- motif: SoinsEnÉtablissementDeSanté contenu ConditionsDeLHospitalisation {
+      -- établissement_privé: vrai -- titulaire_de_l_autorisation: vrai
+      -- finalité_thérapeutique: vrai } }
+  définition clinique_esthétique_2026 égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2026-12-31|
+    -- motif: SoinsEnÉtablissementDeSanté contenu ConditionsDeLHospitalisation {
+      -- établissement_privé: vrai -- titulaire_de_l_autorisation: vrai
+      -- finalité_thérapeutique: faux } }
+  définition clinique_esthétique_2027 égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2027-01-01|
+    -- motif: SoinsEnÉtablissementDeSanté contenu ConditionsDeLHospitalisation {
+      -- établissement_privé: vrai -- titulaire_de_l_autorisation: vrai
+      -- finalité_thérapeutique: faux } }
+  définition public_2026 égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2026-12-31|
+    -- motif: SoinsEnÉtablissementDeSanté contenu ConditionsDeLHospitalisation {
+      -- établissement_privé: faux -- titulaire_de_l_autorisation: vrai
+      -- finalité_thérapeutique: vrai } }
+  définition public_2027 égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2027-01-01|
+    -- motif: SoinsEnÉtablissementDeSanté contenu ConditionsDeLHospitalisation {
+      -- établissement_privé: faux -- titulaire_de_l_autorisation: vrai
+      -- finalité_thérapeutique: vrai } }
+  définition sans_autorisation_2026 égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2026-12-31|
+    -- motif: SoinsEnÉtablissementDeSanté contenu ConditionsDeLHospitalisation {
+      -- établissement_privé: vrai -- titulaire_de_l_autorisation: faux
+      -- finalité_thérapeutique: vrai } }
+  définition sans_autorisation_2027 égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2027-01-01|
+    -- motif: SoinsEnÉtablissementDeSanté contenu ConditionsDeLHospitalisation {
+      -- établissement_privé: vrai -- titulaire_de_l_autorisation: faux
+      -- finalité_thérapeutique: vrai } }
+  assertion avant.code sous forme AucunCode et non avant.exonérée
+  assertion clinique_2019.code sous forme CodeGénéralDesImpôts
+  assertion clinique_2019.exonérée
+  assertion clinique_2026.code sous forme CodeGénéralDesImpôts
+  assertion clinique_2026.exonérée
+  assertion clinique_2027.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion clinique_2027.exonérée
+  # La finalité thérapeutique n'est pas une condition du 1° bis.
+  assertion clinique_esthétique_2026.exonérée
+  assertion non clinique_esthétique_2027.exonérée
+  assertion non public_2026.exonérée
+  assertion public_2027.exonérée
+  assertion non sans_autorisation_2026.exonérée
+  assertion non sans_autorisation_2027.exonérée
 ```
 
 ```catala
