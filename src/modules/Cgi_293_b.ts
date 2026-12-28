@@ -20,6 +20,78 @@ export type {
 
 /** The version of the text each case of Texte stands for, from the Catala file. */
 export const versions = {
+  "Cgi293b2002_03_31": {
+    "source": "LEGIARTI000006304478",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006304478",
+    "from": "2002-03-31",
+    "to": "2003-12-31"
+  },
+  "Cgi293b2003_12_31": {
+    "source": "LEGIARTI000006304479",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006304479",
+    "from": "2003-12-31",
+    "to": "2008-01-01"
+  },
+  "Cgi293b2008_01_01": {
+    "source": "LEGIARTI000018026406",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000018026406",
+    "from": "2008-01-01",
+    "to": "2008-08-06"
+  },
+  "Cgi293b2008_08_06": {
+    "source": "LEGIARTI000019288110",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000019288110",
+    "from": "2008-08-06",
+    "to": "2010-01-01"
+  },
+  "Cgi293b2010_01_01": {
+    "source": "LEGIARTI000021645089",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000021645089",
+    "from": "2010-01-01",
+    "to": "2010-05-01"
+  },
+  "Cgi293b2010_05_01": {
+    "source": "LEGIARTI000022201472",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000022201472",
+    "from": "2010-05-01",
+    "to": "2011-06-12"
+  },
+  "Cgi293b2011_06_12": {
+    "source": "LEGIARTI000024189122",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000024189122",
+    "from": "2011-06-12",
+    "to": "2012-01-01"
+  },
+  "Cgi293b2012_01_01": {
+    "source": "LEGIARTI000023480428",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000023480428",
+    "from": "2012-01-01",
+    "to": "2014-05-30"
+  },
+  "Cgi293b2014_05_30": {
+    "source": "LEGIARTI000029042604",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029042604",
+    "from": "2014-05-30",
+    "to": "2015-01-01"
+  },
+  "Cgi293b2015_01_01": {
+    "source": "LEGIARTI000030023960",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000030023960",
+    "from": "2015-01-01",
+    "to": "2016-12-11"
+  },
+  "Cgi293b2016_12_11": {
+    "source": "LEGIARTI000033613396",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033613396",
+    "from": "2016-12-11",
+    "to": "2017-03-02"
+  },
+  "Cgi293b2017_03_02": {
+    "source": "LEGIARTI000034111370",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000034111370",
+    "from": "2017-03-02",
+    "to": "2017-05-05"
+  },
   "Cgi293b2017_05_05": {
     "source": "LEGIARTI000034596900",
     "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000034596900",

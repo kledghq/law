@@ -2057,8 +2057,8 @@ champ d'application RécupérationTaxeImpayé:
 
 #### Franchise en base
 
-Franchise : article 293 B (rédactions depuis le 5 mai 2017 : I à VII
-jusqu'en 2024, puis I, I bis et II), puis L233-3 (plafonds des articles
+Franchise : article 293 B (rédactions depuis le 31 mars 2002 : I à V, puis
+I à VII, jusqu'en 2024, puis I, I bis et II), puis L233-3 (plafonds des articles
 L233-9 et L233-10) et L233-21 (exonération dérogatoire des opérations
 franchisées, qui prend la place de la dispense du paiement). La réponse de
 l'article en vigueur est calculée une fois (`réponse_cibs`, `réponse_cgi`) ;
@@ -3883,10 +3883,11 @@ déclaration champ d'application TestFranchiseAvant2025:
   résultat r2019 contenu Franchise
   résultat r2024 contenu Franchise
   résultat r2025 contenu Franchise
+  résultat r2017_mai contenu Franchise
   résultat avant contenu Franchise
 
 champ d'application TestFranchiseAvant2025:
-  # Rédactions de l'article 293 B depuis le 5 mai 2017.
+  # Rédactions de l'article 293 B depuis le 31 mars 2002.
   définition r2019 égal à résultat de Franchise avec {
     -- date_appréciation: |2019-01-01|
     -- activité: Cibs_l233_3.Activité.Générale
@@ -3932,8 +3933,23 @@ champ d'application TestFranchiseAvant2025:
       -- toutes_opérations: 93 500,01 € -- prestations_de_services: 0 €
       -- opérations_métiers: 0 € -- autres_opérations: 0 € }
     -- début_activité: Absent }
-  définition avant égal à résultat de Franchise avec {
+  définition r2017_mai égal à résultat de Franchise avec {
     -- date_appréciation: |2017-05-04|
+    -- activité: Cibs_l233_3.Activité.Générale
+    -- territoire: vrai -- renonciation: faux
+    -- chiffre_affaires_pénultième_année: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- activité_occulte: faux -- outre_mer: faux
+    -- chiffre_affaires_année_précédente: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_en_cours: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- début_activité: Absent }
+  définition avant égal à résultat de Franchise avec {
+    -- date_appréciation: |2002-03-30|
     -- activité: Cibs_l233_3.Activité.Générale
     -- territoire: vrai -- renonciation: faux
     -- chiffre_affaires_pénultième_année: Cibs_l233_3.ChiffreAffaires {
@@ -3953,6 +3969,9 @@ champ d'application TestFranchiseAvant2025:
   assertion r2019.franchise_opérations_métiers et r2019.franchise_autres_opérations
   assertion r2024.dépassement_année_en_cours et r2024.effet_au_premier_jour_du_mois
   assertion r2025.dépassement_année_en_cours et non r2025.effet_au_premier_jour_du_mois
+  assertion r2017_mai.code sous forme CodeGénéralDesImpôts
+  assertion r2017_mai.dispense_du_paiement
+  assertion r2017_mai.plafond_principal.année_civile_précédente = 91 000 €
   assertion avant.code sous forme AucunCode et non avant.dispense_du_paiement
 ```
 

@@ -142,9 +142,17 @@ const y2024 = onDay('2024-06-30')
 cents(y2024.plafondPrincipal.anneeCivilePrecedente) // => 10_100_000
 y2024.effetAuPremierJourDuMois // => true
 
-// Before 5 May 2017 no text is held: no code, no ceiling.
-onDay('2017-05-04').code.tag // => 'AucunCode'
-cents(onDay('2017-05-04').plafondPrincipal.anneeCivilePrecedente) // => 0
+// 2005: CGI 293 B as worded from 2002, no year before last: 76 300 €,
+// 27 000 € for services, which the 30 000 € of services pass.
+const y2005 = onDay('2005-06-30')
+cents(y2005.plafondPrincipal.anneeCivilePrecedente) // => 7_630_000
+cents(y2005.plafondSecondaire.anneeCivilePrecedente) // => 2_700_000
+y2005.franchisee // => false
+
+// Before 31 March 2002 (the wordings in francs) no text is held: no code,
+// no ceiling.
+onDay('2002-03-30').code.tag // => 'AucunCode'
+cents(onDay('2002-03-30').plafondPrincipal.anneeCivilePrecedente) // => 0
 ```
 
 ## VAT rates of a day
