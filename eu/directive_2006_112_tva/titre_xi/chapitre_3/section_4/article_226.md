@@ -2,7 +2,7 @@
 
 _TITRE XI OBLIGATIONS DES ASSUJETTIS ET DE CERTAINES PERSONNES NON ASSUJETTIES > CHAPITRE 3 Facturation > Section 4 Contenu des factures_
 
-### Version consolidée du 2025-04-14 au 2027-01-01 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 au 2027-01-01 | CELEX 02006L0112-20190101
 
 Sans préjudice des dispositions particulières prévues par la présente directive, seules les mentions suivantes doivent figurer obligatoirement, aux fins de la TVA, sur les factures émises en application des dispositions des articles 220 et 221:
 

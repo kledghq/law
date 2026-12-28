@@ -2,7 +2,7 @@
 
 _TITRE XII RÉGIMES PARTICULIERS > CHAPITRE 4 Régimes particuliers applicables dans le domaine des biens d'occasion, des objets d'art, de collection ou d'antiquité > Section 3 Régime particulier des ventes aux enchères publiques_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Les organisateurs de ventes aux enchères publiques qui livrent des biens dans les conditions prévues aux articles 333 et 334 sont tenus de porter dans leur comptabilité, dans des comptes de passage, les montants suivants:
 

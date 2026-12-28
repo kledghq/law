@@ -2,6 +2,6 @@
 
 _TITRE V LIEU DES OPÉRATIONS IMPOSABLES > CHAPITRE 4 Lieu des importations de biens_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 L'importation de biens est effectuée dans l'État membre sur le territoire duquel le bien se trouve au moment où il est introduit dans la Communauté.

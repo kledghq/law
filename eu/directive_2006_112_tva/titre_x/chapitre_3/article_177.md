@@ -2,7 +2,7 @@
 
 _TITRE X DÉDUCTIONS > CHAPITRE 3 Limitations du droit à déduction_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Après consultation du comité de la TVA, chaque État membre peut, pour des raisons conjoncturelles, exclure partiellement ou totalement du régime des déductions les ou certains biens d'investissement ou d'autres biens.
 

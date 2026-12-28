@@ -2,7 +2,7 @@
 
 _TITRE IX EXONÉRATIONS > CHAPITRE 10 Exonérations des opérations liées au trafic international de biens > Section 1 Entrepôts douaniers, entrepôts autres que douaniers et régimes similaires_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 1. Les États membres peuvent exonérer les opérations suivantes:
 
@@ -15,3 +15,5 @@ c) les livraisons de biens destinés à être placés sous un régime d'entrepô
 d) les livraisons de biens destinés à être admis dans la mer territoriale pour être incorporés dans les plates-formes de forage ou d'exploitation, aux fins de leur construction, réparation, entretien, transformation ou équipement, ou pour relier ces plates-formes de forage ou d'exploitation au continent;
 
 e) les livraisons de biens destinés à être admis dans la mer territoriale pour l'avitaillement des plates-formes de forage ou d'exploitation.
+
+2. Les endroits visés au paragraphe 1 sont ceux définis comme tels par les dispositions douanières communautaires en vigueur.

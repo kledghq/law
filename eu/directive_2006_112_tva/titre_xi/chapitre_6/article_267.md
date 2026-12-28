@@ -2,6 +2,10 @@
 
 _TITRE XI OBLIGATIONS DES ASSUJETTIS ET DE CERTAINES PERSONNES NON ASSUJETTIES > CHAPITRE 6 États récapitulatifs_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 au 2030-07-01 | CELEX 02006L0112-20190101
 
 Les États membres prennent les mesures nécessaires pour que les personnes qui, conformément aux articles 194 et 204, sont considérées comme redevables de la taxe à la place d'un assujetti qui n'est pas établi sur leur territoire remplissent l'obligation de dépôt d'états récapitulatifs prévue par le présent chapitre.
+
+### Version consolidée du 2030-07-01 | CELEX 02006L0112-20300701
+
+_(supprimé)_

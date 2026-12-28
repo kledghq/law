@@ -2,7 +2,7 @@
 
 _TITRE XV DISPOSITIONS FINALES > CHAPITRE 2 Mesures de transition applicables dans le cadre de l'adhésion à l'Union européenne_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Aux fins du présent chapitre, on entend par:
 

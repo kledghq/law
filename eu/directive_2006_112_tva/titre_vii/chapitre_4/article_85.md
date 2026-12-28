@@ -2,6 +2,6 @@
 
 _TITRE VII BASE D'IMPOSITION > CHAPITRE 4 Importations de biens_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Pour les importations de biens, la base d'imposition est constituée par la valeur définie comme la valeur en douane par les dispositions communautaires en vigueur.

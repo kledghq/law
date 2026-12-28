@@ -2,6 +2,6 @@
 
 _TITRE V LIEU DES OPÉRATIONS IMPOSABLES > CHAPITRE 1 Lieu des livraisons de biens > Section 1 Livraisons de biens sans transport_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Dans le cas où le bien n'est pas expédié ou transporté, le lieu de la livraison est réputé se situer à l'endroit où le bien se trouve au moment de la livraison.

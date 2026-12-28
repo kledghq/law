@@ -2,7 +2,7 @@
 
 _TITRE XII RÉGIMES PARTICULIERS > CHAPITRE 2 Régime commun forfaitaire des producteurs agricoles_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Les États membres fixent, pour autant que de besoin, des pourcentages forfaitaires de compensation. Ils peuvent fixer des pourcentages forfaitaires de compensation différenciés pour la sylviculture, les diverses sous-branches de l'agriculture et la pêche.
 

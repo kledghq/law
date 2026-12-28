@@ -2,6 +2,6 @@
 
 _TITRE XIV DISPOSITIONS DIVERSES > CHAPITRE 1 Mesures d'application_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Le Conseil, statuant à l'unanimité sur proposition de la Commission, arrête les mesures nécessaires à l'application de la présente directive.

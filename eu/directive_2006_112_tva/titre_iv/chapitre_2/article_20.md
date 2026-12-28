@@ -2,7 +2,7 @@
 
 _TITRE IV OPÉRATIONS IMPOSABLES > CHAPITRE 2 Acquisitions intracommunautaires de biens_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Est considérée comme «acquisition intracommunautaire de biens» l'obtention du pouvoir de disposer comme un propriétaire d'un bien meuble corporel expédié ou transporté à destination de l'acquéreur, par le vendeur, par l'acquéreur ou pour leur compte, vers un État membre autre que celui de départ de l'expédition ou du transport du bien.
 

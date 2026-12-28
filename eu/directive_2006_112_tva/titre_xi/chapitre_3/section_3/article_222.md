@@ -2,7 +2,7 @@
 
 _TITRE XI OBLIGATIONS DES ASSUJETTIS ET DE CERTAINES PERSONNES NON ASSUJETTIES > CHAPITRE 3 Facturation > Section 3 Émission des factures_
 
-### Version consolidée du 2025-04-14 au 2030-07-01 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 au 2030-07-01 | CELEX 02006L0112-20190101
 
 Pour les livraisons de biens effectuées dans les conditions prévues à l'article 138 ou pour les prestations de services pour lesquelles la TVA est due par le preneur conformément à l'article 196, une facture est émise au plus tard le quinzième jour du mois suivant celui au cours duquel est intervenu le fait générateur.
 

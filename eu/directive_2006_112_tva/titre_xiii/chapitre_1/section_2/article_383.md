@@ -2,7 +2,7 @@
 
 _TITRE XIII DÉROGATIONS > CHAPITRE 1 Dérogations applicables jusqu'à l'introduction du régime définitif > Section 2 Dérogations pour les États ayant adhéré à la Communauté après le 1<sup>er</sup> janvier 1978_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Chypre peut, dans les conditions qui existaient dans cet État membre à la date de son adhésion, continuer à exonérer les opérations suivantes:
 

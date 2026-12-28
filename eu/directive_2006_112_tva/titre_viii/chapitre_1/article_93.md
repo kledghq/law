@@ -2,7 +2,7 @@
 
 _TITRE VIII TAUX > CHAPITRE 1 Application des taux_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Le taux applicable aux opérations imposables est celui en vigueur au moment où intervient le fait générateur de la taxe.
 

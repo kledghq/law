@@ -2,7 +2,7 @@
 
 _TITRE IX EXONÉRATIONS > CHAPITRE 4 Exonérations liées aux opérations intracommunautaires > Section 2 Exonérations des acquisitions intracommunautaires de biens_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Chaque État membre prend des mesures particulières afin de ne pas soumettre à la TVA les acquisitions intracommunautaires de biens effectuées sur son territoire, en vertu de l'article 40, lorsque les conditions suivantes sont réunies:
 

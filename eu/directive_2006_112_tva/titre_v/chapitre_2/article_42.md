@@ -2,7 +2,7 @@
 
 _TITRE V LIEU DES OPÉRATIONS IMPOSABLES > CHAPITRE 2 Lieu des acquisitions intracommunautaires de biens_
 
-### Version consolidée du 2025-04-14 au 2030-07-01 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 au 2030-07-01 | CELEX 02006L0112-20190101
 
 L'article 41, premier alinéa, ne s'applique pas et l'acquisition intracommunautaire de biens est réputée avoir été soumise à la TVA conformément à l'article 40, lorsque les conditions suivantes sont réunies:
 

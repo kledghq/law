@@ -2,7 +2,7 @@
 
 _TITRE V LIEU DES OPÉRATIONS IMPOSABLES > CHAPITRE 1 Lieu des livraisons de biens > Section 2 Livraisons de biens avec transport_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Dans le cas où le bien expédié ou transporté soit par le fournisseur, soit par l'acquéreur, soit par une tierce personne fait l'objet d'une installation ou d'un montage avec ou sans essai de mise en service par le fournisseur ou pour son compte, le lieu de la livraison est réputé se situer à l'endroit où est fait l'installation ou le montage.
 

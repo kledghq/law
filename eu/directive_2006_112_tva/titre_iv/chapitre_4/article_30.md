@@ -2,7 +2,7 @@
 
 _TITRE IV OPÉRATIONS IMPOSABLES > CHAPITRE 4 Importations de biens_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Est considérée comme «importation de biens» l'introduction dans la Communauté d'un bien qui n'est pas en libre pratique au sens de l'article 24 du traité.
 

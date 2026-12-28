@@ -2,7 +2,7 @@
 
 _TITRE XII RÉGIMES PARTICULIERS > CHAPITRE 2 Régime commun forfaitaire des producteurs agricoles_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 1. Aux fins du présent chapitre, sont considérés comme:
 
@@ -21,3 +21,5 @@ _TITRE XII RÉGIMES PARTICULIERS > CHAPITRE 2 Régime commun forfaitaire des pro
 7) «pourcentages forfaitaires de compensation», les pourcentages que les États membres fixent, conformément aux articles 297, 298 et 299, et qu'ils appliquent dans les cas visés à l'article 300, afin de permettre aux agriculteurs forfaitaires de bénéficier de la compensation forfaitaire de la charge de TVA en amont;
 
 8) «compensation forfaitaire», le montant résultant de l'application du pourcentage forfaitaire de compensation au chiffre d'affaires de l'agriculteur forfaitaire dans les cas visés à l'article 300.
+
+2. Sont assimilées aux activités de production agricole figurant à l'annexe VII les activités de transformation qu'effectue un producteur agricole sur les produits émanant essentiellement de sa production agricole avec les moyens normalement utilisés dans les exploitations agricoles, sylvicoles ou de pêche.

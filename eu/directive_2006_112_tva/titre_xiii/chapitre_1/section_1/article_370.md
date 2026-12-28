@@ -2,6 +2,6 @@
 
 _TITRE XIII DÉROGATIONS > CHAPITRE 1 Dérogations applicables jusqu'à l'introduction du régime définitif > Section 1 Dérogations pour les États faisant partie de la Communauté au 1<sup>er</sup> janvier 1978_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Les États membres qui, au 1<sup>er</sup> janvier 1978, taxaient les opérations dont la liste figure à l'annexe X, partie A, peuvent continuer à les taxer.

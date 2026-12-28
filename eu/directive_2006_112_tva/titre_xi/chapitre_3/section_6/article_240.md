@@ -2,7 +2,7 @@
 
 _TITRE XI OBLIGATIONS DES ASSUJETTIS ET DE CERTAINES PERSONNES NON ASSUJETTIES > CHAPITRE 3 Facturation > Section 6 Mesures de simplification_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Les États membres faisant usage de la faculté prévue à l'article 272, paragraphe 1, premier alinéa, point b), peuvent, lorsque le numéro d'identification TVA a été attribué à l'assujetti, prévoir, en outre, que figurent sur la facture les éléments suivants:
 

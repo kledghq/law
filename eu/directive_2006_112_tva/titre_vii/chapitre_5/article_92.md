@@ -2,7 +2,7 @@
 
 _TITRE VII BASE D'IMPOSITION > CHAPITRE 5 Dispositions diverses_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 En ce qui concerne les montants des emballages à rendre, les États membres peuvent prendre l'une des dispositions suivantes:
 

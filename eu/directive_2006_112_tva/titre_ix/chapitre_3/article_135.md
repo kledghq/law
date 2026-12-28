@@ -2,7 +2,7 @@
 
 _TITRE IX EXONÉRATIONS > CHAPITRE 3 Exonérations en faveur d'autres activités_
 
-### Version consolidée du 2025-04-14 au 2030-07-01 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 au 2030-07-01 | CELEX 02006L0112-20190101
 
 1. Les États membres exonèrent les opérations suivantes:
 
@@ -83,5 +83,7 @@ d) les locations de coffres-forts.
 Nonobstant le premier alinéa, point a), la location ininterrompue d’un logement à la même personne pour une durée maximale de trente nuitées est considérée comme ayant une fonction similaire à celle du secteur hôtelier sous réserve des critères, conditions et limitations à fixer par les États membres.
 
 Les États membres peuvent prévoir des exclusions supplémentaires au champ d'application de l'exonération prévue au paragraphe 1, point l).
+
+3. Les États membres communiquent au comité de la TVA, avant le 1<sup>er</sup> juillet 2028, le texte des dispositions essentielles de droit interne dans lesquelles ils énoncent les critères, conditions et limitations visés au paragraphe 2, deuxième alinéa.
 
 Au plus tard le 31 décembre 2028, sur la base des informations fournies par les États membres conformément au premier alinéa du présent paragraphe, la Commission publie une liste exhaustive indiquant les critères, conditions et limitations que les États membres fixent en ce qui concerne le paragraphe 2, deuxième alinéa.

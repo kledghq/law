@@ -2,7 +2,7 @@
 
 _TITRE X DÉDUCTIONS > CHAPITRE 3 Limitations du droit à déduction_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Le Conseil, statuant à l'unanimité sur proposition de la Commission, détermine les dépenses n'ouvrant pas droit à déduction de la TVA. En tout état de cause, seront exclues du droit à déduction les dépenses n'ayant pas un caractère strictement professionnel, telles que les dépenses de luxe, de divertissement ou de représentation.
 

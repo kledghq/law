@@ -2,6 +2,6 @@
 
 _TITRE IX EXONÉRATIONS > CHAPITRE 5 Exonérations à l'importation_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Les États membres exonèrent les prestations de services se rapportant à l'importation de biens et dont la valeur est incluse dans la base d'imposition conformément à l'article 86, paragraphe 1, point b).

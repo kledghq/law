@@ -2,6 +2,6 @@
 
 _TITRE IV OPÉRATIONS IMPOSABLES > CHAPITRE 3 Prestations de services_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Lorsqu'un assujetti, agissant en son nom propre mais pour le compte d'autrui, s'entremet dans une prestation de services, il est réputé avoir reçu et fourni personnellement les services en question.

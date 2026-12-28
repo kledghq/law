@@ -2,7 +2,11 @@
 
 _TITRE XII RÉGIMES PARTICULIERS > CHAPITRE 6 Régimes particuliers applicables aux assujettis qui fournissent des services à des personnes non assujetties ou qui effectuent des ventes à distance de biens, certaines livraisons intérieures de biens ou des transferts de biens propres > Section 2 Régime particulier applicable aux services fournis par des assujettis non établis sur le territoire de la Communauté_
 
-### Version consolidée du 2025-04-14 au 2030-07-01 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 au 2021-07-01 | CELEX 02006L0112-20190101
+
+La déclaration de TVA comporte le numéro d’identification et, pour chaque État membre de consommation dans lequel la TVA est due, la valeur totale, hors TVA, des prestations de services de télécommunication, de radiodiffusion et de télévision et de services électroniques effectuées pendant la période imposable, ainsi que le montant total de la taxe correspondante ventilé par taux d’imposition. Les taux d’imposition applicables et le montant total de la taxe due doivent également figurer sur la déclaration.
+
+### Version consolidée du 2021-07-01 au 2030-07-01 | CELEX 02006L0112-20210701
 
 La déclaration de TVA comporte le numéro individuel d'identification TVA aux fins de l'application du présent régime particulier et, pour chaque État membre de consommation dans lequel la TVA est due, la valeur totale, hors TVA, des prestations de services couvertes par le présent régime particulier effectuées pendant la période imposable, ainsi que le montant total de la taxe correspondante ventilé par taux d'imposition. Les taux de TVA applicables et le montant total de la taxe due doivent également figurer sur la déclaration.
 

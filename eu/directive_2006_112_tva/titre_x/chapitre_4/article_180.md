@@ -2,6 +2,6 @@
 
 _TITRE X DÉDUCTIONS > CHAPITRE 4 Modalités d'exercice du droit à déduction_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Les États membres peuvent autoriser un assujetti à procéder à une déduction qui n'a pas été effectuée conformément aux articles 178 et 179.

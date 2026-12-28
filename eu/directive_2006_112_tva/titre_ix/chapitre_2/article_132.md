@@ -2,7 +2,7 @@
 
 _TITRE IX EXONÉRATIONS > CHAPITRE 2 Exonérations en faveur de certaines activités d'intérêt général_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 1. Les États membres exonèrent les opérations suivantes:
 
@@ -39,3 +39,5 @@ o) les prestations de services et les livraisons de biens effectuées par les or
 p) le transport de malades ou de blessés à l'aide de véhicules spécialement aménagés à cet effet effectué par des organismes dûment autorisés;
 
 q) les activités des organismes publics de radiotélévision autres que celles ayant un caractère commercial.
+
+2. Aux fins du paragraphe 1, point o), les États membres peuvent introduire toutes les restrictions nécessaires, notamment en limitant le nombre de manifestations ou l'importance des recettes ouvrant droit à l'exonération.

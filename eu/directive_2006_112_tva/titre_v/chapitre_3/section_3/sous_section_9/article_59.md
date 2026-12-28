@@ -2,7 +2,7 @@
 
 _TITRE V LIEU DES OPÉRATIONS IMPOSABLES > CHAPITRE 3 Lieu des prestations de services > Section 3 Dispositions particulières > Sous-section 9 Services fournis à des personnes non assujetties établies hors de la Communauté_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Le lieu des prestations de services suivantes, fournies à une personne non assujettie qui est établie ou a son domicile ou sa résidence habituelle hors de la Communauté, est l’endroit où cette personne est établie ou a son domicile ou sa résidence habituelle:
 

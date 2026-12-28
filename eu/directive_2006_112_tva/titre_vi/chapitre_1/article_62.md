@@ -2,7 +2,7 @@
 
 _TITRE VI FAIT GÉNÉRATEUR ET EXIGIBILITÉ DE LA TAXE > CHAPITRE 1 Dispositions générales_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Aux fins de la présente directive sont considérés comme:
 

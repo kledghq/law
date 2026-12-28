@@ -2,6 +2,6 @@
 
 _TITRE XII RÉGIMES PARTICULIERS > CHAPITRE 4 Régimes particuliers applicables dans le domaine des biens d'occasion, des objets d'art, de collection ou d'antiquité > Section 3 Régime particulier des ventes aux enchères publiques_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Le montant net payé ou à payer par l'organisateur de la vente aux enchères publiques à son commettant est égal à la différence entre le prix d'adjudication du bien aux enchères publiques et le montant de la commission obtenue ou à obtenir par l'organisateur de la vente aux enchères publiques de la part de son commettant, en vertu du contrat de commission à la vente.

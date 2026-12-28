@@ -2,7 +2,7 @@
 
 _TITRE XI OBLIGATIONS DES ASSUJETTIS ET DE CERTAINES PERSONNES NON ASSUJETTIES > CHAPITRE 1 Obligation de paiement > Section 1 Redevables de la taxe envers le Trésor_
 
-### Version consolidée du 2025-04-14 au 2030-07-01 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 au 2030-07-01 | CELEX 02006L0112-20190101
 
 Dans les situations visées aux articles 193 à 200 et aux articles 202, 203 et 204, les États membres peuvent prévoir qu'une personne autre que le redevable est solidairement tenue d'acquitter la TVA.
 

@@ -2,6 +2,6 @@
 
 _TITRE XIII DÉROGATIONS > CHAPITRE 1 Dérogations applicables jusqu'à l'introduction du régime définitif > Section 3 Dispositions communes aux sections 1 et 2_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Les États membres qui exonèrent les opérations visées aux articles 371, 375, 376 et 377, à l'article 378, paragraphe 2, à l'article 379, paragraphe 2, et aux articles 380 à 390 quater, peuvent accorder aux assujettis la faculté d'opter pour la taxation desdites opérations.

@@ -2,6 +2,6 @@
 
 _TITRE XI OBLIGATIONS DES ASSUJETTIS ET DE CERTAINES PERSONNES NON ASSUJETTIES > CHAPITRE 1 Obligation de paiement > Section 1 Redevables de la taxe envers le Trésor_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 La TVA est due par toute personne qui mentionne cette taxe sur une facture.

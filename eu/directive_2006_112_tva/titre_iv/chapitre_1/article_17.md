@@ -2,7 +2,9 @@
 
 _TITRE IV OPÉRATIONS IMPOSABLES > CHAPITRE 1 Livraisons de biens_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
+
+1. Est assimilé à une livraison de biens effectuée à titre onéreux le transfert par un assujetti d'un bien de son entreprise à destination d'un autre État membre.
 
 Est considéré comme «transfert à destination d'un autre État membre», toute expédition ou transport d'un bien meuble corporel effectué par l'assujetti ou pour son compte, en dehors du territoire de l'État membre dans lequel le bien se trouve, mais dans la Communauté, pour les besoins de son entreprise.
 
@@ -23,3 +25,5 @@ f) la prestation d'un service effectué pour l'assujetti et ayant pour objet des
 g) l'utilisation temporaire de ce bien, sur le territoire de l'État membre d'arrivée de l'expédition ou du transport, pour les besoins de prestations de services effectuées par l'assujetti établi dans l'État membre de départ de l'expédition ou du transport du bien;
 
 h) l'utilisation temporaire de ce bien, pour une période qui ne peut excéder vingt-quatre mois, sur le territoire d'un autre État membre à l'intérieur duquel l'importation du même bien en provenance d'un pays tiers en vue d'une utilisation temporaire bénéficierait du régime de l'admission temporaire en exonération totale de droits à l'importation.
+
+3. Lorsque l'une des conditions auxquelles est subordonné le bénéfice des dispositions du paragraphe 2 cesse d'être remplie, le bien est considéré comme étant transféré à destination d'un autre État membre. Dans ce cas, le transfert intervient au moment où cette condition cesse d'être remplie.

@@ -2,6 +2,6 @@
 
 _TITRE XI OBLIGATIONS DES ASSUJETTIS ET DE CERTAINES PERSONNES NON ASSUJETTIES > CHAPITRE 1 Obligation de paiement > Section 2 Modalités de paiement_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Les États membres arrêtent les modalités de paiement au titre d'acquisitions intracommunautaires de moyens de transports neufs visées à l'article 2, paragraphe 1, point b) ii), ainsi qu'au titre d'acquisitions intracommunautaires de produits soumis à accises visées à l'article 2, paragraphe 1, point b) iii).

@@ -2,7 +2,7 @@
 
 _TITRE III ASSUJETTIS_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Après consultation du comité consultatif de la taxe sur la valeur ajoutée (ci-après dénommé «comité de la TVA»), chaque État membre peut considérer comme un seul assujetti les personnes établies sur le territoire de ce même État membre qui sont indépendantes du point de vue juridique mais qui sont étroitement liées entre elles sur les plans financier, économique et de l'organisation.
 
