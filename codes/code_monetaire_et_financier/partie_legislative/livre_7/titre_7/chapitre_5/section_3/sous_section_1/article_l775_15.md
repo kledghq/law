@@ -2,12 +2,12 @@
 
 _Partie législative ; Livre VII : Dispositions relatives à l'outre-mer ; Titre VII : CONDITIONS D'APPLICATION EN OUTRE-MER DES DISPOSITIONS DU LIVRE V RELATIF AUX PRESTATAIRES DE SERVICES ; Chapitre V : DISPOSITIONS PARTICULIÈRES AUX ÎLES WALLIS ET FUTUNA ; Section 3 : Prestataires de services de paiement, changeurs manuels et émetteurs de monnaie électronique ; Sous-section 1 : Prestataires de services de paiement_
 
-### Version à compter du 2026-06-27 | LEGIARTI000054336101
+### Version à compter du 2026-12-24 | LEGIARTI000055341935
 
-I.-Sous réserve des dispositions d'adaptation prévues au II, sont applicables
-dans les îles Wallis et Futuna les articles mentionnés dans la colonne de
-gauche du tableau ci-après, dans leur rédaction indiquée dans la colonne de
-droite du même tableau :
+I. - Sous réserve des dispositions d'adaptation prévues au II, sont
+applicables dans les îles Wallis et Futuna les articles mentionnés dans la
+colonne de gauche du tableau ci-après, dans leur rédaction indiquée dans la
+colonne de droite du même tableau :
 
 Articles applicables
 
@@ -60,9 +60,9 @@ l'ordonnance n° 2024-936 du 15 octobre 2024
 
 L. 521-9 et L. 521-10
 
-l'ordonnance n° 2017-1252 du 9 août 2017
+la loi n° 2026-1234 du 23 décembre 2026
 
-II.-Pour l'application des articles mentionnés dans le tableau ci-dessus :
+II. - Pour l'application des articles mentionnés dans le tableau ci-dessus :
 
 1° Au deuxième alinéa du II de l'article L. 521-3, les mots : " de la Banque
 de France au titre du quatrième alinéa du I de l'article L. 141-4 " sont
@@ -91,10 +91,10 @@ b) Au deuxième alinéa du II, après le mot : “ France ”, sont insérés le
 
 c) Le V est ainsi modifié :
 
--au premier alinéa, après le mot : “ France ”, sont insérés les mots : “, à
+- au premier alinéa, après le mot : “ France ”, sont insérés les mots : “, à
 l'Institut d'émission d'outre-mer ” ;
 
--au second alinéa, les mots : “ est déliée ” sont remplacés par les mots : “
+- au second alinéa, les mots : “ est déliée ” sont remplacés par les mots : “
 et l'Institut d'émission d'outre-mer sont déliés ” ;
 
 d) La première phrase du VII est complétée par les mots : “ et de l'Institut
@@ -103,3 +103,13 @@ d'émission d'outre-mer ” ;
 4° A l'article L. 521-8, les mots : " aux quatrième, cinquième et sixième
 alinéas du I de l'article L. 141-4 " sont remplacés par les mots : " aux trois
 derniers alinéas de l'article L. 721-24. "
+
+5° L'article L. 521-10 est ainsi modifié :
+
+a) A la fin du dernier alinéa du I, les mots : “la Banque de France aux fins
+de l'accomplissement par celle-ci de ses missions prévues à l'article L.
+141-4” sont remplacés par les mots : “l'Institut d'émission d'outre-mer au
+titre de l'avant-dernier alinéa de l'article L. 721-24” ;
+
+b) Au début de la première phrase du II, les mots : “La Banque de France” sont
+remplacés par les mots : “L'Institut d'émission d'outre-mer”.

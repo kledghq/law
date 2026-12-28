@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre Ier : Le contrat ; Titre IX : Dispositions particulières aux départements du Bas-Rhin, du Haut-Rhin et de la Moselle et dispositions applicables à Mayotte et dans les îles Wallis et Futuna ; Chapitre IV : Dispositions applicables dans les îles Wallis et Futuna_
 
-### Version du 2026-06-19 au 2027-01-01 | LEGIARTI000053310656
+### Version du 2026-12-24 au 2027-01-01 | LEGIARTI000055342993
 
 Les titres Ier, II et III du présent livre, à l'exception des articles L.
 112-7, L. 112-8, L. 112-10, L. 113-15-2, L. 122-7, L. 125-1 à L. 125-6, L.
@@ -28,6 +28,11 @@ loi n° 2026-403 du 26 mai 2026 de simplification de la vie économique.
 
 L'article L. 112-10 est applicable dans les îles Wallis et Futuna dans sa
 rédaction résultant de l'ordonnance n° 2026-2 du 5 janvier 2026.
+
+L'article L. 121-8 est applicable dans les îles Wallis et Futuna dans sa
+rédaction résultant de la loi n° 2026-1234 du 23 décembre 2026 relative à la
+résilience des infrastructures critiques et au renforcement de la
+cybersécurité.
 
 L'article L. 121-19 est applicable dans les îles Wallis et Futuna dans sa
 rédaction résultant de la loi n° 2026-403 du 26 mai 2026 de simplification de
@@ -92,6 +97,11 @@ complémentaire santé, à l'exception du sixième alinéa de l'article L.
 113-15-2. Les articles L. 113-12, L. 113-12-1, L. 113-15-2-1 et L. 121-18 sont
 applicables dans les îles Wallis et Futuna dans leur rédaction résultant de la
 loi n° 2026-403 du 26 mai 2026 de simplification de la vie économique.
+
+L'article L. 121-8 est applicable dans les îles Wallis et Futuna dans sa
+rédaction résultant de la loi n° 2026-1234 du 23 décembre 2026 relative à la
+résilience des infrastructures critiques et au renforcement de la
+cybersécurité.
 
 L'article L. 112-10 est applicable dans les îles Wallis et Futuna dans sa
 rédaction résultant de l'ordonnance n° 2026-2 du 5 janvier 2026.

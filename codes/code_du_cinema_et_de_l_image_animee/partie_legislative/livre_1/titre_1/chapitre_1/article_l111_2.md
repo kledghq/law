@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre Ier : Organisation administrative ; Titre Ier : Centre national du cinéma et de l'image animée ; Chapitre Ier : Statut et missions_
 
-### Version à compter du 2019-06-01 | LEGIARTI000037823254
+### Version à compter du 2026-12-25 | LEGIARTI000055340663
 
 Le Centre national du cinéma et de l'image animée a pour missions :
 
@@ -20,7 +20,8 @@ b) Il organise des concertations avec les représentants des secteurs
 professionnels intéressés sur les sujets entrant dans le cadre de ses missions
 ;
 
-2° De contribuer, dans l'intérêt général, au financement et au développement
+2° De contribuer, dans l'intérêt général et en tenant compte, le cas échéant,
+du respect d'exigences environnementales, au financement et au développement
 du cinéma et des autres arts et industries de l'image animée et d'en faciliter
 l'adaptation à l'évolution des marchés et des technologies. A cette fin, il
 soutient, notamment par l'attribution d'aides financières :

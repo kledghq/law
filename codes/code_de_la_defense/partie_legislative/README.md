@@ -2,11 +2,11 @@
 
 [Code de la défense](../README.md)
 
-736 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
+752 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [PARTIE 1 : PRINCIPES GÉNÉRAUX DE LA DÉFENSE.](partie_1/README.md): 134 articles
+- [PARTIE 1 : PRINCIPES GÉNÉRAUX DE LA DÉFENSE.](partie_1/README.md): 150 articles
 - [PARTIE 2 : RÉGIMES JURIDIQUES DE DÉFENSE](partie_2/README.md): 304 articles
 - [PARTIE 3 : LE MINISTÈRE DE LA DÉFENSE ET LES ORGANISMES SOUS TUTELLE](partie_3/README.md): 44 articles
 - [PARTIE 4 : LE PERSONNEL MILITAIRE](partie_4/README.md): 192 articles

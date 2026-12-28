@@ -2,7 +2,7 @@
 
 _Partie législative ; Titre préliminaire : De l'action publique et de l'action civile ; Sous-titre III : Des droits des victimes_
 
-### Version du 2026-12-18 au 2029-01-01 | LEGIARTI000055276772
+### Version du 2026-12-25 au 2029-01-01 | LEGIARTI000055339177
 
 Les officiers et les agents de police judiciaire ou, sous leur contrôle, les
 assistants d'enquête informent par tout moyen les victimes de leur droit :
@@ -38,6 +38,11 @@ bénéficier, notamment les ordonnances de protection prévues au titre XIV du
 livre Ier du code civil. Les victimes sont également informées des peines
 encourues par les auteurs des violences et des conditions d'exécution des
 éventuelles condamnations qui pourraient être prononcées ;
+
+6° bis D'être informées, sauf opposition de leur part et dans les conditions
+prévues par le présent code, avant toute libération ou cessation, même
+temporaire, de l'incarcération de l'auteur ou de l'auteur présumé de
+l'infraction ;
 
 7° Pour les victimes qui ne comprennent pas la langue française, de bénéficier
 d'un interprète et d'une traduction des informations indispensables à

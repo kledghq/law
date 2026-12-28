@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre VII : Dispositions relatives à l'outre-mer ; Titre VI : CONDITIONS D'APPLICATION EN OUTRE-MER DES DISPOSITIONS DU LIVRE IV RELATIF AUX MARCHÉS ; Chapitre III : DISPOSITIONS PARTICULIÈRES À LA POLYNÉSIE FRANÇAISE ; Section 2 : Plateformes de négociation ; Sous-section 1 : Dispositions communes_
 
-### Version à compter du 2022-02-28 | LEGIARTI000045250844
+### Version à compter du 2026-12-24 | LEGIARTI000055341576
 
 I.-Sont applicables en Polynésie française, sous réserve des adaptations
 mentionnées au II et au III, les dispositions des articles mentionnés dans la
@@ -21,9 +21,13 @@ L. 420-2
 
 l'ordonnance n° 2016-827 du 23 juin 2016
 
-L. 420-3 à L. 420-5
+L. 420-3
 
-l'ordonnance n° 2017-1107 du 22 juin 2017
+la loi n° 2026-1234 du 23 décembre 2026
+
+L. 420-4 et L. 420-5
+
+l'ordonnance n° 2017 1107 du 22 juin 2017
 
 L. 420-6 et L. 420-7
 

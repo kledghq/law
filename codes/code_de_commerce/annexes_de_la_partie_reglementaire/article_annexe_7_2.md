@@ -2,15 +2,6 @@
 
 _Annexes de la partie réglementaire_
 
-### Version à compter du 2021-10-08 | LEGIARTI000044171282
-
-ÉLECTION DES MEMBRES DES CHAMBRES DE COMMERCE ET D'INDUSTRIE TERRITORIALES
-
-Vous pouvez consulter le JORF n° 0234 du 7 octobre 2021, texte n° 36, à
-l'adresse suivante :
-
-https://www.legifrance.gouv.fr/download/pdf?id=Zt1Ecc84fYFXnMSAsmBEC9wSiaBg-vd4cyS7UvEMzw8=
-
 ### Version à compter du 2026-07-11 | LEGIARTI000054410394
 
 NOMBRE DES JUGES ET NOMBRE DES CHAMBRES DES TRIBUNAUX DE COMMERCE

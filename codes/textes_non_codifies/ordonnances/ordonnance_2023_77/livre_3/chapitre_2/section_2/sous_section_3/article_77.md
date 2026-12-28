@@ -1,0 +1,11 @@
+## Ordonnance n° 2023-77 du 8 février 2023 relative à l'exercice en société des professions libérales réglementées, article 77
+
+_Livre III : DES SOCIÉTÉS D'EXERCICE LIBÉRAL ; Chapitre II : Des professions de santé ; Section 2 : Du fonctionnement de la société ; Sous-section 3 : Des sociétés par actions simplifiées_
+
+### Version à compter du 2024-09-01 | LEGIARTI000047107347
+
+L'agrément de nouveaux associés d'une société par actions simplifiés est donné
+par les associés exerçant leur activité au sein de la société à la majorité
+des deux tiers. Pour l'application des clauses statutaires mentionnées aux
+articles L. 227-16 et L. 227-17 du code de commerce, il est fait application
+de cette même règle de majorité.

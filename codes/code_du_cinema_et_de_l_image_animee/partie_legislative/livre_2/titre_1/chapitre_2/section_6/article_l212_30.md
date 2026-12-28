@@ -2,20 +2,19 @@
 
 _Partie législative ; Livre II : Professions et activités ; Titre Ier : Exercice des professions et activités du cinéma ; Chapitre II : Secteur de l'exploitation cinématographique ; Section 6 : Formules d'accès au cinéma_
 
-### Version à compter du 2017-05-06 | LEGIARTI000034592382
+### Version à compter du 2026-12-25 | LEGIARTI000055340578
 
-Lorsqu'il demande l'agrément d'une formule d'accès en application de l'article
-L. 212-27, tout exploitant d'établissement de spectacles cinématographiques
-qui réalise plus de 25 % des entrées ou des recettes dans une zone
-d'attraction donnée ou plus de 3 % des recettes au niveau national doit offrir
-aux exploitants de la même zone d'attraction dont la part de marché représente
-moins de 25 % des entrées ou des recettes dans la zone considérée, à
-l'exception de ceux réalisant plus de 0,5 % des entrées au niveau national, de
-s'associer à cette formule. Pour les exploitants d'établissements de
-spectacles cinématographiques situés dans les départements de Paris, des
-Hauts-de-Seine, de la Seine-Saint-Denis et du Val-de-Marne, qui sont regardés
-comme une zone d'attraction unique, les deux seuils de 25 % mentionnés au
-présent alinéa sont ramenés respectivement à 15 % et 8 %.
+Tout exploitant d'établissement de spectacles cinématographiques qui propose
+une formule d'accès au cinéma et qui réalise plus de 25 % des entrées ou des
+recettes dans une zone d'attraction donnée ou plus de 3 % des recettes au
+niveau national doit offrir aux exploitants de la même zone d'attraction dont
+la part de marché représente moins de 25 % des entrées ou des recettes dans la
+zone considérée, à l'exception de ceux réalisant plus de 0,5 % des entrées au
+niveau national, de s'associer à cette formule. Pour les exploitants
+d'établissements de spectacles cinématographiques situés dans les départements
+de Paris, des Hauts-de-Seine, de la Seine-Saint-Denis et du Val-de-Marne, qui
+sont regardés comme une zone d'attraction unique, les deux seuils de 25 %
+mentionnés au présent alinéa sont ramenés respectivement à 15 % et 8 %.
 
 L'offre mentionnée à l'alinéa précédent donne lieu à la conclusion d'un
 contrat d'association avec chacun des exploitants associés à la formule dans
@@ -30,4 +29,14 @@ qu'à la rémunération des ayants droit ;
 
 2° Prévoit les modalités de versement à l'exploitant associé d'une
 rémunération garantie par entrée constatée égale au prix de référence tel que
-défini au 1°.
+défini au 1° ;
+
+3° Ne peut contenir ni de clause relative à la programmation des
+établissements de spectacles cinématographiques des exploitants associés, ni
+de clause d'appartenance exclusive à une formule d'accès.
+
+Avant la mise en place d'une formule d'accès au cinéma, le président du Centre
+national du cinéma et de l'image animée homologue un contrat-type
+d'association. La délivrance de cette homologation est subordonnée au
+caractère équitable et non discriminatoire des conditions d'association
+proposées par l'exploitant émetteur de la formule.

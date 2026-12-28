@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre VII : Dispositions relatives à l'outre-mer ; Titre VII : CONDITIONS D'APPLICATION EN OUTRE-MER DES DISPOSITIONS DU LIVRE V RELATIF AUX PRESTATAIRES DE SERVICES ; Chapitre III : DISPOSITIONS PARTICULIÈRES À LA NOUVELLE-CALÉDONIE ; Section 5 : Prestataires de services d'investissement ; Sous-section 4 : Obligations des prestataires de services d'investissement_
 
-### Version à compter du 2026-04-10 | LEGIARTI000053785737
+### Version à compter du 2026-12-24 | LEGIARTI000055342432
 
 I. - Sous réserve des dispositions prévues au II et au III, sont applicables
 en Nouvelle-Calédonie les articles mentionnés dans la colonne de gauche du
@@ -19,7 +19,7 @@ l'ordonnance n° 2007-544 du 12 avril 2007
 
 L. 533-2
 
-l'ordonnance n° 2017-1107 du 22 juin 2017
+la loi n° 2026-1234 du 23 décembre 2026
 
 L. 533-2-1 à L. 533-2-3
 
@@ -63,13 +63,21 @@ l'ordonnance n° 2021-1652 du 15 décembre 2021
 
 L. 533-10
 
-l'ordonnance n° 2021-796 du 23 juin 2021
+la loi n° 2026-1234 du 23 décembre 2026
 
 L. 533-10-1
 
 l'ordonnance n° 2017-1107 du 22 juin 2017
 
-L. 533-10-2 à L. 533-10-8
+L. 533-10-2 et L. 533-10-3
+
+l'ordonnance n° 2016-827 du 23 juin 2016
+
+L. 533-10-4
+
+la loi n° 2026-1234 du 23 décembre 2026
+
+L. 533-10-5 à L. 533-10-8
 
 l'ordonnance n° 2016-827 du 23 juin 2016
 

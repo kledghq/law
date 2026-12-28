@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre VII : Dispositions relatives à l'outre-mer ; Titre V : CONDITIONS D'APPLICATION EN OUTRE-MER DES DISPOSITIONS DU LIVRE III RELATIF AUX SERVICES ; Chapitre IV : DISPOSITIONS PARTICULIÈRES AUX ÎLES WALLIS ET FUTUNA ; Section 3 : Dispositions communes aux établissements de crédit, aux établissements de paiement et aux établissements de monnaie électronique ; Sous-section 1 : Services de paiement_
 
-### Version du 2022-02-26 au 2027-05-26 | LEGIARTI000045235989
+### Version du 2026-12-24 au 2027-05-26 | LEGIARTI000055341499
 
 I.-Sont applicables dans les îles Wallis et Futuna, sous réserve des
 dispositions prévues au II, les dispositions des articles mentionnés dans la
@@ -15,7 +15,7 @@ Dans leur rédaction résultant de
 
 L. 314-1
 
-l'ordonnance n° 2017-1433 du 4 octobre 2017
+la loi n° 2026-1234 du 23 décembre 2026
 
 L. 314-2
 
@@ -65,16 +65,16 @@ L. 314-16
 
 l'ordonnance n° 2017-1433 du 4 octobre 2017
 
-II.-Pour l'application des articles mentionnés dans le tableau ci-dessus :
+II. - Pour l'application des articles mentionnés dans le tableau ci-dessus :
 
 1° Le présent chapitre s'applique aux II et III de l'article L. 314-2 si le
 prestataire de services de paiement du bénéficiaire et celui du payeur sont
 situés sur le territoire de la République et que l'opération est réalisée en
 euros ou en francs CFP ;
 
-2° Au premier alinéa de l'article L. 314-15, après le mot : «
-Saint-Pierre-et-Miquelon », sont ajoutés les mots : « en Nouvelle-Calédonie,
-en Polynésie française ou dans les îles Wallis et Futuna ».
+2° Au premier alinéa de l'article L. 314-15, après le mot :
+"Saint-Pierre-et-Miquelon", sont ajoutés les mots : "en Nouvelle-Calédonie, en
+Polynésie française ou dans les îles Wallis et Futuna".
 
 ### Version à compter du 2027-05-26 | LEGIARTI000054141311
 
@@ -89,7 +89,7 @@ Dans leur rédaction résultant de
 
 L. 314-1
 
-l'ordonnance n° 2017-1433 du 4 octobre 2017
+la loi n° 2026-1234 du 23 décembre 2026
 
 L. 314-2
 

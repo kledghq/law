@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre VI : Les institutions en matière bancaire et financière ; Titre III : Coopération, échanges d'informations et surveillance complémentaire des conglomérats financiers ; Chapitre Ier : Coopération et échanges d'informations sur le territoire national ; Section 1 : Coopération et échanges d'informations entre autorités_
 
-### Version à compter du 2026-04-10 | LEGIARTI000053782554
+### Version à compter du 2026-12-24 | LEGIARTI000055341344
 
 I. – La Banque de France, l'Institut d'émission des départements d'outre-mer,
 l'Institut d'émission d'outre-mer, l'Autorité de contrôle prudentiel et de
@@ -36,10 +36,11 @@ renseignements utiles à l'exercice de leurs missions respectives dans le
 domaine de la lutte contre la corruption, le blanchiment des capitaux et le
 financement du terrorisme.
 
-L'Autorité des marchés financiers et l'autorité nationale en charge de la
-sécurité des systèmes d'information peuvent se communiquer les renseignements
-utiles à l'exercice de leurs missions respectives dans le domaine de la
-sécurité des systèmes d'information.
+L'Autorité des marchés financiers, la Banque de France, l'Autorité de contrôle
+prudentiel et de résolution et l'autorité nationale de sécurité des systèmes
+d'information se communiquent sans délai les renseignements utiles à
+l'exercice de leurs missions respectives dans le domaine de la sécurité des
+systèmes d'information.
 
 La Banque de France, l'Autorité de contrôle prudentiel et de résolution et
 l'autorité administrative chargée de la concurrence et de la consommation se
@@ -63,7 +64,7 @@ Lorsque les faits sont également susceptibles d'aboutir au prononcé d'une
 sanction par l'Autorité de contrôle prudentiel et de résolution ou, le cas
 échéant, par la Banque centrale européenne, le procureur de la République les
 informe des poursuites à l'encontre d'une personne mentionnée aux 1°, 4°, 9°,
-10°et 13° du A du I de l'article L. 612-2, d'une entreprise d'investissement
+10° et 13° du A du I de l'article L. 612-2, d'une entreprise d'investissement
 de classe 1 bis au sens de l'article L. 531-4 ou d'une personne physique
 exerçant les fonctions mentionnées au VII de l'article L. 612-40.
 

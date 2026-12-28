@@ -2,7 +2,7 @@
 
 _PARTIE LÉGISLATIVE ; Livre IV : AUTRES IMPOSITIONS SECTORIELLES ; Titre V : COMMUNICATION, NUMÉRIQUE, CULTURE ; Chapitre II : UTILISATION FINALE DES ÉTABLISSEMENTS ET BIENS CULTURELS ; Section 1 : Taxe sur les spectacles cinématographiques_
 
-### Version à compter du 2024-01-01 | LEGIARTI000048626010
+### Version à compter du 2026-12-25 | LEGIARTI000055340702
 
 Sont réputés constituer la contrepartie de l'accès à la séance :
 
@@ -12,7 +12,7 @@ cas échéant, les éléments qui lui sont accessoires ;
 
 2° Lorsque cet accès est compris dans la formule mentionnée à l'article L.
 212-27 du code du cinéma et de l'image animée, le prix de référence déterminé
-en application des articles L. 212-28 à L. 212-30 du même code.
+en application des articles L. 212-27 à L. 212-30 du même code.
 
 Ces prix sont majorés, le cas échéant, du montant des réductions consenties
 dans le cadre d'un service de vente ou de réservation en ligne ou en raison de

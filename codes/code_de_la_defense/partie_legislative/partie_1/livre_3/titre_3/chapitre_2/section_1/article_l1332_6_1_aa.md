@@ -2,7 +2,7 @@
 
 _Partie législative ; PARTIE 1 : PRINCIPES GÉNÉRAUX DE LA DÉFENSE. ; LIVRE III : MISE EN ŒUVRE DE LA DÉFENSE NON MILITAIRE ; TITRE III : DÉFENSE ÉCONOMIQUE ; Chapitre II : Protection des installations d'importance vitale ; Section 1 : Dispositions générales_
 
-### Version à compter du 2027-08-16 | LEGIARTI000054701162
+### Version du 2027-08-16 au 2027-12-23 | LEGIARTI000054701162
 
 Sans préjudice de l'article L. 1339-1 du présent code, de l'article L. 642-2
 du code de l'énergie et de l'article L. 5121-29 du code de la santé publique,

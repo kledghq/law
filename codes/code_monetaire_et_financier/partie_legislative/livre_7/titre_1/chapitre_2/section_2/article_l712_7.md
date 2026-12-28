@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre VII : Dispositions relatives à l'outre-mer ; Titre Ier : Conditions générales d'application des livres 1er à VI et du droit de l'Union européenne en outre-mer ; Chapitre II : Application en outre-mer des dispositions du droit de l'Union européenne en matière monétaire et financière ; Section 2 : Application des dispositions du droit de l'Union européenne à Saint-Pierre-et-Miquelon, en Nouvelle-Calédonie, en Polynésie française et dans les îles Wallis et Futuna_
 
-### Version à compter du 2025-05-03 | LEGIARTI000051555503
+### Version à compter du 2026-12-24 | LEGIARTI000055341433
 
 I. - Le ministre chargé de l'économie arrête, à Saint-Pierre-et-Miquelon, en
 Nouvelle-Calédonie, en Polynésie française et dans les îles Wallis et Futuna,
@@ -81,7 +81,12 @@ mai 2023 sur les marchés de crypto-actifs, et modifiant les règlements (UE)
 14° Le règlement (UE) 2024/1623 du Parlement européen et du Conseil du 31 mai
 2024 modifiant le règlement (UE) n° 575/2013 en ce qui concerne les exigences
 pour risque de crédit, risque d'ajustement de l'évaluation de crédit, risque
-opérationnel et risque de marché et le plancher de fonds propres.
+opérationnel et risque de marché et le plancher de fonds propres ;
+
+15° Le règlement (UE) 2022/2554 du Parlement européen et du Conseil du 14
+décembre 2022 sur la résilience opérationnelle numérique du secteur financier
+et modifiant les règlements (CE) n° 1060/2009, (UE) n° 648/2012, (UE) n°
+600/2014, (UE) n° 909/2014 et (UE) 2016/1011.
 
 II. - Les actes juridiques de l'Union européenne modifiant les règlements
 mentionnés au I, les actes délégués et les actes d'exécution, notamment les

@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre VII : Dispositions relatives à l'outre-mer ; Titre VIII : CONDITIONS D'APPLICATION EN OUTRE-MER DES DISPOSITIONS DU LIVRE VI RELATIF AUX INSTITUTIONS EN MATIÈRE BANCAIRE ET FINANCIÈRE ; Chapitre V : DISPOSITIONS PARTICULIÈRES AUX ÎLES WALLIS ET FUTUNA ; Section 1 : Institutions compétentes en matière de réglementation et de contrôle ; Sous-section 3 : Dispositions spécifiques aux établissements de crédit, entreprises d'investissement, sociétés de financement, établissements de monnaie électronique et établissements de paiement_
 
-### Version à compter du 2025-05-03 | LEGIARTI000051558024
+### Version à compter du 2026-12-24 | LEGIARTI000055342546
 
 I.-Sont applicables dans les îles Wallis et Futuna, sous réserve des
 adaptations mentionnées au II et au III, les dispositions des articles
@@ -93,7 +93,7 @@ la loi n° 2016-1691 du 9 décembre 2016
 
 L. 613-38
 
-l'ordonnance n° 2020-1636 du 21 décembre 2020
+la loi n° 2026-1234 du 23 décembre 2026
 
 L. 613-39 à l'exception de son II
 

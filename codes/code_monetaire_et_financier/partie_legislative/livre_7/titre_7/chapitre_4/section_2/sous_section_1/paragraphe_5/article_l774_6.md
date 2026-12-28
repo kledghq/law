@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre VII : Dispositions relatives à l'outre-mer ; Titre VII : CONDITIONS D'APPLICATION EN OUTRE-MER DES DISPOSITIONS DU LIVRE V RELATIF AUX PRESTATAIRES DE SERVICES ; Chapitre IV : DISPOSITIONS PARTICULIÈRES À LA POLYNÉSIE FRANÇAISE ; Section 2 : Prestataires de services bancaires ; Sous-section 1 : Dispositions générales ; Paragraphe 5 : Gouvernance des établissements de crédit et des sociétés de financement_
 
-### Version à compter du 2026-04-10 | LEGIARTI000053785240
+### Version à compter du 2026-12-24 | LEGIARTI000055341819
 
 I.-Sont applicables en Polynésie française, sous réserve des dispositions
 prévues au II, les dispositions des articles mentionnés dans la colonne de
@@ -23,7 +23,7 @@ l'ordonnance n° 2014-158 du 20 février 2014
 
 L. 511-55
 
-l'ordonnance n° 2026-255 du 8 avril 2026
+la loi n° 2026-1234 du 23 décembre 2026
 
 L. 511-56
 
