@@ -106,7 +106,12 @@ describe('simplified regime: acomptes, returns, end (CGI 287, 3 to 3 ter; loi n�
       { month: 10, percent: 25, amountCents: 250_000 },
       { month: 12, percent: 20, amountCents: 200_000 },
     ])
-    expect(version('2010-12-31')).toBe('AucunTexte')
+    expect(version('2010-12-31')).toBe('Cgi287_2010_01_01')
+    expect(acomptes('2010-12-31', 1_000_000).instalments.map((i) => i.percent)).toEqual([25, 25, 25, 20])
+    // No exemption under 1 000 € in the 2002 wording; from 2003 on.
+    expect(acomptes('2002-12-01', 80_000)).toMatchObject({ exempt: false, exemptionThresholdCents: null })
+    expect(acomptes('2003-01-01', 80_000)).toMatchObject({ exempt: true, exemptionThresholdCents: 100_000, instalments: [] })
+    expect(version('2002-03-30')).toBe('AucunTexte')
   })
   it('exempts a tax under 1 000 €, and handles amounts above 2^31 cents', () => {
     expect(acomptes('2026-07-01', 99_999)).toMatchObject({ exempt: true, instalments: [] })

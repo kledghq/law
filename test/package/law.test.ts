@@ -124,8 +124,10 @@ const centsOrNull = (o: Parameters<typeof optional<bigint>>[0]) => {
 }
 
 describe('CA3 periodicity (CGI art. 287, 2 until 2026; 3 and 3 bis from 2027)', () => {
-  it('has no rule before 2011-01-01, and from 2011 applies the 4 000 € rule of 287, 2', () => {
-    expect(textInForce(Cgi_287, '2010-12-01')).toBeNull()
+  it('has no rule before 2002-03-31, and from 2002 applies the 4 000 € rule of 287, 2', () => {
+    expect(textInForce(Cgi_287, '2002-03-30')).toBeNull()
+    expect(textInForce(Cgi_287, '2010-12-01')?.version).toBe('Cgi287_2010_01_01')
+    expect(ca3('2002-04-01', 0, 0, 399_999).periodicite.tag).toBe('Trimestrielle')
     expect(textInForce(Cgi_287, '2014-10-01')?.version).toBe('Cgi287_2011_01_01')
     const r = ca3('2014-10-01', 0, 0, 399_999)
     expect(r.periodicite.tag).toBe('Trimestrielle')

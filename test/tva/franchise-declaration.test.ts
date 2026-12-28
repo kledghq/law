@@ -105,7 +105,15 @@ describe('declarationDue (CGI art. 287, 1 and 6, c)', () => {
     expect(returnDue('2019-01-01', true, true)).toMatchObject({ applicable: true, declarationDue: false })
     expect(returnDue('2021-12-31', false, false).declarationDue).toBe(false)
   })
-  it('has no rule before 2011', () => {
-    expect(returnDue('2010-12-31', true, false)).toMatchObject({ applicable: false, declarationDue: false })
+  it('reads the versions from 31 March 2002 the same way', () => {
+    for (const day of ['2002-03-31', '2005-12-31', '2010-12-31']) {
+      expect(returnDue(day, true, false)).toMatchObject({ applicable: true, declarationDue: true })
+      expect(returnDue(day, true, true).declarationDue).toBe(false)
+      expect(returnDue(day, false, false).declarationDue).toBe(false)
+    }
+    expect(textInForce(Cgi_287, '2010-12-31')?.version).toBe('Cgi287_2010_01_01')
+  })
+  it('has no rule before 31 March 2002', () => {
+    expect(returnDue('2002-03-30', true, false)).toMatchObject({ applicable: false, declarationDue: false })
   })
 })

@@ -171,8 +171,9 @@ describe('payer of the registration duties (CGI art. 1705)', () => {
 describe('VAT on a cessation (CGI art. 286, 287, 4)', () => {
   const cessation = (day: string, simplified: boolean) => Cgi_287.declarationDeCessation({ dateAppreciationIn: date(day), regimeSimplifieIn: simplified })
   const declarationRequired = (day: string) => Cgi_286.declarationDExistence({ dateAppreciationIn: date(day), commencementDesOperationsIn: date(day) }).declarationDeCessation
-  it('has no rule before 2011', () => {
-    expect(textInForce(Cgi_287, '2010-12-31')).toBeNull()
+  it('has no rule before 31 March 2002', () => {
+    expect(textInForce(Cgi_287, '2002-03-30')).toBeNull()
+    expect(isoDate(cessation('2002-03-31', true).dateLimite)).toBe('2002-05-30')
   })
   it('gives thirty days, sixty at the simplified regime, and the declaration of cessation', () => {
     const n = cessation('2026-12-15', false)
