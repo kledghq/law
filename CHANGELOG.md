@@ -8,6 +8,14 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+## 0.69.0 - 2026-12-28
+
+### Added
+- `Ccom_annexe_v.piecesDuTransfertDuSiege`: the pieces of a request to register at the greffe of a new seat, annexe V of annexe 1-1 of the Code de commerce, from 2012-09-01.
+
+### Changed
+- `Ccom_a123_45.documentsDeLInscriptionModificative` takes `nouveauSiegeDansUnAutreGreffeIn` and `extraitTransmisEntreGreffesIn`; a seat moved to another greffe's area answers from annexe V with the new document case `PieceDuTransfertDansUnAutreGreffe`. Callers must pass both inputs.
+
 ## 0.68.0 - 2026-12-28
 
 ### Added
