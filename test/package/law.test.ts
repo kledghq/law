@@ -58,8 +58,10 @@ function franchise(day: string, previous: Turnover, current: Turnover, o: { lawy
 }
 
 describe('franchise en base (CGI art. 293 B; CIBS art. L233-3, L233-9 and L233-10)', () => {
-  it('has no rule before 2017-05-05, the first version held', () => {
-    expect(textInForce(Cgi_293_b, '2017-05-04')).toBeNull()
+  it('has no rule before 2002-03-31, the first version held', () => {
+    expect(textInForce(Cgi_293_b, '2002-03-30')).toBeNull()
+    expect(textInForce(Cgi_293_b, '2002-03-31')?.version).toBe('Cgi293b2002_03_31')
+    expect(textInForce(Cgi_293_b, '2017-05-04')?.version).toBe('Cgi293b2017_03_02')
     expect(textInForce(Cgi_293_b, '2017-05-05')?.version).toBe('Cgi293b2017_05_05')
     expect(textInForce(Cibs_l233_3, '2025-02-28')).toBeNull()
     expect(textInForce(Cgi_293_b, '2025-03-01')?.version).toBe('Cgi293B')
@@ -109,7 +111,7 @@ describe('franchise en base (CGI art. 293 B; CIBS art. L233-3, L233-9 and L233-1
   it('never guesses in the generated code either: the main scope fails without a version', () => {
     const zero = general(0)
     expect(() =>
-      Cgi_293_b.entrepriseFranchisee({ ...on('2017-05-04'), activiteIn: Cgi_293_b.Activite.Generale(null), territoireIn: true, renonciationIn: false, chiffreAffairesPenultiemeAnneeIn: zero, chiffreAffairesAnneePrecedenteIn: zero, chiffreAffairesAnneeEnCoursIn: zero, activiteOcculteIn: false, outreMerIn: false, debutActiviteIn: absent }),
+      Cgi_293_b.entrepriseFranchisee({ ...on('2002-03-30'), activiteIn: Cgi_293_b.Activite.Generale(null), territoireIn: true, renonciationIn: false, chiffreAffairesPenultiemeAnneeIn: zero, chiffreAffairesAnneePrecedenteIn: zero, chiffreAffairesAnneeEnCoursIn: zero, activiteOcculteIn: false, outreMerIn: false, debutActiviteIn: absent }),
     ).toThrow(CatalaError)
   })
 })
@@ -122,8 +124,10 @@ const centsOrNull = (o: Parameters<typeof optional<bigint>>[0]) => {
 }
 
 describe('CA3 periodicity (CGI art. 287, 2 until 2026; 3 and 3 bis from 2027)', () => {
-  it('has no rule before 2011-01-01, and from 2011 applies the 4 000 € rule of 287, 2', () => {
-    expect(textInForce(Cgi_287, '2010-12-01')).toBeNull()
+  it('has no rule before 2002-03-31, and from 2002 applies the 4 000 € rule of 287, 2', () => {
+    expect(textInForce(Cgi_287, '2002-03-30')).toBeNull()
+    expect(textInForce(Cgi_287, '2010-12-01')?.version).toBe('Cgi287_2010_01_01')
+    expect(ca3('2002-04-01', 0, 0, 399_999).periodicite.tag).toBe('Trimestrielle')
     expect(textInForce(Cgi_287, '2014-10-01')?.version).toBe('Cgi287_2011_01_01')
     const r = ca3('2014-10-01', 0, 0, 399_999)
     expect(r.periodicite.tag).toBe('Trimestrielle')

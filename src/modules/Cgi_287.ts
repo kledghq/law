@@ -38,6 +38,42 @@ export type {
 
 /** The version of the text each case of Texte stands for, from the Catala file. */
 export const versions = {
+  "Cgi287_2002_03_31": {
+    "source": "LEGIARTI000006309537",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006309537",
+    "from": "2002-03-31",
+    "to": "2002-12-31"
+  },
+  "Cgi287_2003_01_01": {
+    "source": "LEGIARTI000006309538",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006309538",
+    "from": "2003-01-01",
+    "to": "2005-01-01"
+  },
+  "Cgi287_2005_01_01": {
+    "source": "LEGIARTI000006309539",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006309539",
+    "from": "2005-01-01",
+    "to": "2005-12-31"
+  },
+  "Cgi287_2005_12_31": {
+    "source": "LEGIARTI000006309540",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006309540",
+    "from": "2005-12-31",
+    "to": "2007-12-29"
+  },
+  "Cgi287_2007_12_29": {
+    "source": "LEGIARTI000018035922",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000018035922",
+    "from": "2007-12-29",
+    "to": "2010-01-01"
+  },
+  "Cgi287_2010_01_01": {
+    "source": "LEGIARTI000021642700",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000021642700",
+    "from": "2010-01-01",
+    "to": "2011-01-01"
+  },
   "Cgi287_2011_01_01": {
     "source": "LEGIARTI000023374020",
     "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000023374020",

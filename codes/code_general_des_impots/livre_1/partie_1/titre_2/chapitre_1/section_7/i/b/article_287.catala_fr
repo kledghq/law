@@ -8,8 +8,8 @@ _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôt
 
 **Déclarations de TVA : périodicité de la CA3, déclaration et acomptes du
 régime simplifié, déclaration de cessation.** Code général des impôts, article 287, dans ses rédactions
-en vigueur depuis le 1er janvier 2011, vérifiées le 13 décembre 2026 dans la
-base LEGI de la DILA. Cinq champs :
+en vigueur depuis le 31 mars 2002 (la première en euros), vérifiées dans la
+base LEGI de la DILA le 28 décembre 2026. Cinq champs :
 
 - PériodicitéCA3 : dépôt mensuel ou trimestriel de la déclaration du régime
   réel normal. Jusqu'au 31 décembre 2026 (2, troisième alinéa), trimestriel
@@ -28,9 +28,10 @@ base LEGI de la DILA. Cinq champs :
   annuelle (3) : quatre acomptes trimestriels en avril, juillet, octobre (le
   quart) et décembre (le cinquième) jusqu'au 31 décembre 2014 ; deux acomptes
   semestriels en juillet (55 %) et décembre (40 %) ensuite ; aucun lorsque la
-  taxe due au titre de l'exercice précédent est inférieure à 1 000 €.
+  taxe due au titre de l'exercice précédent est inférieure à 1 000 € (à
+  compter du 1er janvier 2003).
 - ModulationAcomptes : sur déclaration datée et signée du redevable (3,
-  troisième et quatrième alinéas, rédactions de 2011 à 2026), la dispense de
+  troisième et quatrième alinéas, rédactions de 2002 à 2026), la dispense de
   nouveaux versements quand les acomptes déjà versés couvrent la taxe qu'il
   estime finalement due, et la diminution d'un acompte quand la taxe qu'il
   estime due pour la période (trimestre jusqu'en 2014, semestre ensuite)
@@ -71,12 +72,22 @@ sous le régime simplifié (la rédaction de 2027 garde les soixante jours, pour
 les redevables qui y restent pendant l'exercice transitoire). Les rédactions
 de 2017 à 2021 ne changent pas les 2, 3 et
 3 bis ; les rédactions mort-nées (LEGIARTI000028447693, 037993400, 041471140,
-042914621, 044873485) n'ont pas d'étiquette. Avant le 1er janvier 2011, pas
-de règle.
+042914621, 044873485) n'ont pas d'étiquette. Les rédactions du 31 mars 2002 au
+31 décembre 2010 donnent les 1 à 4 dans les termes de celle de 2011 (le
+redevable « de chaque année ou exercice », la déclaration remise à la recette
+des impôts jusqu'en 2005), sauf la dispense d'acomptes sous 1 000 €, absente
+de celle de 2002. Avant le 31 mars 2002 (rédactions en francs), pas de
+règle.
 
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
+  -- Cgi287_2002_03_31
+  -- Cgi287_2003_01_01
+  -- Cgi287_2005_01_01
+  -- Cgi287_2005_12_31
+  -- Cgi287_2007_12_29
+  -- Cgi287_2010_01_01
   -- Cgi287_2011_01_01
   -- Cgi287_2015_01_01
   -- Cgi287_2017_01_01
@@ -123,7 +134,8 @@ déclaration champ d'application PériodicitéCA3:
   # 2027).
   entrée option_mensuelle contenu booléen
   interne texte contenu Texte
-  # Une rédaction de 2011 à 2026 : le 2 tel qu'en 2011.
+  # Une rédaction de 2002 à 2026 : le 2 tel qu'en 2011 (le même depuis
+  # 2002, « 4 000 euros »).
   interne rédaction_2011_2026 contenu booléen
   résultat seuil_taxe_annuelle contenu optionnel de argent
   résultat seuil_année_précédente contenu optionnel de argent
@@ -164,6 +176,8 @@ déclaration champ d'application DéclarationRégimeSimplifié:
   # Seuil du 3 ter : en dessous, dépôt trimestriel. Absent hors 2022 à 2026.
   résultat seuil_dépôt_trimestriel contenu optionnel de argent
   résultat dépôt contenu DéclarationRS
+  # Une rédaction du 31 mars 2002 au 31 décembre 2010.
+  interne rédaction_2002_2010 contenu booléen
 
 # Un acompte du 3 : son mois (1 à 12), sa part de la taxe de l'exercice
 # précédent et son montant.
@@ -181,7 +195,7 @@ déclaration champ d'application DéclarationDue:
   # articles 293 B et 293 B bis.
   entrée opérations_toutes_en_franchise contenu booléen
   interne texte contenu Texte
-  # Faux avant le 1er janvier 2011 (aucune rédaction tenue).
+  # Faux avant le 31 mars 2002 (aucune rédaction tenue).
   résultat applicable contenu booléen
   résultat déclaration_due contenu booléen
   # 6, c : les opérations couvertes par la franchise ne sont pas indiquées.
@@ -197,6 +211,8 @@ déclaration champ d'application AcomptesRégimeSimplifié:
   interne texte contenu Texte
   interne mois_acomptes contenu liste de entier
   interne parts contenu liste de décimal
+  # Une rédaction du 31 mars 2002 au 31 décembre 2010.
+  interne rédaction_2002_2010 contenu booléen
   # La rédaction prévoit des acomptes (faux en 2027).
   résultat acomptes_prévus contenu booléen
   # En dessous, dispense d'acomptes : 1 000 € ; Absent en 2027.
@@ -266,8 +282,38 @@ champ d'application TexteApplicable:
   étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
-  étiquette v2011
+  étiquette v2002
   exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à Cgi287_2002_03_31
+
+  étiquette v2003
+  exception v2002
+  définition texte sous condition date_appréciation >= |2003-01-01|
+  conséquence égal à Cgi287_2003_01_01
+
+  étiquette v2005
+  exception v2003
+  définition texte sous condition date_appréciation >= |2005-01-01|
+  conséquence égal à Cgi287_2005_01_01
+
+  étiquette v2005_12
+  exception v2005
+  définition texte sous condition date_appréciation >= |2005-12-31|
+  conséquence égal à Cgi287_2005_12_31
+
+  étiquette v2007
+  exception v2005_12
+  définition texte sous condition date_appréciation >= |2007-12-29|
+  conséquence égal à Cgi287_2007_12_29
+
+  étiquette v2010
+  exception v2007
+  définition texte sous condition date_appréciation >= |2010-01-01|
+  conséquence égal à Cgi287_2010_01_01
+
+  étiquette v2011
+  exception v2010
   définition texte sous condition date_appréciation >= |2011-01-01|
   conséquence égal à Cgi287_2011_01_01
 
@@ -356,6 +402,13 @@ champ d'application DéclarationRégimeSimplifié:
       -- date_appréciation: date_appréciation
       -- fin_exercice_transitoire: fin_exercice_transitoire
     }).texte
+  définition rédaction_2002_2010 égal à
+    texte sous forme Cgi287_2002_03_31 ou
+    texte sous forme Cgi287_2003_01_01 ou
+    texte sous forme Cgi287_2005_01_01 ou
+    texte sous forme Cgi287_2005_12_31 ou
+    texte sous forme Cgi287_2007_12_29 ou
+    texte sous forme Cgi287_2010_01_01
 
 champ d'application AcomptesRégimeSimplifié:
   définition texte égal à
@@ -363,6 +416,13 @@ champ d'application AcomptesRégimeSimplifié:
       -- date_appréciation: date_appréciation
       -- fin_exercice_transitoire: fin_exercice_transitoire
     }).texte
+  définition rédaction_2002_2010 égal à
+    texte sous forme Cgi287_2002_03_31 ou
+    texte sous forme Cgi287_2003_01_01 ou
+    texte sous forme Cgi287_2005_01_01 ou
+    texte sous forme Cgi287_2005_12_31 ou
+    texte sous forme Cgi287_2007_12_29 ou
+    texte sous forme Cgi287_2010_01_01
 
   définition acomptes égal à
     si dispense ou non acomptes_prévus alors []
@@ -388,8 +448,12 @@ champ d'application ModulationAcomptes:
 
   définition mois_de_la_période égal à
     si non applicable alors Absent
-    sinon si texte sous forme Cgi287_2011_01_01 alors Présent contenu 3
-    sinon Présent contenu 6
+    sinon si texte sous forme Cgi287_2015_01_01 ou texte sous forme Cgi287_2017_01_01
+      ou texte sous forme Cgi287_2020_01_01 ou texte sous forme Cgi287_2021_01_01
+      ou texte sous forme Cgi287_2021_07_01 ou texte sous forme Cgi287_2022_01_01
+      ou texte sous forme Cgi287_2026
+    alors Présent contenu 6
+    sinon Présent contenu 3
 
   # « Si ces opérations ont été réalisées au cours d'une période inférieure
   # à six mois [trois mois jusqu'en 2014], la modulation n'est admise que si
@@ -417,6 +481,204 @@ champ d'application ModulationAcomptes:
 
   assertion fraction_de_la_période > 0,0 et fraction_de_la_période <= 1,0
 ```
+
+### Version du 2002-03-31 au 2002-12-31 | LEGIARTI000006309537
+
+1. Tout redevable de la taxe sur la valeur ajoutée est tenu de remettre à la
+recette des impôts dont il dépend et dans le délai fixé par arrêté une
+déclaration conforme au modèle prescrit par l'administration.
+
+2. Les redevables soumis au régime réel normal d'imposition déposent
+mensuellement la déclaration visée au 1 indiquant, d'une part, le montant
+total des opérations réalisées, d'autre part, le détail des opérations
+taxables. La taxe exigible est acquittée tous les mois.
+
+Ces redevables peuvent, sur leur demande, être autorisés, dans des conditions
+qui sont fixées par arrêté du ministre de l'économie et des finances, à
+disposer d'un délai supplémentaire d'un mois.
+
+Lorsque la taxe exigible annuellement est inférieure à 4 000 euros, ils sont
+admis à déposer leurs déclarations par trimestre civil.
+
+3. Les redevables placés sous le régime simplifié d'imposition prévu à
+l'article 302 septies A déposent au titre de chaque année ou exercice une
+déclaration qui détermine la taxe due au titre de la période et le montant des
+acomptes trimestriels pour la période ultérieure.
+
+Des acomptes trimestriels sont versés en avril, juillet, octobre et décembre.
+Ils sont égaux au quart de la taxe due au titre de l'année ou de l'exercice
+précédent avant déduction de la taxe sur la valeur ajoutée relative aux biens
+constituant des immobilisations, à l'exception de l'acompte dû en décembre qui
+est égal au cinquième de cette taxe. Le complément d'impôt éventuellement
+exigible est versé lors du dépôt de la déclaration annuelle mentionnée au
+premier alinéa.
+
+S'il estime que le montant des acomptes déjà versés au titre de l'année ou de
+l'exercice est égal ou supérieur au montant de la taxe qui sera finalement
+due, le redevable peut se dispenser de nouveaux versements en remettant au
+comptable chargé du recouvrement de ladite taxe, avant la date d'exigibilité
+du prochain versement à effectuer, une déclaration datée et signée.
+
+S'il estime que la taxe due à raison des opérations réalisées au cours d'un
+trimestre, après imputation de la taxe sur la valeur ajoutée relative aux
+biens constituant des immobilisations, est inférieure d'au moins 10 % au
+montant de l'acompte correspondant, calculé selon les modalités prévues au
+deuxième alinéa, le redevable peut diminuer à due concurrence le montant de
+cet acompte, en remettant au comptable chargé du recouvrement, au plus tard à
+la date d'exigibilité de l'acompte, une déclaration datée et signée. Si ces
+opérations ont été réalisées au cours d'une période inférieure à trois mois,
+la modulation n'est admise que si la taxe réellement due est inférieure d'au
+moins 10 % à l'acompte réduit au prorata du temps.
+
+S'il estime que la taxe sera supérieure d'au moins 10 % à celle qui a servi de
+base aux acomptes, il peut modifier le montant de ces derniers.
+
+Les nouveaux redevables sont autorisés, lors de leur première année
+d'imposition, à acquitter la taxe sur la valeur ajoutée par acomptes
+trimestriels dont ils déterminent eux-mêmes le montant mais dont chacun doit
+représenter au moins 80 % de l'impôt réellement dû pour le trimestre
+correspondant.
+
+Les conditions d'application du présent 3, notamment les modalités de
+versement et de remboursement des acomptes, sont fixées par décret en Conseil
+d'Etat.
+
+4. En cas de cession ou de cessation d'une activité professionnelle, les
+redevables sont tenus de souscrire dans les trente jours la déclaration prévue
+au 1. Toutefois, ce délai est porté à soixante jours pour les entreprises
+placées sous le régime simplifié d'imposition.
+
+[...]
+
+```catala
+champ d'application DéclarationDue:
+  # 1 : « Tout redevable de la taxe sur la valeur ajoutée est tenu de
+  # remettre [...] une déclaration » (à la recette des impôts jusqu'en 2005,
+  # au service des impôts ensuite). Même lecture qu'en 2011 pour la franchise.
+  étiquette déclaration_due_2011
+  définition déclaration_due
+  sous condition
+    texte sous forme Cgi287_2002_03_31 ou
+    texte sous forme Cgi287_2003_01_01 ou
+    texte sous forme Cgi287_2005_01_01 ou
+    texte sous forme Cgi287_2005_12_31 ou
+    texte sous forme Cgi287_2007_12_29 ou
+    texte sous forme Cgi287_2010_01_01
+  conséquence égal à redevable_identifié et non opérations_toutes_en_franchise
+
+# 3 : déclaration annuelle (« au titre de chaque année ou exercice »), pas de
+# 3 bis ni de 3 ter.
+champ d'application DéclarationRégimeSimplifié:
+  étiquette rs_seuil_mensuel
+  définition seuil_dépôt_mensuel
+  sous condition rédaction_2002_2010
+  conséquence égal à Absent
+
+  étiquette rs_seuil_trimestriel
+  définition seuil_dépôt_trimestriel
+  sous condition rédaction_2002_2010
+  conséquence égal à Absent
+
+  étiquette rs_dépôt
+  définition dépôt
+  sous condition rédaction_2002_2010
+  conséquence égal à DépôtAnnuel
+
+# « Des acomptes trimestriels sont versés en avril, juillet, octobre et
+# décembre. Ils sont égaux au quart [...], à l'exception de l'acompte dû en
+# décembre qui est égal au cinquième »
+champ d'application AcomptesRégimeSimplifié:
+  étiquette rs_prévus
+  définition acomptes_prévus
+  sous condition rédaction_2002_2010
+  conséquence égal à vrai
+
+  étiquette rs_mois
+  définition mois_acomptes
+  sous condition rédaction_2002_2010
+  conséquence égal à [4; 7; 10; 12]
+
+  étiquette rs_parts
+  définition parts
+  sous condition rédaction_2002_2010
+  conséquence égal à [25%; 25%; 25%; 20%]
+
+  # Pas de dispense d'acomptes dans cette rédaction ; à compter de celle du
+  # 1er janvier 2003, « inférieure à 1 000 euros ».
+  étiquette rs_seuil_dispense
+  définition seuil_dispense
+  sous condition rédaction_2002_2010
+  conséquence égal à
+    si texte sous forme Cgi287_2002_03_31 alors Absent
+    sinon Présent contenu 1 000 €
+
+  étiquette rs_dispense
+  définition dispense
+  sous condition rédaction_2002_2010
+  conséquence égal à
+    non (texte sous forme Cgi287_2002_03_31)
+    et taxe_due_exercice_précédent < 1 000 €
+```
+
+(Le code du 2, troisième alinéa, de la modulation des acomptes (3, troisième
+et quatrième alinéas, par trimestre) et du 4, sous la rédaction de 2011, vaut
+aussi pour ces rédactions, qui le donnent dans les mêmes termes.)
+
+### Version du 2003-01-01 au 2005-01-01 | LEGIARTI000006309538
+
+Les redevables sont dispensés du versement d'acomptes lorsque la taxe due au
+titre de l'année ou de l'exercice précédent, avant déduction de la taxe sur la
+valeur ajoutée relative aux biens constituant des immobilisations, est
+inférieure à 1 000 euros. Dans ce cas, le montant total de l'impôt exigible
+est acquitté lors du dépôt de la déclaration annuelle mentionnée au premier
+alinéa (1).
+
+[...]
+
+(Le code de cette rédaction est sous celle du 31 mars 2002.)
+
+### Version du 2005-01-01 au 2005-12-31 | LEGIARTI000006309539
+
+Les redevables sont dispensés du versement d'acomptes lorsque la taxe due au
+titre de l'année ou de l'exercice précédent, avant déduction de la taxe sur la
+valeur ajoutée relative aux biens constituant des immobilisations, est
+inférieure à 1 000 euros. Dans ce cas, le montant total de l'impôt exigible
+est acquitté lors du dépôt de la déclaration annuelle mentionnée au premier
+alinéa.
+
+[...]
+
+(Le code de cette rédaction est sous celle du 31 mars 2002.)
+
+### Version du 2005-12-31 au 2007-12-29 | LEGIARTI000006309540
+
+1. Tout redevable de la taxe sur la valeur ajoutée est tenu de remettre au
+service des impôts dont il dépend et dans le délai fixé par arrêté une
+déclaration conforme au modèle prescrit par l'administration.
+
+[...]
+
+(Le code de cette rédaction est sous celle du 31 mars 2002.)
+
+### Version du 2007-12-29 au 2010-01-01 | LEGIARTI000018035922
+
+1. Tout redevable de la taxe sur la valeur ajoutée est tenu de remettre au
+service des impôts dont il dépend et dans le délai fixé par arrêté une
+déclaration conforme au modèle prescrit par l'administration.
+
+[...]
+
+(Le code de cette rédaction est sous celle du 31 mars 2002.)
+
+### Version du 2010-01-01 au 2011-01-01 | LEGIARTI000021642700
+
+1. Tout redevable de la taxe sur la valeur ajoutée est tenu de remettre au
+service des impôts dont il dépend et dans le délai fixé par arrêté une
+déclaration conforme au modèle prescrit par l'administration.
+
+[...]
+
+(Le code de cette rédaction est sous celle du 31 mars 2002.)
 
 ### Version du 2011-01-01 au 2015-01-01 | LEGIARTI000023374020
 
@@ -1094,13 +1356,13 @@ champ d'application AcomptesRégimeSimplifié:
 
 ```catala
 #[test]
-déclaration champ d'application TestAvant2011:
+déclaration champ d'application TestAvant2002:
   résultat texte contenu Texte
 
-champ d'application TestAvant2011:
+champ d'application TestAvant2002:
   définition texte égal à
     (résultat de TexteApplicable avec
-      { -- date_appréciation: |2010-12-31| }).texte
+      { -- date_appréciation: |2002-03-30| }).texte
   assertion texte sous forme AucunTexte
 
 #[test]
@@ -1503,7 +1765,7 @@ champ d'application TestDéclarationDue:
   # Avant la première rédaction tenue : pas de règle.
   assertion non
     (résultat de DéclarationDue avec {
-      -- date_appréciation: |2010-12-31| -- redevable_identifié: vrai
+      -- date_appréciation: |2002-03-30| -- redevable_identifié: vrai
       -- opérations_toutes_en_franchise: faux }).applicable
 ```
 
@@ -1541,7 +1803,7 @@ champ d'application TestCessation:
   définition après_2027 égal à résultat de DéclarationDeCessation avec {
     -- date_appréciation: |2027-01-01| -- régime_simplifié: faux }
   définition veille égal à résultat de DéclarationDeCessation avec {
-    -- date_appréciation: |2010-12-31| -- régime_simplifié: faux }
+    -- date_appréciation: |2002-03-30| -- régime_simplifié: faux }
   assertion normal.applicable et normal.date_limite = |2027-01-14|
   assertion simplifié.délai_jours = 60 et simplifié.date_limite = |2027-02-13|
   assertion début.date_limite = |2011-01-31|
@@ -1607,7 +1869,7 @@ champ d'application TestModulation:
     -- fraction_de_la_période: 1,0
     -- acomptes_déjà_versés: 9 000 € -- taxe_estimée_de_l_exercice: 9 000 € }
   définition avant égal à résultat de ModulationAcomptes avec {
-    -- date_appréciation: |2010-12-31| -- fin_exercice_transitoire: Absent
+    -- date_appréciation: |2002-03-30| -- fin_exercice_transitoire: Absent
     -- acompte: 5 500 € -- taxe_estimée_de_la_période: 3 000 €
     -- fraction_de_la_période: 1,0
     -- acomptes_déjà_versés: 9 000 € -- taxe_estimée_de_l_exercice: 9 000 € }
@@ -1636,4 +1898,107 @@ champ d'application TestModulation:
   assertion en_2027.marge = Absent
   assertion non avant.applicable et avant.mois_de_la_période = Absent
   assertion grand.modulation_admise et grand.acompte_modulé = 27 000 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRédactions2002:
+  résultat t contenu Texte dépend de le_jour contenu date
+  résultat due contenu booléen dépend de
+    le_jour contenu date, identifié contenu booléen, franchise contenu booléen
+  résultat acomptes_2002 contenu AcomptesRégimeSimplifié
+  résultat acomptes_2003 contenu AcomptesRégimeSimplifié
+  résultat dispense_2003 contenu AcomptesRégimeSimplifié
+  résultat grands_2010 contenu AcomptesRégimeSimplifié
+  résultat dépôt_2008 contenu DéclarationRégimeSimplifié
+  résultat ca3_2005 contenu PériodicitéCA3
+  résultat modulation_2010 contenu ModulationAcomptes
+  résultat cessation_2002 contenu DéclarationDeCessation
+
+champ d'application TestRédactions2002:
+  définition t de le_jour égal à
+    (résultat de TexteApplicable avec { -- date_appréciation: le_jour }).texte
+  définition due de le_jour, identifié, franchise égal à
+    (résultat de DéclarationDue avec {
+      -- date_appréciation: le_jour -- redevable_identifié: identifié
+      -- opérations_toutes_en_franchise: franchise }).déclaration_due
+  assertion (t de |2002-03-31|) sous forme Cgi287_2002_03_31
+  assertion (t de |2002-12-31|) sous forme Cgi287_2002_03_31
+  assertion (t de |2003-01-01|) sous forme Cgi287_2003_01_01
+  assertion (t de |2005-01-01|) sous forme Cgi287_2005_01_01
+  assertion (t de |2005-12-31|) sous forme Cgi287_2005_12_31
+  assertion (t de |2007-12-29|) sous forme Cgi287_2007_12_29
+  assertion (t de |2010-01-01|) sous forme Cgi287_2010_01_01
+  assertion (t de |2010-12-31|) sous forme Cgi287_2010_01_01
+  assertion (t de |2011-01-01|) sous forme Cgi287_2011_01_01
+  # 1 : le redevable remet une déclaration ; pas celui dont toutes les
+  # opérations sont en franchise, ni celui qui n'est pas redevable.
+  assertion due de |2002-03-31|, vrai, faux
+  assertion non (due de |2002-03-31|, vrai, vrai)
+  assertion non (due de |2006-06-30|, faux, faux)
+  assertion due de |2010-12-31|, vrai, faux
+  assertion non (due de |2010-12-31|, vrai, vrai)
+  assertion
+    (résultat de DéclarationDue avec {
+      -- date_appréciation: |2002-03-31| -- redevable_identifié: vrai
+      -- opérations_toutes_en_franchise: faux }).applicable
+  # 3 : quatre acomptes ; pas de dispense sous 1 000 € en 2002, une à compter
+  # de 2003.
+  définition acomptes_2002 égal à résultat de AcomptesRégimeSimplifié avec {
+    -- date_appréciation: |2002-04-15| -- fin_exercice_transitoire: Absent
+    -- taxe_due_exercice_précédent: 800 € }
+  définition acomptes_2003 égal à résultat de AcomptesRégimeSimplifié avec {
+    -- date_appréciation: |2003-04-15| -- fin_exercice_transitoire: Absent
+    -- taxe_due_exercice_précédent: 800 € }
+  définition dispense_2003 égal à résultat de AcomptesRégimeSimplifié avec {
+    -- date_appréciation: |2003-04-15| -- fin_exercice_transitoire: Absent
+    -- taxe_due_exercice_précédent: 1 000 € }
+  # Plus de 2^31 centimes.
+  définition grands_2010 égal à résultat de AcomptesRégimeSimplifié avec {
+    -- date_appréciation: |2010-12-31| -- fin_exercice_transitoire: Absent
+    -- taxe_due_exercice_précédent: 40 000 000 € }
+  assertion non acomptes_2002.dispense et acomptes_2002.seuil_dispense = Absent
+  assertion acomptes_2002.acomptes = [
+    Acompte { -- mois_acompte: 4 -- part_taxe: 25% -- montant_acompte: 200 € };
+    Acompte { -- mois_acompte: 7 -- part_taxe: 25% -- montant_acompte: 200 € };
+    Acompte { -- mois_acompte: 10 -- part_taxe: 25% -- montant_acompte: 200 € };
+    Acompte { -- mois_acompte: 12 -- part_taxe: 20% -- montant_acompte: 160 € }]
+  assertion acomptes_2003.dispense et acomptes_2003.acomptes = []
+  assertion acomptes_2003.seuil_dispense = Présent contenu 1 000 €
+  assertion non dispense_2003.dispense
+  assertion grands_2010.acomptes = [
+    Acompte { -- mois_acompte: 4 -- part_taxe: 25% -- montant_acompte: 10 000 000 € };
+    Acompte { -- mois_acompte: 7 -- part_taxe: 25% -- montant_acompte: 10 000 000 € };
+    Acompte { -- mois_acompte: 10 -- part_taxe: 25% -- montant_acompte: 10 000 000 € };
+    Acompte { -- mois_acompte: 12 -- part_taxe: 20% -- montant_acompte: 8 000 000 € }]
+  définition dépôt_2008 égal à résultat de DéclarationRégimeSimplifié avec {
+    -- date_appréciation: |2008-06-30| -- fin_exercice_transitoire: Absent
+    -- chiffre_affaires_sous_seuils: vrai
+    -- taxe_exigible_année_précédente: 20 000 €
+    -- acquisitions_ou_importations: vrai
+    -- taxe_exigible_annuelle: 3 000 € }
+  assertion dépôt_2008.dépôt = DépôtAnnuel
+  assertion dépôt_2008.seuil_dépôt_mensuel = Absent
+  # 2, troisième alinéa : « inférieure à 4 000 euros ».
+  définition ca3_2005 égal à résultat de PériodicitéCA3 avec {
+    -- date_appréciation: |2005-04-01|
+    -- chiffre_affaires_année_précédente: 0 €
+    -- chiffre_affaires_année_en_cours: 0 €
+    -- taxe_exigible_annuelle: 3 999,99 €
+    -- option_mensuelle: faux }
+  assertion ca3_2005.périodicité = Trimestrielle
+  assertion ca3_2005.seuil_taxe_annuelle = Présent contenu 4 000 €
+  # Modulation par trimestre.
+  définition modulation_2010 égal à résultat de ModulationAcomptes avec {
+    -- date_appréciation: |2010-07-15| -- fin_exercice_transitoire: Absent
+    -- acompte: 2 000 € -- taxe_estimée_de_la_période: 1 000 €
+    -- fraction_de_la_période: 1,0
+    -- acomptes_déjà_versés: 0 € -- taxe_estimée_de_l_exercice: 9 000 € }
+  assertion modulation_2010.mois_de_la_période = Présent contenu 3
+  assertion modulation_2010.modulation_admise
+  # 4 : trente jours, soixante au régime simplifié.
+  définition cessation_2002 égal à résultat de DéclarationDeCessation avec {
+    -- date_appréciation: |2002-03-31| -- régime_simplifié: vrai }
+  assertion cessation_2002.applicable
+  assertion cessation_2002.date_limite = |2002-05-30|
 ```

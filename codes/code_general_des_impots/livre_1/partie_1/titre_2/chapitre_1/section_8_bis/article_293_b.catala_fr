@@ -6,21 +6,26 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section VIII bis : Franchise en base_
 
-**Franchise en base de TVA, du 5 mai 2017 au 31 décembre 2026.** Un
+**Franchise en base de TVA, du 31 mars 2002 au 31 décembre 2026.** Un
 assujetti établi en France ne paie pas la TVA tant que son chiffre
 d'affaires ne dépasse pas les plafonds de l'article. Rédactions tenues depuis
-celle en vigueur le 1er janvier 2019 (du 5 mai 2017) ; à compter du 1er
-janvier 2027 la franchise relève du code des impositions sur les biens et
-services (module Cibs_l233_3, ordonnance n° 2026-671 du 27 juillet 2026,
-article 19, I) et cet article ne s'applique plus : TexteApplicable donne
-AucunTexte avant le 5 mai 2017 et à compter du 1er janvier 2027.
+la première en euros (du 31 mars 2002) ; les rédactions antérieures, en
+francs, ne sont pas écrites. À compter du 1er janvier 2027 la franchise
+relève du code des impositions sur les biens et services (module
+Cibs_l233_3, ordonnance n° 2026-671 du 27 juillet 2026, article 19, I) et cet
+article ne s'applique plus : TexteApplicable donne AucunTexte avant le 31
+mars 2002 et à compter du 1er janvier 2027.
 
 Le champ EntrepriseFranchisée donne les plafonds de l'année civile précédente
 et de l'année en cours, leur dépassement, la franchise et la dispense du
-paiement. Jusqu'au 31 décembre 2024 : plafond de l'année civile précédente
-majoré (b du 1° et du 2° du I) quand le chiffre d'affaires de la pénultième
-année n'a pas excédé le plafond de base (a), plafond de l'année en cours égal
-au plafond majoré (II, 1) ; plafonds propres de la Guadeloupe, de la
+paiement. Jusqu'au 31 décembre 2007 : les plafonds de l'année civile
+précédente (I, 1 et 2) et de l'année en cours (II), sans pénultième année ; en
+2008, le II, 4 maintient la franchise de l'assujetti qui a dépassé les
+premiers sans dépasser les seconds. Du 1er janvier 2008 au 31 décembre 2024 :
+plafond de l'année civile précédente majoré (II, 4 en 2008, puis b du 1° et
+du 2° du I) quand le chiffre d'affaires de la pénultième année n'a pas excédé
+le plafond de base (a), plafond de l'année en cours égal au plafond majoré
+(II, 1) ; plafonds propres de la Guadeloupe, de la
 Martinique et de La Réunion (VII, puis dernier alinéa du I en 2022) ; pour les
 avocats, auteurs et artistes-interprètes, la franchise de leurs opérations
 professionnelles (III) et celle de leurs autres opérations (IV), chacune avec
@@ -31,17 +36,25 @@ janvier et février 2025), la franchise cessant à la date du dépassement.
 
 L'année du début d'activité, quand l'appelant en donne la date, les plafonds
 de cette année sont ajustés à proportion de la durée de l'année restant à
-courir (article 293 D, III, rédaction de 2008 : « au prorata du temps
-d'exploitation » ; module Cgi_293_d) : ceux de l'année en cours l'année du
+courir (article 293 D, III, rédactions de 1999 à 2024 : « au prorata du
+temps d'exploitation » ; module Cgi_293_d) : ceux de l'année en cours l'année du
 début, ceux de l'année civile précédente l'année d'après, celui de la
 pénultième année deux ans après.
 
-Lectures retenues. Les seuils actualisés tous les trois ans (VI) s'appliquent
-dès le 1er janvier de la première année du triennat (2020, 2023), mais LEGI ne
-les porte qu'à la date du décret de codification (25 juillet 2020, 3 juin
-2023) : du 1er janvier au 24 juillet 2020 les seuils sont ceux de la rédaction
-du 25 juillet 2020, du 1er janvier au 2 juin 2023 ceux de la rédaction du 3
-juin 2023 (comme pour l'article 50-0, module Cgi_50_0) ; les seuils de la
+Lectures retenues. Les seuils actualisés chaque année (VI, de 2010 à 2014)
+puis tous les trois ans (VI, à compter de 2017) s'appliquent dès le 1er
+janvier de l'année de l'actualisation (2010, 2011, 2014, 2017, 2020, 2023),
+mais LEGI ne les porte qu'à la date du décret de codification (1er mai 2010,
+12 juin 2011, 30 mai 2014, 5 mai 2017, 25 juillet 2020, 3 juin 2023) : du 1er
+janvier à la veille de cette date, les seuils sont ceux de la rédaction qui
+les porte (comme pour l'article 50-0, module Cgi_50_0) ; les seuils de 2011
+valent en 2012 et 2013, ceux de 2014 en 2015 et 2016 (aucune actualisation
+dans LEGI). La rédaction du 6 août 2008 ne s'applique qu'aux chiffres
+d'affaires réalisés à compter du 1er janvier 2009 (note de LEGI) : jusqu'au 31
+décembre 2008, les règles de la rédaction du 1er janvier 2008. Le II, 4 de
+2008 est lu comme le b du 1° et du 2° du I des rédactions suivantes, avec le
+plafond du II pour montant majoré (voir sous la rédaction du 1er janvier
+2008) ; les seuils de la
 Guadeloupe, de la Martinique et de La Réunion ne sont pas actualisés (VII,
 fixe, puis second alinéa du VI en 2022). Le « chiffre d'affaires limite » du
 III remplace le plafond de l'année civile précédente pour les opérations
@@ -51,12 +64,25 @@ et `franchisée` est vrai quand les deux s'appliquent. Les plafonds de la
 Guadeloupe, de la Martinique et de La Réunion dérogent au I seul : un avocat,
 auteur ou artiste-interprète qui y est établi suit les III à V. L'expérimentation du VII
 (« pour une durée n'excédant pas cinq ans ») vaut tant que sa rédaction est en
-vigueur. La rédaction mort-née du 1er mars 2025 (LEGIARTI000051215135,
-plafonds de 25 000 € et 27 500 €) n'a pas d'étiquette.
+vigueur. Les rédactions mort-nées du 1er janvier 2015 (LEGIARTI000028447688)
+et du 1er mars 2025 (LEGIARTI000051215135, plafonds de 25 000 € et 27 500 €)
+n'ont pas d'étiquette.
 
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
+  -- Cgi293b_2002_03_31
+  -- Cgi293b_2003_12_31
+  -- Cgi293b_2008_01_01
+  -- Cgi293b_2008_08_06
+  -- Cgi293b_2010_01_01
+  -- Cgi293b_2010_05_01
+  -- Cgi293b_2011_06_12
+  -- Cgi293b_2012_01_01
+  -- Cgi293b_2014_05_30
+  -- Cgi293b_2015_01_01
+  -- Cgi293b_2016_12_11
+  -- Cgi293b_2017_03_02
   -- Cgi293b_2017_05_05
   -- Cgi293b_2020_07_25
   -- Cgi293b_2022_01_01
@@ -112,12 +138,24 @@ déclaration champ d'application EntrepriseFranchisée:
   # alinéa du I, rédactions jusqu'au 31 décembre 2022).
   entrée outre_mer contenu booléen
   interne texte contenu Texte
+  # Activité occulte exclue de la franchise (I, rédactions du 31 décembre
+  # 2003 au 31 décembre 2024 ; celle de 2002 ne l'exclut pas).
+  interne exclusion_activité_occulte contenu booléen
   # Toutes les opérations, ou opérations du B du I bis.
   # Date du début d'activité de l'assujetti, quand elle est connue.
   entrée début_activité contenu optionnel de date
-  # Rédactions du 5 mai 2017 au 31 décembre 2024.
+  # Rédactions du 31 mars 2002 au 31 décembre 2024.
   interne rédaction_avant_2025 contenu booléen
-  # Seuils de chaque triennat (VI) : 2017 à 2019, 2020 à 2022, 2023 et 2024.
+  # Seuils de chaque période : 2002 à 2007 (I et II tels qu'en 2002), 2008
+  # (II, 4), 2009, 2010, 2011 à 2013, 2014 à 2016 (actualisation annuelle du
+  # VI, puis seuils gardés jusqu'à la première révision triennale), puis
+  # chaque triennat (VI) : 2017 à 2019, 2020 à 2022, 2023 et 2024.
+  interne seuils_2002 contenu booléen
+  interne seuils_2008 contenu booléen
+  interne seuils_2009 contenu booléen
+  interne seuils_2010 contenu booléen
+  interne seuils_2011 contenu booléen
+  interne seuils_2014 contenu booléen
   interne seuils_2017 contenu booléen
   interne seuils_2020 contenu booléen
   interne seuils_2023 contenu booléen
@@ -163,8 +201,68 @@ champ d'application TexteApplicable:
   étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
-  étiquette v2017
+  étiquette v2002
   exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à Cgi293b_2002_03_31
+
+  étiquette v2003
+  exception v2002
+  définition texte sous condition date_appréciation >= |2003-12-31|
+  conséquence égal à Cgi293b_2003_12_31
+
+  étiquette v2008
+  exception v2003
+  définition texte sous condition date_appréciation >= |2008-01-01|
+  conséquence égal à Cgi293b_2008_01_01
+
+  étiquette v2008_08
+  exception v2008
+  définition texte sous condition date_appréciation >= |2008-08-06|
+  conséquence égal à Cgi293b_2008_08_06
+
+  étiquette v2010
+  exception v2008_08
+  définition texte sous condition date_appréciation >= |2010-01-01|
+  conséquence égal à Cgi293b_2010_01_01
+
+  étiquette v2010_05
+  exception v2010
+  définition texte sous condition date_appréciation >= |2010-05-01|
+  conséquence égal à Cgi293b_2010_05_01
+
+  étiquette v2011
+  exception v2010_05
+  définition texte sous condition date_appréciation >= |2011-06-12|
+  conséquence égal à Cgi293b_2011_06_12
+
+  étiquette v2012
+  exception v2011
+  définition texte sous condition date_appréciation >= |2012-01-01|
+  conséquence égal à Cgi293b_2012_01_01
+
+  étiquette v2014
+  exception v2012
+  définition texte sous condition date_appréciation >= |2014-05-30|
+  conséquence égal à Cgi293b_2014_05_30
+
+  étiquette v2015
+  exception v2014
+  définition texte sous condition date_appréciation >= |2015-01-01|
+  conséquence égal à Cgi293b_2015_01_01
+
+  étiquette v2016
+  exception v2015
+  définition texte sous condition date_appréciation >= |2016-12-11|
+  conséquence égal à Cgi293b_2016_12_11
+
+  étiquette v2017_03
+  exception v2016
+  définition texte sous condition date_appréciation >= |2017-03-02|
+  conséquence égal à Cgi293b_2017_03_02
+
+  étiquette v2017
+  exception v2017_03
   définition texte sous condition date_appréciation >= |2017-05-05|
   conséquence égal à Cgi293b_2017_05_05
 
@@ -209,6 +307,18 @@ champ d'application EntrepriseFranchisée:
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
   définition rédaction_avant_2025 égal à
+    texte sous forme Cgi293b_2002_03_31 ou
+    texte sous forme Cgi293b_2003_12_31 ou
+    texte sous forme Cgi293b_2008_01_01 ou
+    texte sous forme Cgi293b_2008_08_06 ou
+    texte sous forme Cgi293b_2010_01_01 ou
+    texte sous forme Cgi293b_2010_05_01 ou
+    texte sous forme Cgi293b_2011_06_12 ou
+    texte sous forme Cgi293b_2012_01_01 ou
+    texte sous forme Cgi293b_2014_05_30 ou
+    texte sous forme Cgi293b_2015_01_01 ou
+    texte sous forme Cgi293b_2016_12_11 ou
+    texte sous forme Cgi293b_2017_03_02 ou
     texte sous forme Cgi293b_2017_05_05 ou
     texte sous forme Cgi293b_2020_07_25 ou
     texte sous forme Cgi293b_2022_01_01 ou
@@ -220,6 +330,1246 @@ champ d'application DispensePaiement:
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
 ```
+
+### Version du 2002-03-31 au 2003-12-31 | LEGIARTI000006304478
+
+I. - 1. Pour leurs livraisons de biens et leurs prestations de services, les
+assujettis établis en France bénéficient d'une franchise qui les dispense du
+paiement de la taxe sur la valeur ajoutée lorsqu'ils n'ont pas réalisé au
+cours de l'année civile précédente un chiffre d'affaires supérieur à :
+
+a. 76 300 euros s'ils réalisent des livraisons de biens, des ventes à
+consommer sur place ou des prestations d'hébergement ;
+
+b. 27 000 euros s'ils réalisent d'autres prestations de services.
+
+2. Lorsqu'un assujetti réalise des opérations relevant des deux limites
+définies au 1, le régime de la franchise ne lui est applicable que s'il n'a
+pas réalisé au cours de l'année civile précédente un chiffre d'affaires global
+supérieur à 76 300 euros et un chiffre d'affaires afférent à des prestations
+de services autres que des ventes à consommer sur place et des prestations
+d'hébergement supérieur à 27 000 euros.
+
+II. - 1. Les dispositions du I cessent de s'appliquer aux assujettis dont le
+chiffre d'affaires de l'année en cours dépasse le montant de 84 000 euros
+s'ils réalisent des livraisons de biens, des ventes à consommer sur place ou
+des prestations d'hébergement, ou 30 500 euros s'ils réalisent d'autres
+prestations de services.
+
+2. Pour les assujettis visés au 2 du I, le régime de la franchise cesse de
+s'appliquer lorsque le chiffre d'affaires global de l'année en cours dépasse
+le montant de 84 000 euros ou lorsque le chiffre d'affaires de l'année en
+cours afférent aux prestations de services autres que les ventes à consommer
+sur place et les prestations d'hébergement dépasse le montant de 30 500 euros.
+
+3. Les assujettis visés aux 1 et 2 deviennent redevables de la taxe sur la
+valeur ajoutée pour les prestations de services et les livraisons de biens
+effectuées à compter du premier jour du mois au cours duquel ces chiffres sont
+dépassés.
+
+III. - Le chiffre d'affaires limite de la franchise prévue au I est fixé à 37
+400 euros :
+
+1. Pour les opérations réalisées par les avocats, les avocats au Conseil
+d'Etat et à la Cour de cassation et les avoués, dans le cadre de l'activité
+définie par la réglementation applicable à leur profession ;
+
+2. Pour la livraison de leurs oeuvres désignées aux 1° à 12° de l'article L.
+112-2 du code de la propriété intellectuelle et la cession des droits
+patrimoniaux qui leur sont reconnus par la loi par les auteurs d'oeuvres de
+l'esprit, à l'exception des architectes ;
+
+3. Pour l'exploitation des droits patrimoniaux qui sont reconnus par la loi
+aux artistes-interprètes visés à l'article L. 212-1 du code de la propriété
+intellectuelle.
+
+IV. - Pour leurs livraisons de biens et leurs prestations de services qui
+n'ont pas bénéficié de l'application de la franchise prévue au III, ces
+assujettis bénéficient également d'une franchise lorsque le chiffre d'affaires
+correspondant réalisé au cours de l'année civile précédente n'excède pas 15
+300 euros.
+
+Cette disposition ne peut pas avoir pour effet d'augmenter le chiffre
+d'affaires limite de la franchise afférente aux opérations mentionnées au 1,
+au 2 ou au 3 du III.
+
+V. - Les dispositions du III et du IV cessent de s'appliquer aux assujettis
+dont le chiffre d'affaires de l'année en cours dépasse respectivement 45 800
+euros et 18 300 euros. Ils deviennent redevables de la taxe sur la valeur
+ajoutée pour les prestations de services et pour les livraisons de biens
+effectuées à compter du premier jour du mois au cours duquel ces chiffres
+d'affaires sont dépassés.
+
+```catala
+champ d'application EntrepriseFranchisée:
+  # Montants des rédactions du 31 mars 2002 et du 31 décembre 2003. I, 1 :
+  # l'année civile précédente, « 76 300 euros s'ils réalisent des livraisons
+  # de biens, des ventes à consommer sur place ou des prestations
+  # d'hébergement », « 27 000 euros s'ils réalisent d'autres prestations de
+  # services » ; I, 2 : les deux limites ensemble pour qui réalise des
+  # opérations des deux sortes (le chiffre d'affaires global et celui des
+  # autres prestations de services). Le chiffre d'affaires de qui ne réalise
+  # que des prestations de services est celui de ses prestations : comparer
+  # toutes les opérations à 76 300 euros et les prestations de services à
+  # 27 000 euros donne les trois cas. II, 1 et 2 : 84 000 euros et 30 500
+  # euros l'année en cours. Pas de pénultième année.
+  définition seuils_2002 égal à
+    texte sous forme Cgi293b_2002_03_31 ou texte sous forme Cgi293b_2003_12_31
+
+  étiquette cgi_293_b_principal
+  définition plafond_principal_entier
+  sous condition seuils_2002
+  conséquence égal à Plafond {
+    -- année_civile_précédente: 76 300 €
+    -- année_en_cours: 84 000 €
+  }
+
+  étiquette cgi_293_b_secondaire
+  définition plafond_secondaire_entier
+  sous condition seuils_2002
+  conséquence égal à Plafond {
+    -- année_civile_précédente: 27 000 €
+    -- année_en_cours: 30 500 €
+  }
+
+  # III : « Le chiffre d'affaires limite de la franchise prévue au I est
+  # fixé à 37 400 euros » ; V : 45 800 euros l'année en cours (mêmes montants
+  # jusqu'au 31 décembre 2008). Les avoués du 1 du III (jusqu'en 2011) sont de
+  # l'activité AvocatAuteurArtisteInterprète.
+  étiquette cgi_293_b_i_bis_principal
+  exception cgi_293_b_principal
+  définition plafond_principal_entier
+  sous condition
+    (seuils_2002 ou seuils_2008) et activité sous forme AvocatAuteurArtisteInterprète
+  conséquence égal à Plafond {
+    -- année_civile_précédente: 37 400 €
+    -- année_en_cours: 45 800 €
+  }
+
+  # IV : 15 300 euros ; V : 18 300 euros l'année en cours.
+  étiquette cgi_293_b_i_bis_secondaire
+  exception cgi_293_b_secondaire
+  définition plafond_secondaire_entier
+  sous condition
+    (seuils_2002 ou seuils_2008) et activité sous forme AvocatAuteurArtisteInterprète
+  conséquence égal à Plafond {
+    -- année_civile_précédente: 15 300 €
+    -- année_en_cours: 18 300 €
+  }
+
+  # I : cette rédaction n'exclut pas les redevables qui exercent une activité
+  # occulte ; celles du 31 décembre 2003 au 31 décembre 2024 les excluent.
+  définition exclusion_activité_occulte égal à
+    activité_occulte et non (texte sous forme Cgi293b_2002_03_31)
+```
+
+### Version du 2003-12-31 au 2008-01-01 | LEGIARTI000006304479
+
+I. - 1. Pour leurs livraisons de biens et leurs prestations de services, les
+assujettis établis en France, à l'exclusion des redevables qui exercent une
+activité occulte au sens du deuxième alinéa de l'article L. 169 du livre des
+procédures fiscales, bénéficient d'une franchise qui les dispense du paiement
+de la taxe sur la valeur ajoutée lorsqu'ils n'ont pas réalisé au cours de
+l'année civile précédente un chiffre d'affaires supérieur à :
+
+a. 76 300 euros s'ils réalisent des livraisons de biens, des ventes à
+consommer sur place ou des prestations d'hébergement ;
+
+b. 27 000 euros s'ils réalisent d'autres prestations de services.
+
+2. Lorsqu'un assujetti réalise des opérations relevant des deux limites
+définies au 1, le régime de la franchise ne lui est applicable que s'il n'a
+pas réalisé au cours de l'année civile précédente un chiffre d'affaires global
+supérieur à 76 300 euros et un chiffre d'affaires afférent à des prestations
+de services autres que des ventes à consommer sur place et des prestations
+d'hébergement supérieur à 27 000 euros.
+
+II. - 1. Les dispositions du I cessent de s'appliquer aux assujettis dont le
+chiffre d'affaires de l'année en cours dépasse le montant de 84 000 euros
+s'ils réalisent des livraisons de biens, des ventes à consommer sur place ou
+des prestations d'hébergement, ou 30 500 euros s'ils réalisent d'autres
+prestations de services.
+
+2. Pour les assujettis visés au 2 du I, le régime de la franchise cesse de
+s'appliquer lorsque le chiffre d'affaires global de l'année en cours dépasse
+le montant de 84 000 euros ou lorsque le chiffre d'affaires de l'année en
+cours afférent aux prestations de services autres que les ventes à consommer
+sur place et les prestations d'hébergement dépasse le montant de 30 500 euros.
+
+3. Les assujettis visés aux 1 et 2 deviennent redevables de la taxe sur la
+valeur ajoutée pour les prestations de services et les livraisons de biens
+effectuées à compter du premier jour du mois au cours duquel ces chiffres sont
+dépassés.
+
+III. - Le chiffre d'affaires limite de la franchise prévue au I est fixé à 37
+400 euros :
+
+1. Pour les opérations réalisées par les avocats, les avocats au Conseil
+d'Etat et à la Cour de cassation et les avoués, dans le cadre de l'activité
+définie par la réglementation applicable à leur profession ;
+
+2. Pour la livraison de leurs oeuvres désignées aux 1° à 12° de l'article L.
+112-2 du code de la propriété intellectuelle et la cession des droits
+patrimoniaux qui leur sont reconnus par la loi par les auteurs d'oeuvres de
+l'esprit, à l'exception des architectes ;
+
+3. Pour l'exploitation des droits patrimoniaux qui sont reconnus par la loi
+aux artistes-interprètes visés à l'article L. 212-1 du code de la propriété
+intellectuelle.
+
+IV. - Pour leurs livraisons de biens et leurs prestations de services qui
+n'ont pas bénéficié de l'application de la franchise prévue au III, ces
+assujettis bénéficient également d'une franchise lorsque le chiffre d'affaires
+correspondant réalisé au cours de l'année civile précédente n'excède pas 15
+300 euros.
+
+Cette disposition ne peut pas avoir pour effet d'augmenter le chiffre
+d'affaires limite de la franchise afférente aux opérations mentionnées au 1,
+au 2 ou au 3 du III.
+
+V. - Les dispositions du III et du IV cessent de s'appliquer aux assujettis
+dont le chiffre d'affaires de l'année en cours dépasse respectivement 45 800
+euros et 18 300 euros. Ils deviennent redevables de la taxe sur la valeur
+ajoutée pour les prestations de services et pour les livraisons de biens
+effectuées à compter du premier jour du mois au cours duquel ces chiffres
+d'affaires sont dépassés.
+
+(Le code de cette rédaction est sous celle du 31 mars 2002 : elle n'y ajoute
+que l'exclusion des redevables qui exercent une activité occulte.)
+
+### Version du 2008-01-01 au 2008-08-06 | LEGIARTI000018026406
+
+I. - 1. Pour leurs livraisons de biens et leurs prestations de services, les
+assujettis établis en France, à l'exclusion des redevables qui exercent une
+activité occulte au sens du deuxième alinéa de l'article L. 169 du livre des
+procédures fiscales, bénéficient d'une franchise qui les dispense du paiement
+de la taxe sur la valeur ajoutée lorsqu'ils n'ont pas réalisé au cours de
+l'année civile précédente un chiffre d'affaires supérieur à :
+
+a. 76 300 euros s'ils réalisent des livraisons de biens, des ventes à
+consommer sur place ou des prestations d'hébergement ;
+
+b. 27 000 euros s'ils réalisent d'autres prestations de services.
+
+2. Lorsqu'un assujetti réalise des opérations relevant des deux limites
+définies au 1, le régime de la franchise ne lui est applicable que s'il n'a
+pas réalisé au cours de l'année civile précédente un chiffre d'affaires global
+supérieur à 76 300 euros et un chiffre d'affaires afférent à des prestations
+de services autres que des ventes à consommer sur place et des prestations
+d'hébergement supérieur à 27 000 euros.
+
+II. - 1. Les dispositions du I cessent de s'appliquer aux assujettis dont le
+chiffre d'affaires de l'année en cours dépasse le montant de 84 000 euros
+s'ils réalisent des livraisons de biens, des ventes à consommer sur place ou
+des prestations d'hébergement, ou 30 500 euros s'ils réalisent d'autres
+prestations de services.
+
+2. Pour les assujettis visés au 2 du I, le régime de la franchise cesse de
+s'appliquer lorsque le chiffre d'affaires global de l'année en cours dépasse
+le montant de 84 000 euros ou lorsque le chiffre d'affaires de l'année en
+cours afférent aux prestations de services autres que les ventes à consommer
+sur place et les prestations d'hébergement dépasse le montant de 30 500 euros.
+
+3. Les assujettis visés aux 1 et 2 deviennent redevables de la taxe sur la
+valeur ajoutée pour les prestations de services et les livraisons de biens
+effectuées à compter du premier jour du mois au cours duquel ces chiffres sont
+dépassés.
+
+4. Les dispositions du I continuent de s'appliquer aux assujettis dont le
+chiffre d'affaires de l'année précédente a excédé les seuils mentionnés au I
+et dont le chiffre d'affaires de l'année en cours n'excède pas les seuils
+mentionnés au présent II (1).
+
+III. - Le chiffre d'affaires limite de la franchise prévue au I est fixé à 37
+400 euros :
+
+1. Pour les opérations réalisées par les avocats, les avocats au Conseil
+d'Etat et à la Cour de cassation et les avoués, dans le cadre de l'activité
+définie par la réglementation applicable à leur profession ;
+
+2. Pour la livraison de leurs oeuvres désignées aux 1° à 12° de l'article L.
+112-2 du code de la propriété intellectuelle et la cession des droits
+patrimoniaux qui leur sont reconnus par la loi par les auteurs d'oeuvres de
+l'esprit, à l'exception des architectes ;
+
+3. Pour l'exploitation des droits patrimoniaux qui sont reconnus par la loi
+aux artistes-interprètes visés à l'article L. 212-1 du code de la propriété
+intellectuelle.
+
+IV. - Pour leurs livraisons de biens et leurs prestations de services qui
+n'ont pas bénéficié de l'application de la franchise prévue au III, ces
+assujettis bénéficient également d'une franchise lorsque le chiffre d'affaires
+correspondant réalisé au cours de l'année civile précédente n'excède pas 15
+300 euros.
+
+Cette disposition ne peut pas avoir pour effet d'augmenter le chiffre
+d'affaires limite de la franchise afférente aux opérations mentionnées au 1,
+au 2 ou au 3 du III.
+
+V. - Les dispositions du III et du IV cessent de s'appliquer aux assujettis
+dont le chiffre d'affaires de l'année en cours dépasse respectivement 45 800
+euros et 18 300 euros. Ils deviennent redevables de la taxe sur la valeur
+ajoutée pour les prestations de services et pour les livraisons de biens
+effectuées à compter du premier jour du mois au cours duquel ces chiffres
+d'affaires sont dépassés.
+
+```catala
+champ d'application EntrepriseFranchisée:
+  # II, 4 (à compter du 1er janvier 2008, note de LEGI) : le I « continue[nt]
+  # de s'appliquer » à l'assujetti dont le chiffre d'affaires de l'année
+  # précédente a excédé les seuils du I sans que celui de l'année en cours
+  # excède ceux du II. Lecture retenue : le I continue de s'appliquer s'il
+  # s'appliquait l'année précédente, donc si le chiffre d'affaires de la
+  # pénultième année n'a pas excédé les seuils du I ; le plafond de l'année
+  # civile précédente est alors celui du II (84 000 euros, 30 500 euros),
+  # comme le b du 1° et du 2° du I à compter de 2009. Le II, 4 ne vise pas le
+  # III ni le IV. La rédaction du 6 août 2008 ne s'applique qu'aux chiffres
+  # d'affaires réalisés à compter du 1er janvier 2009 (note de LEGI) : jusque
+  # là, ces règles.
+  définition seuils_2008 égal à
+    texte sous forme Cgi293b_2008_01_01
+    ou (texte sous forme Cgi293b_2008_08_06 et date_appréciation < |2009-01-01|)
+
+  étiquette cgi_293_b_principal
+  définition plafond_principal_entier
+  sous condition seuils_2008
+  conséquence égal à Plafond {
+    -- année_civile_précédente:
+      plafond_majoré de chiffre_affaires_pénultième_année.toutes_opérations,
+        76 300 €, 84 000 €
+    -- année_en_cours: 84 000 €
+  }
+
+  étiquette cgi_293_b_secondaire
+  définition plafond_secondaire_entier
+  sous condition seuils_2008
+  conséquence égal à Plafond {
+    -- année_civile_précédente:
+      plafond_majoré de chiffre_affaires_pénultième_année.prestations_de_services,
+        27 000 €, 30 500 €
+    -- année_en_cours: 30 500 €
+  }
+```
+
+### Version du 2008-08-06 au 2010-01-01 | LEGIARTI000019288110
+
+I.-Pour leurs livraisons de biens et leurs prestations de services, les
+assujettis établis en France, à l'exclusion des redevables qui exercent une
+activité occulte au sens du deuxième alinéa de l'article L. 169 du livre des
+procédures fiscales, bénéficient d'une franchise qui les dispense du paiement
+de la taxe sur la valeur ajoutée, lorsqu'ils n'ont pas réalisé :
+
+1° Un chiffre d'affaires supérieur à :
+
+a) 80 000 euros l'année civile précédente ;
+
+b) Ou 88 000 euros l'année civile précédente, lorsque le chiffre d'affaires de
+la pénultième année n'a pas excédé le montant mentionné au a ;
+
+2° Et un chiffre d'affaires afférent à des prestations de services, hors
+ventes à consommer sur place et prestations d'hébergement, supérieur à :
+
+a) 32 000 euros l'année civile précédente ;
+
+b) Ou 34 000 euros l'année civile précédente, lorsque la pénultième année il
+n'a pas excédé le montant mentionné au a.
+
+II.-1. Le I cesse de s'appliquer :
+
+a) Aux assujettis dont le chiffre d'affaires de l'année en cours dépasse le
+montant mentionné au b du 1° du I ;
+
+b) Ou à ceux dont le chiffre d'affaires de l'année en cours afférent à des
+prestations de services, hors ventes à consommer sur place et prestations
+d'hébergement, dépasse le montant mentionné au b du 2° du I.
+
+2. Les assujettis visés au 1 deviennent redevables de la taxe sur la valeur
+ajoutée pour les prestations de services et les livraisons de biens effectuées
+à compter du premier jour du mois au cours duquel ces chiffres d'affaires sont
+dépassés (1).
+
+III.-Le chiffre d'affaires limite de la franchise prévue au I est fixé à 41
+500 euros (1):
+
+1. Pour les opérations réalisées par les avocats, les avocats au Conseil
+d'Etat et à la Cour de cassation et les avoués, dans le cadre de l'activité
+définie par la réglementation applicable à leur profession ;
+
+2. Pour la livraison de leurs oeuvres désignées aux 1° à 12° de l'article L.
+112-2 du code de la propriété intellectuelle et la cession des droits
+patrimoniaux qui leur sont reconnus par la loi par les auteurs d'oeuvres de
+l'esprit, à l'exception des architectes ;
+
+3. Pour l'exploitation des droits patrimoniaux qui sont reconnus par la loi
+aux artistes-interprètes visés à l'article L. 212-1 du code de la propriété
+intellectuelle.
+
+IV.-Pour leurs livraisons de biens et leurs prestations de services qui n'ont
+pas bénéficié de l'application de la franchise prévue au III, ces assujettis
+bénéficient également d'une franchise lorsque le chiffre d'affaires
+correspondant réalisé au cours de l'année civile précédente n'excède pas 17
+000 euros (1).
+
+Cette disposition ne peut pas avoir pour effet d'augmenter le chiffre
+d'affaires limite de la franchise afférente aux opérations mentionnées au 1,
+au 2 ou au 3 du III.
+
+V.-Les dispositions du III et du IV cessent de s'appliquer aux assujettis dont
+le chiffre d'affaires de l'année en cours dépasse respectivement 51 000 euros
+(1) et 20 500 euros (1). Ils deviennent redevables de la taxe sur la valeur
+ajoutée pour les prestations de services et pour les livraisons de biens
+effectuées à compter du premier jour du mois au cours duquel ces chiffres
+d'affaires sont dépassés.
+
+VI. - Les seuils mentionnés aux I à V sont actualisés chaque année dans la
+même proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu et arrondis à la centaine d'euros la plus proche (2).
+
+```catala
+champ d'application EntrepriseFranchisée:
+  # Note de LEGI : « Les I à VI s'appliquent aux chiffres d'affaires réalisés
+  # à compter du 1er janvier 2009 » (loi n° 2008-776, article 2, VII) ; lecture
+  # retenue, ces montants s'appliquent à compter du 1er janvier 2009, les
+  # règles de la rédaction du 1er janvier 2008 jusque-là. L'actualisation
+  # annuelle du VI s'applique à compter de 2010 (article 3, IX).
+  définition seuils_2009 égal à
+    texte sous forme Cgi293b_2008_08_06 et date_appréciation >= |2009-01-01|
+
+  # I, 1° : 80 000 euros (a), 88 000 euros (b) ; II, 1, a : le montant du b.
+  étiquette cgi_293_b_principal
+  définition plafond_principal_entier
+  sous condition seuils_2009
+  conséquence égal à Plafond {
+    -- année_civile_précédente:
+      plafond_majoré de chiffre_affaires_pénultième_année.toutes_opérations,
+        80 000 €, 88 000 €
+    -- année_en_cours: 88 000 €
+  }
+
+  # I, 2° : 32 000 euros (a), 34 000 euros (b) ; II, 1, b.
+  étiquette cgi_293_b_secondaire
+  définition plafond_secondaire_entier
+  sous condition seuils_2009
+  conséquence égal à Plafond {
+    -- année_civile_précédente:
+      plafond_majoré de chiffre_affaires_pénultième_année.prestations_de_services,
+        32 000 €, 34 000 €
+    -- année_en_cours: 34 000 €
+  }
+
+  # III : 41 500 euros ; V : 51 000 euros.
+  étiquette cgi_293_b_i_bis_principal
+  exception cgi_293_b_principal
+  définition plafond_principal_entier
+  sous condition seuils_2009 et activité sous forme AvocatAuteurArtisteInterprète
+  conséquence égal à Plafond {
+    -- année_civile_précédente: 41 500 €
+    -- année_en_cours: 51 000 €
+  }
+
+  # IV : 17 000 euros ; V : 20 500 euros.
+  étiquette cgi_293_b_i_bis_secondaire
+  exception cgi_293_b_secondaire
+  définition plafond_secondaire_entier
+  sous condition seuils_2009 et activité sous forme AvocatAuteurArtisteInterprète
+  conséquence égal à Plafond {
+    -- année_civile_précédente: 17 000 €
+    -- année_en_cours: 20 500 €
+  }
+```
+
+### Version du 2010-01-01 au 2010-05-01 | LEGIARTI000021645089
+
+I.-Pour leurs livraisons de biens et leurs prestations de services, les
+assujettis établis en France, à l'exclusion des redevables qui exercent une
+activité occulte au sens du troisième alinéa de l'article L. 169 du livre des
+procédures fiscales, bénéficient d'une franchise qui les dispense du paiement
+de la taxe sur la valeur ajoutée, lorsqu'ils n'ont pas réalisé :
+
+1° Un chiffre d'affaires supérieur à :
+
+a) 80 000 euros l'année civile précédente ;
+
+b) Ou 88 000 euros l'année civile précédente, lorsque le chiffre d'affaires de
+la pénultième année n'a pas excédé le montant mentionné au a ;
+
+2° Et un chiffre d'affaires afférent à des prestations de services, hors
+ventes à consommer sur place et prestations d'hébergement, supérieur à :
+
+a) 32 000 euros l'année civile précédente ;
+
+b) Ou 34 000 euros l'année civile précédente, lorsque la pénultième année il
+n'a pas excédé le montant mentionné au a.
+
+II.-1. Le I cesse de s'appliquer :
+
+a) Aux assujettis dont le chiffre d'affaires de l'année en cours dépasse le
+montant mentionné au b du 1° du I ;
+
+b) Ou à ceux dont le chiffre d'affaires de l'année en cours afférent à des
+prestations de services, hors ventes à consommer sur place et prestations
+d'hébergement, dépasse le montant mentionné au b du 2° du I.
+
+2. Les assujettis visés au 1 deviennent redevables de la taxe sur la valeur
+ajoutée pour les prestations de services et les livraisons de biens effectuées
+à compter du premier jour du mois au cours duquel ces chiffres d'affaires sont
+dépassés (1).
+
+III.-Le chiffre d'affaires limite de la franchise prévue au I est fixé à 41
+500 euros (1):
+
+1. Pour les opérations réalisées par les avocats, les avocats au Conseil
+d'Etat et à la Cour de cassation et les avoués, dans le cadre de l'activité
+définie par la réglementation applicable à leur profession ;
+
+2. Pour la livraison de leurs oeuvres désignées aux 1° à 12° de l'article L.
+112-2 du code de la propriété intellectuelle et la cession des droits
+patrimoniaux qui leur sont reconnus par la loi par les auteurs d'oeuvres de
+l'esprit, à l'exception des architectes ;
+
+3. Pour l'exploitation des droits patrimoniaux qui sont reconnus par la loi
+aux artistes-interprètes visés à l'article L. 212-1 du code de la propriété
+intellectuelle.
+
+IV.-Pour leurs livraisons de biens et leurs prestations de services qui n'ont
+pas bénéficié de l'application de la franchise prévue au III, ces assujettis
+bénéficient également d'une franchise lorsque le chiffre d'affaires
+correspondant réalisé au cours de l'année civile précédente n'excède pas 17
+000 euros (1).
+
+Cette disposition ne peut pas avoir pour effet d'augmenter le chiffre
+d'affaires limite de la franchise afférente aux opérations mentionnées au 1,
+au 2 ou au 3 du III.
+
+V.-Les dispositions du III et du IV cessent de s'appliquer aux assujettis dont
+le chiffre d'affaires de l'année en cours dépasse respectivement 51 000 euros
+(1) et 20 500 euros (1). Ils deviennent redevables de la taxe sur la valeur
+ajoutée pour les prestations de services et pour les livraisons de biens
+effectuées à compter du premier jour du mois au cours duquel ces chiffres
+d'affaires sont dépassés.
+
+VI. - Les seuils mentionnés aux I à V sont actualisés chaque année dans la
+même proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu et arrondis à la centaine d'euros la plus proche (2).
+
+(Cette rédaction ne change que le renvoi à l'article L. 169 du livre des
+procédures fiscales. Les seuils actualisés pour 2010 (VI) sont ceux de la
+rédaction du 1er mai 2010 : leur code est sous celle-ci.)
+
+### Version du 2010-05-01 au 2011-06-12 | LEGIARTI000022201472
+
+I.-Pour leurs livraisons de biens et leurs prestations de services, les
+assujettis établis en France, à l'exclusion des redevables qui exercent une
+activité occulte au sens du troisième alinéa de l'article L. 169 du livre des
+procédures fiscales, bénéficient d'une franchise qui les dispense du paiement
+de la taxe sur la valeur ajoutée, lorsqu'ils n'ont pas réalisé :
+
+1° Un chiffre d'affaires supérieur à :
+
+a) 80 300 € l'année civile précédente ;
+
+b) Ou 88 300 € l'année civile précédente, lorsque le chiffre d'affaires de la
+pénultième année n'a pas excédé le montant mentionné au a ;
+
+2° Et un chiffre d'affaires afférent à des prestations de services, hors
+ventes à consommer sur place et prestations d'hébergement, supérieur à :
+
+a) 32 100 € l'année civile précédente ;
+
+b) Ou 34 100 € l'année civile précédente, lorsque la pénultième année il n'a
+pas excédé le montant mentionné au a.
+
+II.-1. Le I cesse de s'appliquer :
+
+a) Aux assujettis dont le chiffre d'affaires de l'année en cours dépasse le
+montant mentionné au b du 1° du I ;
+
+b) Ou à ceux dont le chiffre d'affaires de l'année en cours afférent à des
+prestations de services, hors ventes à consommer sur place et prestations
+d'hébergement, dépasse le montant mentionné au b du 2° du I.
+
+2. Les assujettis visés au 1 deviennent redevables de la taxe sur la valeur
+ajoutée pour les prestations de services et les livraisons de biens effectuées
+à compter du premier jour du mois au cours duquel ces chiffres d'affaires sont
+dépassés.
+
+III.-Le chiffre d'affaires limite de la franchise prévue au I est fixé à 41
+700 € :
+
+1. Pour les opérations réalisées par les avocats, les avocats au Conseil
+d'Etat et à la Cour de cassation et les avoués, dans le cadre de l'activité
+définie par la réglementation applicable à leur profession ;
+
+2. Pour la livraison de leurs oeuvres désignées aux 1° à 12° de l'article L.
+112-2 du code de la propriété intellectuelle et la cession des droits
+patrimoniaux qui leur sont reconnus par la loi par les auteurs d'oeuvres de
+l'esprit, à l'exception des architectes ;
+
+3. Pour l'exploitation des droits patrimoniaux qui sont reconnus par la loi
+aux artistes-interprètes visés à l'article L. 212-1 du code de la propriété
+intellectuelle.
+
+IV.-Pour leurs livraisons de biens et leurs prestations de services qui n'ont
+pas bénéficié de l'application de la franchise prévue au III, ces assujettis
+bénéficient également d'une franchise lorsque le chiffre d'affaires
+correspondant réalisé au cours de l'année civile précédente n'excède pas 17
+100 €.
+
+Cette disposition ne peut pas avoir pour effet d'augmenter le chiffre
+d'affaires limite de la franchise afférente aux opérations mentionnées au 1,
+au 2 ou au 3 du III.
+
+V.-Les dispositions du III et du IV cessent de s'appliquer aux assujettis dont
+le chiffre d'affaires de l'année en cours dépasse respectivement 51 200 € et
+20 600 €. Ils deviennent redevables de la taxe sur la valeur ajoutée pour les
+prestations de services et pour les livraisons de biens effectuées à compter
+du premier jour du mois au cours duquel ces chiffres d'affaires sont dépassés.
+
+VI. - Les seuils mentionnés aux I à V sont actualisés chaque année dans la
+même proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu et arrondis à la centaine d'euros la plus proche.
+
+```catala
+champ d'application EntrepriseFranchisée:
+  # VI : seuils actualisés chaque année ; ceux de 2010, que LEGI ne porte
+  # qu'au 1er mai 2010, s'appliquent dès le 1er janvier 2010, et ceux de 2011,
+  # portés au 12 juin 2011, dès le 1er janvier 2011 (lecture retenue, voir le
+  # résumé).
+  définition seuils_2010 égal à
+    texte sous forme Cgi293b_2010_01_01
+    ou (texte sous forme Cgi293b_2010_05_01 et date_appréciation < |2011-01-01|)
+
+  # I, 1° : 80 300 € (a), 88 300 € (b).
+  étiquette cgi_293_b_principal
+  définition plafond_principal_entier
+  sous condition seuils_2010
+  conséquence égal à Plafond {
+    -- année_civile_précédente:
+      plafond_majoré de chiffre_affaires_pénultième_année.toutes_opérations,
+        80 300 €, 88 300 €
+    -- année_en_cours: 88 300 €
+  }
+
+  # I, 2° : 32 100 € (a), 34 100 € (b).
+  étiquette cgi_293_b_secondaire
+  définition plafond_secondaire_entier
+  sous condition seuils_2010
+  conséquence égal à Plafond {
+    -- année_civile_précédente:
+      plafond_majoré de chiffre_affaires_pénultième_année.prestations_de_services,
+        32 100 €, 34 100 €
+    -- année_en_cours: 34 100 €
+  }
+
+  # III : 41 700 € ; V : 51 200 €.
+  étiquette cgi_293_b_i_bis_principal
+  exception cgi_293_b_principal
+  définition plafond_principal_entier
+  sous condition seuils_2010 et activité sous forme AvocatAuteurArtisteInterprète
+  conséquence égal à Plafond {
+    -- année_civile_précédente: 41 700 €
+    -- année_en_cours: 51 200 €
+  }
+
+  # IV : 17 100 € ; V : 20 600 €.
+  étiquette cgi_293_b_i_bis_secondaire
+  exception cgi_293_b_secondaire
+  définition plafond_secondaire_entier
+  sous condition seuils_2010 et activité sous forme AvocatAuteurArtisteInterprète
+  conséquence égal à Plafond {
+    -- année_civile_précédente: 17 100 €
+    -- année_en_cours: 20 600 €
+  }
+```
+
+### Version du 2011-06-12 au 2012-01-01 | LEGIARTI000024189122
+
+I.-Pour leurs livraisons de biens et leurs prestations de services, les
+assujettis établis en France, à l'exclusion des redevables qui exercent une
+activité occulte au sens du troisième alinéa de l'article L. 169 du livre des
+procédures fiscales, bénéficient d'une franchise qui les dispense du paiement
+de la taxe sur la valeur ajoutée, lorsqu'ils n'ont pas réalisé :
+
+1° Un chiffre d'affaires supérieur à :
+
+a) 81 500 € l'année civile précédente ;
+
+b) Ou 89 600 € l'année civile précédente, lorsque le chiffre d'affaires de la
+pénultième année n'a pas excédé le montant mentionné au a ;
+
+2° Et un chiffre d'affaires afférent à des prestations de services, hors
+ventes à consommer sur place et prestations d'hébergement, supérieur à :
+
+a) 32 600 € l'année civile précédente ;
+
+b) Ou 34 600 € l'année civile précédente, lorsque la pénultième année il n'a
+pas excédé le montant mentionné au a.
+
+II.-1. Le I cesse de s'appliquer :
+
+a) Aux assujettis dont le chiffre d'affaires de l'année en cours dépasse le
+montant mentionné au b du 1° du I ;
+
+b) Ou à ceux dont le chiffre d'affaires de l'année en cours afférent à des
+prestations de services, hors ventes à consommer sur place et prestations
+d'hébergement, dépasse le montant mentionné au b du 2° du I.
+
+2. Les assujettis visés au 1 deviennent redevables de la taxe sur la valeur
+ajoutée pour les prestations de services et les livraisons de biens effectuées
+à compter du premier jour du mois au cours duquel ces chiffres d'affaires sont
+dépassés.
+
+III.-Le chiffre d'affaires limite de la franchise prévue au I est fixé à 42
+300 € :
+
+1. Pour les opérations réalisées par les avocats, les avocats au Conseil
+d'Etat et à la Cour de cassation et les avoués, dans le cadre de l'activité
+définie par la réglementation applicable à leur profession ;
+
+2. Pour la livraison de leurs oeuvres désignées aux 1° à 12° de l'article L.
+112-2 du code de la propriété intellectuelle et la cession des droits
+patrimoniaux qui leur sont reconnus par la loi par les auteurs d'oeuvres de
+l'esprit, à l'exception des architectes ;
+
+3. Pour l'exploitation des droits patrimoniaux qui sont reconnus par la loi
+aux artistes-interprètes visés à l'article L. 212-1 du code de la propriété
+intellectuelle.
+
+IV.-Pour leurs livraisons de biens et leurs prestations de services qui n'ont
+pas bénéficié de l'application de la franchise prévue au III, ces assujettis
+bénéficient également d'une franchise lorsque le chiffre d'affaires
+correspondant réalisé au cours de l'année civile précédente n'excède pas 17
+400 €.
+
+Cette disposition ne peut pas avoir pour effet d'augmenter le chiffre
+d'affaires limite de la franchise afférente aux opérations mentionnées au 1,
+au 2 ou au 3 du III.
+
+V.-Les dispositions du III et du IV cessent de s'appliquer aux assujettis dont
+le chiffre d'affaires de l'année en cours dépasse respectivement 52 000 € et
+20 900 €. Ils deviennent redevables de la taxe sur la valeur ajoutée pour les
+prestations de services et pour les livraisons de biens effectuées à compter
+du premier jour du mois au cours duquel ces chiffres d'affaires sont dépassés.
+
+VI. - Les seuils mentionnés aux I à V sont actualisés chaque année dans la
+même proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu et arrondis à la centaine d'euros la plus proche.
+
+```catala
+champ d'application EntrepriseFranchisée:
+  # Seuils de 2011, dès le 1er janvier 2011 ; inchangés par la rédaction du
+  # 1er janvier 2012 (qui retire les avoués du 1 du III) jusqu'aux seuils de
+  # 2014, que LEGI porte au 30 mai 2014 et qui s'appliquent dès le 1er
+  # janvier 2014 (lecture retenue, voir le résumé).
+  définition seuils_2011 égal à
+    (texte sous forme Cgi293b_2010_05_01 et date_appréciation >= |2011-01-01|)
+    ou texte sous forme Cgi293b_2011_06_12
+    ou (texte sous forme Cgi293b_2012_01_01 et date_appréciation < |2014-01-01|)
+
+  # I, 1° : 81 500 € (a), 89 600 € (b).
+  étiquette cgi_293_b_principal
+  définition plafond_principal_entier
+  sous condition seuils_2011
+  conséquence égal à Plafond {
+    -- année_civile_précédente:
+      plafond_majoré de chiffre_affaires_pénultième_année.toutes_opérations,
+        81 500 €, 89 600 €
+    -- année_en_cours: 89 600 €
+  }
+
+  # I, 2° : 32 600 € (a), 34 600 € (b).
+  étiquette cgi_293_b_secondaire
+  définition plafond_secondaire_entier
+  sous condition seuils_2011
+  conséquence égal à Plafond {
+    -- année_civile_précédente:
+      plafond_majoré de chiffre_affaires_pénultième_année.prestations_de_services,
+        32 600 €, 34 600 €
+    -- année_en_cours: 34 600 €
+  }
+
+  # III : 42 300 € ; V : 52 000 €.
+  étiquette cgi_293_b_i_bis_principal
+  exception cgi_293_b_principal
+  définition plafond_principal_entier
+  sous condition seuils_2011 et activité sous forme AvocatAuteurArtisteInterprète
+  conséquence égal à Plafond {
+    -- année_civile_précédente: 42 300 €
+    -- année_en_cours: 52 000 €
+  }
+
+  # IV : 17 400 € ; V : 20 900 €.
+  étiquette cgi_293_b_i_bis_secondaire
+  exception cgi_293_b_secondaire
+  définition plafond_secondaire_entier
+  sous condition seuils_2011 et activité sous forme AvocatAuteurArtisteInterprète
+  conséquence égal à Plafond {
+    -- année_civile_précédente: 17 400 €
+    -- année_en_cours: 20 900 €
+  }
+```
+
+### Version du 2012-01-01 au 2014-05-30 | LEGIARTI000023480428
+
+I.-Pour leurs livraisons de biens et leurs prestations de services, les
+assujettis établis en France, à l'exclusion des redevables qui exercent une
+activité occulte au sens du troisième alinéa de l'article L. 169 du livre des
+procédures fiscales, bénéficient d'une franchise qui les dispense du paiement
+de la taxe sur la valeur ajoutée, lorsqu'ils n'ont pas réalisé :
+
+1° Un chiffre d'affaires supérieur à :
+
+a) 81 500 € l'année civile précédente ;
+
+b) Ou 89 600 € l'année civile précédente, lorsque le chiffre d'affaires de la
+pénultième année n'a pas excédé le montant mentionné au a ;
+
+2° Et un chiffre d'affaires afférent à des prestations de services, hors
+ventes à consommer sur place et prestations d'hébergement, supérieur à :
+
+a) 32 600 € l'année civile précédente ;
+
+b) Ou 34 600 € l'année civile précédente, lorsque la pénultième année il n'a
+pas excédé le montant mentionné au a.
+
+II.-1. Le I cesse de s'appliquer :
+
+a) Aux assujettis dont le chiffre d'affaires de l'année en cours dépasse le
+montant mentionné au b du 1° du I ;
+
+b) Ou à ceux dont le chiffre d'affaires de l'année en cours afférent à des
+prestations de services, hors ventes à consommer sur place et prestations
+d'hébergement, dépasse le montant mentionné au b du 2° du I.
+
+2. Les assujettis visés au 1 deviennent redevables de la taxe sur la valeur
+ajoutée pour les prestations de services et les livraisons de biens effectuées
+à compter du premier jour du mois au cours duquel ces chiffres d'affaires sont
+dépassés.
+
+III.-Le chiffre d'affaires limite de la franchise prévue au I est fixé à 42
+300 € :
+
+1. Pour les opérations réalisées par les avocats et les avocats au Conseil
+d'Etat et à la Cour de cassation, dans le cadre de l'activité définie par la
+réglementation applicable à leur profession ;
+
+2. Pour la livraison de leurs oeuvres désignées aux 1° à 12° de l'article L.
+112-2 du code de la propriété intellectuelle et la cession des droits
+patrimoniaux qui leur sont reconnus par la loi par les auteurs d'oeuvres de
+l'esprit, à l'exception des architectes ;
+
+3. Pour l'exploitation des droits patrimoniaux qui sont reconnus par la loi
+aux artistes-interprètes visés à l'article L. 212-1 du code de la propriété
+intellectuelle.
+
+IV.-Pour leurs livraisons de biens et leurs prestations de services qui n'ont
+pas bénéficié de l'application de la franchise prévue au III, ces assujettis
+bénéficient également d'une franchise lorsque le chiffre d'affaires
+correspondant réalisé au cours de l'année civile précédente n'excède pas 17
+400 €.
+
+Cette disposition ne peut pas avoir pour effet d'augmenter le chiffre
+d'affaires limite de la franchise afférente aux opérations mentionnées au 1,
+au 2 ou au 3 du III.
+
+V.-Les dispositions du III et du IV cessent de s'appliquer aux assujettis dont
+le chiffre d'affaires de l'année en cours dépasse respectivement 52 000 € et
+20 900 €. Ils deviennent redevables de la taxe sur la valeur ajoutée pour les
+prestations de services et pour les livraisons de biens effectuées à compter
+du premier jour du mois au cours duquel ces chiffres d'affaires sont dépassés.
+
+VI.-Les seuils mentionnés aux I à V sont actualisés chaque année dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu et arrondis à la centaine d'euros la plus proche.
+
+(Mêmes seuils que la rédaction du 12 juin 2011 : leur code est sous celle-ci.)
+
+### Version du 2014-05-30 au 2015-01-01 | LEGIARTI000029042604
+
+I.-Pour leurs livraisons de biens et leurs prestations de services, les
+assujettis établis en France, à l'exclusion des redevables qui exercent une
+activité occulte au sens du troisième alinéa de l'article L. 169 du livre des
+procédures fiscales, bénéficient d'une franchise qui les dispense du paiement
+de la taxe sur la valeur ajoutée, lorsqu'ils n'ont pas réalisé :
+
+1° Un chiffre d'affaires supérieur à :
+
+a) 82 200 € l'année civile précédente ;
+
+b) Ou 90 300 € l'année civile précédente, lorsque le chiffre d'affaires de la
+pénultième année n'a pas excédé le montant mentionné au a ;
+
+2° Et un chiffre d'affaires afférent à des prestations de services, hors
+ventes à consommer sur place et prestations d'hébergement, supérieur à :
+
+a) 32 900 € l'année civile précédente ;
+
+b) Ou 34 900 € l'année civile précédente, lorsque la pénultième année il n'a
+pas excédé le montant mentionné au a.
+
+II.-1. Le I cesse de s'appliquer :
+
+a) Aux assujettis dont le chiffre d'affaires de l'année en cours dépasse le
+montant mentionné au b du 1° du I ;
+
+b) Ou à ceux dont le chiffre d'affaires de l'année en cours afférent à des
+prestations de services, hors ventes à consommer sur place et prestations
+d'hébergement, dépasse le montant mentionné au b du 2° du I.
+
+2. Les assujettis visés au 1 deviennent redevables de la taxe sur la valeur
+ajoutée pour les prestations de services et les livraisons de biens effectuées
+à compter du premier jour du mois au cours duquel ces chiffres d'affaires sont
+dépassés.
+
+III.-Le chiffre d'affaires limite de la franchise prévue au I est fixé à 42
+600 € :
+
+1. Pour les opérations réalisées par les avocats et les avocats au Conseil
+d'Etat et à la Cour de cassation, dans le cadre de l'activité définie par la
+réglementation applicable à leur profession ;
+
+2. Pour la livraison de leurs oeuvres désignées aux 1° à 12° de l'article L.
+112-2 du code de la propriété intellectuelle et la cession des droits
+patrimoniaux qui leur sont reconnus par la loi par les auteurs d'oeuvres de
+l'esprit, à l'exception des architectes ;
+
+3. Pour l'exploitation des droits patrimoniaux qui sont reconnus par la loi
+aux artistes-interprètes visés à l'article L. 212-1 du code de la propriété
+intellectuelle.
+
+IV.-Pour leurs livraisons de biens et leurs prestations de services qui n'ont
+pas bénéficié de l'application de la franchise prévue au III, ces assujettis
+bénéficient également d'une franchise lorsque le chiffre d'affaires
+correspondant réalisé au cours de l'année civile précédente n'excède pas 17
+500 €.
+
+Cette disposition ne peut pas avoir pour effet d'augmenter le chiffre
+d'affaires limite de la franchise afférente aux opérations mentionnées au 1,
+au 2 ou au 3 du III.
+
+V.-Les dispositions du III et du IV cessent de s'appliquer aux assujettis dont
+le chiffre d'affaires de l'année en cours dépasse respectivement 52 400 € et
+21 100 €. Ils deviennent redevables de la taxe sur la valeur ajoutée pour les
+prestations de services et pour les livraisons de biens effectuées à compter
+du premier jour du mois au cours duquel ces chiffres d'affaires sont dépassés.
+
+VI.-Les seuils mentionnés aux I à V sont actualisés chaque année dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu et arrondis à la centaine d'euros la plus proche.
+
+```catala
+champ d'application EntrepriseFranchisée:
+  # Seuils de 2014, dès le 1er janvier 2014, gardés par les rédactions de 2015
+  # (actualisation triennale, la première au 1er janvier 2017) jusqu'au 31
+  # décembre 2016.
+  définition seuils_2014 égal à
+    (texte sous forme Cgi293b_2012_01_01 et date_appréciation >= |2014-01-01|)
+    ou texte sous forme Cgi293b_2014_05_30
+    ou texte sous forme Cgi293b_2015_01_01
+    ou (texte sous forme Cgi293b_2016_12_11 et date_appréciation < |2017-01-01|)
+
+  # I, 1° : 82 200 € (a), 90 300 € (b).
+  étiquette cgi_293_b_principal
+  définition plafond_principal_entier
+  sous condition seuils_2014
+  conséquence égal à Plafond {
+    -- année_civile_précédente:
+      plafond_majoré de chiffre_affaires_pénultième_année.toutes_opérations,
+        82 200 €, 90 300 €
+    -- année_en_cours: 90 300 €
+  }
+
+  # I, 2° : 32 900 € (a), 34 900 € (b).
+  étiquette cgi_293_b_secondaire
+  définition plafond_secondaire_entier
+  sous condition seuils_2014
+  conséquence égal à Plafond {
+    -- année_civile_précédente:
+      plafond_majoré de chiffre_affaires_pénultième_année.prestations_de_services,
+        32 900 €, 34 900 €
+    -- année_en_cours: 34 900 €
+  }
+
+  # III : 42 600 € ; V : 52 400 €.
+  étiquette cgi_293_b_i_bis_principal
+  exception cgi_293_b_principal
+  définition plafond_principal_entier
+  sous condition seuils_2014 et activité sous forme AvocatAuteurArtisteInterprète
+  conséquence égal à Plafond {
+    -- année_civile_précédente: 42 600 €
+    -- année_en_cours: 52 400 €
+  }
+
+  # IV : 17 500 € ; V : 21 100 €.
+  étiquette cgi_293_b_i_bis_secondaire
+  exception cgi_293_b_secondaire
+  définition plafond_secondaire_entier
+  sous condition seuils_2014 et activité sous forme AvocatAuteurArtisteInterprète
+  conséquence égal à Plafond {
+    -- année_civile_précédente: 17 500 €
+    -- année_en_cours: 21 100 €
+  }
+```
+
+### Version du 2015-01-01 au 2016-12-11 | LEGIARTI000030023960
+
+I. - Pour leurs livraisons de biens et leurs prestations de services, les
+assujettis établis en France, à l'exclusion des redevables qui exercent une
+activité occulte au sens du deuxième alinéa de l'article L. 169 du livre des
+procédures fiscales, bénéficient d'une franchise qui les dispense du paiement
+de la taxe sur la valeur ajoutée, lorsqu'ils n'ont pas réalisé :
+
+1° Un chiffre d'affaires supérieur à :
+
+a) 82 200 € l'année civile précédente ;
+
+b) Ou 90 300 € l'année civile précédente, lorsque le chiffre d'affaires de la
+pénultième année n'a pas excédé le montant mentionné au a ;
+
+2° Et un chiffre d'affaires afférent à des prestations de services, hors
+ventes à consommer sur place et prestations d'hébergement, supérieur à :
+
+a) 32 900 € l'année civile précédente ;
+
+b) Ou 34 900 € l'année civile précédente, lorsque la pénultième année il n'a
+pas excédé le montant mentionné au a.
+
+II. - 1. Le I cesse de s'appliquer :
+
+a) Aux assujettis dont le chiffre d'affaires de l'année en cours dépasse le
+montant mentionné au b du 1° du I ;
+
+b) Ou à ceux dont le chiffre d'affaires de l'année en cours afférent à des
+prestations de services, hors ventes à consommer sur place et prestations
+d'hébergement, dépasse le montant mentionné au b du 2° du I.
+
+2. Les assujettis visés au 1 deviennent redevables de la taxe sur la valeur
+ajoutée pour les prestations de services et les livraisons de biens effectuées
+à compter du premier jour du mois au cours duquel ces chiffres d'affaires sont
+dépassés.
+
+III. - Le chiffre d'affaires limite de la franchise prévue au I est fixé à 42
+600 € :
+
+1. Pour les opérations réalisées par les avocats et les avocats au Conseil
+d'Etat et à la Cour de cassation, dans le cadre de l'activité définie par la
+réglementation applicable à leur profession ;
+
+2. Pour la livraison de leurs oeuvres désignées aux 1° à 12° de l'article L.
+112-2 du code de la propriété intellectuelle et la cession des droits
+patrimoniaux qui leur sont reconnus par la loi par les auteurs d'oeuvres de
+l'esprit, à l'exception des architectes ;
+
+3. Pour l'exploitation des droits patrimoniaux qui sont reconnus par la loi
+aux artistes-interprètes visés à l'article L. 212-1 du code de la propriété
+intellectuelle.
+
+IV. - Pour leurs livraisons de biens et leurs prestations de services qui
+n'ont pas bénéficié de l'application de la franchise prévue au III, ces
+assujettis bénéficient également d'une franchise lorsque le chiffre d'affaires
+correspondant réalisé au cours de l'année civile précédente n'excède pas 17
+500 €.
+
+Cette disposition ne peut pas avoir pour effet d'augmenter le chiffre
+d'affaires limite de la franchise afférente aux opérations mentionnées au 1,
+au 2 ou au 3 du III.
+
+V. - Les dispositions du III et du IV cessent de s'appliquer aux assujettis
+dont le chiffre d'affaires de l'année en cours dépasse respectivement 52 400 €
+et 21 100 €. Ils deviennent redevables de la taxe sur la valeur ajoutée pour
+les prestations de services et pour les livraisons de biens effectuées à
+compter du premier jour du mois au cours duquel ces chiffres d'affaires sont
+dépassés.
+
+VI. - Les seuils mentionnés aux I à V sont actualisés tous les trois ans dans
+la même proportion que l'évolution triennale de la limite supérieure de la
+première tranche du barème de l'impôt sur le revenu et arrondis à la centaine
+d'euros la plus proche.
+
+(Mêmes seuils que la rédaction du 30 mai 2014 : leur code est sous celle-ci.)
+
+### Version du 2016-12-11 au 2017-03-02 | LEGIARTI000033613396
+
+I. - Pour leurs livraisons de biens et leurs prestations de services, les
+assujettis établis en France, à l'exclusion des redevables qui exercent une
+activité occulte au sens du deuxième alinéa de l'article L. 169 du livre des
+procédures fiscales, bénéficient d'une franchise qui les dispense du paiement
+de la taxe sur la valeur ajoutée, lorsqu'ils n'ont pas réalisé :
+
+1° Un chiffre d'affaires supérieur à :
+
+a) 82 200 € l'année civile précédente ;
+
+b) Ou 90 300 € l'année civile précédente, lorsque le chiffre d'affaires de la
+pénultième année n'a pas excédé le montant mentionné au a ;
+
+2° Et un chiffre d'affaires afférent à des prestations de services, hors
+ventes à consommer sur place et prestations d'hébergement, supérieur à :
+
+a) 32 900 € l'année civile précédente ;
+
+b) Ou 34 900 € l'année civile précédente, lorsque la pénultième année il n'a
+pas excédé le montant mentionné au a.
+
+II. - 1. Le I cesse de s'appliquer :
+
+a) Aux assujettis dont le chiffre d'affaires de l'année en cours dépasse le
+montant mentionné au b du 1° du I ;
+
+b) Ou à ceux dont le chiffre d'affaires de l'année en cours afférent à des
+prestations de services, hors ventes à consommer sur place et prestations
+d'hébergement, dépasse le montant mentionné au b du 2° du I.
+
+2. Les assujettis visés au 1 deviennent redevables de la taxe sur la valeur
+ajoutée pour les prestations de services et les livraisons de biens effectuées
+à compter du premier jour du mois au cours duquel ces chiffres d'affaires sont
+dépassés.
+
+III. - Le chiffre d'affaires limite de la franchise prévue au I est fixé à 42
+600 € :
+
+1. Pour les opérations réalisées par les avocats et les avocats au Conseil
+d'Etat et à la Cour de cassation, dans le cadre de l'activité définie par la
+réglementation applicable à leur profession ;
+
+2. Pour la livraison de leurs oeuvres désignées aux 1° à 12° de l'article L.
+112-2 du code de la propriété intellectuelle et la cession des droits
+patrimoniaux qui leur sont reconnus par la loi par les auteurs d'oeuvres de
+l'esprit, à l'exception des architectes ;
+
+3. Pour l'exploitation des droits patrimoniaux qui sont reconnus par la loi
+aux artistes-interprètes visés à l'article L. 212-1 du code de la propriété
+intellectuelle.
+
+IV. - Pour leurs livraisons de biens et leurs prestations de services qui
+n'ont pas bénéficié de l'application de la franchise prévue au III, ces
+assujettis bénéficient également d'une franchise lorsque le chiffre d'affaires
+correspondant réalisé au cours de l'année civile précédente n'excède pas 17
+500 €.
+
+Cette disposition ne peut pas avoir pour effet d'augmenter le chiffre
+d'affaires limite de la franchise afférente aux opérations mentionnées au 1,
+au 2 ou au 3 du III.
+
+V. - Les dispositions du III et du IV cessent de s'appliquer aux assujettis
+dont le chiffre d'affaires de l'année en cours dépasse respectivement 52 400 €
+et 21 100 €. Ils deviennent redevables de la taxe sur la valeur ajoutée pour
+les prestations de services et pour les livraisons de biens effectuées à
+compter du premier jour du mois au cours duquel ces chiffres d'affaires sont
+dépassés.
+
+VI. - Les seuils mentionnés aux I à V sont actualisés tous les trois ans dans
+la même proportion que l'évolution triennale de la limite supérieure de la
+première tranche du barème de l'impôt sur le revenu et arrondis à la centaine
+d'euros la plus proche.
+
+(Note de LEGI : « au 1er janvier 2017, les seuils mentionnés aux I à V du
+présent article sont actualisés » (loi n° 2016-1691, article 124, II) ; LEGI
+ne porte les seuils actualisés qu'au 5 mai 2017 : ceux de la rédaction du 5
+mai 2017 s'appliquent dès le 1er janvier 2017, leur code est sous celle-ci.)
+
+### Version du 2017-03-02 au 2017-05-05 | LEGIARTI000034111370
+
+I. - Pour leurs livraisons de biens et leurs prestations de services, les
+assujettis établis en France, à l'exclusion des redevables qui exercent une
+activité occulte au sens du deuxième alinéa de l'article L. 169 du livre des
+procédures fiscales, bénéficient d'une franchise qui les dispense du paiement
+de la taxe sur la valeur ajoutée, lorsqu'ils n'ont pas réalisé :
+
+1° Un chiffre d'affaires supérieur à :
+
+a) 82 200 € l'année civile précédente ;
+
+b) Ou 90 300 € l'année civile précédente, lorsque le chiffre d'affaires de la
+pénultième année n'a pas excédé le montant mentionné au a ;
+
+2° Et un chiffre d'affaires afférent à des prestations de services, hors
+ventes à consommer sur place et prestations d'hébergement, supérieur à :
+
+a) 32 900 € l'année civile précédente ;
+
+b) Ou 34 900 € l'année civile précédente, lorsque la pénultième année il n'a
+pas excédé le montant mentionné au a.
+
+II. - 1. Le I cesse de s'appliquer :
+
+a) Aux assujettis dont le chiffre d'affaires de l'année en cours dépasse le
+montant mentionné au b du 1° du I ;
+
+b) Ou à ceux dont le chiffre d'affaires de l'année en cours afférent à des
+prestations de services, hors ventes à consommer sur place et prestations
+d'hébergement, dépasse le montant mentionné au b du 2° du I.
+
+2. Les assujettis visés au 1 deviennent redevables de la taxe sur la valeur
+ajoutée pour les prestations de services et les livraisons de biens effectuées
+à compter du premier jour du mois au cours duquel ces chiffres d'affaires sont
+dépassés.
+
+III. - Le chiffre d'affaires limite de la franchise prévue au I est fixé à 42
+600 € :
+
+1. Pour les opérations réalisées par les avocats et les avocats au Conseil
+d'Etat et à la Cour de cassation, dans le cadre de l'activité définie par la
+réglementation applicable à leur profession ;
+
+2. Pour la livraison de leurs oeuvres désignées aux 1° à 12° de l'article L.
+112-2 du code de la propriété intellectuelle et la cession des droits
+patrimoniaux qui leur sont reconnus par la loi par les auteurs d'oeuvres de
+l'esprit, à l'exception des architectes ;
+
+3. Pour l'exploitation des droits patrimoniaux qui sont reconnus par la loi
+aux artistes-interprètes visés à l'article L. 212-1 du code de la propriété
+intellectuelle.
+
+IV. - Pour leurs livraisons de biens et leurs prestations de services qui
+n'ont pas bénéficié de l'application de la franchise prévue au III, ces
+assujettis bénéficient également d'une franchise lorsque le chiffre d'affaires
+correspondant réalisé au cours de l'année civile précédente n'excède pas 17
+500 €.
+
+Cette disposition ne peut pas avoir pour effet d'augmenter le chiffre
+d'affaires limite de la franchise afférente aux opérations mentionnées au 1,
+au 2 ou au 3 du III.
+
+V. - Les dispositions du III et du IV cessent de s'appliquer aux assujettis
+dont le chiffre d'affaires de l'année en cours dépasse respectivement 52 400 €
+et 21 100 €. Ils deviennent redevables de la taxe sur la valeur ajoutée pour
+les prestations de services et pour les livraisons de biens effectuées à
+compter du premier jour du mois au cours duquel ces chiffres d'affaires sont
+dépassés.
+
+VI. - Les seuils mentionnés aux I à V sont actualisés tous les trois ans dans
+la même proportion que l'évolution triennale de la limite supérieure de la
+première tranche du barème de l'impôt sur le revenu et arrondis à la centaine
+d'euros la plus proche.
+
+VII.-Par dérogation au I du présent article et à titre expérimental pour une
+durée n'excédant pas cinq ans, pour leurs livraisons de biens et leurs
+prestations de services, les assujettis établis dans les départements
+d'outre-mer de la Guadeloupe, de la Martinique et de La Réunion, à l'exclusion
+des redevables qui exercent une activité occulte au sens du deuxième alinéa de
+l'article L. 169 du livre des procédures fiscales, bénéficient d'une franchise
+qui les dispense du paiement de la taxe sur la valeur ajoutée lorsqu'ils n'ont
+pas réalisé :
+
+1° Un chiffre d'affaires supérieur à :
+
+a) 100 000 € l'année civile précédente ;
+
+b) Ou 110 000 € l'année civile précédente, lorsque le chiffre d'affaires de la
+pénultième année n'a pas excédé le montant mentionné au a ;
+
+2° Et un chiffre d'affaires afférent à des prestations de services, hors
+ventes à consommer sur place et prestations d'hébergement, supérieur à :
+
+a) 50 000 € l'année civile précédente ;
+
+b) Ou 60 000 € l'année civile précédente, lorsque la pénultième année il n'a
+pas excédé le montant mentionné au a.
+
+(Cette rédaction ajoute le VII, dont le code est sous la rédaction du 5 mai
+2017 ; ses seuils de Guadeloupe, de Martinique et de La Réunion ne sont pas
+actualisés.)
 
 ### Version du 2017-05-05 au 2020-07-25 | LEGIARTI000034596900
 
@@ -329,10 +1679,12 @@ champ d'application DispensePaiement:
   conséquence égal à franchisé
 
 champ d'application EntrepriseFranchisée:
-  # VI : seuils actualisés au 1er janvier 2020 (lecture retenue, voir le
-  # résumé).
+  # VI : seuils actualisés au 1er janvier 2017, que LEGI ne porte qu'au 5
+  # mai 2017, puis au 1er janvier 2020 (lecture retenue, voir le résumé).
   définition seuils_2017 égal à
-    texte sous forme Cgi293b_2017_05_05 et date_appréciation < |2020-01-01|
+    ((texte sous forme Cgi293b_2016_12_11 ou texte sous forme Cgi293b_2017_03_02)
+      et date_appréciation >= |2017-01-01|)
+    ou (texte sous forme Cgi293b_2017_05_05 et date_appréciation < |2020-01-01|)
 
   # I, 1° et 2°, b : « lorsque le chiffre d'affaires de la pénultième année
   # n'a pas excédé le montant mentionné au a » ; le montant du a de la
@@ -388,13 +1740,15 @@ champ d'application EntrepriseFranchisée:
 
   # VII : « Par dérogation au I », en Guadeloupe, en Martinique et à La
   # Réunion, 100 000 € ou 110 000 €, et 50 000 € ou 60 000 € pour les
-  # prestations de services (mêmes montants dans la rédaction de 2020) ; le
+  # prestations de services (mêmes montants dans les rédactions du 2 mars
+  # 2017 et de 2020) ; le
   # II renvoie aux montants du b.
   étiquette cgi_293_b_outre_mer_principal
   exception cgi_293_b_principal
   définition plafond_principal_entier
   sous condition
-    (texte sous forme Cgi293b_2017_05_05 ou texte sous forme Cgi293b_2020_07_25)
+    (texte sous forme Cgi293b_2017_03_02 ou texte sous forme Cgi293b_2017_05_05
+      ou texte sous forme Cgi293b_2020_07_25)
     et outre_mer et activité sous forme Générale
   conséquence égal à Plafond {
     -- année_civile_précédente:
@@ -407,7 +1761,8 @@ champ d'application EntrepriseFranchisée:
   exception cgi_293_b_secondaire
   définition plafond_secondaire_entier
   sous condition
-    (texte sous forme Cgi293b_2017_05_05 ou texte sous forme Cgi293b_2020_07_25)
+    (texte sous forme Cgi293b_2017_03_02 ou texte sous forme Cgi293b_2017_05_05
+      ou texte sous forme Cgi293b_2020_07_25)
     et outre_mer et activité sous forme Générale
   conséquence égal à Plafond {
     -- année_civile_précédente:
@@ -457,7 +1812,7 @@ champ d'application EntrepriseFranchisée:
   sous condition rédaction_avant_2025
   conséquence égal à
     territoire
-    et non activité_occulte
+    et non exclusion_activité_occulte
     et non dépassement_année_précédente
     et non dépassement_année_en_cours
     et non renonciation
@@ -472,7 +1827,7 @@ champ d'application EntrepriseFranchisée:
     selon activité sous forme
     -- Générale: franchisée
     -- AvocatAuteurArtisteInterprète:
-      territoire et non activité_occulte et non renonciation
+      territoire et non exclusion_activité_occulte et non renonciation
       et chiffre_affaires_année_précédente.opérations_métiers
         <= plafond_principal.année_civile_précédente
       et chiffre_affaires_année_en_cours.opérations_métiers
@@ -484,7 +1839,7 @@ champ d'application EntrepriseFranchisée:
     selon activité sous forme
     -- Générale: franchisée
     -- AvocatAuteurArtisteInterprète:
-      territoire et non activité_occulte et non renonciation
+      territoire et non exclusion_activité_occulte et non renonciation
       et chiffre_affaires_année_précédente.autres_opérations
         <= plafond_secondaire.année_civile_précédente
       et chiffre_affaires_année_en_cours.autres_opérations
@@ -1196,13 +2551,13 @@ champ d'application EntrepriseFranchisée:
 
 ```catala
 #[test]
-déclaration champ d'application TestAvant2017:
+déclaration champ d'application TestAvant2002:
   résultat texte contenu Texte
 
-champ d'application TestAvant2017:
+champ d'application TestAvant2002:
   définition texte égal à
     (résultat de TexteApplicable avec
-      { -- date_appréciation: |2017-05-04| }).texte
+      { -- date_appréciation: |2002-03-30| }).texte
   assertion texte sous forme AucunTexte
 
 #[test]
@@ -1212,6 +2567,22 @@ déclaration champ d'application TestRédactions:
 champ d'application TestRédactions:
   définition t de le_jour égal à
     (résultat de TexteApplicable avec { -- date_appréciation: le_jour }).texte
+  assertion (t de |2002-03-31|) sous forme Cgi293b_2002_03_31
+  assertion (t de |2003-12-30|) sous forme Cgi293b_2002_03_31
+  assertion (t de |2003-12-31|) sous forme Cgi293b_2003_12_31
+  assertion (t de |2007-12-31|) sous forme Cgi293b_2003_12_31
+  assertion (t de |2008-01-01|) sous forme Cgi293b_2008_01_01
+  assertion (t de |2008-08-05|) sous forme Cgi293b_2008_01_01
+  assertion (t de |2008-08-06|) sous forme Cgi293b_2008_08_06
+  assertion (t de |2010-01-01|) sous forme Cgi293b_2010_01_01
+  assertion (t de |2010-05-01|) sous forme Cgi293b_2010_05_01
+  assertion (t de |2011-06-12|) sous forme Cgi293b_2011_06_12
+  assertion (t de |2012-01-01|) sous forme Cgi293b_2012_01_01
+  assertion (t de |2014-05-30|) sous forme Cgi293b_2014_05_30
+  assertion (t de |2015-01-01|) sous forme Cgi293b_2015_01_01
+  assertion (t de |2016-12-11|) sous forme Cgi293b_2016_12_11
+  assertion (t de |2017-03-02|) sous forme Cgi293b_2017_03_02
+  assertion (t de |2017-05-04|) sous forme Cgi293b_2017_03_02
   assertion (t de |2017-05-05|) sous forme Cgi293b_2017_05_05
   assertion (t de |2020-07-24|) sous forme Cgi293b_2017_05_05
   assertion (t de |2020-07-25|) sous forme Cgi293b_2020_07_25
@@ -1714,4 +3085,165 @@ champ d'application TestOcculteEtMontants:
       -- toutes_opérations: 0 € -- prestations_de_services: 0 €
       -- opérations_métiers: 0 € -- autres_opérations: 0 € } }
   assertion kledg.franchisée et kledg.dispense_du_paiement
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRédactionsEnEuros:
+  # Activité générale : jour, toutes les opérations et prestations de
+  # services de la pénultième année, de l'année précédente, de l'année en
+  # cours.
+  résultat f contenu EntrepriseFranchisée dépend de
+    le_jour contenu date, pénultième contenu argent, précédente contenu argent,
+    services_précédente contenu argent, en_cours contenu argent
+  résultat avocat contenu EntrepriseFranchisée dépend de
+    le_jour contenu date, métiers_précédente contenu argent,
+    autres_précédente contenu argent
+  résultat occulte contenu EntrepriseFranchisée dépend de le_jour contenu date
+  résultat dom contenu EntrepriseFranchisée dépend de le_jour contenu date
+
+champ d'application TestRédactionsEnEuros:
+  définition f de le_jour, pénultième, précédente, services_précédente, en_cours
+  égal à résultat de EntrepriseFranchisée avec {
+    -- date_appréciation: le_jour -- activité: Générale
+    -- territoire: vrai -- renonciation: faux -- début_activité: Absent
+    -- activité_occulte: faux -- outre_mer: faux
+    -- chiffre_affaires_pénultième_année: ChiffreAffaires {
+      -- toutes_opérations: pénultième -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_précédente: ChiffreAffaires {
+      -- toutes_opérations: précédente
+      -- prestations_de_services: services_précédente
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_en_cours: ChiffreAffaires {
+      -- toutes_opérations: en_cours -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € } }
+  définition avocat de le_jour, métiers_précédente, autres_précédente
+  égal à résultat de EntrepriseFranchisée avec {
+    -- date_appréciation: le_jour -- activité: AvocatAuteurArtisteInterprète
+    -- territoire: vrai -- renonciation: faux -- début_activité: Absent
+    -- activité_occulte: faux -- outre_mer: faux
+    -- chiffre_affaires_pénultième_année: ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_précédente: ChiffreAffaires {
+      -- toutes_opérations: métiers_précédente + autres_précédente
+      -- prestations_de_services: métiers_précédente + autres_précédente
+      -- opérations_métiers: métiers_précédente
+      -- autres_opérations: autres_précédente }
+    -- chiffre_affaires_année_en_cours: ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € } }
+  définition occulte de le_jour égal à résultat de EntrepriseFranchisée avec {
+    -- date_appréciation: le_jour -- activité: Générale
+    -- territoire: vrai -- renonciation: faux -- début_activité: Absent
+    -- activité_occulte: vrai -- outre_mer: faux
+    -- chiffre_affaires_pénultième_année: ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_précédente: ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_en_cours: ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € } }
+  définition dom de le_jour égal à résultat de EntrepriseFranchisée avec {
+    -- date_appréciation: le_jour -- activité: Générale
+    -- territoire: vrai -- renonciation: faux -- début_activité: Absent
+    -- activité_occulte: faux -- outre_mer: vrai
+    -- chiffre_affaires_pénultième_année: ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_précédente: ChiffreAffaires {
+      -- toutes_opérations: 95 000 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_en_cours: ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € } }
+
+  # 2002 : 76 300 € l'année précédente, 84 000 € l'année en cours, sans
+  # pénultième année ; 27 000 € de prestations de services.
+  assertion (f de |2002-03-31|, 0 €, 0 €, 0 €, 0 €).dispense_du_paiement
+  assertion (f de |2002-03-31|, 0 €, 0 €, 0 €, 0 €).effet_au_premier_jour_du_mois
+  assertion (f de |2005-06-30|, 0 €, 76 300 €, 0 €, 0 €).franchisée
+  assertion non (f de |2005-06-30|, 0 €, 76 300,01 €, 0 €, 0 €).franchisée
+  assertion (f de |2005-06-30|, 0 €, 76 300,01 €, 0 €, 0 €).plafond_principal.année_civile_précédente
+    = 76 300 €
+  assertion (f de |2005-06-30|, 0 €, 0 €, 0 €, 84 000 €).franchisée
+  assertion non (f de |2005-06-30|, 0 €, 0 €, 0 €, 84 000,01 €).franchisée
+  assertion non (f de |2005-06-30|, 0 €, 27 000,01 €, 27 000,01 €, 0 €).franchisée
+  assertion (f de |2005-06-30|, 0 €, 27 000 €, 27 000 €, 0 €).franchisée
+  # 2008 (II, 4) : au-delà de 76 300 € l'an dernier, maintenue sous 84 000 €
+  # si la pénultième année n'a pas excédé 76 300 €.
+  assertion (f de |2007-12-31|, 0 €, 80 000 €, 0 €, 0 €).plafond_principal.année_civile_précédente
+    = 76 300 €
+  assertion (f de |2008-01-01|, 70 000 €, 80 000 €, 0 €, 0 €).franchisée
+  assertion non (f de |2008-01-01|, 76 300,01 €, 80 000 €, 0 €, 0 €).franchisée
+  assertion non (f de |2008-06-30|, 70 000 €, 84 000,01 €, 0 €, 0 €).franchisée
+  # Rédaction du 6 août 2008 : ses montants à compter du 1er janvier 2009.
+  assertion (f de |2008-12-31|, 70 000 €, 80 000 €, 0 €, 0 €).plafond_principal.année_civile_précédente
+    = 84 000 €
+  assertion (f de |2008-12-31|, 0 €, 0 €, 0 €, 0 €).plafond_principal.année_en_cours
+    = 84 000 €
+  assertion (f de |2009-01-01|, 70 000 €, 0 €, 0 €, 0 €).plafond_principal.année_civile_précédente
+    = 88 000 €
+  assertion (f de |2009-01-01|, 0 €, 0 €, 0 €, 0 €).plafond_secondaire.année_en_cours
+    = 34 000 €
+  assertion (f de |2009-12-31|, 80 000,01 €, 0 €, 0 €, 0 €).plafond_principal.année_civile_précédente
+    = 80 000 €
+  # Seuils de 2010 dès le 1er janvier 2010 (LEGI : 1er mai 2010).
+  assertion (f de |2010-01-01|, 0 €, 0 €, 0 €, 0 €).plafond_principal.année_en_cours
+    = 88 300 €
+  assertion (f de |2010-01-01|, 0 €, 0 €, 0 €, 0 €).plafond_secondaire.année_civile_précédente
+    = 34 100 €
+  assertion (f de |2010-12-31|, 80 300,01 €, 0 €, 0 €, 0 €).plafond_principal.année_civile_précédente
+    = 80 300 €
+  # Seuils de 2011 du 1er janvier 2011 au 31 décembre 2013.
+  assertion (f de |2011-01-01|, 0 €, 0 €, 0 €, 0 €).plafond_principal.année_en_cours
+    = 89 600 €
+  assertion (f de |2013-12-31|, 0 €, 0 €, 0 €, 0 €).plafond_principal.année_en_cours
+    = 89 600 €
+  assertion (f de |2013-12-31|, 0 €, 0 €, 0 €, 0 €).plafond_secondaire.année_en_cours
+    = 34 600 €
+  # Seuils de 2014 du 1er janvier 2014 au 31 décembre 2016.
+  assertion (f de |2014-01-01|, 0 €, 0 €, 0 €, 0 €).plafond_principal.année_en_cours
+    = 90 300 €
+  assertion (f de |2016-12-31|, 82 200,01 €, 0 €, 0 €, 0 €).plafond_principal.année_civile_précédente
+    = 82 200 €
+  assertion (f de |2016-12-31|, 0 €, 0 €, 0 €, 0 €).plafond_secondaire.année_en_cours
+    = 34 900 €
+  # Seuils de 2017 dès le 1er janvier 2017 (LEGI : 5 mai 2017).
+  assertion (f de |2017-01-01|, 0 €, 0 €, 0 €, 0 €).plafond_principal.année_en_cours
+    = 91 000 €
+  assertion (f de |2017-05-04|, 0 €, 0 €, 0 €, 0 €).plafond_secondaire.année_en_cours
+    = 35 200 €
+  # Avocats, auteurs, artistes-interprètes (III à V).
+  assertion (avocat de |2005-06-30|, 37 400 €, 15 300 €).franchisée
+  assertion non (avocat de |2005-06-30|, 37 400,01 €, 0 €).franchise_opérations_métiers
+  assertion (avocat de |2005-06-30|, 37 400,01 €, 0 €).franchise_autres_opérations
+  assertion (avocat de |2008-06-30|, 0 €, 0 €).plafond_principal.année_en_cours = 45 800 €
+  assertion (avocat de |2009-06-30|, 0 €, 0 €).plafond_principal.année_civile_précédente
+    = 41 500 €
+  assertion (avocat de |2010-06-30|, 0 €, 0 €).plafond_secondaire.année_en_cours = 20 600 €
+  assertion (avocat de |2012-06-30|, 0 €, 0 €).plafond_principal.année_en_cours = 52 000 €
+  assertion (avocat de |2015-06-30|, 0 €, 17 500,01 €).plafond_secondaire.année_civile_précédente
+    = 17 500 €
+  assertion non (avocat de |2015-06-30|, 0 €, 17 500,01 €).franchise_autres_opérations
+  assertion (avocat de |2017-01-01|, 0 €, 0 €).plafond_principal.année_civile_précédente
+    = 42 900 €
+  # Activité occulte : exclue à compter du 31 décembre 2003 seulement.
+  assertion (occulte de |2003-12-30|).franchisée
+  assertion non (occulte de |2003-12-31|).franchisée
+  # Guadeloupe, Martinique, La Réunion : à compter du 2 mars 2017 (VII).
+  assertion non (dom de |2017-03-01|).franchisée
+  assertion (dom de |2017-03-02|).franchisée
+  assertion (dom de |2017-03-02|).plafond_principal.année_en_cours = 110 000 €
+  # Plus de 2^31 centimes.
+  assertion non (f de |2006-06-30|, 0 €, 21 474 836,48 €, 0 €, 0 €).franchisée
+  assertion (f de |2006-06-30|, 0 €, 21 474 836,48 €, 0 €, 0 €).dépassement_année_précédente
+  # Sans chiffre d'affaires, la franchise dispense du paiement de la taxe
+  # dans toutes les rédactions tenues.
+  assertion (f de |2004-06-15|, 0 €, 0 €, 0 €, 0 €).dispense_du_paiement
+  assertion (f de |2010-06-15|, 0 €, 0 €, 0 €, 0 €).dispense_du_paiement
+  assertion (f de |2016-06-15|, 0 €, 0 €, 0 €, 0 €).dispense_du_paiement
 ```

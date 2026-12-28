@@ -8,9 +8,10 @@ _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôt
 PlafondAjusté ajuste un plafond de la franchise en base (articles 293 B et
 293 B bis) à proportion de la durée de l'année restant à courir à la date du
 début d'activité, comptée en jours, le jour du début compris. Les autres
-années, le plafond reste entier. La rédaction de 2008 parle du « temps
-d'exploitation » pendant l'année : elle couvre aussi la cessation, que ce
-champ ne traite pas (la date de fin est le 31 décembre).
+années, le plafond reste entier. Les rédactions de 1999, de 2006 et de 2008
+parlent du « temps d'exploitation » pendant l'année (même III, mot pour mot) :
+elles couvrent aussi la cessation, que ce champ ne traite pas (la date de fin
+est le 31 décembre). Avant le 31 mars 1999, pas de règle.
 
 Lecture retenue : le texte ne dit pas comment arrondir ; le plafond ajusté est
 arrondi au centime le plus proche.
@@ -30,6 +31,8 @@ l'article L233-13 du code des impositions sur les biens et services.
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
+  -- Cgi293d_1999_03_31
+  -- Cgi293d_2006_01_01
   -- Cgi293d_2008_08_06
   -- Cgi293d_2025_01_01
   -- Cgi293d_2025_03_01
@@ -84,8 +87,18 @@ champ d'application TexteApplicable:
   étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
-  étiquette version_1
+  étiquette version_1999
   exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |1999-03-31|
+  conséquence égal à Cgi293d_1999_03_31
+
+  étiquette version_2006
+  exception version_1999
+  définition texte sous condition date_appréciation >= |2006-01-01|
+  conséquence égal à Cgi293d_2006_01_01
+
+  étiquette version_1
+  exception version_2006
   définition texte sous condition date_appréciation >= |2008-08-06|
   conséquence égal à Cgi293d_2008_08_06
 
@@ -105,6 +118,61 @@ champ d'application TexteApplicable:
   définition texte sous condition date_appréciation >= |2027-01-01|
   conséquence égal à AucunTexte
 ```
+
+### Version du 1999-03-31 au 2006-01-01 | LEGIARTI000006304486
+
+I. - Les chiffres d'affaires mentionnés aux I, II et IV de l'article 293 B
+sont constitués par le montant hors taxe sur la valeur ajoutée des livraisons
+de biens et des prestations de services effectuées au cours de la période de
+référence, à l'exception des opérations exonérées et des cessions de biens
+d'investissement corporels ou incorporels mais y compris les opérations
+immobilières, bancaires, financières et des assurances qui n'ont pas le
+caractère d'opérations accessoires et les opérations visées aux articles 262 I
+et II, 1° à 7°, 12° et 14° et 263.
+
+II. - Les chiffres d'affaires mentionnés au III de l'article 293 B sont
+constitués par le montant hors taxe sur la valeur ajoutée, réalisé au cours de
+la période de référence :
+
+1° Des prestations de services relevant de l'activité réglementée de chacune
+des professions citées au 1 du III de l'article 293 B ;
+
+2° Des livraisons et des cessions de droits visées au 2 du III de l'article
+293 B.
+
+III. - Pour l'application des dispositions prévues à l'article 293 B, les
+limites mentionnées au I, au III et au IV du même article sont ajustées au
+prorata du temps d'exploitation de l'entreprise ou d'exercice de l'activité
+pendant l'année de référence.
+
+### Version du 2006-01-01 au 2008-08-06 | LEGIARTI000006304487
+
+I. - Les chiffres d'affaires mentionnés aux I, II et IV de l'article 293 B
+sont constitués par le montant hors taxe sur la valeur ajoutée des livraisons
+de biens et des prestations de services effectuées au cours de la période de
+référence, à l'exception des opérations exonérées et des cessions de biens
+d'investissement corporels ou incorporels mais y compris les opérations
+immobilières, bancaires, financières et des assurances qui n'ont pas le
+caractère d'opérations accessoires et les opérations visées au I et aux 1° à
+7°, 12° et 14° du II de l'article 262 et à l'article 263.
+
+II. - Les chiffres d'affaires mentionnés au III de l'article 293 B sont
+constitués par le montant hors taxe sur la valeur ajoutée, réalisé au cours de
+la période de référence :
+
+1° Des prestations de services relevant de l'activité réglementée de chacune
+des professions citées au 1 du III de l'article 293 B ;
+
+2° Des livraisons et des cessions de droits visées au 2 du III de l'article
+293 B.
+
+III. - Pour l'application des dispositions prévues à l'article 293 B, les
+limites mentionnées au I, au III et au IV du même article sont ajustées au
+prorata du temps d'exploitation de l'entreprise ou d'exercice de l'activité
+pendant l'année de référence.
+
+(Le code du III, sous la rédaction de 2008, vaut pour ces deux rédactions,
+qui le donnent mot pour mot.)
 
 ### Version du 2008-08-06 au 2025-01-01 | LEGIARTI000019288097
 
@@ -311,7 +379,7 @@ champ d'application PlafondAjusté:
 
   définition proportion égal à 1,0
 
-  # III, dans ses trois rédactions : l'activité commence pendant l'année de
+  # III, dans toutes ses rédactions : l'activité commence pendant l'année de
   # référence.
   exception
   définition proportion sous condition
@@ -334,11 +402,39 @@ déclaration champ d'application TestAvant:
 champ d'application TestAvant:
   définition texte égal à
     (résultat de TexteApplicable avec
-      { -- date_appréciation: |2008-08-05| }).texte
+      { -- date_appréciation: |1999-03-30| }).texte
   assertion texte sous forme AucunTexte
 ```
 
 ```catala
+#[test]
+déclaration champ d'application TestRédactions:
+  résultat t contenu Texte dépend de le_jour contenu date
+
+champ d'application TestRédactions:
+  définition t de le_jour égal à
+    (résultat de TexteApplicable avec { -- date_appréciation: le_jour }).texte
+  assertion (t de |1999-03-31|) sous forme Cgi293d_1999_03_31
+  assertion (t de |2005-12-31|) sous forme Cgi293d_1999_03_31
+  assertion (t de |2006-01-01|) sous forme Cgi293d_2006_01_01
+  assertion (t de |2008-08-05|) sous forme Cgi293d_2006_01_01
+  assertion (t de |2008-08-06|) sous forme Cgi293d_2008_08_06
+
+#[test]
+déclaration champ d'application TestDébutJuillet2005:
+  résultat r contenu PlafondAjusté
+
+champ d'application TestDébutJuillet2005:
+  # Rédaction de 1999 : début le 1er juillet 2005, 184 jours sur 365 ;
+  # 76 300 € deviennent 38 463,56 €.
+  définition r égal à résultat de PlafondAjusté avec {
+    -- date_appréciation: |2005-12-31|
+    -- année: 2005
+    -- début_activité: |2005-07-01|
+    -- plafond: 76 300 €
+  }
+  assertion r.plafond_ajusté = 38 463,56 €
+
 #[test]
 déclaration champ d'application TestDébutJuillet:
   résultat r contenu PlafondAjusté
