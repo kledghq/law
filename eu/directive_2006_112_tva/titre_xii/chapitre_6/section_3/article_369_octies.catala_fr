@@ -1,0 +1,366 @@
+> Module Directive_2006_112_369_octies
+
+> Usage de Eu_pays_types
+> Usage de Directive_2006_112_369_septies
+
+## Directive 2006/112/CE du Conseil du 28 novembre 2006 relative au système commun de taxe sur la valeur ajoutée, Article 369 octies
+
+_TITRE XII RÉGIMES PARTICULIERS > CHAPITRE 6 Régimes particuliers applicables aux assujettis qui fournissent des services à des personnes non assujetties ou qui effectuent des ventes à distance de biens, certaines livraisons intérieures de biens ou des transferts de biens propres > Section 3 Régime particulier applicable aux ventes à distance intracommunautaires de biens, à certaines livraisons de biens effectuées dans un état membre par un assujetti et à certains services fournis par des assujettis établis sur le territoire de la communauté, mais non dans l’état membre de consommation_
+
+**Où se portent les modifications d'une déclaration de TVA déjà déposée du
+régime particulier de l'Union.** ModificationUltérieure donne, pour une
+modification faite un jour (date d'appréciation) des chiffres d'une
+opération d'un autre jour (date de l'opération, par exemple une facture
+rectifiée par un avoir), et l'État membre de consommation de l'opération :
+la période imposable modifiée (le trimestre civil de l'opération, article
+369 septies, module Directive_2006_112_369_septies), l'État membre de
+consommation, si la modification est incluse dans une déclaration
+ultérieure, et jusqu'à quand (trois ans à compter de la date à laquelle la
+déclaration initiale devait être déposée). Version de 2019 : l'article ne
+règle pas les modifications (l'article 61 du règlement d'exécution n°
+282/2011 le fait, module Reglement_2011_282_61). Version du 1er juillet 2021
+(paragraphe 4) : une modification après la transmission de la déclaration
+va dans une déclaration ultérieure, qui précise l'État membre de
+consommation, la période imposable et le montant. Version du 1er juillet
+2030 (paragraphe 5) : jusqu'à la date fixée pour le dépôt, la modification
+est incluse dans cette déclaration ; après, dans une déclaration ultérieure.
+Le dépôt de la déclaration initiale est un fait (entrée). La version est
+celle en vigueur le jour de la modification (lecture retenue). Les autres
+paragraphes (contenu de la déclaration) ne sont pas écrits. Versions
+tenues : depuis la version consolidée de la directive en vigueur le 1er
+janvier 2019. Avant le 2019-01-01, TexteApplicable donne AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Directive2006112369octies_2019_01_01
+  -- Directive2006112369octies_2021_07_01
+  -- Directive2006112369octies_2030_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ModificationUltérieure:
+  # Le jour de la modification (par exemple la date de l'avoir).
+  entrée date_appréciation contenu date
+  # Le jour de l'opération dont les chiffres sont modifiés (par exemple la
+  # date de la facture rectifiée).
+  entrée date_opération contenu date
+  entrée état_membre_de_consommation contenu Eu_pays_types.Pays
+  # La déclaration de la période de l'opération a été transmise.
+  entrée déclaration_initiale_déposée contenu booléen
+  interne texte contenu Texte
+  interne période contenu Directive_2006_112_369_septies.PériodeImposable
+  résultat période_modifiée_début contenu date
+  résultat période_modifiée_fin contenu date
+  résultat état_membre contenu Eu_pays_types.Pays
+  résultat dans_une_déclaration_ultérieure contenu booléen
+  résultat date_limite contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Directive2006112369octies_2019_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2021-07-01|
+  conséquence égal à Directive2006112369octies_2021_07_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2030-07-01|
+  conséquence égal à Directive2006112369octies_2030_07_01
+```
+
+### Version consolidée du 2019-01-01 au 2021-07-01 | CELEX 02006L0112-20190101
+
+Source : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02006L0112-20190101
+
+La déclaration de TVA comporte le numéro d’identification visé à l’article 369
+quinquies et, pour chaque État membre de consommation dans lequel la TVA est
+due, la valeur totale, hors TVA, des prestations de services de
+télécommunication, de radiodiffusion et de télévision et de services
+électroniques effectuées pendant la période imposable ainsi que le montant
+total de la taxe correspondante ventilé par taux d’imposition. Les taux de TVA
+applicables et le montant total de la taxe due doivent également figurer sur
+la déclaration.
+
+Lorsque l’assujetti dispose d’un ou de plusieurs établissements stables
+ailleurs que dans l’État membre d’identification à partir desquels les
+services sont fournis, la déclaration de TVA doit également mentionner, outre
+les informations visées au premier alinéa, la valeur totale des services de
+télécommunication, de radiodiffusion et de télévision ou des services
+électroniques qui relèvent du présent régime particulier, ventilée par État
+membre de consommation, pour chaque État membre dans lequel il dispose d’un
+établissement, ainsi que le numéro d’identification individuel à la TVA ou le
+numéro d’enregistrement fiscal de cet établissement.
+
+### Version consolidée du 2021-07-01 au 2030-07-01 | CELEX 02006L0112-20210701
+
+Source : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02006L0112-20210701
+
+1. La déclaration de TVA comporte le numéro d’identification TVA visé à
+l’article 369 quinquies et, pour chaque État membre de consommation dans
+lequel la TVA est due, la valeur totale, hors TVA, les taux de TVA
+applicables, le montant total de la taxe correspondante ventilé par taux
+d’imposition et le montant total de la TVA due pour les livraisons et
+prestations ci-après couvertes par le présent régime particulier effectuées
+pendant la période imposable:
+
+a) les ventes à distance intracommunautaires de biens;
+
+b) les livraisons de biens conformément à l’article 14 bis, paragraphe 2,
+lorsque le lieu de départ et le lieu d’arrivée de l’expédition ou du transport
+de ces biens se situent dans le même État membre;
+
+c) les prestations de services.
+
+La déclaration de TVA comprend également des modifications relatives aux
+périodes imposables écoulées, comme prévu au paragraphe 4 du présent article.
+
+2. Lorsque les biens sont expédiés ou transportés à partir d’États membres
+autres que l’État membre d’identification, la déclaration de TVA comporte
+également la valeur totale, hors TVA, les taux de TVA applicables, le montant
+total de la taxe correspondante ventilé par taux d’imposition et le montant
+total de la TVA due pour les livraisons ci-après couvertes par le présent
+régime particulier, pour chaque État membre à partir duquel ces biens sont
+expédiés ou transportés:
+
+a) les ventes à distance intracommunautaires de biens autres que celles
+effectuées par un assujetti conformément à l’article 14 bis, paragraphe 2;
+
+b) les ventes à distance intracommunautaires de biens et les livraisons de
+biens, lorsque le lieu de départ et le lieu d’arrivée de l’expédition ou du
+transport de ces biens se situent dans le même État membre, qui sont
+effectuées par un assujetti conformément à l’article 14 bis, paragraphe 2.
+
+En ce qui concerne les livraisons visées au point a), la déclaration de TVA
+comporte également le numéro individuel d’identification TVA ou le numéro
+d’enregistrement fiscal attribué par chaque État membre à partir duquel ces
+biens sont expédiés ou transportés.
+
+En ce qui concerne les livraisons visées au point b), la déclaration de TVA
+comprend également le numéro individuel d’identification TVA ou le numéro
+d’enregistrement fiscal attribué par chaque État membre à partir duquel ces
+biens sont expédiés ou transportés, le cas échéant.
+
+La déclaration de TVA comporte les informations visées au présent paragraphe,
+ventilées par État membre de consommation.
+
+3. Lorsque l’assujetti fournissant des services couverts par le présent régime
+particulier dispose d’un ou de plusieurs établissements stables, ailleurs que
+dans l’État membre d’identification, à partir desquels les services sont
+fournis, la déclaration de TVA comporte également la valeur totale, hors TVA,
+les taux de TVA applicables, le montant total de la taxe correspondante
+ventilé par taux d’imposition et le montant total de la TVA due pour ces
+services ventilés par État membre de consommation, pour chaque État membre
+dans lequel il dispose d’un établissement, ainsi que le numéro individuel
+d’identification TVA ou le numéro d’enregistrement fiscal de cet
+établissement.
+
+4. Lorsqu'il est nécessaire d'apporter des modifications à la déclaration de
+TVA après la transmission de celle-ci, ces modifications sont incluses dans
+une déclaration ultérieure, dans un délai de trois ans à compter de la date à
+laquelle la déclaration initiale devait être déposée conformément à l'article
+369 septies. Cette déclaration de TVA ultérieure précise l'État membre de
+consommation concerné, la période imposable et le montant de TVA pour lequel
+des modifications sont nécessaires.
+
+### Version consolidée du 2030-07-01 | CELEX 02006L0112-20300701
+
+Source : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02006L0112-20300701
+
+1. La déclaration de TVA comporte le numéro d’identification TVA visé à
+l’article 369 quinquies et, pour chaque État membre de consommation, la valeur
+totale, hors TVA, ainsi que, le cas échéant, les taux de TVA applicables, le
+montant total de la taxe correspondante ventilé par taux d’imposition, et le
+montant total de la TVA due, pour les livraisons et prestations ci-après
+couvertes par le présent régime particulier pour lesquelles le fait générateur
+est intervenu pendant la période imposable:
+
+a) les ventes à distance intracommunautaires de biens;
+
+b) les prestations de services;
+
+c) les livraisons de biens effectuées conformément aux articles 36, 37 et 39,
+lorsque ces biens sont livrés à un assujetti ou à une personne morale non
+assujettie, dont les acquisitions intracommunautaires de biens ne sont pas
+soumises à la TVA en vertu de l’article 3, paragraphe 1, ou à toute autre
+personne non assujettie;
+
+d) les livraisons de biens, y compris par un assujetti qui facilite ces
+livraisons conformément à l’article 14 bis, paragraphe 2, sans expédition ni
+transport, ou lorsque le lieu de départ et le lieu d’arrivée de l’expédition
+ou du transport se situent dans le même État membre, lorsque ces biens sont
+livrés à un assujetti ou à une personne morale non assujettie dont les
+acquisitions intracommunautaires de biens ne sont pas soumises à la TVA en
+vertu de l’article 3, paragraphe 1, ou à toute autre personne non assujettie;
+
+e) les livraisons de biens et les prestations de services effectuées
+conformément aux articles 16, 18 et 26, à la suite d’un transfert de biens
+propres dans le cadre du régime particulier prévu au titre XII, chapitre 6,
+section 5.
+
+La déclaration de TVA comprend également des modifications relatives aux
+périodes imposables précédentes, comme cela est prévu au paragraphe 5,
+deuxième alinéa.
+
+2. Lorsque les biens sont livrés sans expédition ni transport ou expédiés ou
+transportés à destination ou en provenance d’États membres autres que l’État
+membre d’identification, la déclaration de TVA comporte également la valeur
+totale, hors TVA, et, le cas échéant, les taux de TVA applicables, le montant
+total de la taxe correspondante ventilé par taux d’imposition et le montant
+total de la TVA due pour les livraisons ci-après couvertes par le présent
+régime particulier, pour chaque État membre où ces biens sont livrés sans
+expédition ni transport ou à destination ou en provenance duquel ces biens
+sont expédiés ou transportés:
+
+a) les ventes à distance intracommunautaires de biens;
+
+b) les livraisons de biens, y compris par un assujetti qui facilite ces
+livraisons conformément à l’article 14 bis, paragraphe 2, sans expédition ou
+transport ou lorsque le lieu de départ et le lieu d’arrivée de l’expédition ou
+du transport se situent dans le même État membre, lorsque ces biens sont
+livrés à un assujetti ou à une personne morale non assujettie dont les
+acquisitions intracommunautaires de biens ne sont pas soumises à la TVA en
+vertu de l’article 3, paragraphe 1, ou à toute autre personne non assujettie;
+
+c) les livraisons de biens effectuées conformément aux articles 36, 37 et 39,
+lorsque ces biens sont livrés à un assujetti ou à une personne morale non
+assujettie, dont les acquisitions intracommunautaires de biens ne sont pas
+soumises à la TVA en vertu de l’article 3, paragraphe 1, ou à toute autre
+personne non assujettie;
+
+d) les livraisons de biens et les prestations de services effectuées
+conformément aux articles 16, 18 et 26, à la suite d’un transfert de biens
+propres dans le cadre du régime particulier prévu au titre XII, chapitre 6,
+section 5.
+
+En ce qui concerne les livraisons visées au présent paragraphe, la déclaration
+de TVA comprend également le numéro individuel d’identification TVA ou le
+numéro d’enregistrement fiscal attribué par chaque État membre dans lequel ces
+biens sont livrés sans expédition ou transport ou en provenance duquel ces
+biens sont expédiés ou transportés, s’il est disponible.
+
+La déclaration de TVA comporte les informations visées au présent paragraphe,
+ventilées par État membre de consommation.
+
+3. Lorsque l’assujetti fournissant des services couverts par le présent régime
+particulier dispose d’un ou de plusieurs établissements stables, ailleurs que
+dans l’État membre d’identification, à partir desquels les services sont
+fournis, la déclaration de TVA comporte également la valeur totale, hors TVA,
+et, le cas échéant, les taux de TVA applicables, le montant total de la taxe
+correspondante ventilé par taux d’imposition et le montant total de la TVA due
+pour ces services, pour chaque État membre dans lequel ledit assujetti dispose
+d’un établissement, ainsi que le numéro individuel d’identification TVA ou le
+numéro d’enregistrement fiscal de cet établissement, ventilés par État membre
+de consommation.
+
+4. Lorsqu’une régularisation de la déduction est requise pour des biens qui
+ont été transférés conformément au régime particulier prévu au titre XII,
+chapitre 6, section 5, la déclaration de TVA comprend les éléments pertinents
+ayant donné lieu à la régularisation et la TVA due et, pour les biens
+d’investissement, la date de début de la période de régularisation qui
+commence après le transfert.
+
+5. Lorsqu’il est nécessaire d’apporter des modifications à la déclaration de
+TVA jusqu’à la date fixée pour la transmission de celle-ci conformément à
+l’article 369 septies, ces modifications sont incluses dans cette déclaration
+de TVA.
+
+Lorsqu’il est nécessaire d’apporter des modifications à la déclaration de TVA
+d’une période imposable écoulée après la date fixée pour le dépôt de celle-ci
+conformément à l’article 369 septies, ces modifications sont incluses dans une
+déclaration de TVA d’une période imposable ultérieure, dans un délai de trois
+ans à compter de la date à laquelle la déclaration initiale de TVA devait être
+déposée conformément audit article. Cette déclaration de TVA ultérieure
+précise l’État membre de consommation concerné, la période imposable et le
+montant de TVA pour lequel des modifications sont nécessaires.
+
+6. Aux fins du présent article, la déclaration de TVA n’inclut pas les
+livraisons de biens ou les prestations de services exonérées qui ne font pas
+l’objet d’un droit à déduction.
+
+```catala
+champ d'application ModificationUltérieure:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition période égal à
+    résultat de Directive_2006_112_369_septies.PériodeImposable avec
+      { -- date_appréciation: date_opération }
+  # « précise l'État membre de consommation concerné, la période imposable »
+  définition période_modifiée_début égal à période.début
+  définition période_modifiée_fin égal à période.fin
+  définition état_membre égal à état_membre_de_consommation
+
+  définition dans_une_déclaration_ultérieure égal à
+    selon texte sous forme
+    -- AucunTexte: faux
+    -- Directive2006112369octies_2019_01_01: faux
+    # Paragraphe 4 : « après la transmission de celle-ci, ces modifications
+    # sont incluses dans une déclaration ultérieure ».
+    -- Directive2006112369octies_2021_07_01: déclaration_initiale_déposée
+    # Paragraphe 5 : « après la date fixée pour le dépôt de celle-ci [...]
+    # dans une déclaration de TVA d'une période imposable ultérieure ».
+    -- Directive2006112369octies_2030_07_01:
+      date_appréciation > période.date_limite_de_dépôt
+
+  # « dans un délai de trois ans à compter de la date à laquelle la
+  # déclaration initiale devait être déposée »
+  définition date_limite égal à
+    Date.ajout_arrondi_inférieur de période.date_limite_de_dépôt, 3 an
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvoir:
+  résultat avoir_2026 contenu ModificationUltérieure
+  résultat avant_dépôt_2026 contenu ModificationUltérieure
+  résultat avoir_2020 contenu ModificationUltérieure
+  résultat avant_échéance_2031 contenu ModificationUltérieure
+  résultat après_échéance_2031 contenu ModificationUltérieure
+
+champ d'application TestAvoir:
+  définition avoir_2026 égal à résultat de ModificationUltérieure avec {
+    -- date_appréciation: |2026-02-10| -- date_opération: |2025-11-20|
+    -- état_membre_de_consommation: Eu_pays_types.Pays.DE
+    -- déclaration_initiale_déposée: vrai }
+  définition avant_dépôt_2026 égal à résultat de ModificationUltérieure avec {
+    -- date_appréciation: |2026-01-10| -- date_opération: |2025-11-20|
+    -- état_membre_de_consommation: Eu_pays_types.Pays.DE
+    -- déclaration_initiale_déposée: faux }
+  définition avoir_2020 égal à résultat de ModificationUltérieure avec {
+    -- date_appréciation: |2020-05-10| -- date_opération: |2020-02-20|
+    -- état_membre_de_consommation: Eu_pays_types.Pays.IT
+    -- déclaration_initiale_déposée: vrai }
+  définition avant_échéance_2031 égal à résultat de ModificationUltérieure avec {
+    -- date_appréciation: |2031-01-15| -- date_opération: |2030-11-20|
+    -- état_membre_de_consommation: Eu_pays_types.Pays.ES
+    -- déclaration_initiale_déposée: vrai }
+  définition après_échéance_2031 égal à résultat de ModificationUltérieure avec {
+    -- date_appréciation: |2031-02-01| -- date_opération: |2030-11-20|
+    -- état_membre_de_consommation: Eu_pays_types.Pays.ES
+    -- déclaration_initiale_déposée: vrai }
+  assertion avoir_2026.période_modifiée_début = |2025-10-01|
+  assertion avoir_2026.période_modifiée_fin = |2025-12-31|
+  assertion avoir_2026.état_membre = Eu_pays_types.Pays.DE
+  assertion avoir_2026.dans_une_déclaration_ultérieure
+  assertion avoir_2026.date_limite = |2029-01-31|
+  assertion non avant_dépôt_2026.dans_une_déclaration_ultérieure
+  assertion non avoir_2020.dans_une_déclaration_ultérieure
+  assertion non avant_échéance_2031.dans_une_déclaration_ultérieure
+  assertion après_échéance_2031.dans_une_déclaration_ultérieure
+```

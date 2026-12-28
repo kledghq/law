@@ -1,0 +1,168 @@
+> Module Accord_retrait_185
+
+## Accord sur le retrait du Royaume-Uni de Grande-Bretagne et d'Irlande du Nord de l'Union européenne et de la Communauté européenne de l'énergie atomique, Article 185, Entrée en vigueur et application
+
+_SIXIÈME PARTIE DISPOSITIONS INSTITUTIONNELLES ET FINALES > TITRE IV DISPOSITIONS FINALES_
+
+**Date d'entrée en vigueur de l'accord sur le retrait du Royaume-Uni.**
+EntréeEnVigueur donne la date à laquelle l'accord est entré en vigueur, le
+1er février 2020, selon l'avis publié au Journal officiel de l'Union
+européenne du 31 janvier 2020 (L 29, p. 189) « conformément à son article
+185, premier alinéa », et s'il est en vigueur à la date d'appréciation. Le
+premier alinéa fixe l'entrée en vigueur au jour suivant la fin du délai de
+l'article 50, paragraphe 3, du traité sur l'Union européenne, tel que
+prorogé : ce délai a donc pris fin le 31 janvier 2020 (lecture retenue, qui
+sert l'article 50, module Tue_50). Les autres alinéas (dates d'application
+des parties de l'accord et des protocoles, mandat d'arrêt européen) ne sont
+pas écrits. Versions tenues : le texte publié au Journal officiel, en
+vigueur depuis le 1er février 2020, que ses versions consolidées ne
+modifient pas ; l'avis suit la version. Avant le 2020-02-01, TexteApplicable
+donne AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Accordretrait185_2020_02_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application EntréeEnVigueur:
+  entrée date_appréciation contenu date
+  résultat date_entrée_en_vigueur contenu date
+  résultat en_vigueur contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2020-02-01|
+  conséquence égal à Accordretrait185_2020_02_01
+```
+
+### Version du 2020-02-01 | CELEX 12020W/TXT
+
+Source : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:12020W/TXT
+
+Le présent accord entre en vigueur à l'une des dates suivantes, la date la
+plus proche étant retenue:
+
+a) le jour suivant la fin du délai prévu à l'Article 50, paragraphe 3, du TUE,
+tel que prorogé par le Conseil européen en accord avec le Royaume-Uni, pour
+autant qu'avant cette date, le dépositaire du présent accord ait reçu les
+notifications écrites de l'Union et du Royaume-Uni en ce qui concerne
+l'achèvement des procédures internes nécessaires;
+
+b) le premier jour du mois suivant la réception, par le dépositaire du présent
+accord, de la dernière des notifications écrites visées au point a).
+
+Au cas où, avant la fin du délai prévu à l'Article 50, paragraphe 3, du TUE,
+tel que prorogé par le Conseil européen en accord avec le Royaume-Uni, le
+dépositaire du présent accord n'a pas reçu les notifications écrites visées au
+point a), le présent accord n'entre pas en vigueur.
+
+Lorsqu'elle procède à la notification écrite visée au premier alinéa, l'Union,
+à l'égard de tout État membre ayant soulevé des raisons liées aux principes
+fondamentaux du droit national dudit État membre, peut déclarer que, pendant
+la période de transition, outre les motifs de non-exécution d'un mandat
+d'arrêt européen visés dans la décision-cadre 2002/584/JAI, les autorités
+judiciaires d'exécution de cet État membre peuvent refuser de remettre ses
+ressortissants au Royaume-Uni en vertu d'un mandat d'arrêt européen. Dans ce
+cas, le Royaume-Uni peut déclarer, au plus tard un mois après la réception de
+la déclaration de l'Union, que ses autorités judiciaires d'exécution peuvent
+refuser de remettre ses ressortissants à cet État membre.
+
+Les deuxième et troisième parties, à l'exception de l'Article 19, de l'Article
+34, paragraphe 1, de l'Article 44 et de l'Article 96, paragraphe 1, ainsi que
+le titre I de la sixième partie et les Articles 169 à 181, s'appliquent à
+compter de la fin de la période de transition.
+
+Le protocole sur l'Irlande et l'Irlande du Nord s'applique à partir de la fin
+de la période de transition, à l'exception des dispositions suivantes dudit
+protocole, qui s'appliquent à partir de l'entrée en vigueur du présent accord:
+
+— l'Article 1;
+
+— l'Article 5, paragraphe 2, troisième, quatrième et sixième alinéas;
+
+— l’Article 5, paragraphe 3, deuxième phrase;
+
+— l'Article 10, paragraphe 2, dernière phrase;
+
+— l'Article 12, paragraphe 3;
+
+— l'Article 13, paragraphe 8;
+
+— l'Article 14;
+
+— l'Article 15, paragraphes 1 à 4 et 6;
+
+— l'Article 19;
+
+— le premier alinéa de l'annexe 6.
+
+Le protocole relatif aux zones de souveraineté du Royaume-Uni de
+Grande-Bretagne et d'Irlande du Nord à Chypre, à l'exception de son Article
+11, s'applique à compter de la fin de la période de transition.
+
+Le protocole sur Gibraltar, à l'exception de son Article 1, cesse de
+s'appliquer à la fin de la période de transition.
+
+### Avis relatif à l'entrée en vigueur de l'accord sur le retrait | CELEX 52020XG0131(01)
+
+Source : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:52020XG0131(01)
+
+L’accord sur le retrait du Royaume-Uni de Grande-Bretagne et d’Irlande du Nord
+de l’Union européenne et de la Communauté européenne de l’énergie atomique,
+signé à Bruxelles et à Londres le 24 janvier 2020, entrera en vigueur le
+1<sup>er</sup> février 2020 conformément à son article 185, premier alinéa.
+
+```catala
+champ d'application EntréeEnVigueur:
+  # « entrera en vigueur le 1er février 2020 conformément à son article 185,
+  # premier alinéa ».
+  définition date_entrée_en_vigueur égal à |2020-02-01|
+  définition en_vigueur égal à date_appréciation >= date_entrée_en_vigueur
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2020-01-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestEntréeEnVigueur:
+  résultat veille contenu EntréeEnVigueur
+  résultat premier_jour contenu EntréeEnVigueur
+  résultat texte_premier_jour contenu Texte
+
+champ d'application TestEntréeEnVigueur:
+  définition veille égal à
+    résultat de EntréeEnVigueur avec { -- date_appréciation: |2020-01-31| }
+  définition premier_jour égal à
+    résultat de EntréeEnVigueur avec { -- date_appréciation: |2020-02-01| }
+  définition texte_premier_jour égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2020-02-01| }).texte
+  assertion veille.date_entrée_en_vigueur = |2020-02-01|
+  assertion non veille.en_vigueur
+  assertion premier_jour.en_vigueur
+  assertion texte_premier_jour sous forme Accordretrait185_2020_02_01
+```

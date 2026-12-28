@@ -1,0 +1,80 @@
+> Module Eu_pays_types
+
+## Textes de l'Union européenne, types des pays
+
+Les États que nomment les textes de l'Union tenus ici, chacun sous son code
+ISO 3166-1 alpha-2 (la Grèce est GR, non EL, son préfixe de TVA) : les États
+membres que l'article 52 du traité sur l'Union européenne énumère (module
+Tue_52) et les États de l'AELE parties à l'accord sur l'Espace économique
+européen (article 2, b, de cet accord, module Eee_2). Tout autre pays est
+AutrePays. Les articles en Catala qui prennent un pays (Tue_52, Eee_2,
+Accord_retrait_127, Reglement_2011_282_61) prennent ce type, de sorte qu'un
+appelant passe le même pays à chacun.
+
+```catala-metadata
+déclaration énumération Pays:
+  # Royaume de Belgique.
+  -- BE
+  # République de Bulgarie.
+  -- BG
+  # République tchèque.
+  -- CZ
+  # Royaume de Danemark.
+  -- DK
+  # République fédérale d'Allemagne.
+  -- DE
+  # République d'Estonie.
+  -- EE
+  # Irlande.
+  -- IE
+  # République hellénique.
+  -- GR
+  # Royaume d'Espagne.
+  -- ES
+  # République française.
+  -- FR
+  # République de Croatie.
+  -- HR
+  # République italienne.
+  -- IT
+  # République de Chypre.
+  -- CY
+  # République de Lettonie.
+  -- LV
+  # République de Lituanie.
+  -- LT
+  # Grand-Duché de Luxembourg.
+  -- LU
+  # République de Hongrie.
+  -- HU
+  # République de Malte.
+  -- MT
+  # Royaume des Pays-Bas.
+  -- NL
+  # République d'Autriche.
+  -- AT
+  # République de Pologne.
+  -- PL
+  # République portugaise.
+  -- PT
+  # Roumanie.
+  -- RO
+  # République de Slovénie.
+  -- SI
+  # République slovaque.
+  -- SK
+  # République de Finlande.
+  -- FI
+  # Royaume de Suède.
+  -- SE
+  # Royaume-Uni de Grande-Bretagne et d'Irlande du Nord.
+  -- GB
+  # Islande.
+  -- IS
+  # Principauté de Liechtenstein.
+  -- LI
+  # Royaume de Norvège.
+  -- NO
+  # Tout autre pays.
+  -- AutrePays
+```

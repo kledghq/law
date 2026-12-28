@@ -1,0 +1,141 @@
+> Module Directive_2006_112_369_septies
+
+## Directive 2006/112/CE du Conseil du 28 novembre 2006 relative au système commun de taxe sur la valeur ajoutée, Article 369 septies
+
+_TITRE XII RÉGIMES PARTICULIERS > CHAPITRE 6 Régimes particuliers applicables aux assujettis qui fournissent des services à des personnes non assujetties ou qui effectuent des ventes à distance de biens, certaines livraisons intérieures de biens ou des transferts de biens propres > Section 3 Régime particulier applicable aux ventes à distance intracommunautaires de biens, à certaines livraisons de biens effectuées dans un état membre par un assujetti et à certains services fournis par des assujettis établis sur le territoire de la communauté, mais non dans l’état membre de consommation_
+
+**La période imposable du régime particulier de l'Union et la date de dépôt
+de sa déclaration.** PériodeImposable donne, pour un jour, le trimestre
+civil qui le contient (premier et dernier jour) et la date jusqu'à laquelle
+la déclaration de TVA de ce trimestre doit être déposée : dans les vingt
+jours qui suivent la fin du trimestre (version de 2019, le vingtième jour
+inclus, lecture retenue), puis avant la fin du mois qui suit (version du
+1er juillet 2021, le dernier jour de ce mois). La version est celle en
+vigueur le jour donné (lecture retenue : le texte qui régit une période est
+celui en vigueur pendant cette période). Versions tenues : depuis la version
+consolidée de la directive en vigueur le 1er janvier 2019. Avant le
+2019-01-01, TexteApplicable donne AucunTexte et la date de dépôt est le
+dernier jour du trimestre.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Directive2006112369septies_2019_01_01
+  -- Directive2006112369septies_2021_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PériodeImposable:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  interne trimestre contenu entier
+  résultat début contenu date
+  résultat fin contenu date
+  résultat date_limite_de_dépôt contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Directive2006112369septies_2019_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2021-07-01|
+  conséquence égal à Directive2006112369septies_2021_07_01
+```
+
+### Version consolidée du 2019-01-01 au 2021-07-01 | CELEX 02006L0112-20190101
+
+Source : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02006L0112-20190101
+
+Pour chaque trimestre civil, l’assujetti non établi dans l’État membre de
+consommation adresse, par voie électronique, une déclaration de TVA à l’État
+membre d’identification, que des services de télécommunication, de
+radiodiffusion et de télévision ou des services électroniques aient été
+fournis ou non. La déclaration doit parvenir dans les vingt jours qui suivent
+l’expiration de la période imposable visée par cette déclaration.
+
+```catala
+champ d'application PériodeImposable:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « Pour chaque trimestre civil » : le trimestre qui contient le jour.
+  définition trimestre égal à
+    soit numéro_mois égal à Date.accès_mois de date_appréciation dans
+    si numéro_mois <= 3 alors 0 sinon si numéro_mois <= 6 alors 1
+    sinon si numéro_mois <= 9 alors 2 sinon 3
+  définition début égal à
+    soit millésime égal à Date.accès_année de date_appréciation dans
+    soit premier_mois égal à trimestre * 3 + 1 dans
+    Date.depuis_année_mois_jour de millésime, premier_mois, 1
+  définition fin égal à
+    soit millésime égal à Date.accès_année de date_appréciation dans
+    soit dernier_mois égal à trimestre * 3 + 3 dans
+    Date.dernier_jour_du_mois de
+      (Date.depuis_année_mois_jour de millésime, dernier_mois, 1)
+
+  # « dans les vingt jours qui suivent l'expiration de la période imposable »
+  définition date_limite_de_dépôt égal à
+    selon texte sous forme
+    -- Directive2006112369septies_2019_01_01: fin + 20 jour
+    -- Directive2006112369septies_2021_07_01:
+      # « avant la fin du mois qui suit l'expiration de la période
+      # imposable »
+      Date.dernier_jour_du_mois de (fin + 1 jour)
+    -- AucunTexte: fin
+```
+
+### Version consolidée du 2021-07-01 | CELEX 02006L0112-20210701
+
+Source : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02006L0112-20210701
+
+Pour chaque trimestre civil, l’assujetti qui se prévaut du présent régime
+particulier adresse, par voie électronique, une déclaration de TVA à l’État
+membre d’identification, que des livraisons de biens et des prestations de
+services couvertes par le présent régime particulier aient été effectuées ou
+non. La déclaration de TVA doit être déposée avant la fin du mois qui suit
+l’expiration de la période imposable couverte par cette déclaration.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestTrimestres:
+  résultat deuxième_2021 contenu PériodeImposable
+  résultat troisième_2021 contenu PériodeImposable
+  résultat quatrième_2025 contenu PériodeImposable
+  résultat premier_2019 contenu PériodeImposable
+
+champ d'application TestTrimestres:
+  définition deuxième_2021 égal à
+    résultat de PériodeImposable avec { -- date_appréciation: |2021-06-30| }
+  définition troisième_2021 égal à
+    résultat de PériodeImposable avec { -- date_appréciation: |2021-07-01| }
+  définition quatrième_2025 égal à
+    résultat de PériodeImposable avec { -- date_appréciation: |2025-11-20| }
+  définition premier_2019 égal à
+    résultat de PériodeImposable avec { -- date_appréciation: |2019-01-01| }
+  assertion deuxième_2021.début = |2021-04-01|
+  assertion deuxième_2021.fin = |2021-06-30|
+  assertion deuxième_2021.date_limite_de_dépôt = |2021-07-20|
+  assertion troisième_2021.début = |2021-07-01|
+  assertion troisième_2021.fin = |2021-09-30|
+  assertion troisième_2021.date_limite_de_dépôt = |2021-10-31|
+  assertion quatrième_2025.début = |2025-10-01|
+  assertion quatrième_2025.fin = |2025-12-31|
+  assertion quatrième_2025.date_limite_de_dépôt = |2026-01-31|
+  assertion premier_2019.fin = |2019-03-31|
+  assertion premier_2019.date_limite_de_dépôt = |2019-04-20|
+```

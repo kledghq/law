@@ -1,0 +1,222 @@
+> Module Tue_52
+
+> Usage de Eu_pays_types
+> Usage de Tue_50
+
+## Traité sur l'Union européenne (version consolidée), Article 52
+
+_TITRE VI DISPOSITIONS FINALES_
+
+**Si un pays est un État membre de l'Union européenne à une date.**
+ÉtatMembre donne, pour un pays (code ISO 3166-1 alpha-2, module
+Eu_pays_types) et une date d'appréciation, s'il est l'un des États auxquels
+les traités s'appliquent (paragraphe 1) et auxquels ils n'ont pas cessé de
+s'appliquer : la liste du paragraphe 1 nomme encore le Royaume-Uni, mais les
+traités ont cessé de lui être applicables le 1er février 2020, date
+d'entrée en vigueur de l'accord de retrait (article 50, paragraphe 3, module
+Tue_50). Il y a donc 28 États membres jusqu'au 31 janvier 2020 et 27 à
+partir du 1er février 2020. Pendant la période de transition (jusqu'au 31
+décembre 2020), le droit de l'Union entend encore les références aux États
+membres comme incluant le Royaume-Uni : c'est l'article 127, paragraphe 6,
+de l'accord de retrait (module Accord_retrait_127), non ce champ. Le
+paragraphe 2 (champ territorial, article 355 du traité sur le
+fonctionnement de l'Union) n'est pas écrit : le pays est pris entier.
+Versions tenues : la version consolidée du traité de 2016, inchangée
+depuis. Avant le 2016-09-01, TexteApplicable donne AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Tue52_2016_09_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ÉtatMembre:
+  entrée date_appréciation contenu date
+  entrée pays contenu Eu_pays_types.Pays
+  interne texte contenu Texte
+  interne nommé_au_paragraphe_1 contenu booléen
+  résultat état_membre contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2016-09-01|
+  conséquence égal à Tue52_2016_09_01
+```
+
+### Version consolidée du 2016-09-01 | CELEX 02016M/TXT-20160901
+
+Source : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02016M/TXT-20160901
+
+1. Les traités s'appliquent au Royaume de Belgique, à la République de
+Bulgarie, à la République tchèque, au Royaume de Danemark, à la République
+fédérale d'Allemagne, à la République d'Estonie, à l'Irlande, à la République
+hellénique, au Royaume d'Espagne, à la République française, à la République
+de Croatie, à la République italienne, à la République de Chypre, à la
+République de Lettonie, à la République de Lituanie, au Grand-Duché de
+Luxembourg, à la République de Hongrie, à la République de Malte, au Royaume
+des Pays-Bas, à la République d'Autriche, à la République de Pologne, à la
+République portugaise, à la Roumanie, à la République de Slovénie, à la
+République Slovaque, à la République de Finlande, au Royaume de Suède et au
+Royaume-Uni de Grande-Bretagne et d'Irlande du Nord.
+
+2. Le champ d'application territoriale des traités est précisé à l'article 355
+du traité sur le fonctionnement de l'Union européenne.
+
+```catala
+champ d'application ÉtatMembre:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Paragraphe 1 : « Les traités s'appliquent au Royaume de Belgique, [...]
+  # au Royaume de Suède et au Royaume-Uni de Grande-Bretagne et d'Irlande du
+  # Nord. »
+  définition nommé_au_paragraphe_1 égal à
+    selon pays sous forme
+    -- Eu_pays_types.Pays.BE: vrai
+    -- Eu_pays_types.Pays.BG: vrai
+    -- Eu_pays_types.Pays.CZ: vrai
+    -- Eu_pays_types.Pays.DK: vrai
+    -- Eu_pays_types.Pays.DE: vrai
+    -- Eu_pays_types.Pays.EE: vrai
+    -- Eu_pays_types.Pays.IE: vrai
+    -- Eu_pays_types.Pays.GR: vrai
+    -- Eu_pays_types.Pays.ES: vrai
+    -- Eu_pays_types.Pays.FR: vrai
+    -- Eu_pays_types.Pays.HR: vrai
+    -- Eu_pays_types.Pays.IT: vrai
+    -- Eu_pays_types.Pays.CY: vrai
+    -- Eu_pays_types.Pays.LV: vrai
+    -- Eu_pays_types.Pays.LT: vrai
+    -- Eu_pays_types.Pays.LU: vrai
+    -- Eu_pays_types.Pays.HU: vrai
+    -- Eu_pays_types.Pays.MT: vrai
+    -- Eu_pays_types.Pays.NL: vrai
+    -- Eu_pays_types.Pays.AT: vrai
+    -- Eu_pays_types.Pays.PL: vrai
+    -- Eu_pays_types.Pays.PT: vrai
+    -- Eu_pays_types.Pays.RO: vrai
+    -- Eu_pays_types.Pays.SI: vrai
+    -- Eu_pays_types.Pays.SK: vrai
+    -- Eu_pays_types.Pays.FI: vrai
+    -- Eu_pays_types.Pays.SE: vrai
+    -- Eu_pays_types.Pays.GB: vrai
+    -- n'importe quel: faux
+
+  # Article 50, paragraphe 3 : les traités cessent d'être applicables à
+  # l'État qui s'est retiré.
+  définition état_membre égal à
+    texte = Tue52_2016_09_01 et nommé_au_paragraphe_1 et
+    non (résultat de Tue_50.Retrait avec {
+      -- date_appréciation: date_appréciation
+      -- pays: pays }).traités_inapplicables
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestRetraitDuRoyaumeUni:
+  résultat royaume_uni_veille contenu booléen
+  résultat royaume_uni_premier_jour contenu booléen
+  résultat france_veille contenu booléen
+  résultat france_premier_jour contenu booléen
+
+champ d'application TestRetraitDuRoyaumeUni:
+  définition royaume_uni_veille égal à
+    (résultat de ÉtatMembre avec {
+      -- date_appréciation: |2020-01-31|
+      -- pays: Eu_pays_types.Pays.GB }).état_membre
+  définition royaume_uni_premier_jour égal à
+    (résultat de ÉtatMembre avec {
+      -- date_appréciation: |2020-02-01|
+      -- pays: Eu_pays_types.Pays.GB }).état_membre
+  définition france_veille égal à
+    (résultat de ÉtatMembre avec {
+      -- date_appréciation: |2020-01-31|
+      -- pays: Eu_pays_types.Pays.FR }).état_membre
+  définition france_premier_jour égal à
+    (résultat de ÉtatMembre avec {
+      -- date_appréciation: |2020-02-01|
+      -- pays: Eu_pays_types.Pays.FR }).état_membre
+  assertion royaume_uni_veille
+  assertion non royaume_uni_premier_jour
+  assertion france_veille
+  assertion france_premier_jour
+```
+
+```catala
+#[test]
+déclaration champ d'application Test2019:
+  résultat royaume_uni contenu booléen
+  résultat croatie contenu booléen
+  résultat norvège contenu booléen
+
+champ d'application Test2019:
+  définition royaume_uni égal à
+    (résultat de ÉtatMembre avec {
+      -- date_appréciation: |2019-01-01|
+      -- pays: Eu_pays_types.Pays.GB }).état_membre
+  définition croatie égal à
+    (résultat de ÉtatMembre avec {
+      -- date_appréciation: |2019-01-01|
+      -- pays: Eu_pays_types.Pays.HR }).état_membre
+  définition norvège égal à
+    (résultat de ÉtatMembre avec {
+      -- date_appréciation: |2019-01-01|
+      -- pays: Eu_pays_types.Pays.NO }).état_membre
+  assertion royaume_uni
+  assertion croatie
+  assertion non norvège
+```
+
+```catala
+# Les 27 États membres d'aujourd'hui, dont la Grèce sous son code ISO (GR) ;
+# le Royaume-Uni, l'Islande, le Liechtenstein, la Norvège et tout autre pays
+# n'en sont pas.
+#[test]
+déclaration champ d'application TestAujourdhui:
+  résultat grèce contenu booléen
+  résultat allemagne contenu booléen
+  résultat royaume_uni contenu booléen
+  résultat islande contenu booléen
+  résultat autre_pays contenu booléen
+
+champ d'application TestAujourdhui:
+  définition grèce égal à
+    (résultat de ÉtatMembre avec {
+      -- date_appréciation: |2026-01-01|
+      -- pays: Eu_pays_types.Pays.GR }).état_membre
+  définition allemagne égal à
+    (résultat de ÉtatMembre avec {
+      -- date_appréciation: |2026-01-01|
+      -- pays: Eu_pays_types.Pays.DE }).état_membre
+  définition royaume_uni égal à
+    (résultat de ÉtatMembre avec {
+      -- date_appréciation: |2026-01-01|
+      -- pays: Eu_pays_types.Pays.GB }).état_membre
+  définition islande égal à
+    (résultat de ÉtatMembre avec {
+      -- date_appréciation: |2026-01-01|
+      -- pays: Eu_pays_types.Pays.IS }).état_membre
+  définition autre_pays égal à
+    (résultat de ÉtatMembre avec {
+      -- date_appréciation: |2026-01-01|
+      -- pays: Eu_pays_types.Pays.AutrePays }).état_membre
+  assertion grèce
+  assertion allemagne
+  assertion non royaume_uni
+  assertion non islande
+  assertion non autre_pays
+```
