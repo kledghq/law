@@ -1,6 +1,77 @@
+> Module Ccom_annexe_iii
+
 ## Code de commerce, article Annexe III
 
 _Partie Arrêtés ; LIVRE Ier : Du commerce en général. ; ANNEXE 1-1 (ANNEXE AUX ARTICLES A. 123-45, A. 123-47, A. 123-50, A. 134-2)_
+
+**Pièces justificatives de l'immatriculation des sociétés de droit
+français : celles des dirigeants.** Le champ PiècesDUnDirigeant donne, pour
+une personne ayant le pouvoir de diriger, de gérer ou d'engager la société
+(rubrique 1.2.1) ou pour une personne morale dirigeante (rubrique 1.2.2,
+premier alinéa), les pièces de son identification selon sa situation, que
+l'appelant donne. Lectures retenues : la société est commerciale (le
+récépissé de la préfecture de la rubrique 1.2.1.3.3.1 est dû ; les
+variantes propres aux sociétés civiles ne sont pas écrites) ; les pièces de
+la rubrique 1.1.3.2 de l'annexe I (étranger résidant en France) sont une
+seule pièce, ce module ne les détaille pas. Les représentants permanents,
+commissaires aux comptes, associés, conjoints, conditions d'exercice, siège
+et établissement (autres rubriques) ne sont pas écrits. Une rédaction, du
+1er novembre 2016 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomannexeiii_2016_11_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération SituationDuDirigeant:
+  # 1.2.1.1 : immatriculée au RCS à titre personnel.
+  -- ImmatriculéAuRcs
+  # 1.2.1.2 : mentionnée au RCS en qualité de dirigeant de personne morale.
+  -- MentionnéAuRcsCommeDirigeant
+  # 1.2.1.3.1 : non immatriculée, française ou ressortissante de l'Union.
+  -- FrançaisOuRessortissantDeLUnion
+  # 1.2.1.3.2 : non immatriculée, ressortissante de l'Espace économique
+  # européen ou d'un État lié par un accord.
+  -- RessortissantDeLEspaceÉconomiqueEuropéenOuDUnÉtatLiéParUnAccord
+  # 1.2.1.3.3.1 : étrangère ne résidant pas en France.
+  -- ÉtrangerNeRésidantPasEnFrance
+  # 1.2.1.3.3.2 : étrangère résidant en France.
+  -- ÉtrangerRésidantEnFrance
+  # 1.2.2 : personne morale.
+  -- PersonneMorale
+
+déclaration énumération Pièce:
+  -- ExtraitDImmatriculationDeMoinsDeTroisMoisOuCarteNationaleDIdentité
+  -- CopieDeLaCarteNationaleDIdentitéOuDuPasseport
+  -- AttestationSurLHonneurDeNonCondamnationFaisantApparaîtreLaFiliation
+  -- RécépisséDeLaDéclarationPréalableEnPréfecture
+  -- PiècesDeLaRubrique1_1_3_2DeLAnnexeI
+  -- ExtraitDImmatriculationDeLaPersonneMoraleOuTitreJustifiantSonExistence
+
+déclaration champ d'application PiècesDUnDirigeant:
+  entrée date_appréciation contenu date
+  entrée situation contenu SituationDuDirigeant
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat pièces contenu liste de Pièce
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2016-11-01|
+  conséquence égal à Ccomannexeiii_2016_11_01
+```
 
 ### Version à compter du 2016-11-01 | LEGIARTI000033258093
 
@@ -249,3 +320,82 @@ celui-ci.
 européenne.
 
 Extrait d'immatriculation.
+
+```catala
+champ d'application PiècesDUnDirigeant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  étiquette aucune_version
+  définition pièces égal à []
+  # 1.2.1 et 1.2.2, premier alinéa.
+  exception aucune_version
+  définition pièces sous condition texte sous forme Ccomannexeiii_2016_11_01
+  conséquence égal à
+    selon situation sous forme
+    -- ImmatriculéAuRcs:
+      [ExtraitDImmatriculationDeMoinsDeTroisMoisOuCarteNationaleDIdentité;
+       AttestationSurLHonneurDeNonCondamnationFaisantApparaîtreLaFiliation]
+    -- MentionnéAuRcsCommeDirigeant:
+      [ExtraitDImmatriculationDeMoinsDeTroisMoisOuCarteNationaleDIdentité;
+       AttestationSurLHonneurDeNonCondamnationFaisantApparaîtreLaFiliation]
+    -- FrançaisOuRessortissantDeLUnion:
+      [CopieDeLaCarteNationaleDIdentitéOuDuPasseport;
+       AttestationSurLHonneurDeNonCondamnationFaisantApparaîtreLaFiliation]
+    -- RessortissantDeLEspaceÉconomiqueEuropéenOuDUnÉtatLiéParUnAccord:
+      [CopieDeLaCarteNationaleDIdentitéOuDuPasseport;
+       AttestationSurLHonneurDeNonCondamnationFaisantApparaîtreLaFiliation]
+    -- ÉtrangerNeRésidantPasEnFrance:
+      [CopieDeLaCarteNationaleDIdentitéOuDuPasseport;
+       RécépisséDeLaDéclarationPréalableEnPréfecture]
+    -- ÉtrangerRésidantEnFrance:
+      [PiècesDeLaRubrique1_1_3_2DeLAnnexeI;
+       AttestationSurLHonneurDeNonCondamnationFaisantApparaîtreLaFiliation]
+    -- PersonneMorale:
+      [ExtraitDImmatriculationDeLaPersonneMoraleOuTitreJustifiantSonExistence]
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-10-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPièces:
+  résultat avant contenu PiècesDUnDirigeant
+  résultat français contenu PiècesDUnDirigeant
+  résultat non_résident contenu PiècesDUnDirigeant
+  résultat personne_morale contenu PiècesDUnDirigeant
+
+champ d'application TestPièces:
+  définition avant égal à résultat de PiècesDUnDirigeant avec {
+    -- date_appréciation: |2016-10-31|
+    -- situation: FrançaisOuRessortissantDeLUnion }
+  définition français égal à résultat de PiècesDUnDirigeant avec {
+    -- date_appréciation: |2016-11-01|
+    -- situation: FrançaisOuRessortissantDeLUnion }
+  définition non_résident égal à résultat de PiècesDUnDirigeant avec {
+    -- date_appréciation: |2026-12-28|
+    -- situation: ÉtrangerNeRésidantPasEnFrance }
+  définition personne_morale égal à résultat de PiècesDUnDirigeant avec {
+    -- date_appréciation: |2026-12-28| -- situation: PersonneMorale }
+  assertion non avant.applicable et avant.pièces = []
+  assertion français.pièces =
+    [CopieDeLaCarteNationaleDIdentitéOuDuPasseport;
+     AttestationSurLHonneurDeNonCondamnationFaisantApparaîtreLaFiliation]
+  assertion non_résident.pièces =
+    [CopieDeLaCarteNationaleDIdentitéOuDuPasseport;
+     RécépisséDeLaDéclarationPréalableEnPréfecture]
+  assertion nombre de personne_morale.pièces = 1
+```
