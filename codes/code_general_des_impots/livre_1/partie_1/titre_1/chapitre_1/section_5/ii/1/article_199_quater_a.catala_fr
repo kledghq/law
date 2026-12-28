@@ -1,0 +1,129 @@
+> Module Cgi_199_quater_a
+
+## Code général des impôts, article 199 quater A
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section V : Calcul de l'impôt ; II : Impôt sur le revenu ; 1° : Imputation des retenues à la source et crédits d'impôt_
+
+**Effet libératoire de la retenue à la source de l'article 119 bis, 2, pour
+les non-résidents.** Le champ Libération dit si un contribuable est libéré de
+l'impôt sur le revenu dû en raison de sommes : il l'est quand il est
+fiscalement domicilié hors de France et que les sommes ont supporté la
+retenue du 2 de l'article 119 bis (module Cgi_119_bis, dont le taux est celui
+de l'article 187). Ces sommes ne sont alors pas soumises à l'impôt sur le
+revenu par voie de rôle : elles n'entrent pas dans le revenu net global
+(article 158, 3, 1°, module Cgi_158). Une seule rédaction, en vigueur depuis
+le 1er juillet 1979 (LEGIARTI000006303163). Avant, pas de règle :
+TexteApplicable donne AucunTexte.
+
+Restent à l'appelant : le domicile fiscal (article 4 B) et le fait que les
+sommes aient supporté la retenue (le résultat dans_le_champ du champ
+RetenueSurLesProduitsDistribués de Cgi_119_bis, ou la retenue effectivement
+opérée par l'établissement payeur).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi199quatera_1979_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Libération:
+  entrée date_appréciation contenu date
+  # « contribuables fiscalement domiciliés hors de France » (article 4 B).
+  entrée domicile_fiscal_hors_de_france contenu booléen
+  # « sommes qui ont supporté cette retenue » : la retenue prévue au 2 de
+  # l'article 119 bis.
+  entrée sommes_ayant_supporté_la_retenue contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # Libéré de l'impôt sur le revenu dû en raison de ces sommes.
+  résultat libéré contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |1979-07-01|
+  conséquence égal à Cgi199quatera_1979_07_01
+```
+
+### Version à compter du 1979-07-01 | LEGIARTI000006303163
+
+La retenue prévue au 2 de l'article 119 bis libère les contribuables
+fiscalement domiciliés hors de France de l'impôt sur le revenu dû en raison
+des sommes qui ont supporté cette retenue.
+
+```catala
+champ d'application Libération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à texte sous forme Cgi199quatera_1979_07_01
+  # « La retenue prévue au 2 de l'article 119 bis libère les contribuables
+  # fiscalement domiciliés hors de France de l'impôt sur le revenu dû en
+  # raison des sommes qui ont supporté cette retenue. »
+  définition libéré égal à
+    applicable et domicile_fiscal_hors_de_france
+    et sommes_ayant_supporté_la_retenue
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |1979-06-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLibération:
+  résultat non_résident contenu Libération
+  résultat non_résident_sans_retenue contenu Libération
+  résultat résident contenu Libération
+  résultat premier_jour contenu Libération
+  résultat veille contenu Libération
+  résultat en_2027 contenu Libération
+
+champ d'application TestLibération:
+  # Dividendes d'une société française versés à une personne domiciliée
+  # hors de France, retenue de l'article 187 opérée.
+  définition non_résident égal à résultat de Libération avec {
+    -- date_appréciation: |2026-12-31| -- domicile_fiscal_hors_de_france: vrai
+    -- sommes_ayant_supporté_la_retenue: vrai }
+  définition non_résident_sans_retenue égal à résultat de Libération avec {
+    -- date_appréciation: |2026-12-31| -- domicile_fiscal_hors_de_france: vrai
+    -- sommes_ayant_supporté_la_retenue: faux }
+  définition résident égal à résultat de Libération avec {
+    -- date_appréciation: |2026-12-31| -- domicile_fiscal_hors_de_france: faux
+    -- sommes_ayant_supporté_la_retenue: vrai }
+  définition premier_jour égal à résultat de Libération avec {
+    -- date_appréciation: |1979-07-01| -- domicile_fiscal_hors_de_france: vrai
+    -- sommes_ayant_supporté_la_retenue: vrai }
+  définition veille égal à résultat de Libération avec {
+    -- date_appréciation: |1979-06-30| -- domicile_fiscal_hors_de_france: vrai
+    -- sommes_ayant_supporté_la_retenue: vrai }
+  définition en_2027 égal à résultat de Libération avec {
+    -- date_appréciation: |2027-01-01| -- domicile_fiscal_hors_de_france: vrai
+    -- sommes_ayant_supporté_la_retenue: vrai }
+  assertion non_résident.libéré
+  assertion non non_résident_sans_retenue.libéré
+  assertion non résident.libéré
+  assertion premier_jour.libéré
+  assertion non veille.applicable et non veille.libéré
+  assertion en_2027.libéré
+```

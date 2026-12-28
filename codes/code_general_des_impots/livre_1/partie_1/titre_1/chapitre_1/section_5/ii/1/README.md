@@ -2,12 +2,12 @@
 
 [Code général des impôts](../../../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../../../README.md) › [Première Partie : Impôts d'État](../../../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../../../README.md) › [Chapitre premier : Impôt sur le revenu](../../../README.md) › [Section V : Calcul de l'impôt](../../README.md) › [II : Impôt sur le revenu](../README.md)
 
-17 articles, 3 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
+17 articles, 4 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
 - [Article 199 quater](article_199_quater.md)
-- [Article 199 quater A](article_199_quater_a.md)
+- [Article 199 quater A](article_199_quater_a.catala_fr): in Catala, module Cgi_199_quater_a
 - [Article 199 ter](article_199_ter.md)
 - [Article 199 ter A](article_199_ter_a.md)
 - [Article 199 ter B](article_199_ter_b.catala_fr): in Catala, module Cgi_199_ter_b
