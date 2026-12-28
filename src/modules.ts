@@ -982,6 +982,7 @@ export * as Monetaire_et_financier_l313_2 from './modules/Monetaire_et_financier
 export * as Monetaire_et_financier_r561_1 from './modules/Monetaire_et_financier_r561_1.js'
 export * as Monetaire_et_financier_r561_55 from './modules/Monetaire_et_financier_r561_55.js'
 export * as Monetaire_et_financier_r561_56 from './modules/Monetaire_et_financier_r561_56.js'
+export * as Ordonnance_2023_1210_41 from './modules/Ordonnance_2023_1210_41.js'
 export * as Ordonnance_2025_1247_49 from './modules/Ordonnance_2025_1247_49.js'
 export * as Ordonnance_96_50_19 from './modules/Ordonnance_96_50_19.js'
 export * as Pcg2019_932_1 from './modules/Pcg2019_932_1.js'

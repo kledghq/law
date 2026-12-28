@@ -23,102 +23,129 @@ import * as cibsA161_28 from "./Cibs_a161_28.js"
 import * as cgi302BisMa from "./Cgi_302_bis_ma.js"
 import * as cgian2_242Sexies from "./Cgian2_242_sexies.js"
 import * as cgian2_242SeptiesA from "./Cgian2_242_septies_a.js"
+import * as cibsL454_29 from "./Cibs_l454_29.js"
+import * as cibsL454_34 from "./Cibs_l454_34.js"
+import * as ordonnance2023_1210_41 from "./Ordonnance_2023_1210_41.js"
 
-const $P0 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 64, 12, 64, 17, ["Code des impositions sur les biens et services, article D454-9"])
-const $P1 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 79, 12, 79, 22, ["Code des impositions sur les biens et services, article D454-9"])
-const $P2 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 80, 12, 80, 19, ["Code des impositions sur les biens et services, article D454-9"])
-const $P3 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 81, 12, 81, 20, ["Code des impositions sur les biens et services, article D454-9"])
-const $P4 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 96, 12, 96, 26, ["Code des impositions sur les biens et services, article D454-9"])
-const $P5 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 97, 12, 97, 20, ["Code des impositions sur les biens et services, article D454-9"])
-const $P6 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 105, 27, 105, 37, ["Texte applicable", "Code des impositions sur les biens et services, article D454-9"])
-const $P7 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 110, 22, 110, 42, ["Texte applicable", "Code des impositions sur les biens et services, article D454-9"])
-const $P8 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 122, 5, 123, 57, ["Version à compter du 2025-01-01", "Code des impositions sur les biens et services, article D454-9"])
-const $P9 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 124, 32, 124, 65, ["Version à compter du 2025-01-01", "Code des impositions sur les biens et services, article D454-9"])
-const $P10 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 124, 37, 124, 42, ["Version à compter du 2025-01-01", "Code des impositions sur les biens et services, article D454-9"])
-const $P11 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 130, 5, 134, 41, ["Version à compter du 2025-01-01", "Code des impositions sur les biens et services, article D454-9"])
-const $P12 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 137, 5, 142, 62, ["Version à compter du 2025-01-01", "Code des impositions sur les biens et services, article D454-9"])
-const $P13 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 145, 5, 146, 48, ["Version à compter du 2025-01-01", "Code des impositions sur les biens et services, article D454-9"])
-const $P14 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 151, 5, 158, 48, ["Version à compter du 2025-01-01", "Code des impositions sur les biens et services, article D454-9"])
-const $P15 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 154, 18, 154, 38, ["Version à compter du 2025-01-01", "Code des impositions sur les biens et services, article D454-9"])
-const $P16 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 166, 12, 166, 37, ["Version à compter du 2025-01-01", "Code des impositions sur les biens et services, article D454-9"])
-const $P17 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 168, 5, 174, 48, ["Version à compter du 2025-01-01", "Code des impositions sur les biens et services, article D454-9"])
-const $P18 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 182, 5, 182, 32, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
-const $P19 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 182, 5, 182, 62, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
-const $P20 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 184, 5, 184, 32, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
-const $P21 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 184, 5, 184, 67, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
-const $P22 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 186, 5, 194, 64, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
-const $P23 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 188, 37, 188, 46, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
-const $P24 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 192, 37, 192, 46, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
-const $P25 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 196, 5, 233, 34, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
-const $P26 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 200, 31, 200, 40, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
-const $P27 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 213, 40, 213, 48, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
-const $P28 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 217, 35, 217, 43, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
-const $P29 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 220, 29, 220, 37, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
-const $P30 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 220, 59, 220, 67, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
-const $P31 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 224, 40, 224, 48, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
-const $P32 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 228, 35, 228, 43, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
-const $P33 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 231, 29, 231, 37, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
-const $P34 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 231, 59, 231, 67, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
-const $P35 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 241, 12, 241, 17, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P36 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 245, 5, 246, 52, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P37 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 247, 3, 247, 40, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P38 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 251, 12, 251, 13, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P39 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 255, 23, 257, 60, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P40 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 258, 3, 258, 29, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P41 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 259, 3, 259, 31, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P42 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 259, 13, 259, 31, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P43 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 260, 3, 260, 32, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P44 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 260, 13, 260, 32, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P45 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 264, 12, 264, 19, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P46 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 265, 12, 265, 23, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P47 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 266, 12, 266, 21, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P48 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 267, 12, 267, 18, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P49 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 268, 12, 268, 19, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P50 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 272, 29, 274, 60, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P51 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 275, 3, 275, 81, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P52 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 275, 13, 275, 81, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P53 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 276, 3, 276, 60, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P54 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 276, 13, 276, 60, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P55 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 277, 33, 279, 60, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P56 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 280, 3, 280, 64, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P57 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 280, 13, 280, 64, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P58 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 283, 31, 285, 60, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P59 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 286, 3, 286, 83, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P60 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 286, 13, 286, 83, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P61 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 287, 3, 287, 62, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P62 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 287, 13, 287, 62, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P63 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 289, 28, 291, 60, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P64 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 292, 3, 292, 59, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P65 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 292, 13, 292, 59, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P66 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 294, 29, 296, 60, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P67 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 297, 3, 297, 31, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P68 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 303, 12, 303, 24, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P69 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 304, 12, 304, 24, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P70 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 305, 12, 305, 26, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P71 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 306, 12, 306, 31, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P72 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 307, 12, 307, 28, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P73 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 308, 12, 308, 26, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P74 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 309, 12, 309, 17, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P75 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 312, 34, 314, 60, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P76 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 315, 34, 317, 60, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P77 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 318, 36, 320, 60, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P78 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 321, 41, 323, 60, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P79 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 324, 38, 326, 60, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P80 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 327, 36, 329, 60, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P81 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 330, 27, 332, 60, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P82 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 333, 3, 333, 69, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P83 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 334, 3, 334, 65, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P84 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 334, 13, 334, 65, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P85 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 335, 3, 335, 65, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P86 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 336, 3, 336, 67, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P87 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 336, 13, 336, 67, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P88 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 337, 3, 337, 72, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P89 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 337, 13, 337, 72, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P90 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 338, 3, 338, 73, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P91 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 339, 3, 339, 47, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P92 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 339, 13, 339, 47, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P93 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 340, 3, 340, 67, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
-const $P94 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 341, 3, 341, 70, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P0 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 75, 12, 75, 17, ["Code des impositions sur les biens et services, article D454-9"])
+const $P1 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 90, 12, 90, 22, ["Code des impositions sur les biens et services, article D454-9"])
+const $P2 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 91, 12, 91, 19, ["Code des impositions sur les biens et services, article D454-9"])
+const $P3 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 92, 12, 92, 20, ["Code des impositions sur les biens et services, article D454-9"])
+const $P4 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 111, 12, 111, 26, ["Code des impositions sur les biens et services, article D454-9"])
+const $P5 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 115, 12, 115, 47, ["Code des impositions sur les biens et services, article D454-9"])
+const $P6 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 116, 12, 116, 20, ["Code des impositions sur les biens et services, article D454-9"])
+const $P7 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 124, 27, 124, 37, ["Texte applicable", "Code des impositions sur les biens et services, article D454-9"])
+const $P8 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 129, 22, 129, 42, ["Texte applicable", "Code des impositions sur les biens et services, article D454-9"])
+const $P9 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 141, 5, 142, 57, ["Version à compter du 2025-01-01", "Code des impositions sur les biens et services, article D454-9"])
+const $P10 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 143, 32, 143, 65, ["Version à compter du 2025-01-01", "Code des impositions sur les biens et services, article D454-9"])
+const $P11 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 143, 37, 143, 42, ["Version à compter du 2025-01-01", "Code des impositions sur les biens et services, article D454-9"])
+const $P12 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 149, 5, 153, 41, ["Version à compter du 2025-01-01", "Code des impositions sur les biens et services, article D454-9"])
+const $P13 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 156, 5, 161, 62, ["Version à compter du 2025-01-01", "Code des impositions sur les biens et services, article D454-9"])
+const $P14 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 164, 5, 165, 48, ["Version à compter du 2025-01-01", "Code des impositions sur les biens et services, article D454-9"])
+const $P15 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 170, 5, 177, 48, ["Version à compter du 2025-01-01", "Code des impositions sur les biens et services, article D454-9"])
+const $P16 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 173, 18, 173, 38, ["Version à compter du 2025-01-01", "Code des impositions sur les biens et services, article D454-9"])
+const $P17 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 185, 12, 185, 37, ["Version à compter du 2025-01-01", "Code des impositions sur les biens et services, article D454-9"])
+const $P18 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 187, 5, 193, 48, ["Version à compter du 2025-01-01", "Code des impositions sur les biens et services, article D454-9"])
+const $P19 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 201, 5, 201, 32, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
+const $P20 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 201, 5, 201, 62, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
+const $P21 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 203, 5, 203, 32, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
+const $P22 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 203, 5, 203, 67, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
+const $P23 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 205, 5, 207, 51, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
+const $P24 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 206, 35, 206, 44, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
+const $P25 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 211, 5, 218, 46, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
+const $P26 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 212, 35, 212, 44, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
+const $P27 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 214, 11, 214, 20, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
+const $P28 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 216, 29, 216, 38, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
+const $P29 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 220, 5, 221, 82, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
+const $P30 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 221, 35, 221, 50, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
+const $P31 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 225, 5, 225, 17, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
+const $P32 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 225, 5, 229, 79, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
+const $P33 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 227, 29, 227, 44, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
+const $P34 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 229, 49, 229, 67, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
+const $P35 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 231, 5, 239, 64, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
+const $P36 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 231, 8, 231, 20, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
+const $P37 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 233, 17, 233, 35, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
+const $P38 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 237, 37, 237, 46, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
+const $P39 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 241, 5, 278, 34, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
+const $P40 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 245, 31, 245, 40, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
+const $P41 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 258, 40, 258, 48, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
+const $P42 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 262, 35, 262, 43, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
+const $P43 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 265, 29, 265, 37, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
+const $P44 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 265, 59, 265, 67, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
+const $P45 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 269, 40, 269, 48, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
+const $P46 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 273, 35, 273, 43, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
+const $P47 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 276, 29, 276, 37, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
+const $P48 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 276, 59, 276, 67, ["Déclaration de la taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article D454-9"])
+const $P49 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 286, 12, 286, 17, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P50 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 290, 5, 291, 52, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P51 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 292, 3, 292, 40, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P52 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 296, 12, 296, 13, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P53 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 300, 23, 302, 60, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P54 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 303, 3, 303, 29, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P55 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 304, 3, 304, 31, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P56 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 304, 13, 304, 31, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P57 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 305, 3, 305, 32, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P58 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 305, 13, 305, 32, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P59 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 309, 12, 309, 19, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P60 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 310, 12, 310, 23, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P61 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 311, 12, 311, 21, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P62 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 312, 12, 312, 18, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P63 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 313, 12, 313, 19, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P64 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 317, 29, 319, 60, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P65 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 320, 3, 320, 81, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P66 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 320, 13, 320, 81, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P67 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 321, 3, 321, 60, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P68 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 321, 13, 321, 60, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P69 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 322, 33, 324, 60, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P70 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 325, 3, 325, 64, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P71 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 325, 13, 325, 64, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P72 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 328, 31, 330, 60, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P73 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 331, 3, 331, 83, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P74 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 331, 13, 331, 83, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P75 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 332, 3, 332, 62, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P76 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 332, 13, 332, 62, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P77 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 334, 28, 336, 60, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P78 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 337, 3, 337, 59, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P79 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 337, 13, 337, 59, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P80 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 339, 29, 341, 60, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P81 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 342, 3, 342, 31, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P82 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 348, 12, 348, 24, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P83 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 349, 12, 349, 24, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P84 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 350, 12, 350, 26, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P85 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 351, 12, 351, 31, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P86 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 352, 12, 352, 28, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P87 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 353, 12, 353, 26, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P88 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 354, 12, 354, 17, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P89 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 355, 12, 355, 28, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P90 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 361, 38, 363, 60, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P91 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 364, 3, 364, 73, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P92 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 365, 3, 365, 65, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P93 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 366, 3, 366, 69, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P94 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 366, 13, 366, 69, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P95 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 367, 34, 369, 60, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P96 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 370, 34, 372, 60, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P97 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 373, 36, 375, 60, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P98 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 376, 41, 378, 60, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P99 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 379, 38, 381, 60, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P100 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 382, 36, 384, 60, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P101 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 385, 27, 387, 60, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P102 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 388, 3, 388, 69, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P103 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 389, 3, 389, 61, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P104 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 390, 3, 390, 65, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P105 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 391, 3, 391, 69, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P106 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 392, 3, 392, 58, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P107 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 393, 3, 393, 65, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P108 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 393, 13, 393, 65, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P109 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 394, 3, 394, 65, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P110 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 395, 3, 395, 67, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P111 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 395, 13, 395, 67, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P112 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 396, 3, 396, 72, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P113 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 396, 13, 396, 72, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P114 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 397, 3, 397, 73, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P115 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 398, 3, 398, 47, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P116 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 398, 13, 398, 47, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P117 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 399, 3, 399, 67, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
+const $P118 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_4/titre_5/chapitre_4/section_3/article_d454_9.catala_fr", 400, 3, 400, 70, ["Tests", "Code des impositions sur les biens et services, article D454-9"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -150,6 +177,7 @@ export interface Declaration {
 
 export interface DeclarationDesDepensesDeLAnnee {
   readonly texteApplique: TexteDeLaDeclaration;
+  readonly maintenuParLOrdonnance2023_1210: boolean;
   readonly echeance: R.Option<R.CDate>;
 }
 
@@ -177,6 +205,7 @@ export interface TestDeclarationDesDepensesDeLAnnee {
   readonly trimestriel2023: DeclarationDesDepensesDeLAnnee;
   readonly simplifie2026: DeclarationDesDepensesDeLAnnee;
   readonly avant: DeclarationDesDepensesDeLAnnee;
+  readonly trimestriel2024: DeclarationDesDepensesDeLAnnee;
 }
 
 export interface TexteApplicableIn {
@@ -209,7 +238,7 @@ export interface TestEcheancesIn {
 export interface TestDeclarationDesDepensesDeLAnneeIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -220,12 +249,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2025, 1, 1)) >= 0)) {
-    texte1 = R.present([R.inj("Cibsd4549_2025_01_01", R.UNIT, 1), loc[7]] as const);
+    texte1 = R.present([R.inj("Cibsd4549_2025_01_01", R.UNIT, 1), loc[8]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[6]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[7]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -276,7 +305,7 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
   jourA161_29 = declarationIn.jourA161_29In;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[8]] as const);
+  texte = R.present([result1.texte, loc[9]] as const);
   if (regime.tag === "Mensuel") {
     regimeDeLEcheance__1 = R.inj("MensuelOuTrimestriel", R.UNIT, 0);
   }
@@ -292,10 +321,10 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
   else if (regime.tag === "Annuel") {
     regimeDeLEcheance__1 = R.inj("Annuel", R.UNIT, 3);
   }
-  regimeDeLEcheance = R.present([regimeDeLEcheance__1, loc[12]] as const);
-  exerciceClos31Decembre = R.present([((dateFr.accesMois(clotureExercice) === BigInt(12)) && (dateFr.accesJour(clotureExercice) === BigInt(31))), loc[13]] as const);
+  regimeDeLEcheance = R.present([regimeDeLEcheance__1, loc[13]] as const);
+  exerciceClos31Decembre = R.present([((dateFr.accesMois(clotureExercice) === BigInt(12)) && (dateFr.accesJour(clotureExercice) === BigInt(31))), loc[14]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+    R.error("NoValue", loc[11]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -307,7 +336,7 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
   else if (applicable1.tag === "Cibsd4549_2025_01_01") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[9]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[10]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -322,7 +351,7 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
      result1__1 = { applicable: result__1.applicable, periode: result__1.periode };
      periode__1 = result1__1.periode;
   }
-  periode__2 = R.present([periode__1, loc[11]] as const);
+  periode__2 = R.present([periode__1, loc[12]] as const);
   if (periode__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -341,7 +370,7 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
   }
   else if (regime.tag === "Simplifie") {
     if (exerciceClos31Decembre.tag === "Absent") {
-      R.error("NoValue", loc[16]);
+      R.error("NoValue", loc[17]);
     }
     else if (exerciceClos31Decembre.tag === "Present") {
       arg = exerciceClos31Decembre.value;
@@ -355,7 +384,7 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
   if ((applicable && echeance1__1)) {
     result__1 = cibsA161_28.echeanceDeclarative({ dateAppreciationIn: dateAppreciation, regimeIn: R.inj("Simplifie", R.UNIT, 2), periodeIn: R.inj("AutrePeriode", R.UNIT, 3), finPeriodeIn: clotureExercice, clotureExerciceIn: clotureExercice, jourA161_29In: jourA161_29 });
     result1__1 = { echeance: result__1.echeance, rangJourOuvreDeMai: result__1.rangJourOuvreDeMai };
-    echeance1 = R.present([result1__1.echeance, loc[17]] as const);
+    echeance1 = R.present([result1__1.echeance, loc[18]] as const);
   } else {
      echeance1 = R.absent;
   }
@@ -364,7 +393,7 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
       echeance1__2 = R.absent;
     } else {
        if (regimeDeLEcheance.tag === "Absent") {
-         R.error("NoValue", loc[15]);
+         R.error("NoValue", loc[16]);
        }
        else if (regimeDeLEcheance.tag === "Present") {
          arg = regimeDeLEcheance.value;
@@ -374,7 +403,7 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
        result1__2 = { echeance: result__1.echeance, rangJourOuvreDeMai: result__1.rangJourOuvreDeMai };
        echeance1__2 = result1__2.echeance;
     }
-    echeance__1 = R.present([echeance1__2, loc[14]] as const);
+    echeance__1 = R.present([echeance1__2, loc[15]] as const);
   }
   else if (echeance1.tag === "Present") {
     x = echeance1.value;
@@ -397,80 +426,211 @@ export function declarationDesDepensesDeLAnnee(declarationDesDepensesDeLAnneeIn:
   let jourA161_29!: R.Integer;
   let finAnnee!: R.Option<readonly [R.CDate, R.SourcePosition]>;
   let finMars!: R.Option<readonly [R.CDate, R.SourcePosition]>;
+  let taxeDuCibs!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let taxeDuCibs__1!: boolean;
+  let result!: cibsL454_29.TexteApplicable;
+  let result__1!: R.CDate;
+  let arg!: any;
+  let result1!: cibsL454_29.TexteApplicable;
+  let taxeDuCibs1!: cibsL454_29.Texte;
+  let faitGenerateur!: R.Option<readonly [R.CDate, R.SourcePosition]>;
+  let faitGenerateur__1!: R.CDate;
+  let faitGenerateur1!: boolean;
+  let result__2!: cibsL454_34.TexteApplicable;
+  let result2!: R.CDate;
+  let result1__1!: cibsL454_34.TexteApplicable;
+  let faitGenerateur1__1!: cibsL454_34.Texte;
+  let result__3!: any;
+  let result3!: R.CDate;
+  let result1__2!: any;
+  let articleEnVigueur!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let articleEnVigueur__1!: boolean;
+  let articleEnVigueur1!: Texte;
+  let maintenuParLOrdonnance2023_1210!: boolean;
+  let maintenuParLOrdonnance2023_1210__1!: boolean;
+  let result__4!: ordonnance2023_1210_41.PriseDEffetDeLAbrogation;
+  let result4!: R.CDate;
+  let result4__1!: boolean;
+  let result1__3!: ordonnance2023_1210_41.PriseDEffetDeLAbrogation;
+  let maintenuParLOrdonnance2023_1210__2!: R.Option<readonly [boolean, R.SourcePosition]>;
   let texteApplique!: TexteDeLaDeclaration;
   let texteApplique__1!: TexteDeLaDeclaration;
   let texteApplique1!: boolean;
-  let result!: any;
-  let result__1!: R.CDate;
-  let arg!: any;
-  let result1!: any;
-  let texteApplique1__1!: any;
+  let texteApplique1__1!: boolean;
+  let result__5!: any;
+  let result5!: R.CDate;
+  let result1__4!: any;
+  let texteApplique11!: cgi302BisMa.Texte;
   let texteApplique__2!: R.Option<readonly [TexteDeLaDeclaration, R.SourcePosition]>;
   let echeance!: R.Option<R.CDate>;
   let echeance__1!: R.Option<R.CDate>;
   let echeance1!: boolean;
   let echeance1__1!: cibsA161_28.Texte;
-  let result__2!: cibsA161_28.EcheanceDeclarative;
-  let result2!: R.CDate;
-  let result2__1!: R.CDate;
-  let result2__2!: R.CDate;
-  let result1__1!: cibsA161_28.EcheanceDeclarative;
+  let result__6!: cibsA161_28.EcheanceDeclarative;
+  let result6!: R.CDate;
+  let result6__1!: R.CDate;
+  let result6__2!: R.CDate;
+  let result1__5!: cibsA161_28.EcheanceDeclarative;
   let echeance__2!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
   anneeDesDepenses = declarationDesDepensesDeLAnneeIn.anneeDesDepensesIn;
   regime = declarationDesDepensesDeLAnneeIn.regimeIn;
   clotureExercice = declarationDesDepensesDeLAnneeIn.clotureExerciceIn;
   jourA161_29 = declarationDesDepensesDeLAnneeIn.jourA161_29In;
-  finAnnee = R.present([dateFr.depuisAnneeMoisJour(loc[18], anneeDesDepenses, BigInt(12), BigInt(31)), loc[19]] as const);
-  finMars = R.present([dateFr.depuisAnneeMoisJour(loc[20], (anneeDesDepenses + BigInt(1)), BigInt(3), BigInt(31)), loc[21]] as const);
-  if ((anneeDesDepenses >= BigInt(2025))) {
+  finAnnee = R.present([dateFr.depuisAnneeMoisJour(loc[19], anneeDesDepenses, BigInt(12), BigInt(31)), loc[20]] as const);
+  finMars = R.present([dateFr.depuisAnneeMoisJour(loc[21], (anneeDesDepenses + BigInt(1)), BigInt(3), BigInt(31)), loc[22]] as const);
+  if (finAnnee.tag === "Absent") {
+    R.error("NoValue", loc[24]);
+  }
+  else if (finAnnee.tag === "Present") {
+    arg = finAnnee.value;
+    result__1 = arg[0];
+  }
+  result = cibsL454_29.texteApplicable({ dateAppreciationIn: result__1 });
+  result1 = { texte: result.texte };
+  taxeDuCibs1 = result1.texte;
+  if (taxeDuCibs1.tag === "AucunTexte") {
+    taxeDuCibs__1 = true;
+  }
+  else if (taxeDuCibs1.tag === "Cibsl45429_2024_01_01") {
+    taxeDuCibs__1 = false;
+  }
+  taxeDuCibs = R.present([(!taxeDuCibs__1), loc[23]] as const);
+  if (finAnnee.tag === "Absent") {
+    R.error("NoValue", loc[26]);
+  }
+  else if (finAnnee.tag === "Present") {
+    arg = finAnnee.value;
+    result2 = arg[0];
+  }
+  result__2 = cibsL454_34.texteApplicable({ dateAppreciationIn: result2 });
+  result1__1 = { texte: result__2.texte };
+  faitGenerateur1__1 = result1__1.texte;
+  if (faitGenerateur1__1.tag === "AucunTexte") {
+    faitGenerateur1 = true;
+  }
+  else if (faitGenerateur1__1.tag === "Cibsl45434_2024_01_01") {
+    faitGenerateur1 = false;
+  }
+  if (faitGenerateur1) {
     if (finAnnee.tag === "Absent") {
-      R.error("NoValue", loc[23]);
+      R.error("NoValue", loc[27]);
     }
     else if (finAnnee.tag === "Present") {
       arg = finAnnee.value;
-      result__1 = arg[0];
-    }
-    result = texteApplicable({ dateAppreciationIn: result__1 });
-    result1 = { texte: result.texte };
-    texteApplique1__1 = result1.texte;
-    if (texteApplique1__1.tag === "AucunTexte") {
-      texteApplique1 = true;
-    }
-    else if (texteApplique1__1.tag === "Cibsd4549_2025_01_01") {
-      texteApplique1 = false;
-    }
-    if (texteApplique1) {
-      texteApplique__1 = R.inj("AucunTexteDeLaDeclaration", R.UNIT, 0);
-    } else {
-       texteApplique__1 = R.inj("ArticleD454_9", R.UNIT, 2);
+      faitGenerateur__1 = arg[0];
     }
   } else {
      if (finAnnee.tag === "Absent") {
-       R.error("NoValue", loc[24]);
+       R.error("NoValue", loc[28]);
      }
      else if (finAnnee.tag === "Present") {
        arg = finAnnee.value;
-       result__1 = arg[0];
+       result3 = arg[0];
      }
-     result = cgi302BisMa.texteApplicable({ dateAppreciationIn: result__1 });
-     result1 = { texte: result.texte };
-     texteApplique1__1 = result1.texte;
-     if (texteApplique1__1.tag === "AucunTexte") {
-       texteApplique1 = true;
+     result__3 = cibsL454_34.faitGenerateur({ dateAppreciationIn: result3, anneeDesDepensesIn: anneeDesDepenses, cessationIn: R.absent });
+     result1__2 = { faitGenerateur: result__3.faitGenerateur };
+     faitGenerateur__1 = result1__2.faitGenerateur;
+  }
+  faitGenerateur = R.present([faitGenerateur__1, loc[25]] as const);
+  if (faitGenerateur.tag === "Absent") {
+    R.error("NoValue", loc[30]);
+  }
+  else if (faitGenerateur.tag === "Present") {
+    arg = faitGenerateur.value;
+    result3 = arg[0];
+  }
+  result__3 = texteApplicable({ dateAppreciationIn: result3 });
+  result1__2 = { texte: result__3.texte };
+  articleEnVigueur1 = result1__2.texte;
+  if (articleEnVigueur1.tag === "AucunTexte") {
+    articleEnVigueur__1 = true;
+  }
+  else if (articleEnVigueur1.tag === "Cibsd4549_2025_01_01") {
+    articleEnVigueur__1 = false;
+  }
+  articleEnVigueur = R.present([(!articleEnVigueur__1), loc[29]] as const);
+  if (taxeDuCibs.tag === "Absent") {
+    R.error("NoValue", loc[31]);
+  }
+  else if (taxeDuCibs.tag === "Present") {
+    arg = taxeDuCibs.value;
+    maintenuParLOrdonnance2023_1210__1 = arg[0];
+  }
+  if (faitGenerateur.tag === "Absent") {
+    R.error("NoValue", loc[33]);
+  }
+  else if (faitGenerateur.tag === "Present") {
+    arg = faitGenerateur.value;
+    result4 = arg[0];
+  }
+  if (articleEnVigueur.tag === "Absent") {
+    R.error("NoValue", loc[34]);
+  }
+  else if (articleEnVigueur.tag === "Present") {
+    arg = articleEnVigueur.value;
+    result4__1 = arg[0];
+  }
+  result__4 = ordonnance2023_1210_41.priseDEffetDeLAbrogation({ dateAppreciationIn: result4, dispositionIn: R.inj("DeclarationEtPaiement", R.UNIT, 0), dispositionsDApplicationEnVigueurIn: result4__1 });
+  result1__3 = { abrogationDifferee: result__4.abrogationDifferee, maintien: result__4.maintien };
+  maintenuParLOrdonnance2023_1210__2 = R.present([(maintenuParLOrdonnance2023_1210__1 && result1__3.maintien), loc[32]] as const);
+  if (maintenuParLOrdonnance2023_1210__2.tag === "Absent") {
+    R.error("NoValue", loc[5]);
+  }
+  else if (maintenuParLOrdonnance2023_1210__2.tag === "Present") {
+    arg = maintenuParLOrdonnance2023_1210__2.value;
+    maintenuParLOrdonnance2023_1210 = arg[0];
+  }
+  if (taxeDuCibs.tag === "Absent") {
+    R.error("NoValue", loc[36]);
+  }
+  else if (taxeDuCibs.tag === "Present") {
+    arg = taxeDuCibs.value;
+    texteApplique1 = arg[0];
+  }
+  if (texteApplique1) {
+    if (maintenuParLOrdonnance2023_1210) {
+      texteApplique__1 = R.inj("Article302BisMAV", R.UNIT, 1);
+    } else {
+       if (articleEnVigueur.tag === "Absent") {
+         R.error("NoValue", loc[37]);
+       }
+       else if (articleEnVigueur.tag === "Present") {
+         arg = articleEnVigueur.value;
+         texteApplique1__1 = arg[0];
+       }
+       if (texteApplique1__1) {
+         texteApplique__1 = R.inj("ArticleD454_9", R.UNIT, 2);
+       } else {
+          texteApplique__1 = R.inj("AucunTexteDeLaDeclaration", R.UNIT, 0);
+       }
+    }
+  } else {
+     if (finAnnee.tag === "Absent") {
+       R.error("NoValue", loc[38]);
      }
-     else if (texteApplique1__1.tag === "Cgi302bisma2002_03_31") {
-       texteApplique1 = false;
+     else if (finAnnee.tag === "Present") {
+       arg = finAnnee.value;
+       result5 = arg[0];
      }
-     else if (texteApplique1__1.tag === "Cgi302bisma2024_01_01") {
-       texteApplique1 = false;
+     result__5 = cgi302BisMa.texteApplicable({ dateAppreciationIn: result5 });
+     result1__4 = { texte: result__5.texte };
+     texteApplique11 = result1__4.texte;
+     if (texteApplique11.tag === "AucunTexte") {
+       texteApplique1__1 = true;
      }
-     if (texteApplique1) {
+     else if (texteApplique11.tag === "Cgi302bisma2002_03_31") {
+       texteApplique1__1 = false;
+     }
+     else if (texteApplique11.tag === "Cgi302bisma2024_01_01") {
+       texteApplique1__1 = false;
+     }
+     if (texteApplique1__1) {
        texteApplique__1 = R.inj("AucunTexteDeLaDeclaration", R.UNIT, 0);
      } else {
         texteApplique__1 = R.inj("Article302BisMAV", R.UNIT, 1);
      }
   }
-  texteApplique__2 = R.present([texteApplique__1, loc[22]] as const);
+  texteApplique__2 = R.present([texteApplique__1, loc[35]] as const);
   if (texteApplique__2.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -484,15 +644,15 @@ export function declarationDesDepensesDeLAnnee(declarationDesDepensesDeLAnneeIn:
   else if (texteApplique.tag === "Article302BisMAV") {
     if (regime.tag === "Mensuel") {
       if (finMars.tag === "Absent") {
-        R.error("NoValue", loc[27]);
+        R.error("NoValue", loc[41]);
       }
       else if (finMars.tag === "Present") {
         arg = finMars.value;
-        result__1 = arg[0];
+        result5 = arg[0];
       }
-      result = cibsA161_28.texteApplicable({ dateAppreciationIn: result__1 });
-      result1 = { texte: result.texte };
-      echeance1__1 = result1.texte;
+      result__5 = cibsA161_28.texteApplicable({ dateAppreciationIn: result5 });
+      result1__4 = { texte: result__5.texte };
+      echeance1__1 = result1__4.texte;
       if (echeance1__1.tag === "AucunTexte") {
         echeance1 = true;
       }
@@ -506,42 +666,42 @@ export function declarationDesDepensesDeLAnnee(declarationDesDepensesDeLAnneeIn:
         echeance__1 = R.absent;
       } else {
          if (finMars.tag === "Absent") {
-           R.error("NoValue", loc[28]);
+           R.error("NoValue", loc[42]);
          }
          else if (finMars.tag === "Present") {
            arg = finMars.value;
-           result2 = arg[0];
+           result6 = arg[0];
          }
          if (finMars.tag === "Absent") {
-           R.error("NoValue", loc[29]);
+           R.error("NoValue", loc[43]);
          }
          else if (finMars.tag === "Present") {
            arg = finMars.value;
-           result2__1 = arg[0];
+           result6__1 = arg[0];
          }
          if (finMars.tag === "Absent") {
-           R.error("NoValue", loc[30]);
+           R.error("NoValue", loc[44]);
          }
          else if (finMars.tag === "Present") {
            arg = finMars.value;
-           result2__2 = arg[0];
+           result6__2 = arg[0];
          }
-         result__2 = cibsA161_28.echeanceDeclarative({ dateAppreciationIn: result2, regimeIn: R.inj("MensuelOuTrimestriel", R.UNIT, 0), periodeIn: R.inj("MoisCivil", R.UNIT, 2), finPeriodeIn: result2__1, clotureExerciceIn: result2__2, jourA161_29In: jourA161_29 });
-         result1__1 = { echeance: result__2.echeance, rangJourOuvreDeMai: result__2.rangJourOuvreDeMai };
-         echeance__1 = result1__1.echeance;
+         result__6 = cibsA161_28.echeanceDeclarative({ dateAppreciationIn: result6, regimeIn: R.inj("MensuelOuTrimestriel", R.UNIT, 0), periodeIn: R.inj("MoisCivil", R.UNIT, 2), finPeriodeIn: result6__1, clotureExerciceIn: result6__2, jourA161_29In: jourA161_29 });
+         result1__5 = { echeance: result__6.echeance, rangJourOuvreDeMai: result__6.rangJourOuvreDeMai };
+         echeance__1 = result1__5.echeance;
       }
     }
     else if (regime.tag === "Trimestriel") {
       if (finMars.tag === "Absent") {
-        R.error("NoValue", loc[31]);
+        R.error("NoValue", loc[45]);
       }
       else if (finMars.tag === "Present") {
         arg = finMars.value;
-        result__1 = arg[0];
+        result5 = arg[0];
       }
-      result = cibsA161_28.texteApplicable({ dateAppreciationIn: result__1 });
-      result1 = { texte: result.texte };
-      echeance1__1 = result1.texte;
+      result__5 = cibsA161_28.texteApplicable({ dateAppreciationIn: result5 });
+      result1__4 = { texte: result__5.texte };
+      echeance1__1 = result1__4.texte;
       if (echeance1__1.tag === "AucunTexte") {
         echeance1 = true;
       }
@@ -555,38 +715,38 @@ export function declarationDesDepensesDeLAnnee(declarationDesDepensesDeLAnneeIn:
         echeance__1 = R.absent;
       } else {
          if (finMars.tag === "Absent") {
-           R.error("NoValue", loc[32]);
+           R.error("NoValue", loc[46]);
          }
          else if (finMars.tag === "Present") {
            arg = finMars.value;
-           result2 = arg[0];
+           result6 = arg[0];
          }
          if (finMars.tag === "Absent") {
-           R.error("NoValue", loc[33]);
+           R.error("NoValue", loc[47]);
          }
          else if (finMars.tag === "Present") {
            arg = finMars.value;
-           result2__1 = arg[0];
+           result6__1 = arg[0];
          }
          if (finMars.tag === "Absent") {
-           R.error("NoValue", loc[34]);
+           R.error("NoValue", loc[48]);
          }
          else if (finMars.tag === "Present") {
            arg = finMars.value;
-           result2__2 = arg[0];
+           result6__2 = arg[0];
          }
-         result__2 = cibsA161_28.echeanceDeclarative({ dateAppreciationIn: result2, regimeIn: R.inj("MensuelOuTrimestriel", R.UNIT, 0), periodeIn: R.inj("TrimestreCivil", R.UNIT, 1), finPeriodeIn: result2__1, clotureExerciceIn: result2__2, jourA161_29In: jourA161_29 });
-         result1__1 = { echeance: result__2.echeance, rangJourOuvreDeMai: result__2.rangJourOuvreDeMai };
-         echeance__1 = result1__1.echeance;
+         result__6 = cibsA161_28.echeanceDeclarative({ dateAppreciationIn: result6, regimeIn: R.inj("MensuelOuTrimestriel", R.UNIT, 0), periodeIn: R.inj("TrimestreCivil", R.UNIT, 1), finPeriodeIn: result6__1, clotureExerciceIn: result6__2, jourA161_29In: jourA161_29 });
+         result1__5 = { echeance: result__6.echeance, rangJourOuvreDeMai: result__6.rangJourOuvreDeMai };
+         echeance__1 = result1__5.echeance;
       }
     }
     else if (regime.tag === "Agricole") {
       echeance__1 = R.absent;
     }
     else if (regime.tag === "Simplifie") {
-      result = cgian2_242SeptiesA.echeanceDeLaDeclarationAnnuelle({ clotureExerciceIn: clotureExercice, anneeCivileIn: ((dateFr.accesMois(clotureExercice) === BigInt(12)) && (dateFr.accesJour(clotureExercice) === BigInt(31))) });
-      result1 = { texteApplique: result.texteApplique, dateLimite: result.dateLimite };
-      echeance__1 = result1.dateLimite;
+      result__5 = cgian2_242SeptiesA.echeanceDeLaDeclarationAnnuelle({ clotureExerciceIn: clotureExercice, anneeCivileIn: ((dateFr.accesMois(clotureExercice) === BigInt(12)) && (dateFr.accesJour(clotureExercice) === BigInt(31))) });
+      result1__4 = { texteApplique: result__5.texteApplique, dateLimite: result__5.dateLimite };
+      echeance__1 = result1__4.dateLimite;
     }
     else if (regime.tag === "Annuel") {
       echeance__1 = R.absent;
@@ -594,25 +754,25 @@ export function declarationDesDepensesDeLAnnee(declarationDesDepensesDeLAnneeIn:
   }
   else if (texteApplique.tag === "ArticleD454_9") {
     if (finAnnee.tag === "Absent") {
-      R.error("NoValue", loc[26]);
+      R.error("NoValue", loc[40]);
     }
     else if (finAnnee.tag === "Present") {
       arg = finAnnee.value;
-      result__1 = arg[0];
+      result5 = arg[0];
     }
-    result = declaration({ dateAppreciationIn: result__1, regimeIn: regime, clotureExerciceIn: clotureExercice, jourA161_29In: jourA161_29 });
-    result1 = { applicable: result.applicable, periode: result.periode, echeance: result.echeance };
-    echeance__1 = result1.echeance;
+    result__5 = declaration({ dateAppreciationIn: result5, regimeIn: regime, clotureExerciceIn: clotureExercice, jourA161_29In: jourA161_29 });
+    result1__4 = { applicable: result__5.applicable, periode: result__5.periode, echeance: result__5.echeance };
+    echeance__1 = result1__4.echeance;
   }
-  echeance__2 = R.present([echeance__1, loc[25]] as const);
+  echeance__2 = R.present([echeance__1, loc[39]] as const);
   if (echeance__2.tag === "Absent") {
-    R.error("NoValue", loc[5]);
+    R.error("NoValue", loc[6]);
   }
   else if (echeance__2.tag === "Present") {
     arg = echeance__2.value;
     echeance = arg[0];
   }
-  return { texteApplique: texteApplique, echeance: echeance };
+  return { texteApplique: texteApplique, maintenuParLOrdonnance2023_1210: maintenuParLOrdonnance2023_1210, echeance: echeance };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -624,9 +784,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2024, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[36]] as const);
+  texte__1 = R.present([result1.texte, loc[50]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[35]);
+    R.error("NoValue", loc[49]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -640,7 +800,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[37]);
+    R.error("AssertionFailed", loc[51]);
   }
   return { texte: texte };
 }
@@ -653,9 +813,9 @@ export function testFaitGenerateur2024(testFaitGenerateur2024In: TestFaitGenerat
   let arg!: readonly [Declaration, R.SourcePosition];
   result = declaration({ dateAppreciationIn: R.date(2024, 12, 31), regimeIn: R.inj("Mensuel", R.UNIT, 0), clotureExerciceIn: R.date(2024, 12, 31), jourA161_29In: BigInt(19) });
   result1 = { applicable: result.applicable, periode: result.periode, echeance: result.echeance };
-  r__1 = R.present([result1, loc[39]] as const);
+  r__1 = R.present([result1, loc[53]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[38]);
+    R.error("NoValue", loc[52]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -663,15 +823,15 @@ export function testFaitGenerateur2024(testFaitGenerateur2024In: TestFaitGenerat
   }
   if ((!(!r.applicable))) {
     r;
-    R.error("AssertionFailed", loc[40]);
+    R.error("AssertionFailed", loc[54]);
   }
-  if ((!R.eq(loc[42], r.periode, R.absent))) {
+  if ((!R.eq(loc[56], r.periode, R.absent))) {
     r;
-    R.error("AssertionFailed", loc[41]);
+    R.error("AssertionFailed", loc[55]);
   }
-  if ((!R.eq(loc[44], r.echeance, R.absent))) {
+  if ((!R.eq(loc[58], r.echeance, R.absent))) {
     r;
-    R.error("AssertionFailed", loc[43]);
+    R.error("AssertionFailed", loc[57]);
   }
   return { r: r };
 }
@@ -700,9 +860,9 @@ export function testEcheances(testEcheancesIn: TestEcheancesIn): TestEcheances {
   let premier__1!: R.Option<readonly [Declaration, R.SourcePosition]>;
   result = declaration({ dateAppreciationIn: R.date(2025, 12, 31), regimeIn: R.inj("Mensuel", R.UNIT, 0), clotureExerciceIn: R.date(2025, 12, 31), jourA161_29In: BigInt(19) });
   result1 = { applicable: result.applicable, periode: result.periode, echeance: result.echeance };
-  mensuel__1 = R.present([result1, loc[50]] as const);
+  mensuel__1 = R.present([result1, loc[64]] as const);
   if (mensuel__1.tag === "Absent") {
-    R.error("NoValue", loc[45]);
+    R.error("NoValue", loc[59]);
   }
   else if (mensuel__1.tag === "Present") {
     arg = mensuel__1.value;
@@ -710,9 +870,9 @@ export function testEcheances(testEcheancesIn: TestEcheancesIn): TestEcheances {
   }
   result__1 = declaration({ dateAppreciationIn: R.date(2026, 12, 31), regimeIn: R.inj("Trimestriel", R.UNIT, 1), clotureExerciceIn: R.date(2027, 6, 30), jourA161_29In: BigInt(24) });
   result1__1 = { applicable: result__1.applicable, periode: result__1.periode, echeance: result__1.echeance };
-  trimestriel__1 = R.present([result1__1, loc[55]] as const);
+  trimestriel__1 = R.present([result1__1, loc[69]] as const);
   if (trimestriel__1.tag === "Absent") {
-    R.error("NoValue", loc[46]);
+    R.error("NoValue", loc[60]);
   }
   else if (trimestriel__1.tag === "Present") {
     arg = trimestriel__1.value;
@@ -720,9 +880,9 @@ export function testEcheances(testEcheancesIn: TestEcheancesIn): TestEcheances {
   }
   result__2 = declaration({ dateAppreciationIn: R.date(2026, 12, 31), regimeIn: R.inj("Simplifie", R.UNIT, 3), clotureExerciceIn: R.date(2026, 12, 31), jourA161_29In: BigInt(15) });
   result1__2 = { applicable: result__2.applicable, periode: result__2.periode, echeance: result__2.echeance };
-  simplifie__1 = R.present([result1__2, loc[58]] as const);
+  simplifie__1 = R.present([result1__2, loc[72]] as const);
   if (simplifie__1.tag === "Absent") {
-    R.error("NoValue", loc[47]);
+    R.error("NoValue", loc[61]);
   }
   else if (simplifie__1.tag === "Present") {
     arg = simplifie__1.value;
@@ -730,9 +890,9 @@ export function testEcheances(testEcheancesIn: TestEcheancesIn): TestEcheances {
   }
   result__3 = declaration({ dateAppreciationIn: R.date(2026, 12, 31), regimeIn: R.inj("Simplifie", R.UNIT, 3), clotureExerciceIn: R.date(2027, 6, 30), jourA161_29In: BigInt(15) });
   result1__3 = { applicable: result__3.applicable, periode: result__3.periode, echeance: result__3.echeance };
-  decale__1 = R.present([result1__3, loc[63]] as const);
+  decale__1 = R.present([result1__3, loc[77]] as const);
   if (decale__1.tag === "Absent") {
-    R.error("NoValue", loc[48]);
+    R.error("NoValue", loc[62]);
   }
   else if (decale__1.tag === "Present") {
     arg = decale__1.value;
@@ -740,41 +900,41 @@ export function testEcheances(testEcheancesIn: TestEcheancesIn): TestEcheances {
   }
   result__4 = declaration({ dateAppreciationIn: R.date(2025, 1, 1), regimeIn: R.inj("Mensuel", R.UNIT, 0), clotureExerciceIn: R.date(2025, 12, 31), jourA161_29In: BigInt(15) });
   result1__4 = { applicable: result__4.applicable, periode: result__4.periode, echeance: result__4.echeance };
-  premier__1 = R.present([result1__4, loc[66]] as const);
+  premier__1 = R.present([result1__4, loc[80]] as const);
   if (premier__1.tag === "Absent") {
-    R.error("NoValue", loc[49]);
+    R.error("NoValue", loc[63]);
   }
   else if (premier__1.tag === "Present") {
     arg = premier__1.value;
     premier = arg[0];
   }
-  if ((!R.eq(loc[52], mensuel.periode, R.present(R.inj("PeriodePropre", R.UNIT, 4))))) {
+  if ((!R.eq(loc[66], mensuel.periode, R.present(R.inj("PeriodePropre", R.UNIT, 4))))) {
     mensuel;
-    R.error("AssertionFailed", loc[51]);
+    R.error("AssertionFailed", loc[65]);
   }
-  if ((!R.eq(loc[54], mensuel.echeance, R.present(R.date(2026, 4, 19))))) {
+  if ((!R.eq(loc[68], mensuel.echeance, R.present(R.date(2026, 4, 19))))) {
     mensuel;
-    R.error("AssertionFailed", loc[53]);
+    R.error("AssertionFailed", loc[67]);
   }
-  if ((!R.eq(loc[57], trimestriel.echeance, R.present(R.date(2027, 4, 24))))) {
+  if ((!R.eq(loc[71], trimestriel.echeance, R.present(R.date(2027, 4, 24))))) {
     trimestriel;
-    R.error("AssertionFailed", loc[56]);
+    R.error("AssertionFailed", loc[70]);
   }
-  if ((!R.eq(loc[60], simplifie.periode, R.present(R.inj("PeriodePropre", R.UNIT, 4))))) {
+  if ((!R.eq(loc[74], simplifie.periode, R.present(R.inj("PeriodePropre", R.UNIT, 4))))) {
     simplifie;
-    R.error("AssertionFailed", loc[59]);
+    R.error("AssertionFailed", loc[73]);
   }
-  if ((!R.eq(loc[62], simplifie.echeance, R.present(R.date(2027, 5, 4))))) {
+  if ((!R.eq(loc[76], simplifie.echeance, R.present(R.date(2027, 5, 4))))) {
     simplifie;
-    R.error("AssertionFailed", loc[61]);
+    R.error("AssertionFailed", loc[75]);
   }
-  if ((!R.eq(loc[65], decale.echeance, R.present(R.date(2027, 9, 30))))) {
+  if ((!R.eq(loc[79], decale.echeance, R.present(R.date(2027, 9, 30))))) {
     decale;
-    R.error("AssertionFailed", loc[64]);
+    R.error("AssertionFailed", loc[78]);
   }
   if ((!premier.applicable)) {
     premier;
-    R.error("AssertionFailed", loc[67]);
+    R.error("AssertionFailed", loc[81]);
   }
   return { mensuel: mensuel, trimestriel: trimestriel, simplifie: simplifie, decale: decale, premier: premier };
 }
@@ -809,6 +969,10 @@ export function testDeclarationDesDepensesDeLAnnee(testDeclarationDesDepensesDeL
   let result__6!: DeclarationDesDepensesDeLAnnee;
   let result1__6!: DeclarationDesDepensesDeLAnnee;
   let avant__1!: R.Option<readonly [DeclarationDesDepensesDeLAnnee, R.SourcePosition]>;
+  let trimestriel2024!: DeclarationDesDepensesDeLAnnee;
+  let result__7!: DeclarationDesDepensesDeLAnnee;
+  let result1__7!: DeclarationDesDepensesDeLAnnee;
+  let trimestriel2024__1!: R.Option<readonly [DeclarationDesDepensesDeLAnnee, R.SourcePosition]>;
   let testDeclarationDesDepensesDeLAnnee__1!: boolean;
   let testDeclarationDesDepensesDeLAnnee1!: TexteDeLaDeclaration;
   let testDeclarationDesDepensesDeLAnnee__2!: boolean;
@@ -819,77 +983,89 @@ export function testDeclarationDesDepensesDeLAnnee(testDeclarationDesDepensesDeL
   let testDeclarationDesDepensesDeLAnnee4!: TexteDeLaDeclaration;
   let testDeclarationDesDepensesDeLAnnee__5!: boolean;
   let testDeclarationDesDepensesDeLAnnee5!: TexteDeLaDeclaration;
+  let testDeclarationDesDepensesDeLAnnee__6!: boolean;
+  let testDeclarationDesDepensesDeLAnnee6!: TexteDeLaDeclaration;
   result = declarationDesDepensesDeLAnnee({ anneeDesDepensesIn: BigInt(2024), regimeIn: R.inj("Mensuel", R.UNIT, 0), clotureExerciceIn: R.date(2025, 12, 31), jourA161_29In: BigInt(19) });
-  result1 = { texteApplique: result.texteApplique, echeance: result.echeance };
-  mensuel2024__1 = R.present([result1, loc[75]] as const);
+  result1 = { texteApplique: result.texteApplique, maintenuParLOrdonnance2023_1210: result.maintenuParLOrdonnance2023_1210, echeance: result.echeance };
+  mensuel2024__1 = R.present([result1, loc[95]] as const);
   if (mensuel2024__1.tag === "Absent") {
-    R.error("NoValue", loc[68]);
+    R.error("NoValue", loc[82]);
   }
   else if (mensuel2024__1.tag === "Present") {
     arg = mensuel2024__1.value;
     mensuel2024 = arg[0];
   }
   result__1 = declarationDesDepensesDeLAnnee({ anneeDesDepensesIn: BigInt(2025), regimeIn: R.inj("Mensuel", R.UNIT, 0), clotureExerciceIn: R.date(2025, 12, 31), jourA161_29In: BigInt(19) });
-  result1__1 = { texteApplique: result__1.texteApplique, echeance: result__1.echeance };
-  mensuel2025__1 = R.present([result1__1, loc[76]] as const);
+  result1__1 = { texteApplique: result__1.texteApplique, maintenuParLOrdonnance2023_1210: result__1.maintenuParLOrdonnance2023_1210, echeance: result__1.echeance };
+  mensuel2025__1 = R.present([result1__1, loc[96]] as const);
   if (mensuel2025__1.tag === "Absent") {
-    R.error("NoValue", loc[69]);
+    R.error("NoValue", loc[83]);
   }
   else if (mensuel2025__1.tag === "Present") {
     arg = mensuel2025__1.value;
     mensuel2025 = arg[0];
   }
   result__2 = declarationDesDepensesDeLAnnee({ anneeDesDepensesIn: BigInt(2024), regimeIn: R.inj("Simplifie", R.UNIT, 3), clotureExerciceIn: R.date(2025, 12, 31), jourA161_29In: BigInt(15) });
-  result1__2 = { texteApplique: result__2.texteApplique, echeance: result__2.echeance };
-  simplifie2024__1 = R.present([result1__2, loc[77]] as const);
+  result1__2 = { texteApplique: result__2.texteApplique, maintenuParLOrdonnance2023_1210: result__2.maintenuParLOrdonnance2023_1210, echeance: result__2.echeance };
+  simplifie2024__1 = R.present([result1__2, loc[97]] as const);
   if (simplifie2024__1.tag === "Absent") {
-    R.error("NoValue", loc[70]);
+    R.error("NoValue", loc[84]);
   }
   else if (simplifie2024__1.tag === "Present") {
     arg = simplifie2024__1.value;
     simplifie2024 = arg[0];
   }
   result__3 = declarationDesDepensesDeLAnnee({ anneeDesDepensesIn: BigInt(2023), regimeIn: R.inj("Simplifie", R.UNIT, 3), clotureExerciceIn: R.date(2024, 6, 30), jourA161_29In: BigInt(15) });
-  result1__3 = { texteApplique: result__3.texteApplique, echeance: result__3.echeance };
-  simplifieJuin2023__1 = R.present([result1__3, loc[78]] as const);
+  result1__3 = { texteApplique: result__3.texteApplique, maintenuParLOrdonnance2023_1210: result__3.maintenuParLOrdonnance2023_1210, echeance: result__3.echeance };
+  simplifieJuin2023__1 = R.present([result1__3, loc[98]] as const);
   if (simplifieJuin2023__1.tag === "Absent") {
-    R.error("NoValue", loc[71]);
+    R.error("NoValue", loc[85]);
   }
   else if (simplifieJuin2023__1.tag === "Present") {
     arg = simplifieJuin2023__1.value;
     simplifieJuin2023 = arg[0];
   }
   result__4 = declarationDesDepensesDeLAnnee({ anneeDesDepensesIn: BigInt(2023), regimeIn: R.inj("Trimestriel", R.UNIT, 1), clotureExerciceIn: R.date(2024, 12, 31), jourA161_29In: BigInt(15) });
-  result1__4 = { texteApplique: result__4.texteApplique, echeance: result__4.echeance };
-  trimestriel2023__1 = R.present([result1__4, loc[79]] as const);
+  result1__4 = { texteApplique: result__4.texteApplique, maintenuParLOrdonnance2023_1210: result__4.maintenuParLOrdonnance2023_1210, echeance: result__4.echeance };
+  trimestriel2023__1 = R.present([result1__4, loc[99]] as const);
   if (trimestriel2023__1.tag === "Absent") {
-    R.error("NoValue", loc[72]);
+    R.error("NoValue", loc[86]);
   }
   else if (trimestriel2023__1.tag === "Present") {
     arg = trimestriel2023__1.value;
     trimestriel2023 = arg[0];
   }
   result__5 = declarationDesDepensesDeLAnnee({ anneeDesDepensesIn: BigInt(2026), regimeIn: R.inj("Simplifie", R.UNIT, 3), clotureExerciceIn: R.date(2026, 12, 31), jourA161_29In: BigInt(15) });
-  result1__5 = { texteApplique: result__5.texteApplique, echeance: result__5.echeance };
-  simplifie2026__1 = R.present([result1__5, loc[80]] as const);
+  result1__5 = { texteApplique: result__5.texteApplique, maintenuParLOrdonnance2023_1210: result__5.maintenuParLOrdonnance2023_1210, echeance: result__5.echeance };
+  simplifie2026__1 = R.present([result1__5, loc[100]] as const);
   if (simplifie2026__1.tag === "Absent") {
-    R.error("NoValue", loc[73]);
+    R.error("NoValue", loc[87]);
   }
   else if (simplifie2026__1.tag === "Present") {
     arg = simplifie2026__1.value;
     simplifie2026 = arg[0];
   }
   result__6 = declarationDesDepensesDeLAnnee({ anneeDesDepensesIn: BigInt(2000), regimeIn: R.inj("Mensuel", R.UNIT, 0), clotureExerciceIn: R.date(2000, 12, 31), jourA161_29In: BigInt(15) });
-  result1__6 = { texteApplique: result__6.texteApplique, echeance: result__6.echeance };
-  avant__1 = R.present([result1__6, loc[81]] as const);
+  result1__6 = { texteApplique: result__6.texteApplique, maintenuParLOrdonnance2023_1210: result__6.maintenuParLOrdonnance2023_1210, echeance: result__6.echeance };
+  avant__1 = R.present([result1__6, loc[101]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[74]);
+    R.error("NoValue", loc[88]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
     avant = arg[0];
   }
-  testDeclarationDesDepensesDeLAnnee1 = mensuel2024.texteApplique;
+  result__7 = declarationDesDepensesDeLAnnee({ anneeDesDepensesIn: BigInt(2024), regimeIn: R.inj("Trimestriel", R.UNIT, 1), clotureExerciceIn: R.date(2024, 12, 31), jourA161_29In: BigInt(24) });
+  result1__7 = { texteApplique: result__7.texteApplique, maintenuParLOrdonnance2023_1210: result__7.maintenuParLOrdonnance2023_1210, echeance: result__7.echeance };
+  trimestriel2024__1 = R.present([result1__7, loc[90]] as const);
+  if (trimestriel2024__1.tag === "Absent") {
+    R.error("NoValue", loc[89]);
+  }
+  else if (trimestriel2024__1.tag === "Present") {
+    arg = trimestriel2024__1.value;
+    trimestriel2024 = arg[0];
+  }
+  testDeclarationDesDepensesDeLAnnee1 = trimestriel2024.texteApplique;
   if (testDeclarationDesDepensesDeLAnnee1.tag === "AucunTexteDeLaDeclaration") {
     testDeclarationDesDepensesDeLAnnee__1 = false;
   }
@@ -900,82 +1076,120 @@ export function testDeclarationDesDepensesDeLAnnee(testDeclarationDesDepensesDeL
     testDeclarationDesDepensesDeLAnnee__1 = false;
   }
   if ((!testDeclarationDesDepensesDeLAnnee__1)) {
-    mensuel2024;
-    R.error("AssertionFailed", loc[82]);
+    trimestriel2024;
+    R.error("AssertionFailed", loc[91]);
   }
-  if ((!R.eq(loc[84], mensuel2024.echeance, R.present(R.date(2025, 4, 19))))) {
-    mensuel2024;
-    R.error("AssertionFailed", loc[83]);
+  if ((!trimestriel2024.maintenuParLOrdonnance2023_1210)) {
+    trimestriel2024;
+    R.error("AssertionFailed", loc[92]);
   }
-  testDeclarationDesDepensesDeLAnnee2 = mensuel2025.texteApplique;
+  if ((!R.eq(loc[94], trimestriel2024.echeance, R.present(R.date(2025, 4, 24))))) {
+    trimestriel2024;
+    R.error("AssertionFailed", loc[93]);
+  }
+  testDeclarationDesDepensesDeLAnnee2 = mensuel2024.texteApplique;
   if (testDeclarationDesDepensesDeLAnnee2.tag === "AucunTexteDeLaDeclaration") {
     testDeclarationDesDepensesDeLAnnee__2 = false;
   }
   else if (testDeclarationDesDepensesDeLAnnee2.tag === "Article302BisMAV") {
-    testDeclarationDesDepensesDeLAnnee__2 = false;
-  }
-  else if (testDeclarationDesDepensesDeLAnnee2.tag === "ArticleD454_9") {
     testDeclarationDesDepensesDeLAnnee__2 = true;
   }
+  else if (testDeclarationDesDepensesDeLAnnee2.tag === "ArticleD454_9") {
+    testDeclarationDesDepensesDeLAnnee__2 = false;
+  }
   if ((!testDeclarationDesDepensesDeLAnnee__2)) {
+    mensuel2024;
+    R.error("AssertionFailed", loc[102]);
+  }
+  if ((!mensuel2024.maintenuParLOrdonnance2023_1210)) {
+    mensuel2024;
+    R.error("AssertionFailed", loc[103]);
+  }
+  if ((!(!mensuel2025.maintenuParLOrdonnance2023_1210))) {
     mensuel2025;
-    R.error("AssertionFailed", loc[85]);
+    R.error("AssertionFailed", loc[104]);
   }
-  if ((!R.eq(loc[87], simplifie2024.echeance, R.present(R.date(2026, 5, 5))))) {
-    simplifie2024;
-    R.error("AssertionFailed", loc[86]);
+  if ((!(!trimestriel2023.maintenuParLOrdonnance2023_1210))) {
+    trimestriel2023;
+    R.error("AssertionFailed", loc[105]);
   }
-  if ((!R.eq(loc[89], simplifieJuin2023.echeance, R.present(R.date(2024, 9, 30))))) {
-    simplifieJuin2023;
-    R.error("AssertionFailed", loc[88]);
+  if ((!(!avant.maintenuParLOrdonnance2023_1210))) {
+    avant;
+    R.error("AssertionFailed", loc[106]);
   }
-  testDeclarationDesDepensesDeLAnnee3 = trimestriel2023.texteApplique;
+  if ((!R.eq(loc[108], mensuel2024.echeance, R.present(R.date(2025, 4, 19))))) {
+    mensuel2024;
+    R.error("AssertionFailed", loc[107]);
+  }
+  testDeclarationDesDepensesDeLAnnee3 = mensuel2025.texteApplique;
   if (testDeclarationDesDepensesDeLAnnee3.tag === "AucunTexteDeLaDeclaration") {
     testDeclarationDesDepensesDeLAnnee__3 = false;
   }
   else if (testDeclarationDesDepensesDeLAnnee3.tag === "Article302BisMAV") {
-    testDeclarationDesDepensesDeLAnnee__3 = true;
-  }
-  else if (testDeclarationDesDepensesDeLAnnee3.tag === "ArticleD454_9") {
     testDeclarationDesDepensesDeLAnnee__3 = false;
   }
+  else if (testDeclarationDesDepensesDeLAnnee3.tag === "ArticleD454_9") {
+    testDeclarationDesDepensesDeLAnnee__3 = true;
+  }
   if ((!testDeclarationDesDepensesDeLAnnee__3)) {
-    trimestriel2023;
-    R.error("AssertionFailed", loc[90]);
+    mensuel2025;
+    R.error("AssertionFailed", loc[109]);
   }
-  if ((!R.eq(loc[92], trimestriel2023.echeance, R.absent))) {
-    trimestriel2023;
-    R.error("AssertionFailed", loc[91]);
+  if ((!R.eq(loc[111], simplifie2024.echeance, R.present(R.date(2026, 5, 5))))) {
+    simplifie2024;
+    R.error("AssertionFailed", loc[110]);
   }
-  testDeclarationDesDepensesDeLAnnee4 = simplifie2026.texteApplique;
+  if ((!R.eq(loc[113], simplifieJuin2023.echeance, R.present(R.date(2024, 9, 30))))) {
+    simplifieJuin2023;
+    R.error("AssertionFailed", loc[112]);
+  }
+  testDeclarationDesDepensesDeLAnnee4 = trimestriel2023.texteApplique;
   if (testDeclarationDesDepensesDeLAnnee4.tag === "AucunTexteDeLaDeclaration") {
     testDeclarationDesDepensesDeLAnnee__4 = false;
   }
   else if (testDeclarationDesDepensesDeLAnnee4.tag === "Article302BisMAV") {
-    testDeclarationDesDepensesDeLAnnee__4 = false;
-  }
-  else if (testDeclarationDesDepensesDeLAnnee4.tag === "ArticleD454_9") {
     testDeclarationDesDepensesDeLAnnee__4 = true;
   }
-  if ((!testDeclarationDesDepensesDeLAnnee__4)) {
-    simplifie2026;
-    R.error("AssertionFailed", loc[93]);
+  else if (testDeclarationDesDepensesDeLAnnee4.tag === "ArticleD454_9") {
+    testDeclarationDesDepensesDeLAnnee__4 = false;
   }
-  testDeclarationDesDepensesDeLAnnee5 = avant.texteApplique;
+  if ((!testDeclarationDesDepensesDeLAnnee__4)) {
+    trimestriel2023;
+    R.error("AssertionFailed", loc[114]);
+  }
+  if ((!R.eq(loc[116], trimestriel2023.echeance, R.absent))) {
+    trimestriel2023;
+    R.error("AssertionFailed", loc[115]);
+  }
+  testDeclarationDesDepensesDeLAnnee5 = simplifie2026.texteApplique;
   if (testDeclarationDesDepensesDeLAnnee5.tag === "AucunTexteDeLaDeclaration") {
-    testDeclarationDesDepensesDeLAnnee__5 = true;
+    testDeclarationDesDepensesDeLAnnee__5 = false;
   }
   else if (testDeclarationDesDepensesDeLAnnee5.tag === "Article302BisMAV") {
     testDeclarationDesDepensesDeLAnnee__5 = false;
   }
   else if (testDeclarationDesDepensesDeLAnnee5.tag === "ArticleD454_9") {
-    testDeclarationDesDepensesDeLAnnee__5 = false;
+    testDeclarationDesDepensesDeLAnnee__5 = true;
   }
   if ((!testDeclarationDesDepensesDeLAnnee__5)) {
-    avant;
-    R.error("AssertionFailed", loc[94]);
+    simplifie2026;
+    R.error("AssertionFailed", loc[117]);
   }
-  return { mensuel2024: mensuel2024, mensuel2025: mensuel2025, simplifie2024: simplifie2024, simplifieJuin2023: simplifieJuin2023, trimestriel2023: trimestriel2023, simplifie2026: simplifie2026, avant: avant };
+  testDeclarationDesDepensesDeLAnnee6 = avant.texteApplique;
+  if (testDeclarationDesDepensesDeLAnnee6.tag === "AucunTexteDeLaDeclaration") {
+    testDeclarationDesDepensesDeLAnnee__6 = true;
+  }
+  else if (testDeclarationDesDepensesDeLAnnee6.tag === "Article302BisMAV") {
+    testDeclarationDesDepensesDeLAnnee__6 = false;
+  }
+  else if (testDeclarationDesDepensesDeLAnnee6.tag === "ArticleD454_9") {
+    testDeclarationDesDepensesDeLAnnee__6 = false;
+  }
+  if ((!testDeclarationDesDepensesDeLAnnee__6)) {
+    avant;
+    R.error("AssertionFailed", loc[118]);
+  }
+  return { mensuel2024: mensuel2024, mensuel2025: mensuel2025, simplifie2024: simplifie2024, simplifieJuin2023: simplifieJuin2023, trimestriel2023: trimestriel2023, simplifie2026: simplifie2026, avant: avant, trimestriel2024: trimestriel2024 };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -984,9 +1198,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[35], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[49], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[35], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[49], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -1085,57 +1299,97 @@ export const __tests: Record<string, () => unknown> = {
       testDeclarationDesDepensesDeLAnnee1;
       R.error("AssertionFailed", loc[4], "Automatic test for texte_appliqué: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[5], testDeclarationDesDepensesDeLAnnee1.mensuel2024.echeance, R.present(R.date(2025, 4, 19))))) {
+    if ((!(testDeclarationDesDepensesDeLAnnee1.mensuel2024.maintenuParLOrdonnance2023_1210 === true))) {
       testDeclarationDesDepensesDeLAnnee1;
-      R.error("AssertionFailed", loc[5], "Automatic test for échéance: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for maintenu_par_l_ordonnance_2023_1210: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[6], testDeclarationDesDepensesDeLAnnee1.mensuel2024.echeance, R.present(R.date(2025, 4, 19))))) {
+      testDeclarationDesDepensesDeLAnnee1;
+      R.error("AssertionFailed", loc[6], "Automatic test for échéance: inconsistency between interpreter and runtime detected");
     }
     if ((!R.eq(loc[4], testDeclarationDesDepensesDeLAnnee1.mensuel2025.texteApplique, R.inj("ArticleD454_9", R.UNIT, 2)))) {
       testDeclarationDesDepensesDeLAnnee1;
       R.error("AssertionFailed", loc[4], "Automatic test for texte_appliqué: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[5], testDeclarationDesDepensesDeLAnnee1.mensuel2025.echeance, R.present(R.date(2026, 4, 19))))) {
+    if ((!(testDeclarationDesDepensesDeLAnnee1.mensuel2025.maintenuParLOrdonnance2023_1210 === false))) {
       testDeclarationDesDepensesDeLAnnee1;
-      R.error("AssertionFailed", loc[5], "Automatic test for échéance: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for maintenu_par_l_ordonnance_2023_1210: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[6], testDeclarationDesDepensesDeLAnnee1.mensuel2025.echeance, R.present(R.date(2026, 4, 19))))) {
+      testDeclarationDesDepensesDeLAnnee1;
+      R.error("AssertionFailed", loc[6], "Automatic test for échéance: inconsistency between interpreter and runtime detected");
     }
     if ((!R.eq(loc[4], testDeclarationDesDepensesDeLAnnee1.simplifie2024.texteApplique, R.inj("Article302BisMAV", R.UNIT, 1)))) {
       testDeclarationDesDepensesDeLAnnee1;
       R.error("AssertionFailed", loc[4], "Automatic test for texte_appliqué: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[5], testDeclarationDesDepensesDeLAnnee1.simplifie2024.echeance, R.present(R.date(2026, 5, 5))))) {
+    if ((!(testDeclarationDesDepensesDeLAnnee1.simplifie2024.maintenuParLOrdonnance2023_1210 === true))) {
       testDeclarationDesDepensesDeLAnnee1;
-      R.error("AssertionFailed", loc[5], "Automatic test for échéance: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for maintenu_par_l_ordonnance_2023_1210: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[6], testDeclarationDesDepensesDeLAnnee1.simplifie2024.echeance, R.present(R.date(2026, 5, 5))))) {
+      testDeclarationDesDepensesDeLAnnee1;
+      R.error("AssertionFailed", loc[6], "Automatic test for échéance: inconsistency between interpreter and runtime detected");
     }
     if ((!R.eq(loc[4], testDeclarationDesDepensesDeLAnnee1.simplifieJuin2023.texteApplique, R.inj("Article302BisMAV", R.UNIT, 1)))) {
       testDeclarationDesDepensesDeLAnnee1;
       R.error("AssertionFailed", loc[4], "Automatic test for texte_appliqué: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[5], testDeclarationDesDepensesDeLAnnee1.simplifieJuin2023.echeance, R.present(R.date(2024, 9, 30))))) {
+    if ((!(testDeclarationDesDepensesDeLAnnee1.simplifieJuin2023.maintenuParLOrdonnance2023_1210 === false))) {
       testDeclarationDesDepensesDeLAnnee1;
-      R.error("AssertionFailed", loc[5], "Automatic test for échéance: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for maintenu_par_l_ordonnance_2023_1210: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[6], testDeclarationDesDepensesDeLAnnee1.simplifieJuin2023.echeance, R.present(R.date(2024, 9, 30))))) {
+      testDeclarationDesDepensesDeLAnnee1;
+      R.error("AssertionFailed", loc[6], "Automatic test for échéance: inconsistency between interpreter and runtime detected");
     }
     if ((!R.eq(loc[4], testDeclarationDesDepensesDeLAnnee1.trimestriel2023.texteApplique, R.inj("Article302BisMAV", R.UNIT, 1)))) {
       testDeclarationDesDepensesDeLAnnee1;
       R.error("AssertionFailed", loc[4], "Automatic test for texte_appliqué: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[5], testDeclarationDesDepensesDeLAnnee1.trimestriel2023.echeance, R.absent))) {
+    if ((!(testDeclarationDesDepensesDeLAnnee1.trimestriel2023.maintenuParLOrdonnance2023_1210 === false))) {
       testDeclarationDesDepensesDeLAnnee1;
-      R.error("AssertionFailed", loc[5], "Automatic test for échéance: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for maintenu_par_l_ordonnance_2023_1210: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[6], testDeclarationDesDepensesDeLAnnee1.trimestriel2023.echeance, R.absent))) {
+      testDeclarationDesDepensesDeLAnnee1;
+      R.error("AssertionFailed", loc[6], "Automatic test for échéance: inconsistency between interpreter and runtime detected");
     }
     if ((!R.eq(loc[4], testDeclarationDesDepensesDeLAnnee1.simplifie2026.texteApplique, R.inj("ArticleD454_9", R.UNIT, 2)))) {
       testDeclarationDesDepensesDeLAnnee1;
       R.error("AssertionFailed", loc[4], "Automatic test for texte_appliqué: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[5], testDeclarationDesDepensesDeLAnnee1.simplifie2026.echeance, R.present(R.date(2027, 5, 4))))) {
+    if ((!(testDeclarationDesDepensesDeLAnnee1.simplifie2026.maintenuParLOrdonnance2023_1210 === false))) {
       testDeclarationDesDepensesDeLAnnee1;
-      R.error("AssertionFailed", loc[5], "Automatic test for échéance: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for maintenu_par_l_ordonnance_2023_1210: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[6], testDeclarationDesDepensesDeLAnnee1.simplifie2026.echeance, R.present(R.date(2027, 5, 4))))) {
+      testDeclarationDesDepensesDeLAnnee1;
+      R.error("AssertionFailed", loc[6], "Automatic test for échéance: inconsistency between interpreter and runtime detected");
     }
     if ((!R.eq(loc[4], testDeclarationDesDepensesDeLAnnee1.avant.texteApplique, R.inj("AucunTexteDeLaDeclaration", R.UNIT, 0)))) {
       testDeclarationDesDepensesDeLAnnee1;
       R.error("AssertionFailed", loc[4], "Automatic test for texte_appliqué: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[5], testDeclarationDesDepensesDeLAnnee1.avant.echeance, R.absent))) {
+    if ((!(testDeclarationDesDepensesDeLAnnee1.avant.maintenuParLOrdonnance2023_1210 === false))) {
       testDeclarationDesDepensesDeLAnnee1;
-      R.error("AssertionFailed", loc[5], "Automatic test for échéance: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for maintenu_par_l_ordonnance_2023_1210: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[6], testDeclarationDesDepensesDeLAnnee1.avant.echeance, R.absent))) {
+      testDeclarationDesDepensesDeLAnnee1;
+      R.error("AssertionFailed", loc[6], "Automatic test for échéance: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testDeclarationDesDepensesDeLAnnee1.trimestriel2024.texteApplique, R.inj("Article302BisMAV", R.UNIT, 1)))) {
+      testDeclarationDesDepensesDeLAnnee1;
+      R.error("AssertionFailed", loc[4], "Automatic test for texte_appliqué: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclarationDesDepensesDeLAnnee1.trimestriel2024.maintenuParLOrdonnance2023_1210 === true))) {
+      testDeclarationDesDepensesDeLAnnee1;
+      R.error("AssertionFailed", loc[5], "Automatic test for maintenu_par_l_ordonnance_2023_1210: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[6], testDeclarationDesDepensesDeLAnnee1.trimestriel2024.echeance, R.present(R.date(2025, 4, 24))))) {
+      testDeclarationDesDepensesDeLAnnee1;
+      R.error("AssertionFailed", loc[6], "Automatic test for échéance: inconsistency between interpreter and runtime detected");
     }
     testDeclarationDesDepensesDeLAnneeTest = testDeclarationDesDepensesDeLAnnee1;
     return testDeclarationDesDepensesDeLAnneeTest;

@@ -18,12 +18,12 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_29.catala_fr", 23, 12, 23, 17, ["Code des impositions sur les biens et services, article L454-29"])
-const $P1 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_29.catala_fr", 31, 27, 31, 37, ["Texte applicable", "Code des impositions sur les biens et services, article L454-29"])
-const $P2 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_29.catala_fr", 36, 22, 36, 43, ["Texte applicable", "Code des impositions sur les biens et services, article L454-29"])
-const $P3 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_29.catala_fr", 50, 12, 50, 17, ["Tests", "Code des impositions sur les biens et services, article L454-29"])
-const $P4 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_29.catala_fr", 54, 5, 55, 52, ["Tests", "Code des impositions sur les biens et services, article L454-29"])
-const $P5 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_29.catala_fr", 56, 3, 56, 40, ["Tests", "Code des impositions sur les biens et services, article L454-29"])
+const $P0 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_29.catala_fr", 25, 12, 25, 17, ["Code des impositions sur les biens et services, article L454-29"])
+const $P1 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_29.catala_fr", 33, 27, 33, 37, ["Texte applicable", "Code des impositions sur les biens et services, article L454-29"])
+const $P2 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_29.catala_fr", 38, 22, 38, 43, ["Texte applicable", "Code des impositions sur les biens et services, article L454-29"])
+const $P3 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_29.catala_fr", 52, 12, 52, 17, ["Tests", "Code des impositions sur les biens et services, article L454-29"])
+const $P4 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_29.catala_fr", 56, 5, 57, 52, ["Tests", "Code des impositions sur les biens et services, article L454-29"])
+const $P5 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_29.catala_fr", 58, 3, 58, 40, ["Tests", "Code des impositions sur les biens et services, article L454-29"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
