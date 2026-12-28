@@ -8,6 +8,16 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+## 0.68.0 - 2026-12-28
+
+### Added
+- `Ordonnance_2023_77_40.formeDuLivreIIDuJour`: the regime of a société d'exercice libéral on a day, art. 40 of the ordonnance n° 2023-77 from 2024-09-01 and loi n° 90-1258 art. 1 before; `Loi_90_1258_1` holds its versions from 2001-05-16.
+- `Ordonnance_2023_1210_41.priseDEffetDeLAbrogation`: the deferred repeal of the ordonnance n° 2023-1210 art. 41; `Cibs_d454_9.declarationDesDepensesDeLAnnee` returns `maintenuParLOrdonnance2023_1210` (the 2024 expenses of the tax on printed advertising).
+- `Ccom_a123_45.documentsDeLInscriptionModificative`, with `Ccom_annexe_iii.piecesDUnDirigeant` and `Ccom_annexe_iv.piecesDeLaDemande`: the documents of an inscription modificative for each change.
+
+### Fixed
+- The tools file each article of an annex of the Code de commerce under its own annex: annexes II to X of annexe 1-1 are no longer mixed with those of annexe 7-10.
+
 ## 0.67.0 - 2026-12-28
 
 ### Changed
