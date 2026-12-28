@@ -1,0 +1,210 @@
+> Module Ccom_a123_45
+
+> Usage de Ccom_r123_105
+> Usage de Ccom_annexe_iii
+> Usage de Ccom_annexe_iv
+
+## Code de commerce, article A123-45
+
+_Partie Arrêtés ; LIVRE Ier : Du commerce en général. ; TITRE II : Des commerçants. ; Chapitre III : Des obligations générales des commerçants ; Section 1 : Du registre du commerce et des sociétés ; Sous-section 2 : De la tenue du registre et des effets attachés à l'immatriculation ; Paragraphe 2 : Des inscriptions sur déclaration ; Sous-paragraphe 1 : De la présentation des déclarations_
+
+**Pièces justificatives des demandes d'inscription au registre du commerce
+et des sociétés, et documents d'une inscription modificative.** Le champ
+DocumentsDeLInscriptionModificative donne, pour une modification d'une
+société de droit français, les documents déposés au greffe : l'acte, la
+délibération ou la décision qui la décide, avec les statuts mis à jour
+lorsqu'elle les modifie (article R. 123-105, module Ccom_r123_105, à la
+date de l'acte), et les pièces justificatives de la demande, que l'article
+renvoie à l'annexe 1-1 (annexe IV, module Ccom_annexe_iv, au jour du dépôt
+du dossier, où la validité des pièces est appréciée). Lectures retenues :
+toutes les modifications énumérées modifient les statuts, sauf le
+changement de dirigeant (nommé par une décision distincte des statuts) ; le
+transfert du siège est fait dans le ressort du même greffe ; la
+conservation des pièces par le greffe et leur non-communication (troisième
+et quatrième alinéas) ne sont pas écrites. Une rédaction, du 21 janvier
+2009 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoma12345_2009_01_21
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération ChangementDeLaSociété:
+  -- ChangementDeDirigeant contenu Ccom_annexe_iii.SituationDuDirigeant
+  # Dans le ressort du même greffe.
+  -- TransfertDuSiège contenu Ccom_annexe_iv.LocauxDuSiège
+  -- AugmentationDuCapital
+  -- RéductionDuCapital
+  -- ChangementDeDénomination
+  -- ChangementDObjet
+  -- AutreModificationDesStatuts
+
+déclaration énumération Document:
+  # Article R. 123-105, premier alinéa.
+  -- ActeModificatif
+  # Article R. 123-105, deuxième alinéa : certifiés conformes par le
+  # représentant légal.
+  -- StatutsMisÀJour
+  # Annexe 1-1 (annexe IV).
+  -- PièceJustificative contenu Ccom_annexe_iv.Pièce
+
+déclaration champ d'application DocumentsDeLInscriptionModificative:
+  # Jour du dépôt du dossier unique.
+  entrée date_appréciation contenu date
+  # Date de l'acte, de la délibération ou de la décision.
+  entrée date_de_l_acte contenu date
+  entrée changement contenu ChangementDeLaSociété
+  # Un avis a été publié dans un journal d'annonces légales (article
+  # R. 210-9).
+  entrée avis_publié contenu booléen
+  # Les actes ont été déposés au greffe avant la déclaration.
+  entrée actes_déposés_avant contenu booléen
+  interne texte contenu Texte
+  interne modifie_les_statuts contenu booléen
+  interne dépôt contenu Ccom_r123_105.DépôtDesActesModificatifs
+  interne pièces contenu Ccom_annexe_iv.PiècesDeLaDemande
+  résultat applicable contenu booléen
+  résultat documents contenu liste de Document
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2009-01-21|
+  conséquence égal à Ccoma12345_2009_01_21
+```
+
+### Version à compter du 2009-01-21 | LEGIARTI000020165199
+
+Toute demande d'immatriculation principale ou secondaire, d'inscription
+modificative et, le cas échéant, de radiation est accompagnée des pièces
+justifiant les mentions contenues dans la demande.
+
+Les pièces justificatives sont définies à l'annexe 1-1 au présent livre.
+
+Elles sont conservées par le greffe.
+
+Elles ne font pas partie du registre public et ne peuvent être communiquées
+aux tiers.
+
+La validité des pièces justificatives est appréciée à la date du dépôt du
+dossier unique.
+
+```catala
+champ d'application DocumentsDeLInscriptionModificative:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition modifie_les_statuts égal à
+    non (changement sous forme ChangementDeDirigeant)
+  définition dépôt égal à résultat de Ccom_r123_105.DépôtDesActesModificatifs avec {
+    -- date_appréciation: date_de_l_acte
+    -- modifie_les_statuts: modifie_les_statuts }
+  # « Les pièces justificatives sont définies à l'annexe 1-1 au présent
+  # livre » ; « La validité des pièces justificatives est appréciée à la
+  # date du dépôt du dossier unique ».
+  définition pièces égal à résultat de Ccom_annexe_iv.PiècesDeLaDemande avec {
+    -- date_appréciation: date_appréciation
+    -- modification:
+      (selon changement sous forme
+       -- ChangementDeDirigeant contenu situation:
+         Ccom_annexe_iv.Modification.NouveauDirigeant contenu situation
+       -- TransfertDuSiège contenu locaux:
+         Ccom_annexe_iv.Modification.TransfertDuSiège contenu locaux
+       -- n'importe quel: Ccom_annexe_iv.Modification.AutreModification)
+    -- avis_publié: avis_publié
+    -- actes_déposés_avant: actes_déposés_avant }
+  étiquette aucune_version
+  définition documents égal à []
+  exception aucune_version
+  définition documents sous condition texte sous forme Ccoma12345_2009_01_21
+  conséquence égal à
+    (si dépôt.applicable alors [ActeModificatif] sinon [])
+    ++ (si dépôt.statuts_mis_à_jour_joints alors [StatutsMisÀJour] sinon [])
+    ++ (transforme chaque p parmi pièces.pièces en PièceJustificative contenu p)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2009-01-20| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDocuments:
+  résultat avant contenu DocumentsDeLInscriptionModificative
+  résultat président contenu DocumentsDeLInscriptionModificative
+  résultat siège contenu DocumentsDeLInscriptionModificative
+  résultat capital contenu DocumentsDeLInscriptionModificative
+  résultat acte_2012 contenu DocumentsDeLInscriptionModificative
+
+champ d'application TestDocuments:
+  définition avant égal à résultat de DocumentsDeLInscriptionModificative avec {
+    -- date_appréciation: |2009-01-20| -- date_de_l_acte: |2009-01-02|
+    -- changement: ChangementDObjet
+    -- avis_publié: vrai -- actes_déposés_avant: faux }
+  # Nouveau président français, non immatriculé au RCS.
+  définition président égal à résultat de DocumentsDeLInscriptionModificative avec {
+    -- date_appréciation: |2026-12-28| -- date_de_l_acte: |2026-12-01|
+    -- changement: ChangementDeDirigeant contenu
+         Ccom_annexe_iii.SituationDuDirigeant.FrançaisOuRessortissantDeLUnion
+    -- avis_publié: vrai -- actes_déposés_avant: faux }
+  définition siège égal à résultat de DocumentsDeLInscriptionModificative avec {
+    -- date_appréciation: |2026-12-28| -- date_de_l_acte: |2026-12-01|
+    -- changement: TransfertDuSiège contenu
+         Ccom_annexe_iv.LocauxDuSiège.LocauxDeLaSociété
+    -- avis_publié: vrai -- actes_déposés_avant: faux }
+  définition capital égal à résultat de DocumentsDeLInscriptionModificative avec {
+    -- date_appréciation: |2009-01-21| -- date_de_l_acte: |2026-12-01|
+    -- changement: AugmentationDuCapital
+    -- avis_publié: vrai -- actes_déposés_avant: faux }
+  # Acte d'avant l'article R. 123-105 (1er septembre 2012).
+  définition acte_2012 égal à résultat de DocumentsDeLInscriptionModificative avec {
+    -- date_appréciation: |2012-09-03| -- date_de_l_acte: |2012-08-31|
+    -- changement: ChangementDeDénomination
+    -- avis_publié: vrai -- actes_déposés_avant: faux }
+  assertion non avant.applicable et avant.documents = []
+  assertion président.documents =
+    [ActeModificatif;
+     PièceJustificative contenu
+       Ccom_annexe_iv.Pièce.AttestationDeParutionDansUnJournalDAnnoncesLégales;
+     PièceJustificative contenu
+       (Ccom_annexe_iv.Pièce.PièceDUnDirigeant contenu
+         Ccom_annexe_iii.Pièce.CopieDeLaCarteNationaleDIdentitéOuDuPasseport);
+     PièceJustificative contenu
+       (Ccom_annexe_iv.Pièce.PièceDUnDirigeant contenu
+         Ccom_annexe_iii.Pièce.AttestationSurLHonneurDeNonCondamnationFaisantApparaîtreLaFiliation)]
+  assertion siège.documents =
+    [ActeModificatif; StatutsMisÀJour;
+     PièceJustificative contenu
+       Ccom_annexe_iv.Pièce.AttestationDeParutionDansUnJournalDAnnoncesLégales;
+     PièceJustificative contenu
+       Ccom_annexe_iv.Pièce.JustificatifDeLaJouissanceDesLocauxDuSiège]
+  assertion capital.applicable
+  # Dépôt du premier jour de l'article, avant l'annexe IV (1er septembre
+  # 2012) : l'acte et les statuts, sans pièce justificative.
+  assertion capital.documents = [ActeModificatif; StatutsMisÀJour]
+  assertion acte_2012.documents =
+    [PièceJustificative contenu
+       Ccom_annexe_iv.Pièce.AttestationDeParutionDansUnJournalDAnnoncesLégales]
+```

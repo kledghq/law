@@ -1,0 +1,201 @@
+> Module Ordonnance_2023_1210_41
+
+## Ordonnance n° 2023-1210 du 20 décembre 2023 portant création du titre V du livre IV du code des impositions sur les biens et services et portant diverses autres mesures de recodification de mesures non fiscales, article 41
+
+_Chapitre IV : Dispositions diverses et finales_
+
+**Prise d'effet de l'abrogation des dispositions remplacées par
+l'ordonnance.** Le champ PriseDEffetDeLAbrogation dit, pour une des
+dispositions énumérées (1° à 5°) et un jour donné, si l'article diffère son
+abrogation et si elle reste applicable ce jour : elle le reste tant que les
+dispositions prises en application ou pour l'application des dispositions
+législatives qui la remplacent ne sont pas en vigueur, ce que l'appelant
+donne en entrée. Lectures retenues : le jour est celui du fait générateur de
+l'imposition (l'ordonnance s'applique aux impositions dont le fait
+générateur intervient à compter du 1er janvier 2024, article 43) ; les
+impositions du c du 1° de l'article 8 comprennent la taxe sur la publicité
+diffusée au moyen de documents imprimés, dont la déclaration et le paiement
+restent régis par le V de l'article 302 bis MA du code général des impôts
+pour les faits générateurs de 2024 (note de l'article L. 454-29 du code des
+impositions sur les biens et services ; le module Cibs_d454_9 compose cette
+règle). Le 5° n'existe qu'à compter du 16 février 2025. Deux rédactions,
+du 22 décembre 2023 et du 16 février 2025. Avant le 2023-12-22, pas de
+règle : TexteApplicable donne AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ordonnance2023121041_2023_12_22
+  -- Ordonnance2023121041_2025_02_16
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Disposition:
+  # 1° : la déclaration et le paiement des impositions du c du 1° de
+  # l'article 8.
+  -- DéclarationEtPaiement
+  # 2° : les 6° à 8° du I de l'article 570 et l'article 633 du CGI.
+  -- Articles570Et633DuCgi
+  # 3° : les articles 265 ter et 265 quater du code des douanes.
+  -- Articles265TerEt265QuaterDuCodeDesDouanes
+  # 4° : toute désignation d'une autorité administrative.
+  -- DésignationDUneAutorité
+  # 5° : les dispositions de l'article 38 de l'ordonnance n° 2021-1843.
+  -- DispositionsDeLArticle38DeLOrdonnance2021_1843
+
+déclaration champ d'application PriseDEffetDeLAbrogation:
+  # Jour du fait générateur de l'imposition.
+  entrée date_appréciation contenu date
+  entrée disposition contenu Disposition
+  # Les dispositions prises en application ou pour l'application des
+  # dispositions législatives qui remplacent la disposition sont en vigueur
+  # ce jour.
+  entrée dispositions_d_application_en_vigueur contenu booléen
+  interne texte contenu Texte
+  # L'article diffère l'abrogation de la disposition.
+  résultat abrogation_différée contenu booléen
+  # La disposition abrogée reste applicable ce jour.
+  résultat maintien contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2023-12-22|
+  conséquence égal à Ordonnance2023121041_2023_12_22
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Ordonnance2023121041_2025_02_16
+
+champ d'application PriseDEffetDeLAbrogation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  étiquette aucune_version
+  définition abrogation_différée égal à faux
+  # « prend effet à compter de l'entrée en vigueur des dispositions prises en
+  # application ou pour l'application des dispositions législatives qui les
+  # remplacent ».
+  définition maintien égal à
+    abrogation_différée et non dispositions_d_application_en_vigueur
+```
+
+### Version du 2023-12-22 au 2025-02-16 | LEGIARTI000048624974
+
+L'abrogation des dispositions suivantes prend effet à compter de l'entrée en
+vigueur des dispositions prises en application ou pour l'application des
+dispositions législatives qui les remplacent pour ce qui concerne :
+
+1° Les dispositions relatives à la déclaration et au paiement des impositions
+mentionnées au c du 1° de l'article 8 ;
+
+2° Les 6° à 8° du I de l'article 570 et l'article 633 du code général des
+impôts ;
+
+3° Les articles 265 ter et 265 quater du code des douanes ;
+
+4° Toute désignation d'une autorité administrative.
+
+```catala
+champ d'application PriseDEffetDeLAbrogation:
+  # 1° à 4°.
+  exception aucune_version
+  définition abrogation_différée
+  sous condition texte sous forme Ordonnance2023121041_2023_12_22
+  conséquence égal à
+    non (disposition sous forme DispositionsDeLArticle38DeLOrdonnance2021_1843)
+```
+
+### Version à compter du 2025-02-16 | LEGIARTI000051216962
+
+L'abrogation des dispositions suivantes prend effet à compter de l'entrée en
+vigueur des dispositions prises en application ou pour l'application des
+dispositions législatives qui les remplacent pour ce qui concerne :
+
+1° Les dispositions relatives à la déclaration et au paiement des impositions
+mentionnées au c du 1° de l'article 8 ;
+
+2° Les 6° à 8° du I de l'article 570 et l'article 633 du code général des
+impôts ;
+
+3° Les articles 265 ter et 265 quater du code des douanes ;
+
+4° Toute désignation d'une autorité administrative ;
+
+5° Les dispositions mentionnées à l'article 38 de l'ordonnance n° 2021-1843 du
+22 décembre 2021 portant partie législative du code des impositions sur les
+biens et services et transposant diverses normes du droit de l'Union
+européenne.
+
+```catala
+champ d'application PriseDEffetDeLAbrogation:
+  # 1° à 5°.
+  exception aucune_version
+  définition abrogation_différée
+  sous condition texte sous forme Ordonnance2023121041_2025_02_16
+  conséquence égal à vrai
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2023-12-21| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPriseDEffet:
+  résultat avant contenu PriseDEffetDeLAbrogation
+  résultat taxe_2024 contenu PriseDEffetDeLAbrogation
+  résultat taxe_2025 contenu PriseDEffetDeLAbrogation
+  résultat cinquième_avant contenu PriseDEffetDeLAbrogation
+  résultat cinquième_après contenu PriseDEffetDeLAbrogation
+
+champ d'application TestPriseDEffet:
+  définition avant égal à résultat de PriseDEffetDeLAbrogation avec {
+    -- date_appréciation: |2023-12-21|
+    -- disposition: DéclarationEtPaiement
+    -- dispositions_d_application_en_vigueur: faux }
+  # Fait générateur du 31 décembre 2024, avant l'article D. 454-9 (2025) :
+  # le V de l'article 302 bis MA reste applicable.
+  définition taxe_2024 égal à résultat de PriseDEffetDeLAbrogation avec {
+    -- date_appréciation: |2024-12-31|
+    -- disposition: DéclarationEtPaiement
+    -- dispositions_d_application_en_vigueur: faux }
+  définition taxe_2025 égal à résultat de PriseDEffetDeLAbrogation avec {
+    -- date_appréciation: |2025-12-31|
+    -- disposition: DéclarationEtPaiement
+    -- dispositions_d_application_en_vigueur: vrai }
+  # Le 5° à compter du 16 février 2025.
+  définition cinquième_avant égal à résultat de PriseDEffetDeLAbrogation avec {
+    -- date_appréciation: |2025-02-15|
+    -- disposition: DispositionsDeLArticle38DeLOrdonnance2021_1843
+    -- dispositions_d_application_en_vigueur: faux }
+  définition cinquième_après égal à résultat de PriseDEffetDeLAbrogation avec {
+    -- date_appréciation: |2025-02-16|
+    -- disposition: DispositionsDeLArticle38DeLOrdonnance2021_1843
+    -- dispositions_d_application_en_vigueur: faux }
+  assertion non avant.abrogation_différée et non avant.maintien
+  assertion taxe_2024.abrogation_différée et taxe_2024.maintien
+  assertion taxe_2025.abrogation_différée et non taxe_2025.maintien
+  assertion non cinquième_avant.abrogation_différée
+  assertion cinquième_après.maintien
+```

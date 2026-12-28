@@ -7,10 +7,12 @@ _PARTIE LÉGISLATIVE ; Livre IV : AUTRES IMPOSITIONS SECTORIELLES ; Titre V : CO
 **Règles de la taxe sur la publicité diffusée au moyen de documents
 imprimés.** L'article renvoie au livre Ier, au chapitre Ier du titre V et à
 la section 3 du chapitre IV : il ne calcule rien, TexteApplicable dit s'il
-est en vigueur. Les règles de la déclaration et du paiement de la taxe des
-faits générateurs de 2024, restées à l'article 302 bis MA du code général
-des impôts (ordonnance n° 2023-1210, article 41, 1°), ne sont pas écrites
-ici : l'article 41 de l'ordonnance n'est pas tenu. Avant le 1er janvier
+est en vigueur. La déclaration et le paiement de la taxe des faits
+générateurs de 2024 restent régis par le V de l'article 302 bis MA du code
+général des impôts (note de l'article ; ordonnance n° 2023-1210, article 41,
+1°, module Ordonnance_2023_1210_41) : le champ
+DéclarationDesDépensesDeLAnnée du module Cibs_d454_9 compose cette règle
+avec le présent article et l'article L. 454-34. Avant le 1er janvier
 2024, pas de règle : TexteApplicable donne AucunTexte.
 
 ```catala-metadata

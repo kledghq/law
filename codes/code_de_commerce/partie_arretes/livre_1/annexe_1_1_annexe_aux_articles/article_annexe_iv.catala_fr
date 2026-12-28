@@ -1,0 +1,319 @@
+> Module Ccom_annexe_iv
+
+> Usage de Ccom_annexe_iii
+
+## Code de commerce, article Annexe IV
+
+_Partie Arrêtés ; LIVRE Ier : Du commerce en général. ; ANNEXE 1-1 (ANNEXE AUX ARTICLES A. 123-45, A. 123-47, A. 123-50, A. 134-2)_
+
+**Pièces justificatives de l'inscription modificative des sociétés de
+droit français.** Le champ PiècesDeLaDemande donne les pièces présentées
+avec la demande, selon la modification : celles de l'annexe précédente qui
+établissent les changements, pour un nouveau dirigeant ses pièces
+d'identification (rubrique 1.3, par la rubrique 1.2.1 ou 1.2.2 de l'annexe
+III, module Ccom_annexe_iii) ; pour le transfert du siège dans le ressort du
+même greffe, le justificatif de la jouissance des locaux, du domicile du
+représentant légal ou le contrat de domiciliation (rubrique 2.1.1) ; et
+pour toute modification, l'attestation de parution de l'avis quand un avis
+a été publié (« le cas échéant ») et la copie du récépissé quand les actes
+ont été déposés avant la déclaration (rubrique 1.1). Lectures retenues :
+les rubriques 2.1.1.1, 2.1.1.2 et 2.1.1.3 sont exclusives, selon les locaux
+du siège ; l'extrait du domiciliataire n'est pas dû quand l'appelant dit
+qu'il est immatriculé dans le même greffe ou est une personne morale de
+droit public ou une association de telles personnes. Les rubriques 1.2
+(fusion et scission), 2.1.2, 2.2 et 2.3 (établissements) ne sont pas
+écrites ; le transfert du siège dans le ressort d'un autre greffe relève de
+l'annexe V, non tenue. Une rédaction, du 1er septembre 2012 ; avant, pas de
+règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomannexeiv_2012_09_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Modification:
+  # Nomination d'un dirigeant.
+  -- NouveauDirigeant contenu Ccom_annexe_iii.SituationDuDirigeant
+  # Transfert du siège dans le ressort du même greffe.
+  -- TransfertDuSiège contenu LocauxDuSiège
+  # Toute autre modification (capital, dénomination, objet, statuts).
+  -- AutreModification
+
+déclaration énumération LocauxDuSiège:
+  # 2.1.1.1 : locaux dont la société a la jouissance.
+  -- LocauxDeLaSociété
+  # 2.1.1.2 : domicile du représentant légal, pour une durée limitée.
+  -- DomicileDuReprésentantLégal
+  # 2.1.1.3 : locaux occupés en commun ; vrai quand l'extrait du
+  # domiciliataire n'est pas dû (même greffe, personne morale de droit
+  # public ou association de telles personnes).
+  -- LocauxOccupésEnCommun contenu booléen
+
+déclaration énumération Pièce:
+  -- AttestationDeParutionDansUnJournalDAnnoncesLégales
+  -- CopieDuRécépisséDuDépôtDesActes
+  -- PièceDUnDirigeant contenu Ccom_annexe_iii.Pièce
+  -- JustificatifDeLaJouissanceDesLocauxDuSiège
+  -- JustificatifDuDomicileDuReprésentantLégal
+  -- CopieDuContratDeDomiciliation
+  -- ExtraitDuDomiciliataire
+
+déclaration champ d'application PiècesDeLaDemande:
+  # Jour du dépôt du dossier (article A. 123-45, dernier alinéa).
+  entrée date_appréciation contenu date
+  entrée modification contenu Modification
+  # Un avis a été publié dans un journal d'annonces légales.
+  entrée avis_publié contenu booléen
+  # Les actes ont été déposés au greffe avant la déclaration.
+  entrée actes_déposés_avant contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat pièces contenu liste de Pièce
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2012-09-01|
+  conséquence égal à Ccomannexeiv_2012_09_01
+```
+
+### Version à compter du 2012-09-01 | LEGIARTI000026249760
+
+DEMANDE D'INSCRIPTION MODIFICATIVE
+
+DES SOCIÉTÉS DE DROIT FRANÇAIS
+
+Lors de la demande d'inscription modificative, les pièces devant être
+présentées sont celles demandées dans l'annexe précédente et établissant les
+changements et adjonctions intervenus.
+
+Le cas échéant, attestation de parution dans un journal d'annonces légales ou
+copie de celui-ci, ou, pour les sociétés en nom collectif ou en commandite
+simple, copie de l'insertion.
+
+1. Renseignements relatifs à la personne
+
+1.1. Lorsque le dépôt au greffe des actes a été effectué avant la déclaration
+de modification, copie du récépissé du dépôt.
+
+1.2. Extrait d'immatriculation datant de moins de trois mois de chacune des
+sociétés participant à l'opération de fusion et de scission.
+
+1.3. Identification des dirigeants : pièces établissant les modifications de
+situation prévues à l'annexe précédente ou au 1 de l'annexe II.
+
+2. Renseignements relatifs à l'établissement
+
+2.1. Ouverture d'un établissement sur transfert dans le ressort du même
+greffe.
+
+2.1.1. Transfert du siège.
+
+2.1.1.1. Justificatif de la jouissance des locaux où est installé le siège par
+tout document établi au nom de la société permettant de justifier la réalité
+de l'adresse déclarée.
+
+2.1.1.2. Si le représentant légal use de la faculté d'installer le siège à son
+domicile pour une durée limitée, justificatif de son domicile par tout
+document permettant de justifier la réalité de l'adresse déclarée.
+
+2.1.1.3. Occupation de locaux en commun : si le siège social est situé dans
+les locaux occupés en commun par une ou plusieurs entreprises, copie du
+contrat de domiciliation mentionné aux articles R. 123-167 et suivants
+indiquant les références de l'agrément préfectoral prévu par l'article L.
+123-11-3 et extrait du RCS ou du répertoire des métiers du domiciliataire,
+sauf si celui-ci est immatriculé dans le même greffe ou s'il est une personne
+morale française de droit public ou une association regroupant des personnes
+morales françaises de droit public.
+
+2.1.2. Transfert de l'établissement principal.
+
+Origine d'un fonds de commerce acquis ou reçu :
+
+― par achat, licitation, attribution par voie de partage : copie de l'acte
+enregistré et attestation de parution dans un journal d'annonces légales ou
+copie de celui-ci ;
+
+― par voie de donation : copie de l'acte de donation ;
+
+― par apport : copie du traité d'apport et attestation de parution dans un
+journal d'annonces légales ou copie de celui-ci ; pour l'apport à une société
+en nom collectif ou en commandite simple, copie de l'insertion ;
+
+― par location-gérance : pour le locataire-gérant, copie du contrat de
+location-gérance et attestation de parution dans un journal d'annonces légales
+ou copie de celui-ci ;
+
+― par gérance-mandat : pour le mandataire, copie du contrat de gérance-mandat
+et attestation de parution dans un journal d'annonces légales ou copie de
+celui-ci ;
+
+― dans le cadre d'un plan de cession, pour la gestion du fonds de commerce
+cédé : copie du jugement ordonnant le plan de cession.
+
+2.2. Inscriptions complémentaires.
+
+2.2.1. Ouverture d'un établissement secondaire.
+
+Origine du fonds de commerce acquis ou reçu :
+
+― par achat, licitation, attribution par voie de partage : copie de l'acte
+enregistré et attestation de parution dans un journal d'annonces légales ou
+copie de celui-ci ;
+
+― par voie de donation : copie de l'acte de donation ;
+
+― par apport : copie du traité d'apport et attestation de parution dans un
+journal d'annonces légales ou copie de celui-ci ;
+
+― par location-gérance : pour le locataire-gérant, copie du contrat de
+location-gérance et attestation de parution dans un journal d'annonces légales
+ou copie de celui-ci ;
+
+― par gérance-mandat : pour le mandataire, copie du contrat de gérance-mandat
+et attestation de parution dans un journal d'annonces légales ou copie de
+celui-ci ;
+
+― dans le cadre d'un plan de cession, pour la gestion du fonds de commerce
+cédé : copie du jugement ordonnant le plan de cession.
+
+2.2.2. Transfert d'un établissement secondaire.
+
+Origine du fonds de commerce acquis ou reçu :
+
+― par achat, licitation, attribution par voie de partage : copie de l'acte
+enregistré et attestation de parution dans un journal d'annonces légales ou
+copie de celui-ci ;
+
+― par voie de donation : copie de l'acte de donation ;
+
+― par apport : copie du traité d'apport et attestation de parution dans un
+journal d'annonces légales ou copie de celui-ci ;
+
+― par location-gérance : pour le locataire-gérant, copie du contrat de
+location-gérance et attestation de parution dans un journal d'annonces légales
+ou copie de celui-ci ;
+
+― par gérance-mandat : pour le mandataire, copie du contrat de gérance-mandat
+et attestation de parution dans un journal d'annonces légales ou copie de
+celui-ci ;
+
+― dans le cadre d'un plan de cession, pour la gestion du fonds de commerce
+cédé : copie du jugement ordonnant le plan de cession.
+
+2.3. Mention d'un établissement immatriculé dans un Etat membre de la
+Communauté européenne.
+
+Extrait d'immatriculation.
+
+```catala
+champ d'application PiècesDeLaDemande:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  étiquette aucune_version
+  définition pièces égal à []
+  exception aucune_version
+  définition pièces sous condition texte sous forme Ccomannexeiv_2012_09_01
+  conséquence égal à
+    # « Le cas échéant, attestation de parution dans un journal d'annonces
+    # légales ».
+    (si avis_publié
+     alors [AttestationDeParutionDansUnJournalDAnnoncesLégales] sinon [])
+    # 1.1 : « Lorsque le dépôt au greffe des actes a été effectué avant la
+    # déclaration de modification, copie du récépissé du dépôt ».
+    ++ (si actes_déposés_avant alors [CopieDuRécépisséDuDépôtDesActes]
+        sinon [])
+    ++ (selon modification sous forme
+        # 1.3 : « pièces établissant les modifications de situation prévues
+        # à l'annexe précédente ».
+        -- NouveauDirigeant contenu situation:
+          transforme chaque p parmi
+            (résultat de Ccom_annexe_iii.PiècesDUnDirigeant avec {
+              -- date_appréciation: date_appréciation
+              -- situation: situation }).pièces
+          en PièceDUnDirigeant contenu p
+        # 2.1.1.
+        -- TransfertDuSiège contenu locaux:
+          (selon locaux sous forme
+           -- LocauxDeLaSociété: [JustificatifDeLaJouissanceDesLocauxDuSiège]
+           -- DomicileDuReprésentantLégal:
+             [JustificatifDuDomicileDuReprésentantLégal]
+           -- LocauxOccupésEnCommun contenu dispensé:
+             si dispensé alors [CopieDuContratDeDomiciliation]
+             sinon [CopieDuContratDeDomiciliation; ExtraitDuDomiciliataire])
+        -- AutreModification: [])
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2012-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPièces:
+  résultat avant contenu PiècesDeLaDemande
+  résultat président contenu PiècesDeLaDemande
+  résultat siège contenu PiècesDeLaDemande
+  résultat domiciliation contenu PiècesDeLaDemande
+  résultat capital contenu PiècesDeLaDemande
+
+champ d'application TestPièces:
+  définition avant égal à résultat de PiècesDeLaDemande avec {
+    -- date_appréciation: |2012-08-31| -- modification: AutreModification
+    -- avis_publié: vrai -- actes_déposés_avant: faux }
+  définition président égal à résultat de PiècesDeLaDemande avec {
+    -- date_appréciation: |2026-12-28|
+    -- modification: NouveauDirigeant contenu
+         Ccom_annexe_iii.SituationDuDirigeant.FrançaisOuRessortissantDeLUnion
+    -- avis_publié: vrai -- actes_déposés_avant: faux }
+  définition siège égal à résultat de PiècesDeLaDemande avec {
+    -- date_appréciation: |2026-12-28|
+    -- modification: TransfertDuSiège contenu LocauxDeLaSociété
+    -- avis_publié: vrai -- actes_déposés_avant: vrai }
+  définition domiciliation égal à résultat de PiècesDeLaDemande avec {
+    -- date_appréciation: |2026-12-28|
+    -- modification: TransfertDuSiège contenu (LocauxOccupésEnCommun contenu faux)
+    -- avis_publié: vrai -- actes_déposés_avant: faux }
+  définition capital égal à résultat de PiècesDeLaDemande avec {
+    -- date_appréciation: |2012-09-01| -- modification: AutreModification
+    -- avis_publié: vrai -- actes_déposés_avant: faux }
+  assertion non avant.applicable et avant.pièces = []
+  assertion président.pièces =
+    [AttestationDeParutionDansUnJournalDAnnoncesLégales;
+     PièceDUnDirigeant contenu
+       Ccom_annexe_iii.Pièce.CopieDeLaCarteNationaleDIdentitéOuDuPasseport;
+     PièceDUnDirigeant contenu
+       Ccom_annexe_iii.Pièce.AttestationSurLHonneurDeNonCondamnationFaisantApparaîtreLaFiliation]
+  assertion siège.pièces =
+    [AttestationDeParutionDansUnJournalDAnnoncesLégales;
+     CopieDuRécépisséDuDépôtDesActes;
+     JustificatifDeLaJouissanceDesLocauxDuSiège]
+  assertion domiciliation.pièces =
+    [AttestationDeParutionDansUnJournalDAnnoncesLégales;
+     CopieDuContratDeDomiciliation; ExtraitDuDomiciliataire]
+  assertion capital.applicable
+  assertion capital.pièces = [AttestationDeParutionDansUnJournalDAnnoncesLégales]
+```

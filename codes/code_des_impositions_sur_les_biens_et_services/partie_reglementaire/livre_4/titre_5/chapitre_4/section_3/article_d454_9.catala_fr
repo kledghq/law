@@ -5,6 +5,9 @@
 > Usage de Cibs_a161_28
 > Usage de Cgi_302_bis_ma
 > Usage de Cgian2_242_septies_a
+> Usage de Cibs_l454_29
+> Usage de Cibs_l454_34
+> Usage de Ordonnance_2023_1210_41
 
 ## Code des impositions sur les biens et services, article D454-9
 
@@ -38,9 +41,17 @@ V de l'article 302 bis MA du code général des impôts (note de l'article L.
 Une seule rédaction, depuis le 1er janvier 2025 ; avant, pas de règle.
 
 Le champ DéclarationDesDépensesDeLAnnée donne le texte et l'échéance de la
-déclaration de la taxe des dépenses d'une année : à compter des dépenses de
-2025, le champ Déclaration du présent article ; pour les dépenses de 2024 et
-avant, le V de l'article 302 bis MA du code général des impôts (module
+déclaration de la taxe des dépenses d'une année. Pour une taxe du code des
+impositions sur les biens et services (article L. 454-29 en vigueur à la fin
+de l'année des dépenses), le jour du fait générateur (article L. 454-34,
+module Cibs_l454_34) dit si l'abrogation du V de l'article 302 bis MA a pris
+effet (1° de l'article 41 de l'ordonnance n° 2023-1210, module
+Ordonnance_2023_1210_41) : elle prend effet avec le présent article, en
+vigueur le 1er janvier 2025 ; avant, le V de l'article 302 bis MA reste
+applicable (dépenses de 2024 : résultat maintenu_par_l_ordonnance_2023_1210) ;
+à compter, le champ Déclaration du présent article. Pour une taxe de
+l'article 302 bis MA lui-même (dépenses de 2023 et avant), le V de cet
+article. Le V de l'article 302 bis MA du code général des impôts (module
 Cgi_302_bis_ma : la taxe est déclarée avec la déclaration des opérations du
 mois de mars de l'année suivante), daté au régime mensuel ou trimestriel
 par l'article A. 161-28 (déclaration du mois de mars ou du premier
@@ -93,7 +104,15 @@ déclaration champ d'application DéclarationDesDépensesDeLAnnée:
   entrée jour_a161_29 contenu entier
   interne fin_année contenu date
   interne fin_mars contenu date
+  # Taxe du code des impositions sur les biens et services (article L. 454-29).
+  interne taxe_du_cibs contenu booléen
+  interne fait_générateur contenu date
+  interne article_en_vigueur contenu booléen
   résultat texte_appliqué contenu TexteDeLaDéclaration
+  # La taxe relève du code des impositions sur les biens et services, mais sa
+  # déclaration reste au V de l'article 302 bis MA (1° de l'article 41 de
+  # l'ordonnance n° 2023-1210).
+  résultat maintenu_par_l_ordonnance_2023_1210 contenu booléen
   résultat échéance contenu optionnel de date
 ```
 
@@ -182,11 +201,37 @@ champ d'application DéclarationDesDépensesDeLAnnée:
     Date.depuis_année_mois_jour de année_des_dépenses, 12, 31
   définition fin_mars égal à
     Date.depuis_année_mois_jour de (année_des_dépenses + 1), 3, 31
+  définition taxe_du_cibs égal à
+    non ((résultat de Cibs_l454_29.TexteApplicable avec
+          { -- date_appréciation: fin_année }).texte
+         sous forme Cibs_l454_29.Texte.AucunTexte)
+  # Le fait générateur des dépenses de l'année : l'achèvement de l'année
+  # civile (la cessation n'est pas une entrée).
+  définition fait_générateur égal à
+    si (résultat de Cibs_l454_34.TexteApplicable avec
+          { -- date_appréciation: fin_année }).texte
+        sous forme Cibs_l454_34.Texte.AucunTexte
+    alors fin_année
+    sinon (résultat de Cibs_l454_34.FaitGénérateur avec {
+      -- date_appréciation: fin_année
+      -- année_des_dépenses: année_des_dépenses
+      -- cessation: Absent }).fait_générateur
+  définition article_en_vigueur égal à
+    non ((résultat de TexteApplicable avec
+          { -- date_appréciation: fait_générateur }).texte sous forme AucunTexte)
+  # Les dispositions prises pour l'application de la section 3 : le présent
+  # article.
+  définition maintenu_par_l_ordonnance_2023_1210 égal à
+    taxe_du_cibs
+    et (résultat de Ordonnance_2023_1210_41.PriseDEffetDeLAbrogation avec {
+      -- date_appréciation: fait_générateur
+      -- disposition: Ordonnance_2023_1210_41.Disposition.DéclarationEtPaiement
+      -- dispositions_d_application_en_vigueur: article_en_vigueur }).maintien
   définition texte_appliqué égal à
-    si année_des_dépenses >= 2025 alors
-      (si (résultat de TexteApplicable avec
-            { -- date_appréciation: fin_année }).texte sous forme AucunTexte
-       alors AucunTexteDeLaDéclaration sinon ArticleD454_9)
+    si taxe_du_cibs alors
+      (si maintenu_par_l_ordonnance_2023_1210 alors Article302BisMA_V
+       sinon si article_en_vigueur alors ArticleD454_9
+       sinon AucunTexteDeLaDéclaration)
     sinon
       (si (résultat de Cgi_302_bis_ma.TexteApplicable avec
             { -- date_appréciation: fin_année }).texte
@@ -307,8 +352,18 @@ déclaration champ d'application TestDéclarationDesDépensesDeLAnnée:
   résultat trimestriel_2023 contenu DéclarationDesDépensesDeLAnnée
   résultat simplifié_2026 contenu DéclarationDesDépensesDeLAnnée
   résultat avant contenu DéclarationDesDépensesDeLAnnée
+  résultat trimestriel_2024 contenu DéclarationDesDépensesDeLAnnée
 
 champ d'application TestDéclarationDesDépensesDeLAnnée:
+  # Dépenses de 2024, régime trimestriel : la déclaration du premier
+  # trimestre 2025 (V de l'article 302 bis MA, maintenu par le 1° de
+  # l'article 41 de l'ordonnance n° 2023-1210), jour 24.
+  définition trimestriel_2024 égal à résultat de DéclarationDesDépensesDeLAnnée avec {
+    -- année_des_dépenses: 2024 -- régime: Cibs_d161_27.Régime.Trimestriel
+    -- clôture_exercice: |2024-12-31| -- jour_a161_29: 24 }
+  assertion trimestriel_2024.texte_appliqué sous forme Article302BisMA_V
+  assertion trimestriel_2024.maintenu_par_l_ordonnance_2023_1210
+  assertion trimestriel_2024.échéance = Présent contenu |2025-04-24|
   définition mensuel_2024 égal à résultat de DéclarationDesDépensesDeLAnnée avec {
     -- année_des_dépenses: 2024 -- régime: Cibs_d161_27.Régime.Mensuel
     -- clôture_exercice: |2025-12-31| -- jour_a161_29: 19 }
@@ -331,6 +386,10 @@ champ d'application TestDéclarationDesDépensesDeLAnnée:
     -- année_des_dépenses: 2000 -- régime: Cibs_d161_27.Régime.Mensuel
     -- clôture_exercice: |2000-12-31| -- jour_a161_29: 15 }
   assertion mensuel_2024.texte_appliqué sous forme Article302BisMA_V
+  assertion mensuel_2024.maintenu_par_l_ordonnance_2023_1210
+  assertion non mensuel_2025.maintenu_par_l_ordonnance_2023_1210
+  assertion non trimestriel_2023.maintenu_par_l_ordonnance_2023_1210
+  assertion non avant.maintenu_par_l_ordonnance_2023_1210
   assertion mensuel_2024.échéance = Présent contenu |2025-04-19|
   assertion mensuel_2025.texte_appliqué sous forme ArticleD454_9
   assertion simplifié_2024.échéance = Présent contenu |2026-05-05|

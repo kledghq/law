@@ -99,7 +99,7 @@ Articles in force on 2026-12-28 or later. Written by `python3 -I law-tools/sync/
 - [Avis relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2999_01_01_756253/README.md): 1 article, 1 in Catala
 - [Avis relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2999_01_01_821890/README.md): 1 article, 1 in Catala
 - [Code civil](code_civil/README.md): 2900 articles, 3 in Catala
-- [Code de commerce](code_de_commerce/README.md): 7298 articles, 110 in Catala
+- [Code de commerce](code_de_commerce/README.md): 7298 articles, 113 in Catala
 - [Code de déontologie des architectes](code_de_deontologie_des_architectes/README.md): 48 articles
 - [Code de justice administrative](code_de_justice_administrative/README.md): 1280 articles
 - [Code de justice militaire (nouveau)](code_de_justice_militaire_nouveau/README.md): 735 articles
@@ -220,7 +220,7 @@ Articles in force on 2026-12-28 or later. Written by `python3 -I law-tools/sync/
 - [Loi n° 51-711 du 7 juin 1951 sur l'obligation, la coordination et le secret en matière de statistiques.](textes_non_codifies/lois/loi_51_711/README.md): 13 articles
 - [Loi n° 72-657 du 13 juillet 1972 instituant des mesures en faveur de certaines catégories de commerçants et artisans âgés](textes_non_codifies/lois/loi_72_657/README.md): 6 articles, 2 in Catala
 - [Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales.](textes_non_codifies/lois/loi_90_1258/README.md): 10 articles
-- [Ordonnance n° 2023-1210 du 20 décembre 2023 portant création du titre V du livre IV du code des impositions sur les biens et services et portant diverses autres mesures de recodification de mesures non fiscales](textes_non_codifies/ordonnances/ordonnance_2023_1210/README.md): 45 articles
+- [Ordonnance n° 2023-1210 du 20 décembre 2023 portant création du titre V du livre IV du code des impositions sur les biens et services et portant diverses autres mesures de recodification de mesures non fiscales](textes_non_codifies/ordonnances/ordonnance_2023_1210/README.md): 45 articles, 1 in Catala
 - [Ordonnance n° 2023-77 du 8 février 2023 relative à l'exercice en société des professions libérales réglementées](textes_non_codifies/ordonnances/ordonnance_2023_77/README.md): 135 articles, 1 in Catala
 - [Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services](textes_non_codifies/ordonnances/ordonnance_2025_1247/README.md): 1061 articles, 1 in Catala
 - [Ordonnance n° 96-50 du 24 janvier 1996 relative au remboursement de la dette sociale](textes_non_codifies/ordonnances/ordonnance_96_50/README.md): 21 articles, 1 in Catala
