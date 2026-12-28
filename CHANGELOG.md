@@ -8,6 +8,18 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+## 0.66.0 - 2026-12-28
+
+### Added
+- `Cgi_220_z_quater.imputationDuCredit` with `Cgi_199_ter_u`: the overseas investment credit of art. 244 quater W is set off on the corporate tax of the year of the event of its IV, the excess refunded.
+- `Cgi_220_g.imputationDuCredit`, which `Cgi_199_ter_e` now uses.
+- `Loi_90_1258_1.formeDuLivreII`: the form of a société d'exercice libéral governed by book II of the Code de commerce, until its repeal on 2024-09-01.
+- `Ordonnance_2025_1247_49.exonerationDuMotif` takes the motif `SoinsEnEtablissementDeSante`, with `Cgi_261.FraisDHospitalisation` (261, 4, 1° bis) and the new `Cibs_l213_96`.
+
+### Changed
+- `Ccom_l223_26`, `Ccom_l223_27`, `Ccom_l223_31`, `Ccom_l225_100` and `Ccom_l227_9` hold their versions back to 2000-09-21.
+- `Cgian2_23` holds its 1979-07-01 to 2001-05-17 version.
+
 ## 0.65.0 - 2026-12-28
 
 ### Added
