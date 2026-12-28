@@ -24,7 +24,7 @@ const generated = join(root, 'src', 'generated')
 const outDir = join(root, 'src', 'modules')
 const indexFile = join(root, 'src', 'modules.ts')
 const check = process.argv.includes('--check')
-const tops = ['codes', 'normes', 'formulaires', 'accords']
+const tops = ['codes', 'normes', 'formulaires', 'accords', 'eu']
 
 // The stdlib and the OpenFisca comparison modules stay private.
 const isPrivate = (m) => /_(fr|internal)$/.test(m) || m.startsWith('Openfisca_')
@@ -100,10 +100,14 @@ const LEGIFRANCE = {
   JORFARTI: 'https://www.legifrance.gouv.fr/jorf/article_jo/',
   KALIARTI: 'https://www.legifrance.gouv.fr/conv_coll/article/',
 }
+// A text of the European Union (eu/): `CELEX 02006L0112-20210701`, a version
+// on EUR-Lex.
+const EURLEX = 'https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:'
 
 // `### Version du 2023-01-01 au 2026-02-21 | LEGIARTI000046868562`,
 // `### Version à compter du 2026-02-21 | LEGIARTI...`,
-// `### Version en vigueur au 2026-01-01 | Autorité des normes comptables, ...`
+// `### Version en vigueur au 2026-01-01 | Autorité des normes comptables, ...`,
+// `### Version consolidée du 2021-07-01 au 2030-07-01 | CELEX 02006L0112-20210701` (eu/)
 function versionSections(text) {
   const lines = text.split('\n')
   const sections = []
@@ -114,14 +118,15 @@ function versionSections(text) {
       const v = /^### Version (.*?)\s*\|\s*(.+?)\s*$/.exec(line)
       if (v) {
         const dates = v[1].match(/\d{4}-\d{2}-\d{2}/g) ?? []
-        const ranged = /^du \d/.test(v[1])
+        const ranged = /^(consolidée )?du \d/.test(v[1])
         const id = /^([A-Z]+)(\d{6,})$/.exec(v[2])
+        const celex = /^CELEX (\S+)$/.exec(v[2])
         current = {
           from: /en vigueur au/.test(v[1]) ? null : dates[0] ?? null,
           to: ranged ? dates[1] ?? null : null,
           inForceOn: /en vigueur au/.test(v[1]) ? dates[0] ?? null : null,
           source: v[2],
-          url: id && LEGIFRANCE[id[1]] ? LEGIFRANCE[id[1]] + v[2] : null,
+          url: id && LEGIFRANCE[id[1]] ? LEGIFRANCE[id[1]] + v[2] : celex ? EURLEX + celex[1] : null,
           body: [],
         }
         sections.push(current)

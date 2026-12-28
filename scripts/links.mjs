@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const modules = join(root, 'modules')
-const tops = ['codes', 'normes', 'formulaires', 'accords']
+const tops = ['codes', 'normes', 'formulaires', 'accords', 'eu']
 
 function* catalaFiles(dir) {
   let entries
