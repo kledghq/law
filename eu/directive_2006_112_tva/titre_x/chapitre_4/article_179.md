@@ -2,7 +2,7 @@
 
 _TITRE X DÉDUCTIONS > CHAPITRE 4 Modalités d'exercice du droit à déduction_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 La déduction est opérée globalement par l'assujetti par imputation, sur le montant de la taxe due pour une période imposable, du montant de la TVA pour laquelle le droit à déduction a pris naissance et est exercé en vertu de l'article 178, au cours de la même période.
 

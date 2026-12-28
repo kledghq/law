@@ -2,7 +2,9 @@
 
 _TITRE IV OPÉRATIONS IMPOSABLES > CHAPITRE 1 Livraisons de biens_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
+
+1. Sont assimilés à des biens corporels l'électricité, le gaz, la chaleur ou le froid et les choses similaires.
 
 2. Les États membres peuvent considérer comme biens corporels:
 

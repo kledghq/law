@@ -1,0 +1,128 @@
+> Module Tue_50
+
+> Usage de Eu_pays_types
+> Usage de Accord_retrait_185
+
+## Traité sur l'Union européenne (version consolidée), Article 50
+
+_TITRE VI DISPOSITIONS FINALES_
+
+**Si les traités ont cessé d'être applicables à un État qui s'est retiré de
+l'Union.** Retrait donne, pour un pays et une date d'appréciation, si les
+traités ont cessé de lui être applicables (paragraphe 3) : à partir de la
+date d'entrée en vigueur de l'accord de retrait (module Accord_retrait_185,
+le 1er février 2020). Un seul État a notifié son intention de se retirer
+(paragraphe 2), le Royaume-Uni, le 29 mars 2017, et un accord de retrait est
+entré en vigueur : c'est un fait que le texte ne porte pas, écrit ici, et
+le délai de deux ans « à défaut » d'accord n'est donc pas écrit. Les autres
+paragraphes (procédure, nouvelle demande d'adhésion) ne donnent rien à
+calculer. Versions tenues : la version consolidée du traité de 2016,
+inchangée depuis. Avant le 2016-09-01, TexteApplicable donne AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Tue50_2016_09_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Retrait:
+  entrée date_appréciation contenu date
+  entrée pays contenu Eu_pays_types.Pays
+  interne texte contenu Texte
+  résultat date_de_cessation contenu date
+  résultat traités_inapplicables contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2016-09-01|
+  conséquence égal à Tue50_2016_09_01
+```
+
+### Version consolidée du 2016-09-01 | CELEX 02016M/TXT-20160901
+
+Source : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02016M/TXT-20160901
+
+1. Tout État membre peut décider, conformément à ses règles
+constitutionnelles, de se retirer de l'Union.
+
+2. L'État membre qui décide de se retirer notifie son intention au Conseil
+européen. À la lumière des orientations du Conseil européen, l'Union négocie
+et conclut avec cet État un accord fixant les modalités de son retrait, en
+tenant compte du cadre de ses relations futures avec l'Union. Cet accord est
+négocié conformément à l'article 218, paragraphe 3, du traité sur le
+fonctionnement de l'Union européenne. Il est conclu au nom de l'Union par le
+Conseil, statuant à la majorité qualifiée, après approbation du Parlement
+européen.
+
+3. Les traités cessent d'être applicables à l'État concerné à partir de la
+date d'entrée en vigueur de l'accord de retrait ou, à défaut, deux ans après
+la notification visée au paragraphe 2, sauf si le Conseil européen, en accord
+avec l'État membre concerné, décide à l'unanimité de proroger ce délai.
+
+4. Aux fins des paragraphes 2 et 3, le membre du Conseil européen et du
+Conseil représentant l'État membre qui se retire ne participe ni aux
+délibérations ni aux décisions du Conseil européen et du Conseil qui le
+concernent.
+
+La majorité qualifiée se définit conformément à l'article 238, paragraphe 3,
+point b), du traité sur le fonctionnement de l'Union européenne.
+
+5. Si l'État qui s'est retiré de l'Union demande à adhérer à nouveau, sa
+demande est soumise à la procédure visée à l'article 49.
+
+```catala
+champ d'application Retrait:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Paragraphe 3 : « à partir de la date d'entrée en vigueur de l'accord de
+  # retrait ». Le Royaume-Uni est le seul État qui s'est retiré (notification
+  # du 29 mars 2017, paragraphe 2) : un fait, écrit ici.
+  définition date_de_cessation égal à
+    (résultat de Accord_retrait_185.EntréeEnVigueur avec
+      { -- date_appréciation: date_appréciation }).date_entrée_en_vigueur
+  définition traités_inapplicables égal à
+    texte = Tue50_2016_09_01 et
+    pays = Eu_pays_types.Pays.GB et
+    date_appréciation >= date_de_cessation
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestRoyaumeUni:
+  résultat veille contenu Retrait
+  résultat premier_jour contenu Retrait
+  résultat france contenu Retrait
+
+champ d'application TestRoyaumeUni:
+  définition veille égal à
+    résultat de Retrait avec {
+      -- date_appréciation: |2020-01-31|
+      -- pays: Eu_pays_types.Pays.GB }
+  définition premier_jour égal à
+    résultat de Retrait avec {
+      -- date_appréciation: |2020-02-01|
+      -- pays: Eu_pays_types.Pays.GB }
+  définition france égal à
+    résultat de Retrait avec {
+      -- date_appréciation: |2026-01-01|
+      -- pays: Eu_pays_types.Pays.FR }
+  assertion non veille.traités_inapplicables
+  assertion premier_jour.traités_inapplicables
+  assertion premier_jour.date_de_cessation = |2020-02-01|
+  assertion non france.traités_inapplicables
+```

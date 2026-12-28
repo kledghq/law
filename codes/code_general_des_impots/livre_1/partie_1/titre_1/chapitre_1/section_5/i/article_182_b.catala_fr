@@ -2,6 +2,12 @@
 
 > Usage de Cgi_219
 
+> Usage de Eu_pays_types
+
+> Usage de Tue_52
+
+> Usage de Eee_2
+
 ## Code général des impôts, article 182 B
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section V : Calcul de l'impôt ; I : Retenue à la source de l'impôt sur le revenu_
@@ -16,21 +22,34 @@ personne morale ou un organisme de l'Union européenne ou de l'Espace
 sociétés du deuxième alinéa du I de l'article 219, module Cgi_219 ; 15 %
 pour les prestations sportives du d ; III : 75 % dans un État ou territoire
 non coopératif, sauf preuve du débiteur), son montant et si elle est
-libératoire (III).
+libératoire (III). Le champ ÉtatDuSiège donne, pour le pays du siège ou
+de l'établissement stable (module Eu_pays_types) et une date
+d'appréciation, s'il est un État membre de l'Union (article 52 du traité
+sur l'Union européenne, module Tue_52) ou un autre État partie à l'accord
+sur l'Espace économique européen (un État de l'AELE, article 2 de cet
+accord, module Eee_2 : l'Islande, le Liechtenstein, la Norvège) ayant conclu
+avec la France une convention d'assistance administrative en vue de lutter
+contre la fraude et l'évasion fiscales : l'entrée
+`siège_dans_l_union_avec_convention` de Retenue.
 
-Le taux de l'article 219 n'est écrit qu'à compter du 1er janvier 2023 :
-du 7 mai au 31 décembre 2022, la retenue au taux du II, premier alinéa,
-n'a pas de taux ici (`applicable` faux). Les faits sont des entrées : la
-nature de la somme (I), l'activité du débiteur en France, l'absence
-d'installation professionnelle permanente du bénéficiaire, la forme et le
-siège du bénéficiaire (I bis), l'État ou territoire non coopératif au sens
-de l'article 238-0 A et la preuve du débiteur (III). Non écrit ici :
-l'imputation de la retenue sur l'impôt de l'article 197 A et son
-remboursement (II, troisième alinéa) ; l'écartement de la retenue par une
-convention fiscale, que l'appelant applique. Lecture retenue : la date
-d'appréciation est celle du paiement ; la base et la retenue sont
-arrondies au centime. Avant le 7 mai 2022, aucune règle : TexteApplicable
-donne AucunTexte.
+Le taux de l'article 219 n'est écrit qu'à compter du 1er janvier 2023 : du 7
+mai au 31 décembre 2022, la retenue au taux du II, premier alinéa, n'a pas
+de taux ici (`applicable` faux). Les faits sont des entrées : la nature de
+la somme (I), l'activité du débiteur en France, l'absence d'installation
+professionnelle permanente du bénéficiaire, la forme et le siège du
+bénéficiaire (I bis), l'État ou territoire non coopératif au sens de
+l'article 238-0 A et la preuve du débiteur (III). Non écrit ici : la
+convention d'assistance administrative, un fait (les conventions avec la
+Norvège du 19 décembre 1980, avec l'Islande du 29 août 1990 et l'accord
+d'échange de renseignements avec le Liechtenstein du 22 septembre 2009,
+publiés au Journal officiel par décret, et la convention multilatérale
+concernant l'assistance administrative mutuelle en matière fiscale ne sont
+pas tenus ici) ; l'imputation de la retenue sur l'impôt de l'article 197 A
+et son remboursement (II, troisième alinéa) ; l'écartement de la retenue par
+une convention fiscale, que l'appelant applique. Lecture retenue : la date
+d'appréciation est celle du paiement ; la base et la retenue sont arrondies
+au centime. Avant le 7 mai 2022, aucune règle : TexteApplicable donne
+AucunTexte.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -104,6 +123,17 @@ déclaration champ d'application Retenue:
   résultat taux contenu décimal
   résultat retenue contenu argent
   résultat libératoire contenu booléen
+
+déclaration champ d'application ÉtatDuSiège:
+  entrée date_appréciation contenu date
+  # Le pays du siège ou de l'établissement stable du bénéficiaire (I bis).
+  entrée pays contenu Eu_pays_types.Pays
+  # I bis : l'État « ayant conclu avec la France une convention d'assistance
+  # administrative en vue de lutter contre la fraude et l'évasion fiscales ».
+  entrée convention_d_assistance_administrative contenu booléen
+  résultat état_membre contenu booléen
+  résultat autre_état_partie_à_l_accord_eee contenu booléen
+  résultat siège_dans_l_union_avec_convention contenu booléen
 ```
 
 ### Texte applicable
@@ -177,6 +207,31 @@ champ d'application Retenue:
   définition retenue égal à base * taux
 
   définition libératoire égal à dans_le_champ et applicable et majoré
+```
+
+### État du siège (I bis)
+
+```catala
+champ d'application ÉtatDuSiège:
+  # « dans un Etat membre de l'Union européenne »
+  définition état_membre égal à
+    (résultat de Tue_52.ÉtatMembre avec {
+      -- date_appréciation: date_appréciation
+      -- pays: pays }).état_membre
+  # « ou dans un autre Etat partie à l'accord sur l'Espace économique
+  # européen » : les États parties qui ne sont pas membres de l'Union sont
+  # les États de l'AELE (article 2, b, de l'accord).
+  définition autre_état_partie_à_l_accord_eee égal à
+    non état_membre et
+    (résultat de Eee_2.ÉtatDeLAELE avec {
+      -- date_appréciation: date_appréciation
+      -- pays: pays }).état_de_l_aele
+  # « ayant conclu avec la France une convention d'assistance
+  # administrative » : la condition porte sur l'autre État partie à
+  # l'accord (lecture retenue).
+  définition siège_dans_l_union_avec_convention égal à
+    état_membre ou
+    (autre_état_partie_à_l_accord_eee et convention_d_assistance_administrative)
 ```
 
 ### Version à compter du 2022-05-07 | LEGIARTI000045765660
@@ -416,4 +471,66 @@ champ d'application TestRetenue:
   # Montants au-delà de 2^31 centimes.
   assertion grand.base = 30 000 000,01 € et grand.retenue = 7 500 000 €
   assertion grand_ue.base = 27 000 000 € et grand_ue.retenue = 6 750 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestÉtatDuSiège:
+  résultat allemagne contenu ÉtatDuSiège
+  résultat norvège contenu ÉtatDuSiège
+  résultat norvège_sans_convention contenu ÉtatDuSiège
+  résultat royaume_uni contenu ÉtatDuSiège
+  résultat suisse contenu ÉtatDuSiège
+
+champ d'application TestÉtatDuSiège:
+  définition allemagne égal à résultat de ÉtatDuSiège avec {
+    -- date_appréciation: |2026-06-15| -- pays: Eu_pays_types.Pays.DE
+    -- convention_d_assistance_administrative: faux }
+  définition norvège égal à résultat de ÉtatDuSiège avec {
+    -- date_appréciation: |2026-06-15| -- pays: Eu_pays_types.Pays.NO
+    -- convention_d_assistance_administrative: vrai }
+  définition norvège_sans_convention égal à résultat de ÉtatDuSiège avec {
+    -- date_appréciation: |2026-06-15| -- pays: Eu_pays_types.Pays.NO
+    -- convention_d_assistance_administrative: faux }
+  définition royaume_uni égal à résultat de ÉtatDuSiège avec {
+    -- date_appréciation: |2026-06-15| -- pays: Eu_pays_types.Pays.GB
+    -- convention_d_assistance_administrative: vrai }
+  # La Suisse est membre de l'AELE mais n'est pas partie à l'accord.
+  définition suisse égal à résultat de ÉtatDuSiège avec {
+    -- date_appréciation: |2026-06-15| -- pays: Eu_pays_types.Pays.AutrePays
+    -- convention_d_assistance_administrative: vrai }
+  assertion allemagne.état_membre
+  assertion allemagne.siège_dans_l_union_avec_convention
+  assertion norvège.autre_état_partie_à_l_accord_eee
+  assertion norvège.siège_dans_l_union_avec_convention
+  assertion non norvège_sans_convention.siège_dans_l_union_avec_convention
+  assertion non royaume_uni.siège_dans_l_union_avec_convention
+  assertion non suisse.siège_dans_l_union_avec_convention
+```
+
+```catala
+# Un calcul d'aujourd'hui : une redevance de 1 000 € à une société
+# islandaise, la convention avec l'Islande étant tenue pour conclue, comme le
+# fait un appelant qui prend l'Islande, le Liechtenstein et la Norvège
+# comme États de l'Espace économique européen ayant une convention.
+#[test]
+déclaration champ d'application TestRedevanceIslande:
+  résultat siège contenu ÉtatDuSiège
+  résultat retenue contenu Retenue
+
+champ d'application TestRedevanceIslande:
+  définition siège égal à résultat de ÉtatDuSiège avec {
+    -- date_appréciation: |2026-06-15| -- pays: Eu_pays_types.Pays.IS
+    -- convention_d_assistance_administrative: vrai }
+  définition retenue égal à résultat de Retenue avec {
+    -- date_appréciation: |2026-06-15| -- nature: ProduitsDeLaPropriété
+    -- débiteur_exerçant_en_france: vrai
+    -- sans_installation_permanente_en_france: vrai
+    -- montant_brut: 1 000 € -- salaire: faux
+    -- personne_morale_non_transparente: vrai
+    -- siège_dans_l_union_avec_convention:
+         siège.siège_dans_l_union_avec_convention
+    -- territoire: Coopératif -- preuve_du_débiteur: faux }
+  assertion siège.siège_dans_l_union_avec_convention
+  assertion retenue.base = 900 € et retenue.retenue = 225 €
 ```

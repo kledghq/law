@@ -2,6 +2,6 @@
 
 _TITRE VIII TAUX > CHAPITRE 2 Structure et niveaux des taux > Section 1 Taux normal_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Les États membres appliquent un taux normal de TVA fixé par chaque État membre à un pourcentage de la base d'imposition qui est le même pour les livraisons de biens et pour les prestations de services.

@@ -2,7 +2,7 @@
 
 _TITRE IX EXONÉRATIONS > CHAPITRE 2 Exonérations en faveur de certaines activités d'intérêt général_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Les livraisons de biens et les prestations de services sont exclues du bénéfice de l'exonération prévue à l'article 132, paragraphe 1, points b), g), h), i), l), m) et n), dans les cas suivants:
 

@@ -2,7 +2,7 @@
 
 _TITRE V LIEU DES OPÉRATIONS IMPOSABLES > CHAPITRE 2 Lieu des acquisitions intracommunautaires de biens_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Sans préjudice des dispositions de l'article 40, le lieu d'une acquisition intracommunautaire de biens visée à l'article 2, paragraphe 1, point b) i), est réputé se situer sur le territoire de l'État membre qui a attribué le numéro d'identification TVA sous lequel l'acquéreur a effectué cette acquisition, dans la mesure où l'acquéreur n'établit pas que cette acquisition a été soumise à la TVA conformément à l'article 40.
 

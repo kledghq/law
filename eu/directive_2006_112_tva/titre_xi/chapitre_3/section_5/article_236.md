@@ -2,7 +2,7 @@
 
 _TITRE XI OBLIGATIONS DES ASSUJETTIS ET DE CERTAINES PERSONNES NON ASSUJETTIES > CHAPITRE 3 Facturation > Section 5 Factures papier et factures électroniques_
 
-### Version consolidée du 2025-04-14 au 2030-07-01 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 au 2030-07-01 | CELEX 02006L0112-20190101
 
 Dans le cas de lots comprenant plusieurs factures transmises au même destinataire ou mises à sa disposition, les mentions communes aux différentes factures peuvent figurer une seule fois dans la mesure où, pour chaque facture, la totalité de l'information est accessible.
 

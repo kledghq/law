@@ -2,7 +2,7 @@
 
 _TITRE IV OPÉRATIONS IMPOSABLES > CHAPITRE 1 Livraisons de biens_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Les États membres peuvent assimiler à une livraison de biens effectuée à titre onéreux les opérations suivantes:
 

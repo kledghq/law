@@ -2,6 +2,6 @@
 
 _TITRE V LIEU DES OPÉRATIONS IMPOSABLES > CHAPITRE 3 Lieu des prestations de services > Section 3 Dispositions particulières > Sous-section 3 Prestations de transport_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Le lieu des prestations de transport intracommunautaire de biens effectuées pour des personnes non assujetties est le lieu de départ du transport.

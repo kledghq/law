@@ -2,6 +2,6 @@
 
 _TITRE XI OBLIGATIONS DES ASSUJETTIS ET DE CERTAINES PERSONNES NON ASSUJETTIES > CHAPITRE 3 Facturation > Section 2 Notion de facture_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Est assimilé à une facture tout document ou message qui modifie la facture initiale et y fait référence de façon spécifique et non équivoque.

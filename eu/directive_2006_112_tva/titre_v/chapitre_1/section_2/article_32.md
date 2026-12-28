@@ -2,7 +2,7 @@
 
 _TITRE V LIEU DES OPÉRATIONS IMPOSABLES > CHAPITRE 1 Lieu des livraisons de biens > Section 2 Livraisons de biens avec transport_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Dans le cas où le bien est expédié ou transporté soit par le fournisseur, soit par l'acquéreur, soit par une tierce personne, le lieu de la livraison est réputé se situer à l'endroit où le bien se trouve au moment du départ de l'expédition ou du transport à destination de l'acquéreur.
 

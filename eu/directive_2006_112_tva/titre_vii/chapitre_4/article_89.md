@@ -2,7 +2,7 @@
 
 _TITRE VII BASE D'IMPOSITION > CHAPITRE 4 Importations de biens_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Les États membres qui, au 1<sup>er</sup> janvier 1993, ne faisaient pas usage de la faculté d'appliquer un taux réduit en vertu de l'article 98, peuvent prévoir qu'à l'importation d'objets d'art, de collection ou d'antiquité tels que définis à l'article 311, paragraphe 1, points 2), 3) et 4), la base d'imposition est égale à une fraction du montant déterminé conformément aux articles 85, 86 et 87.
 

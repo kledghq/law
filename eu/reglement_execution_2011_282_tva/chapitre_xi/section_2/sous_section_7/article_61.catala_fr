@@ -1,0 +1,255 @@
+> Module Reglement_2011_282_61
+
+> Usage de Eu_pays_types
+> Usage de Directive_2006_112_369_septies
+> Usage de Directive_2006_112_369_octies
+
+## Règlement d'exécution (UE) n° 282/2011 du Conseil du 15 mars 2011 portant mesures d'exécution de la directive 2006/112/CE relative au système commun de taxe sur la valeur ajoutée, Article 61
+
+_CHAPITRE XI RÉGIMES PARTICULIERS > SECTION 2 Régimes particuliers applicables aux assujettis qui fournissent des services à des personnes non assujetties ou qui effectuent des ventes à distance de biens ou certaines livraisons intérieures de biens (Articles 358 à 369 quinvicies de la Directive 2006/112/CE) > Sous-section 7 Déclaration de TVA_
+
+**Comment se modifie une déclaration de TVA déjà déposée d'un régime
+particulier (guichet unique) : dans cette déclaration ou dans une
+déclaration ultérieure, pour quelle période et quel État membre.**
+Modification donne, pour une modification faite un jour (date
+d'appréciation) des chiffres d'une opération d'un autre jour (date de
+l'opération, par exemple une facture rectifiée par un avoir), l'État membre
+de consommation de l'opération et le fait que la déclaration de la période
+de l'opération a été déposée : la période modifiée (le trimestre civil de
+l'opération, article 369 septies de la directive 2006/112/CE), l'État
+membre de consommation, si la modification se fait en modifiant la
+déclaration déposée elle-même ou par un ajustement dans une déclaration
+ultérieure, cette déclaration ultérieure (lecture retenue : celle de la
+période qui contient le jour de la modification) et le délai de trois ans
+(paragraphe 2, module Directive_2006_112_369_octies). Version de 2019 : une
+modification se fait toujours dans la déclaration déposée. Version du 1er
+juillet 2021 : de même pour les périodes allant jusqu'à la deuxième période
+de déclaration de 2021 ; à compter de la troisième (le trimestre qui
+commence le 1er juillet 2021), par un ajustement dans une déclaration
+ultérieure. Une déclaration non encore déposée prend la modification dans
+ses chiffres : ni l'un ni l'autre. La version est celle en vigueur le jour
+de la modification (lecture retenue). Le second alinéa du paragraphe 2
+(règles de l'État membre de consommation) n'est pas écrit. Versions
+tenues : depuis la version consolidée du règlement en vigueur le 1er
+janvier 2019. Avant le 2019-01-01, TexteApplicable donne AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Reglement201128261_2019_01_01
+  -- Reglement201128261_2021_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Modification:
+  # Le jour de la modification (par exemple la date de l'avoir).
+  entrée date_appréciation contenu date
+  # Le jour de l'opération dont les chiffres sont modifiés (par exemple la
+  # date de la facture rectifiée).
+  entrée date_opération contenu date
+  entrée état_membre_de_consommation contenu Eu_pays_types.Pays
+  # « Dès lors qu'une déclaration de TVA [...] a été déposée » : celle de la
+  # période de l'opération.
+  entrée déclaration_initiale_déposée contenu booléen
+  interne texte contenu Texte
+  interne directive contenu Directive_2006_112_369_octies.ModificationUltérieure
+  interne période_courante contenu Directive_2006_112_369_septies.PériodeImposable
+  résultat période_modifiée_début contenu date
+  résultat période_modifiée_fin contenu date
+  résultat état_membre contenu Eu_pays_types.Pays
+  résultat par_modification_de_la_déclaration contenu booléen
+  résultat par_ajustement_dans_une_déclaration_ultérieure contenu booléen
+  résultat déclaration_ultérieure_début contenu date
+  résultat déclaration_ultérieure_fin contenu date
+  résultat date_limite contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Reglement201128261_2019_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2021-07-01|
+  conséquence égal à Reglement201128261_2021_07_01
+```
+
+### Version consolidée du 2019-01-01 au 2021-07-01 | CELEX 02011R0282-20190101
+
+Source : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02011R0282-20190101
+
+1. Dès lors qu’une déclaration de TVA a été déposée, les éventuelles
+modifications apportées ultérieurement aux chiffres qui y figurent ne peuvent
+s’effectuer qu’au moyen de modifications de cette déclaration, et non par des
+ajustements opérés dans une déclaration ultérieure.
+
+2. Les modifications visées au paragraphe 1 sont soumises par voie
+électronique à l’État membre d’identification pendant une période de trois ans
+à compter de la date à laquelle l’assujetti était tenu de déposer la
+déclaration initiale.
+
+Cependant, les règles de l’État membre de consommation en ce qui concerne les
+déterminations du montant de la taxe et les modifications restent inchangées.
+
+### Version consolidée du 2021-07-01 | CELEX 02011R0282-20210701
+
+Source : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02011R0282-20210701
+
+1. Dès lors qu’une déclaration de TVA relative à des périodes allant jusqu’à
+la deuxième période de déclaration de 2021 incluse a été déposée, les
+éventuelles modifications apportées ultérieurement aux chiffres qui y figurent
+ne peuvent s’effectuer qu’au moyen de modifications de cette déclaration, et
+non par des ajustements opérés dans une déclaration ultérieure.
+
+Dès lors qu’une déclaration de TVA relative à des périodes à compter de la
+troisième période de déclaration de 2021 a été déposée, les éventuelles
+modifications apportées ultérieurement aux chiffres qui y figurent ne peuvent
+s’effectuer qu’au moyen d’ajustements opérés dans une déclaration ultérieure.
+
+2. Les modifications visées au paragraphe 1 sont soumises par voie
+électronique à l’État membre d’identification pendant une période de trois ans
+à compter de la date à laquelle l’assujetti était tenu de déposer la
+déclaration initiale.
+
+Cependant, les règles de l’État membre de consommation en ce qui concerne les
+déterminations du montant de la taxe et les modifications restent inchangées.
+
+```catala
+champ d'application Modification:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition directive égal à
+    résultat de Directive_2006_112_369_octies.ModificationUltérieure avec {
+      -- date_appréciation: date_appréciation
+      -- date_opération: date_opération
+      -- état_membre_de_consommation: état_membre_de_consommation
+      -- déclaration_initiale_déposée: déclaration_initiale_déposée }
+  définition période_courante égal à
+    résultat de Directive_2006_112_369_septies.PériodeImposable avec
+      { -- date_appréciation: date_appréciation }
+
+  définition période_modifiée_début égal à directive.période_modifiée_début
+  définition période_modifiée_fin égal à directive.période_modifiée_fin
+  définition état_membre égal à directive.état_membre
+
+  # Paragraphe 1 (version de 2019, et premier alinéa de la version de
+  # 2021, « jusqu'à la deuxième période de déclaration de 2021 incluse ») :
+  # « qu'au moyen de modifications de cette déclaration ».
+  définition par_modification_de_la_déclaration égal à
+    déclaration_initiale_déposée et
+    (selon texte sous forme
+     -- AucunTexte: faux
+     -- Reglement201128261_2019_01_01: vrai
+     -- Reglement201128261_2021_07_01:
+       période_modifiée_début < |2021-07-01|)
+
+  # Paragraphe 1, second alinéa de la version de 2021 : « à compter de la
+  # troisième période de déclaration de 2021 [...] qu'au moyen
+  # d'ajustements opérés dans une déclaration ultérieure ».
+  définition par_ajustement_dans_une_déclaration_ultérieure égal à
+    déclaration_initiale_déposée et
+    texte = Reglement201128261_2021_07_01 et
+    période_modifiée_début >= |2021-07-01|
+
+  définition déclaration_ultérieure_début égal à période_courante.début
+  définition déclaration_ultérieure_fin égal à période_courante.fin
+
+  # Paragraphe 2 : « pendant une période de trois ans à compter de la date à
+  # laquelle l'assujetti était tenu de déposer la déclaration initiale ».
+  définition date_limite égal à directive.date_limite
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestDeuxièmeEtTroisièmePériodes2021:
+  résultat juin contenu Modification
+  résultat juillet contenu Modification
+
+champ d'application TestDeuxièmeEtTroisièmePériodes2021:
+  définition juin égal à résultat de Modification avec {
+    -- date_appréciation: |2021-10-15| -- date_opération: |2021-06-30|
+    -- état_membre_de_consommation: Eu_pays_types.Pays.BE
+    -- déclaration_initiale_déposée: vrai }
+  définition juillet égal à résultat de Modification avec {
+    -- date_appréciation: |2021-10-15| -- date_opération: |2021-07-01|
+    -- état_membre_de_consommation: Eu_pays_types.Pays.BE
+    -- déclaration_initiale_déposée: vrai }
+  assertion juin.par_modification_de_la_déclaration
+  assertion non juin.par_ajustement_dans_une_déclaration_ultérieure
+  assertion juin.période_modifiée_début = |2021-04-01|
+  assertion non juillet.par_modification_de_la_déclaration
+  assertion juillet.par_ajustement_dans_une_déclaration_ultérieure
+  assertion juillet.période_modifiée_début = |2021-07-01|
+  assertion juillet.période_modifiée_fin = |2021-09-30|
+  assertion juillet.déclaration_ultérieure_début = |2021-10-01|
+```
+
+```catala
+#[test]
+déclaration champ d'application Test2020:
+  résultat avoir contenu Modification
+  résultat non_déposée contenu Modification
+
+champ d'application Test2020:
+  définition avoir égal à résultat de Modification avec {
+    -- date_appréciation: |2020-02-01| -- date_opération: |2020-01-31|
+    -- état_membre_de_consommation: Eu_pays_types.Pays.GB
+    -- déclaration_initiale_déposée: vrai }
+  définition non_déposée égal à résultat de Modification avec {
+    -- date_appréciation: |2020-02-01| -- date_opération: |2020-01-31|
+    -- état_membre_de_consommation: Eu_pays_types.Pays.GB
+    -- déclaration_initiale_déposée: faux }
+  assertion avoir.par_modification_de_la_déclaration
+  assertion non avoir.par_ajustement_dans_une_déclaration_ultérieure
+  assertion avoir.période_modifiée_début = |2020-01-01|
+  assertion avoir.état_membre = Eu_pays_types.Pays.GB
+  assertion avoir.date_limite = |2023-04-20|
+  assertion non non_déposée.par_modification_de_la_déclaration
+  assertion non non_déposée.par_ajustement_dans_une_déclaration_ultérieure
+```
+
+```catala
+# Un calcul d'aujourd'hui : un avoir du 10 février 2026 sur une facture du
+# 20 novembre 2025 à un consommateur allemand, la déclaration du quatrième
+# trimestre 2025 déposée. L'avoir n'entre pas dans les chiffres du premier
+# trimestre 2026 : il est un ajustement de la déclaration du quatrième
+# trimestre 2025, pour l'Allemagne, porté par celle du premier trimestre
+# 2026 ; un avoir sur une facture du même trimestre est dans ses chiffres.
+#[test]
+déclaration champ d'application TestAvoirSurUnTrimestreAntérieur:
+  résultat avoir contenu Modification
+  résultat même_trimestre contenu Modification
+
+champ d'application TestAvoirSurUnTrimestreAntérieur:
+  définition avoir égal à résultat de Modification avec {
+    -- date_appréciation: |2026-02-10| -- date_opération: |2025-11-20|
+    -- état_membre_de_consommation: Eu_pays_types.Pays.DE
+    -- déclaration_initiale_déposée: vrai }
+  assertion avoir.par_ajustement_dans_une_déclaration_ultérieure
+  assertion non avoir.par_modification_de_la_déclaration
+  assertion avoir.période_modifiée_début = |2025-10-01|
+  assertion avoir.période_modifiée_fin = |2025-12-31|
+  assertion avoir.état_membre = Eu_pays_types.Pays.DE
+  assertion avoir.déclaration_ultérieure_début = |2026-01-01|
+  assertion avoir.déclaration_ultérieure_fin = |2026-03-31|
+  assertion avoir.date_limite = |2029-01-31|
+  définition même_trimestre égal à résultat de Modification avec {
+    -- date_appréciation: |2026-02-10| -- date_opération: |2026-01-15|
+    -- état_membre_de_consommation: Eu_pays_types.Pays.DE
+    -- déclaration_initiale_déposée: faux }
+  assertion non même_trimestre.par_ajustement_dans_une_déclaration_ultérieure
+  assertion non même_trimestre.par_modification_de_la_déclaration
+```

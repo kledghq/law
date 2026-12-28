@@ -1,6 +1,6 @@
 ## Directive 2006/112/CE du Conseil du 28 novembre 2006 relative au système commun de taxe sur la valeur ajoutée, Annexe III
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2024-01-01 | CELEX 02006L0112-20240101
 
 ANNEXE III
 
@@ -56,7 +56,7 @@ LISTE DES LIVRAISONS DE BIENS ET DES PRESTATIONS DE SERVICES POUVANT FAIRE L’O
 
 21) la coiffure;
 
-22) la livraison d’électricité, de chauffage urbain et de refroidissement urbain, et de biogaz produit à partir des matières premières énumérées dans la liste figurant à l’annexe IX, partie A, de la directive (UE) 2018/2001 du Parlement européen et du Conseil ( <sup>27</sup> ); la livraison et l’installation de systèmes de chauffage à haut rendement et à faibles émissions (P) répondant aux critères de référence en matière d’émissions établis respectivement à l’annexe V du règlement (UE) 2015/1189 de la Commission ( <sup>28</sup> ) et à l’annexe V du règlement (UE) 2015/1185 de la Commission ( <sup>29</sup> ) et ayant reçu une étiquette énergétique de l’UE qui atteste que le critère visé à l’article 7, paragraphe 2, du règlement (UE) 2017/1369 du Parlement européen et du Conseil ( <sup>30</sup> ) est rempli; et, jusqu’au 1<sup>er</sup> janvier 2030, la livraison de gaz naturel et de bois de chauffage;
+22) la livraison d’électricité, de chauffage urbain et de refroidissement urbain, et de biogaz produit à partir des matières premières énumérées dans la liste figurant à l’annexe IX, partie A, de la directive (UE) 2018/2001 du Parlement européen et du Conseil; la livraison et l’installation de systèmes de chauffage à haut rendement et à faibles émissions (P) répondant aux critères de référence en matière d’émissions établis respectivement à l’annexe V du règlement (UE) 2015/1189 de la Commission et à l’annexe V du règlement (UE) 2015/1185 de la Commission et ayant reçu une étiquette énergétique de l’UE qui atteste que le critère visé à l’article 7, paragraphe 2, du règlement (UE) 2017/1369 du Parlement européen et du Conseil est rempli; et, jusqu’au 1<sup>er</sup> janvier 2030, la livraison de gaz naturel et de bois de chauffage;
 
 23) les plantes vivantes et autres produits de la floriculture, y compris les bulbes, le coton, les racines et produits similaires, les fleurs coupées et les feuillages pour ornement;
 

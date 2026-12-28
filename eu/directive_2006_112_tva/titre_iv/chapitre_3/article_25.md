@@ -2,7 +2,7 @@
 
 _TITRE IV OPÉRATIONS IMPOSABLES > CHAPITRE 3 Prestations de services_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Une prestation de services peut consister, entre autres, en une des opérations suivantes:
 

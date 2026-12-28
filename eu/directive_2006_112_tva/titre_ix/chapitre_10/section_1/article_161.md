@@ -2,7 +2,7 @@
 
 _TITRE IX EXONÉRATIONS > CHAPITRE 10 Exonérations des opérations liées au trafic international de biens > Section 1 Entrepôts douaniers, entrepôts autres que douaniers et régimes similaires_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Les États membres peuvent exonérer les livraisons de biens suivantes ainsi que les prestations de services y afférentes:
 

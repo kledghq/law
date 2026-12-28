@@ -2,7 +2,7 @@
 
 _TITRE XII RÉGIMES PARTICULIERS > CHAPITRE 3 Régime particulier des agences de voyages_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Si les opérations pour lesquelles l'agence de voyages a recours à d'autres assujettis sont effectuées par ces derniers en dehors de la Communauté, la prestation de services de l'agence est assimilée à une activité d'intermédiaire exonérée en vertu de l'article 153.
 

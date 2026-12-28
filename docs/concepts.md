@@ -16,8 +16,9 @@ That file is one Catala module, and one module of the package.
 
 The same holds outside the codes: a décret, an arrêté, a loi or an
 ordonnance (`codes/textes_non_codifies/`), an ANC regulation (`normes/`), an
-agreement of the social partners (`accords/`), and a part of a tax form
-(`formulaires/`), where the "text" is the form and its notice.
+agreement of the social partners (`accords/`), a text of the European Union
+(`eu/`), and a part of a tax form (`formulaires/`), where the "text" is the
+form and its notice.
 
 ## From the Catala to TypeScript
 
@@ -82,6 +83,7 @@ number:
 | Décrets, arrêtés, lois, ordonnances | kind, date or number, article | `Decret_2024_951_1`, `Arrete_2026_06_26_341315_1`, `Ordonnance_2025_1247_49` |
 | ANC regulations | `Pcg_<n>` (PCG), `Pcg2019_<n>` (the PCG as it read before règlement 2022-06) | `Pcg_1121_1`, `Pcg2019_932_1` |
 | Agreements | the agreement and the article | `Agirc_arrco_32`, `Unedic_2024_reglement_49` |
+| Texts of the European Union | the text and the article; the countries they name: `Eu_pays_types` | `Tue_52`, `Directive_2006_112_369_octies`, `Reglement_2011_282_61`, `Accord_retrait_127`, `Eee_2` |
 | Parts of tax forms | form, millésime, part | `Ca3_2026_cadre_b`, `F2033_2026_2033_b`, `Acompte2571_2026_releve` |
 
 The number keeps the letter of the part of the code (`l` législative, `r`

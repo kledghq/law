@@ -2,7 +2,7 @@
 
 _TITRE XI OBLIGATIONS DES ASSUJETTIS ET DE CERTAINES PERSONNES NON ASSUJETTIES > CHAPITRE 7 Dispositions diverses_
 
-### Version consolidée du 2025-04-14 au 2030-07-01 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 au 2030-07-01 | CELEX 02006L0112-20190101
 
 Les États membres peuvent prévoir d'autres obligations qu'ils jugeraient nécessaires pour assurer l'exacte perception de la TVA et pour éviter la fraude, sous réserve du respect de l'égalité de traitement des opérations intérieures et des opérations effectuées entre États membres par des assujettis, et à condition que ces obligations ne donnent pas lieu dans les échanges entre les États membres à des formalités liées au passage d'une frontière.
 

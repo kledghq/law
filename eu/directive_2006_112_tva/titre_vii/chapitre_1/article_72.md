@@ -2,7 +2,7 @@
 
 _TITRE VII BASE D'IMPOSITION > CHAPITRE 1 Définition_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Aux fins de la présente directive, on entend par «valeur normale», le montant total qu'un acquéreur ou un preneur, se trouvant au stade de commercialisation auquel est effectuée la livraison de biens ou la prestation de services, devrait payer, dans des conditions de pleine concurrence, à un fournisseur ou prestataire indépendant sur le territoire de l'État membre dans lequel l'opération est imposable, pour se procurer à ce moment les biens ou les services en question.
 

@@ -1,6 +1,6 @@
 ## Directive 2006/112/CE du Conseil du 28 novembre 2006 relative au système commun de taxe sur la valeur ajoutée, Annexe XII
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2025-01-01 | CELEX 02006L0112-20250101
 
 ANNEXE XII
 
@@ -163,14 +163,14 @@ TABLEAU DE CORRESPONDANCE
 |  | Article 13, titre B, point c) |  |  | Article 136, points a) et b) |
 |  | Article 13, titre B, point d) |  |  | — |
 |  | Article 13, titre B, points d) 1) à 5) |  |  | Article 135, paragraphe 1, points b) à f) |
-|  | C1 Article 13, titre B, point d) 5), 1<sup>er</sup> et 2<sup>e</sup> tirets |  |  | Article 135, paragraphe 1, point f) |
+|  | Article 13, titre B, point d) 5), 1<sup>er</sup> et 2<sup>e</sup> tirets |  |  | Article 135, paragraphe 1, point f) |
 |  | Article 13, titre B, point d) 6) |  |  | Article 135, paragraphe 1, point g) |
 |  | Article 13, titre B, points e) à h) |  |  | Article 135, paragraphe 1, points h) à k) |
 |  | Article 13, titre C, 1<sup>er</sup> alinéa, point a) |  |  | Article 137, paragraphe 1, point d) |
 |  | Article 13, titre C, 1<sup>er</sup> alinéa, point b) |  |  | Article 137, paragraphe 1, points a), b) et c) |
 |  | Article 13, titre C, 2<sup>ème</sup> alinéa |  |  | Article 137, paragraphe 2, 1<sup>er</sup> et 2<sup>ème</sup> alinéas |
 |  | Article 14, paragraphe 1, phrase liminaire |  |  | Article 131 |
-|  | Article 14, paragraphe 1, point a) |  |  | C1 Article 143, point a) |
+|  | Article 14, paragraphe 1, point a) |  |  | Article 143, point a) |
 |  | Article 14, paragraphe 1, point d), 1<sup>er</sup> et 2<sup>ème</sup> alinéas |  |  | Article 143, points b) et c) |
 |  | Article 14, paragraphe 1, point e) |  |  | Article 143, point e) |
 |  | Article 14, paragraphe 1, point g), 1<sup>er</sup> à 4<sup>ème</sup> tirets |  |  | Article 143, points f) à i) |
@@ -267,7 +267,7 @@ TABLEAU DE CORRESPONDANCE
 |  | Article 24, paragraphe 7 |  |  | Article 291 |
 |  | Article 24, paragraphe 8, points a), b) et c) |  |  | Article 293, points 1), 2) et 3) |
 |  | Article 24, paragraphe 9 |  |  | Article 294 |
-|  | C1 Article 24 bis, 1<sup>er</sup> alinéa, 1<sup>er</sup> à 10<sup>e</sup> tirets |  |  | Article 287, points 7) à 16) |
+|  | Article 24 bis, 1<sup>er</sup> alinéa, 1<sup>er</sup> à 10<sup>e</sup> tirets |  |  | Article 287, points 7) à 16) |
 |  | Article 24 bis, 2<sup>e</sup> alinéa |  |  | — |
 |  | Article 25, paragraphe 1 |  |  | Article 296, paragraphe 1 |
 |  | Article 25, paragraphe 2, 1<sup>er</sup> à 8<sup>ème</sup> tirets |  |  | Article 295, paragraphe 1, points 1) à 8) |
@@ -354,7 +354,7 @@ TABLEAU DE CORRESPONDANCE
 |  | Article 26 ter, titre G, paragraphe 1, 1<sup>er</sup> alinéa |  |  | Article 352 |
 |  | Article 26 ter, titre G, paragraphe 1, 2<sup>ème</sup> alinéa |  |  | — |
 |  | Article 26 ter, titre G, paragraphe 2, point a) |  |  | Article 353 |
-|  | Article 26 ter, titre G, paragraphe 2, point b), 1<sup>ère</sup> et 2<sup>ème</sup> phrases |  |  | C1 Article 198, paragraphes 1 et 3 |
+|  | Article 26 ter, titre G, paragraphe 2, point b), 1<sup>ère</sup> et 2<sup>ème</sup> phrases |  |  | Article 198, paragraphes 1 et 3 |
 |  | Article 26 quater, titre A, points a) à e) |  |  | Article 358, points 1) à 5) |
 |  | Article 26 quater, titre B, paragraphe 1 |  |  | Article 359 |
 |  | Article 26 quater, titre B, paragraphe 2, 1<sup>er</sup> alinéa |  |  | Article 360 |
@@ -787,7 +787,7 @@ TABLEAU DE CORRESPONDANCE
 |  |  |  | Annexe VII, paragraphe 7, point 1), 6<sup>ème</sup> alinéa, de l'acte d'adhésion de 2003 | Article 383, point b) |
 |  |  |  | Annexe VIII, paragraphe 7, point 1) a), de l'acte d'adhésion de 2003 | — |
 |  |  |  | Annexe VIII, paragraphe 7, point 1) b), 2<sup>ème</sup> alinéa, de l'acte d'adhésion de 2003 | Article 384, point a) |
-|  |  |  | C1 Annexe VIII, paragraphe 7, point 1) b), 3e alinéa, de l’acte d’adhésion de 2003 | Article 384, point b) |
+|  |  |  | Annexe VIII, paragraphe 7, point 1) b), 3e alinéa, de l’acte d’adhésion de 2003 | Article 384, point b) |
 |  |  |  | Annexe IX, paragraphe 8, point 1), de l'acte d'adhésion de 2003 | Article 385 |
 |  |  |  | Annexe X, paragraphe 7, point 1) a), i) et ii) de l'acte d'adhésion de 2003 | Article 126, points a) et b) |
 |  |  |  | Annexe X, paragraphe 7, point 1) c), de l'acte d'adhésion de 2003 | Article 386 |

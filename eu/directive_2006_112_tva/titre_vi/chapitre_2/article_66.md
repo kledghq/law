@@ -2,7 +2,7 @@
 
 _TITRE VI FAIT GÉNÉRATEUR ET EXIGIBILITÉ DE LA TAXE > CHAPITRE 2 Livraisons de biens et prestations de services_
 
-### Version consolidée du 2025-04-14 au 2027-01-01 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 au 2027-01-01 | CELEX 02006L0112-20190101
 
 Par dérogation aux articles 63, 64 et 65, les États membres peuvent prévoir que la taxe devient exigible pour certaines opérations ou certaines catégories d'assujettis à un des moments suivants:
 

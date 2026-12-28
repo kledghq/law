@@ -2,6 +2,10 @@
 
 _TITRE XI OBLIGATIONS DES ASSUJETTIS ET DE CERTAINES PERSONNES NON ASSUJETTIES > CHAPITRE 3 Facturation > Section 5 Factures papier et factures électroniques_
 
+### Version consolidée du 2019-01-01 au 2025-04-14 | CELEX 02006L0112-20190101
+
+L'utilisation d'une facture électronique est soumise à l'acceptation du destinataire.
+
 ### Version consolidée du 2025-04-14 au 2030-07-01 | CELEX 02006L0112-20250414
 
 L'utilisation d'une facture électronique est soumise à l'acceptation du destinataire.

@@ -2,6 +2,6 @@
 
 _TITRE XII RÉGIMES PARTICULIERS > CHAPITRE 5 Régime particulier applicable à l'or d'investissement > Section 3 Option de taxation_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Lorsque le fournisseur a exercé le droit d'opter pour la taxation prévu aux articles 348 et 349, les États membres accordent à l'agent le droit d'opter pour la taxation des services visés à l'article 347.

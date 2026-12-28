@@ -2,7 +2,7 @@
 
 _TITRE XI OBLIGATIONS DES ASSUJETTIS ET DE CERTAINES PERSONNES NON ASSUJETTIES > CHAPITRE 2 Identification_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 1. Les États membres prennent les mesures nécessaires pour que soient identifiées par un numéro individuel les personnes suivantes:
 
@@ -15,3 +15,5 @@ c) tout assujetti qui effectue sur leur territoire respectif des acquisitions in
 d) tout assujetti qui reçoit, sur leur territoire respectif, des prestations de services pour lesquelles il est redevable de la TVA en vertu de l’article 196;
 
 e) tout assujetti qui est établi sur leur territoire respectif et qui effectue, sur le territoire d’un autre État membre, des prestations de services pour lesquelles seul le preneur est redevable de la TVA en vertu de l’article 196.
+
+2. Les États membres peuvent ne pas identifier certains assujettis qui effectuent des opérations à titre occasionnel telles que prévues à l'article 12.

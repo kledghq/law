@@ -4,10 +4,13 @@ export {
   Nature,
   Territoire,
   Texte,
+  etatDuSiege,
   retenue,
   texteApplicable,
 } from '../generated/Cgi_182_b.js'
 export type {
+  EtatDuSiege,
+  EtatDuSiegeIn,
   Retenue,
   RetenueIn,
   TexteApplicable,

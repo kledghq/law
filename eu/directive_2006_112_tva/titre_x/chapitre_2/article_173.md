@@ -2,7 +2,9 @@
 
 _TITRE X DÉDUCTIONS > CHAPITRE 2 Prorata de déduction_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
+
+1. En ce qui concerne les biens et les services utilisés par un assujetti pour effectuer à la fois des opérations ouvrant droit à déduction visées aux articles 168, 169 et 170 et des opérations n'ouvrant pas droit à déduction, la déduction n'est admise que pour la partie de la TVA qui est proportionnelle au montant afférent aux premières opérations.
 
 Le prorata de déduction est déterminé, conformément aux articles 174 et 175, pour l'ensemble des opérations effectuées par l'assujetti.
 

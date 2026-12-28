@@ -2,7 +2,7 @@
 
 _TITRE XII RÉGIMES PARTICULIERS > CHAPITRE 4 Régimes particuliers applicables dans le domaine des biens d'occasion, des objets d'art, de collection ou d'antiquité > Section 2 Régime particulier des assujettis-revendeurs > Sous-section 1 Régime de la marge bénéficiaire_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 La base d'imposition des livraisons de biens visées à l'article 314 est constituée par la marge bénéficiaire réalisée par l'assujetti-revendeur, diminuée du montant de la TVA afférente à la marge bénéficiaire elle-même.
 

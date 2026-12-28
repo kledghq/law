@@ -2,7 +2,7 @@
 
 _TITRE IV OPÉRATIONS IMPOSABLES > CHAPITRE 1 Livraisons de biens_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Les États membres peuvent considérer que, à l'occasion de la transmission, à titre onéreux ou à titre gratuit ou sous forme d'apport à une société, d'une universalité totale ou partielle de biens, aucune livraison de biens n'est intervenue et que le bénéficiaire continue la personne du cédant.
 

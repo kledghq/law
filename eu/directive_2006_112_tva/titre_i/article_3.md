@@ -2,7 +2,7 @@
 
 _TITRE PREMIER OBJET ET CHAMP D'APPLICATION_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 1. Par dérogation aux dispositions de l'article 2, paragraphe 1, point b) i), ne sont pas soumises à la TVA les opérations suivantes:
 
@@ -17,5 +17,7 @@ a) le montant global des acquisitions intracommunautaires de biens ne dépasse p
 b) le montant global des acquisitions intracommunautaires de biens n'a pas dépassé, au cours de l'année civile précédente, le seuil prévu au point a).
 
 Le seuil qui sert de référence est constitué par le montant global, hors TVA due ou acquittée dans l'État membre de départ de l'expédition ou du transport des biens, des acquisitions intracommunautaires de biens telles que visées au paragraphe 1, point b).
+
+3. Les États membres accordent aux assujettis et aux personnes morales non assujetties susceptibles de bénéficier des dispositions du paragraphe 1, point b), le droit d'opter pour le régime général prévu à l'article 2, paragraphe 1, point b) i).
 
 Les États membres déterminent les modalités d'exercice de l'option visée au premier alinéa qui, en tout état de cause, couvre une période de deux années civiles.

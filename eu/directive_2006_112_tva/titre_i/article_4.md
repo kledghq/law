@@ -2,7 +2,7 @@
 
 _TITRE PREMIER OBJET ET CHAMP D'APPLICATION_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Outre les opérations visées à l'article 3, ne sont pas soumises à la TVA les opérations suivantes:
 

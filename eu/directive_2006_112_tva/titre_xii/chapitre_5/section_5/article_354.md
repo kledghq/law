@@ -2,7 +2,7 @@
 
 _TITRE XII RÉGIMES PARTICULIERS > CHAPITRE 5 Régime particulier applicable à l'or d'investissement > Section 5 Droits et obligations particulières des négociants en or d'investissement_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Lorsque la livraison ultérieure de l'or d'investissement qu'il effectue est exonérée en vertu du présent chapitre, l'assujetti a le droit de déduire les montants suivants:
 

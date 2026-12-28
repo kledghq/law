@@ -2,6 +2,6 @@
 
 _TITRE IV OPÉRATIONS IMPOSABLES > CHAPITRE 2 Acquisitions intracommunautaires de biens_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Les États membres prennent les mesures assurant que sont qualifiées d'acquisitions intracommunautaires de biens les opérations qui, si elles avaient été effectuées sur leur territoire par un assujetti agissant en tant que tel, auraient été qualifiées de livraisons de biens.

@@ -2,7 +2,7 @@
 
 _TITRE XII RÉGIMES PARTICULIERS > CHAPITRE 3 Régime particulier des agences de voyages_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Les opérations effectuées, dans les conditions prévues à l'article 306, par l'agence de voyages pour la réalisation du voyage sont considérées comme une prestation de services unique de l'agence de voyages au voyageur.
 

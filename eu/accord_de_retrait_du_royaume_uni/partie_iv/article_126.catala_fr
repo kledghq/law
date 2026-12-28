@@ -1,0 +1,93 @@
+> Module Accord_retrait_126
+
+> Usage de Accord_retrait_185
+
+## Accord sur le retrait du Royaume-Uni de Grande-Bretagne et d'Irlande du Nord de l'Union européenne et de la Communauté européenne de l'énergie atomique, Article 126, Période de transition
+
+_QUATRIÈME PARTIE TRANSITION_
+
+**La période de transition de l'accord de retrait du Royaume-Uni.**
+PériodeDeTransition donne le premier et le dernier jour de la période de
+transition et si elle est en cours à la date d'appréciation : elle commence
+à la date d'entrée en vigueur de l'accord (module Accord_retrait_185, le 1er
+février 2020) et se termine le 31 décembre 2020. Elle n'a pas été
+prolongée (article 132, paragraphe 1 : le comité mixte pouvait la prolonger
+par une décision adoptée avant le 1er juillet 2020 ; il n'en a adopté
+aucune) : un fait, et la prolongation n'est donc pas écrite. Versions tenues : le texte publié au Journal officiel, en vigueur
+depuis le 1er février 2020. Avant le 2020-02-01, TexteApplicable donne
+AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Accordretrait126_2020_02_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PériodeDeTransition:
+  entrée date_appréciation contenu date
+  résultat début contenu date
+  résultat fin contenu date
+  résultat en_cours contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2020-02-01|
+  conséquence égal à Accordretrait126_2020_02_01
+```
+
+### Version du 2020-02-01 | CELEX 12020W/TXT
+
+Source : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:12020W/TXT
+
+Une période de transition ou de mise en œuvre est fixée, laquelle commence à
+la date d'entrée en vigueur du présent accord et se termine le 31 décembre
+2020.
+
+```catala
+champ d'application PériodeDeTransition:
+  # « commence à la date d'entrée en vigueur du présent accord »
+  définition début égal à
+    (résultat de Accord_retrait_185.EntréeEnVigueur avec
+      { -- date_appréciation: date_appréciation }).date_entrée_en_vigueur
+  # « et se termine le 31 décembre 2020 »
+  définition fin égal à |2020-12-31|
+  définition en_cours égal à
+    date_appréciation >= début et date_appréciation <= fin
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestBornes:
+  résultat veille contenu PériodeDeTransition
+  résultat premier_jour contenu PériodeDeTransition
+  résultat dernier_jour contenu PériodeDeTransition
+  résultat lendemain contenu PériodeDeTransition
+
+champ d'application TestBornes:
+  définition veille égal à
+    résultat de PériodeDeTransition avec { -- date_appréciation: |2020-01-31| }
+  définition premier_jour égal à
+    résultat de PériodeDeTransition avec { -- date_appréciation: |2020-02-01| }
+  définition dernier_jour égal à
+    résultat de PériodeDeTransition avec { -- date_appréciation: |2020-12-31| }
+  définition lendemain égal à
+    résultat de PériodeDeTransition avec { -- date_appréciation: |2021-01-01| }
+  assertion non veille.en_cours
+  assertion premier_jour.en_cours
+  assertion premier_jour.début = |2020-02-01|
+  assertion dernier_jour.en_cours
+  assertion non lendemain.en_cours
+```

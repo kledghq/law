@@ -1,0 +1,241 @@
+> Module Eee_2
+
+> Usage de Eu_pays_types
+
+## Accord sur l'Espace économique européen, Article 2
+
+_PREMIÈRE PARTIE LES OBJECTIFS ET LES PRINCIPES_
+
+**Si un pays est un État de l'AELE partie à l'accord sur l'Espace
+économique européen.** ÉtatDeLAELE donne, pour un pays (module
+Eu_pays_types) et une date d'appréciation, s'il est l'un des « États de
+l'AELE » que le point b) définit : l'Islande, la Principauté de
+Liechtenstein et le Royaume de Norvège. Ce sont les États parties à
+l'accord qui ne sont pas membres de l'Union : l'appelant en tire « un autre
+Etat partie à l'accord sur l'Espace économique européen » (par exemple au I
+bis de l'article 182 B du code général des impôts, module Cgi_182_b). Les
+autres définitions ne sont pas écrites. Versions tenues : les versions
+consolidées en vigueur depuis le 23 août 2018 ; celle du 16 février 2023
+porte au point b) un reste d'une modification supprimée (« la République
+d' »), recopié tel quel, que la version du 14 juin 2023 n'a plus : la
+liste des trois États est la même dans les trois. Avant le 2018-08-23,
+TexteApplicable donne AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Eee2_2018_08_23
+  -- Eee2_2023_02_16
+  -- Eee2_2023_06_14
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ÉtatDeLAELE:
+  entrée date_appréciation contenu date
+  entrée pays contenu Eu_pays_types.Pays
+  interne texte contenu Texte
+  résultat état_de_l_aele contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-08-23|
+  conséquence égal à Eee2_2018_08_23
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-02-16|
+  conséquence égal à Eee2_2023_02_16
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2023-06-14|
+  conséquence égal à Eee2_2023_06_14
+```
+
+### Version consolidée du 2018-08-23 au 2023-02-16 | CELEX 01994A0103(01)-20180823
+
+Source : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:01994A0103(01)-20180823
+
+Aux fins du présent accord, on entend par:
+
+a) «accord», le texte de l'accord, ses protocoles et ses annexes ainsi que les
+actes auxquels il est fait référence;
+
+b) «États de l'AELE», l'Islande, la Principauté de Liechtenstein et le Royaume
+de Norvège;
+
+c) «parties contractantes» pour ce qui concerne la Communauté et ses États
+membres, soit la Communauté et ses États membres, soit la Communauté, soit les
+États membres. Le sens à donner à ces termes dans chaque cas sera déduit des
+dispositions pertinentes du présent accord et des compétences respectives de
+la Communauté et de ses États membres, telles qu'elles découlent du traité
+instituant la Communauté économique européenne;
+
+d) «Acte d'adhésion du 16 avril 2003», l'acte relatif aux conditions
+d'adhésion à l'Union européenne de la République tchèque, de la République
+d'Estonie, de la République de Chypre, de la République de Lettonie, de la
+République de Lituanie, de la République de Hongrie, de la République de
+Malte, de la République de Pologne, de la République de Slovénie et de la
+République slovaque, et aux adaptations des traités sur lesquels est fondée
+l'Union européenne, adopté à Athènes le 16 avril 2003;
+
+e) «acte d'adhésion du 25 avril 2005», l'acte relatif aux conditions
+d'adhésion à l'Union européenne de la République de Bulgarie et de la Roumanie
+et aux adaptations des traités sur lesquels est fondée l'Union européenne,
+adopté à Luxembourg le 25 avril 2005;
+
+f) on entend par «acte d'adhésion du 9 décembre 2011», acte relatif aux
+conditions d'adhésion à l'Union européenne de la République de Croatie et aux
+adaptations du traité sur l'Union européenne, du traité sur le fonctionnement
+de l'Union européenne et du traité instituant la Communauté européenne de
+l'énergie atomique, signé à Bruxelles le 9 décembre 2011.
+
+### Version consolidée du 2023-02-16 au 2023-06-14 | CELEX 01994A0103(01)-20230216
+
+Source : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:01994A0103(01)-20230216
+
+Aux fins du présent accord, on entend par:
+
+a) «accord», le texte de l'accord, ses protocoles et ses annexes ainsi que les
+actes auxquels il est fait référence;
+
+b) «États de l'AELE», la République d' l'Islande, la Principauté de
+Liechtenstein et le Royaume de Norvège;
+
+c) «parties contractantes» pour ce qui concerne la Communauté et ses États
+membres, soit la Communauté et ses États membres, soit la Communauté, soit les
+États membres. Le sens à donner à ces termes dans chaque cas sera déduit des
+dispositions pertinentes du présent accord et des compétences respectives de
+la Communauté et de ses États membres, telles qu'elles découlent du traité
+instituant la Communauté économique européenne et du traité instituant la
+Communauté européenne du charbon et de l'acier;
+
+d) «Acte d'adhésion du 16 avril 2003», l'acte relatif aux conditions
+d'adhésion à l'Union européenne de la République tchèque, de la République
+d'Estonie, de la République de Chypre, de la République de Lettonie, de la
+République de Lituanie, de la République de Hongrie, de la République de
+Malte, de la République de Pologne, de la République de Slovénie et de la
+République slovaque, et aux adaptations des traités sur lesquels est fondée
+l'Union européenne, adopté à Athènes le 16 avril 2003;
+
+e) «acte d'adhésion du 25 avril 2005», l'acte relatif aux conditions
+d'adhésion à l'Union européenne de la République de Bulgarie et de la Roumanie
+et aux adaptations des traités sur lesquels est fondée l'Union européenne,
+adopté à Luxembourg le 25 avril 2005;
+
+f) on entend par «acte d'adhésion du 9 décembre 2011», acte relatif aux
+conditions d'adhésion à l'Union européenne de la République de Croatie et aux
+adaptations du traité sur l'Union européenne, du traité sur le fonctionnement
+de l'Union européenne et du traité instituant la Communauté européenne de
+l'énergie atomique, signé à Bruxelles le 9 décembre 2011.
+
+### Version consolidée du 2023-06-14 | CELEX 01994A0103(01)-20230614
+
+Source : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:01994A0103(01)-20230614
+
+Aux fins du présent accord, on entend par:
+
+a) «accord», le texte de l'accord, ses protocoles et ses annexes ainsi que les
+actes auxquels il est fait référence;
+
+b) «États de l'AELE», l'Islande, la Principauté de Liechtenstein et le Royaume
+de Norvège;
+
+c) «parties contractantes» pour ce qui concerne la Communauté et ses États
+membres, soit la Communauté et ses États membres, soit la Communauté, soit les
+États membres. Le sens à donner à ces termes dans chaque cas sera déduit des
+dispositions pertinentes du présent accord et des compétences respectives de
+la Communauté et de ses États membres, telles qu'elles découlent du traité
+instituant la Communauté économique européenne;
+
+d) «Acte d'adhésion du 16 avril 2003», l'acte relatif aux conditions
+d'adhésion à l'Union européenne de la République tchèque, de la République
+d'Estonie, de la République de Chypre, de la République de Lettonie, de la
+République de Lituanie, de la République de Hongrie, de la République de
+Malte, de la République de Pologne, de la République de Slovénie et de la
+République slovaque, et aux adaptations des traités sur lesquels est fondée
+l'Union européenne, adopté à Athènes le 16 avril 2003;
+
+e) «acte d'adhésion du 25 avril 2005», l'acte relatif aux conditions
+d'adhésion à l'Union européenne de la République de Bulgarie et de la Roumanie
+et aux adaptations des traités sur lesquels est fondée l'Union européenne,
+adopté à Luxembourg le 25 avril 2005;
+
+f) on entend par «acte d'adhésion du 9 décembre 2011», acte relatif aux
+conditions d'adhésion à l'Union européenne de la République de Croatie et aux
+adaptations du traité sur l'Union européenne, du traité sur le fonctionnement
+de l'Union européenne et du traité instituant la Communauté européenne de
+l'énergie atomique, signé à Bruxelles le 9 décembre 2011.
+
+```catala
+champ d'application ÉtatDeLAELE:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Point b) : « «États de l'AELE», l'Islande, la Principauté de
+  # Liechtenstein et le Royaume de Norvège », dans chacune des versions
+  # tenues.
+  définition état_de_l_aele égal à
+    non (texte sous forme AucunTexte) et
+    (selon pays sous forme
+     -- Eu_pays_types.Pays.IS: vrai
+     -- Eu_pays_types.Pays.LI: vrai
+     -- Eu_pays_types.Pays.NO: vrai
+     -- n'importe quel: faux)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestÉtats:
+  résultat islande contenu booléen
+  résultat liechtenstein contenu booléen
+  résultat norvège_2019 contenu booléen
+  résultat norvège_2023 contenu booléen
+  résultat france contenu booléen
+  résultat autre_pays contenu booléen
+
+champ d'application TestÉtats:
+  définition islande égal à
+    (résultat de ÉtatDeLAELE avec {
+      -- date_appréciation: |2026-01-01|
+      -- pays: Eu_pays_types.Pays.IS }).état_de_l_aele
+  définition liechtenstein égal à
+    (résultat de ÉtatDeLAELE avec {
+      -- date_appréciation: |2026-01-01|
+      -- pays: Eu_pays_types.Pays.LI }).état_de_l_aele
+  définition norvège_2019 égal à
+    (résultat de ÉtatDeLAELE avec {
+      -- date_appréciation: |2019-01-01|
+      -- pays: Eu_pays_types.Pays.NO }).état_de_l_aele
+  définition norvège_2023 égal à
+    (résultat de ÉtatDeLAELE avec {
+      -- date_appréciation: |2023-03-01|
+      -- pays: Eu_pays_types.Pays.NO }).état_de_l_aele
+  définition france égal à
+    (résultat de ÉtatDeLAELE avec {
+      -- date_appréciation: |2026-01-01|
+      -- pays: Eu_pays_types.Pays.FR }).état_de_l_aele
+  définition autre_pays égal à
+    (résultat de ÉtatDeLAELE avec {
+      -- date_appréciation: |2026-01-01|
+      -- pays: Eu_pays_types.Pays.AutrePays }).état_de_l_aele
+  assertion islande
+  assertion liechtenstein
+  assertion norvège_2019
+  assertion norvège_2023
+  assertion non france
+  assertion non autre_pays
+```

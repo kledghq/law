@@ -2,7 +2,7 @@
 
 _TITRE XI OBLIGATIONS DES ASSUJETTIS ET DE CERTAINES PERSONNES NON ASSUJETTIES > CHAPITRE 3 Facturation > Section 1 Définition_
 
-### Version consolidée du 2025-04-14 au 2030-07-01 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 au 2030-07-01 | CELEX 02006L0112-20190101
 
 Aux fins de la présente directive, on entend par «facture électronique» une facture qui contient les informations exigées dans la présente directive, qui a été émise et reçue sous une forme électronique, quelle qu'elle soit.
 

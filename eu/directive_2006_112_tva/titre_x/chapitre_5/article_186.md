@@ -2,6 +2,6 @@
 
 _TITRE X DÉDUCTIONS > CHAPITRE 5 Régularisation des déductions_
 
-### Version consolidée du 2025-04-14 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 | CELEX 02006L0112-20190101
 
 Les États membres déterminent les modalités d'application des articles 184 et 185.

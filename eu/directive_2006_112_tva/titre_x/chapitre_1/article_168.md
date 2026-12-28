@@ -2,7 +2,7 @@
 
 _TITRE X DÉDUCTIONS > CHAPITRE 1 Naissance et étendue du droit à déduction_
 
-### Version consolidée du 2025-04-14 au 2030-07-01 | CELEX 02006L0112-20250414
+### Version consolidée du 2019-01-01 au 2030-07-01 | CELEX 02006L0112-20190101
 
 Dans la mesure où les biens et les services sont utilisés pour les besoins de ses opérations taxées, l'assujetti a le droit, dans l'État membre dans lequel il effectue ces opérations, de déduire du montant de la taxe dont il est redevable les montants suivants:
 

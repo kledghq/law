@@ -1,0 +1,225 @@
+> Module Accord_retrait_127
+
+> Usage de Eu_pays_types
+> Usage de Tue_52
+> Usage de Accord_retrait_126
+
+## Accord sur le retrait du Royaume-Uni de Grande-Bretagne et d'Irlande du Nord de l'Union européenne et de la Communauté européenne de l'énergie atomique, Article 127, Portée des dispositions transitoires
+
+_QUATRIÈME PARTIE TRANSITION_
+
+**Si une référence aux États membres dans le droit de l'Union inclut un
+pays à une date.** RéférenceAuxÉtatsMembres donne, pour un pays et une date
+d'appréciation, si une référence aux États membres dans le droit de l'Union
+s'entend comme l'incluant : un État membre (article 52 du traité sur l'Union
+européenne, module Tue_52) ou, pendant la période de transition (article
+126, module Accord_retrait_126, du 1er février au 31 décembre 2020), le
+Royaume-Uni (paragraphe 6). Ce champ sert le droit de la taxe sur la valeur
+ajoutée (directive 2006/112/CE et ses mesures d'exécution) ; les dérogations
+du paragraphe 1, deuxième alinéa, et du paragraphe 7 (coopérations
+renforcées, politique de défense, informations sensibles, recrutement des
+agents de l'Union) ne le concernent pas et ne sont pas écrites, pas plus que
+les « disposition[s] contraire[s] » d'autres articles de l'accord. Après la
+période de transition, le protocole sur l'Irlande et l'Irlande du Nord
+applique encore la directive aux biens en Irlande du Nord (article 8 et
+annexe 3 du protocole) : il n'est pas tenu ici, et ce champ prend le
+Royaume-Uni entier. Versions tenues : le texte publié au Journal officiel,
+en vigueur depuis le 1er février 2020. Avant le 2020-02-01, TexteApplicable
+donne AucunTexte, et la référence est aux seuls États membres.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Accordretrait127_2020_02_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application RéférenceAuxÉtatsMembres:
+  entrée date_appréciation contenu date
+  entrée pays contenu Eu_pays_types.Pays
+  interne texte contenu Texte
+  interne état_membre contenu booléen
+  résultat inclus contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2020-02-01|
+  conséquence égal à Accordretrait127_2020_02_01
+```
+
+### Version du 2020-02-01 | CELEX 12020W/TXT
+
+Source : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:12020W/TXT
+
+1. Sauf disposition contraire du présent accord, le droit de l'Union est
+applicable au Royaume-Uni et sur son territoire pendant la période de
+transition.
+
+Toutefois, les dispositions suivantes des traités et des actes adoptés par les
+institutions, organes et organismes de l'Union ne sont pas applicables au
+Royaume-Uni et sur son territoire pendant la période de transition:
+
+a) les dispositions des traités et des actes qui, en vertu du protocole
+n<sup>o</sup> 15 sur certaines dispositions relatives au Royaume-Uni de
+Grande-Bretagne et d'Irlande du Nord, du protocole n<sup>o</sup> 19 sur
+l'acquis de Schengen intégré dans le cadre de l'Union européenne ou du
+protocole n<sup>o</sup> 21 sur la position du Royaume-Uni et de l'Irlande à
+l'égard de l'espace de liberté, de sécurité et de justice, ou en vertu des
+dispositions des traités sur la coopération renforcée, ne liaient pas le
+Royaume-Uni et n'étaient pas contraignantes sur son territoire avant la date
+d'entrée en vigueur du présent accord, ainsi que les actes modifiant ces
+actes;
+
+b) l'Article 11, paragraphe 4, du TUE, l'Article 20, paragraphe 2, point b),
+l'Article 22 et l'Article 24, premier alinéa, du TFUE, les Articles 39 et 40
+de la Charte des droits fondamentaux de l'Union européenne, ainsi que les
+actes adoptés sur la base de ces dispositions.
+
+2. Si l'Union et le Royaume-Uni parviennent à un accord régissant leurs
+relations futures dans les domaines de la politique étrangère et de sécurité
+commune et de la politique de sécurité et de défense commune qui devient
+applicable pendant la période de transition, le titre V, chapitre 2, du TUE et
+les actes adoptés sur la base de ces dispositions cessent de s'appliquer au
+Royaume-Uni à compter de la date d'application dudit accord.
+
+3. Pendant la période de transition, le droit de l'Union applicable en vertu
+du paragraphe 1 produit à l'égard du Royaume-Uni et de son territoire les
+mêmes effets juridiques que ceux qu'il produit au sein de l'Union et de ses
+États membres, et est interprété et appliqué selon les mêmes méthodes et
+principes généraux que ceux applicables au sein de l'Union.
+
+4. Le Royaume-Uni ne participe à aucune coopération renforcée:
+
+a) pour laquelle une autorisation a été accordée après la date d'entrée en
+vigueur du présent accord; ou
+
+b) dans le cadre de laquelle aucun acte n'a été adopté avant la date d'entrée
+en vigueur du présent accord.
+
+5. Pendant la période de transition, en ce qui concerne les mesures qui
+modifient, complètent ou remplacent une mesure existante adoptée en vertu de
+la troisième partie, titre V, du TFUE par laquelle le Royaume-Uni est lié
+avant la date d'entrée en vigueur du présent accord, l'Article 5 du protocole
+n<sup>o</sup> 19 sur l'acquis de Schengen intégré dans le cadre de l'Union
+européenne et l'Article 4 bis du protocole n<sup>o</sup> 21 sur la position du
+Royaume-Uni et de l'Irlande à l'égard de l'espace de liberté, de sécurité et
+de justice continuent de s'appliquer mutatis mutandis. Toutefois, le
+Royaume-Uni n'a pas le droit de notifier son souhait de participer à
+l'application de nouvelles mesures en vertu de la troisième partie, titre V,
+du TFUE, autres que celles visées à l'Article 4 bis du protocole n<sup>o</sup>
+21.
+
+Afin de soutenir la poursuite de la coopération entre l'Union et le
+Royaume-Uni, dans les conditions fixées pour la coopération avec les pays
+tiers dans les mesures pertinentes, l'Union peut inviter le Royaume-Uni à
+coopérer en ce qui concerne de nouvelles mesures adoptées en vertu de la
+troisième partie, titre V, du TFUE.
+
+6. Sauf disposition contraire du présent accord, pendant la période de
+transition, toute référence aux États membres dans le droit de l'Union
+applicable en vertu du paragraphe 1, y compris dans sa mise en œuvre et son
+application par les États membres, s'entend comme incluant le Royaume-Uni.
+
+7. Par dérogation au paragraphe 6:
+
+a) aux fins de l'Article 42, paragraphe 6, et de l'Article 46 du TUE et du
+protocole n<sup>o</sup> 10 sur la coopération structurée permanente établie
+par l'Article 42 du TUE, toutes les références faites aux États membres
+s'entendent à l'exclusion du Royaume-Uni. Cela n'exclut pas la possibilité
+pour le Royaume-Uni d'être invité à participer en tant que pays tiers à des
+projets donnés en vertu des conditions énoncées dans la décision (PESC)
+2017/2315 du Conseil, à titre exceptionnel, ou à toute autre forme de
+coopération dans les limites autorisées et dans les conditions fixées par les
+futurs actes de l'Union adoptés sur la base de l'Article 42, paragraphe 6, et
+de l'Article 46 du TUE;
+
+b) lorsque des actes de l'Union prévoient la participation des États membres,
+de ressortissants des États membres, de personnes physiques ou morales
+résidant ou établies dans un État membre à un échange d'informations, à une
+procédure ou à un programme qui continue d'être mis en œuvre ou qui commence
+après la fin de la période de transition, et lorsque cette participation
+donnerait accès à des informations sensibles touchant à la sécurité dont seuls
+les États membres, les ressortissants des États membres ou les personnes
+physiques ou morales résidant ou établies dans un État membre doivent avoir
+connaissance, dans de telles circonstances exceptionnelles, les références aux
+États membres dans ces actes de l'Union s'entendent à l'exclusion du
+Royaume-Uni. L'Union notifie au Royaume-Uni l'application de cette dérogation;
+
+c) aux fins du recrutement de fonctionnaires et d'autres agents des
+institutions, organes ou organismes de l'Union, les références aux États
+membres figurant à l'Article 27 et à l'Article 28, point a), du statut, à
+l'Article 1<sup>er</sup> de l'annexe X du statut, ainsi qu'aux Articles 12, 82
+et 128 du régime applicable aux autres agents de l'Union européenne, ou dans
+les dispositions correspondantes des autres règles relatives au personnel
+applicables à ces institutions, organes ou organismes, s'entendent à
+l'exclusion du Royaume-Uni.
+
+```catala
+champ d'application RéférenceAuxÉtatsMembres:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition état_membre égal à
+    (résultat de Tue_52.ÉtatMembre avec {
+      -- date_appréciation: date_appréciation
+      -- pays: pays }).état_membre
+
+  # Paragraphe 6 : « pendant la période de transition, toute référence aux
+  # États membres dans le droit de l'Union [...] s'entend comme incluant le
+  # Royaume-Uni. »
+  définition inclus égal à
+    état_membre ou
+    (texte = Accordretrait127_2020_02_01 et
+     pays = Eu_pays_types.Pays.GB et
+     (résultat de Accord_retrait_126.PériodeDeTransition avec
+       { -- date_appréciation: date_appréciation }).en_cours)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestRoyaumeUni:
+  résultat veille_du_retrait contenu booléen
+  résultat premier_jour contenu booléen
+  résultat dernier_jour_de_transition contenu booléen
+  résultat après_la_transition contenu booléen
+  résultat norvège_en_transition contenu booléen
+
+champ d'application TestRoyaumeUni:
+  définition veille_du_retrait égal à
+    (résultat de RéférenceAuxÉtatsMembres avec {
+      -- date_appréciation: |2020-01-31|
+      -- pays: Eu_pays_types.Pays.GB }).inclus
+  définition premier_jour égal à
+    (résultat de RéférenceAuxÉtatsMembres avec {
+      -- date_appréciation: |2020-02-01|
+      -- pays: Eu_pays_types.Pays.GB }).inclus
+  définition dernier_jour_de_transition égal à
+    (résultat de RéférenceAuxÉtatsMembres avec {
+      -- date_appréciation: |2020-12-31|
+      -- pays: Eu_pays_types.Pays.GB }).inclus
+  définition après_la_transition égal à
+    (résultat de RéférenceAuxÉtatsMembres avec {
+      -- date_appréciation: |2021-01-01|
+      -- pays: Eu_pays_types.Pays.GB }).inclus
+  définition norvège_en_transition égal à
+    (résultat de RéférenceAuxÉtatsMembres avec {
+      -- date_appréciation: |2020-06-01|
+      -- pays: Eu_pays_types.Pays.NO }).inclus
+  assertion veille_du_retrait
+  assertion premier_jour
+  assertion dernier_jour_de_transition
+  assertion non après_la_transition
+  assertion non norvège_en_transition
+```

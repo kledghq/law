@@ -7,7 +7,7 @@
 //   links rewritten (Markdown pages to pages, Catala files to their module
 //   page, other files of the repository to GitHub);
 // - catala/<Module>.html: one page per Catala module (codes/, normes/,
-//   formulaires/, accords/, test/openfisca/): for each scope the TypeScript
+//   formulaires/, accords/, eu/, test/openfisca/): for each scope the TypeScript
 //   function, its input and output fields as TypeScript names and types next
 //   to the Catala ones, and an example call; the enumerations and structures;
 //   the versions held (Légifrance) or the form and its millésimes; the modules
@@ -62,7 +62,7 @@ function moduleFiles() {
       else if (e.name.endsWith('.catala_fr')) files.push(p)
     }
   }
-  for (const dir of ['codes', 'normes', 'formulaires', 'accords', 'test/openfisca']) walk(path.join(root, dir))
+  for (const dir of ['codes', 'normes', 'formulaires', 'accords', 'eu', 'test/openfisca']) walk(path.join(root, dir))
   return files.sort()
 }
 
@@ -152,7 +152,7 @@ function parseModule(file) {
   const lead = (src.split('```')[0].split(/^## .+$/m)[1] || '').replace(/^_.+_$/m, '').trim()
   let summary = (lead.match(/\*\*(.+?)\*\*/s) || [])[1]?.replace(/\s+/g, ' ').trim() || ''
   if (summary === PLACEHOLDER) summary = ''
-  const headings = [...src.matchAll(/^### Version (.+?) \| (\S+)$/gm)].map((m) => ({ when: m[1], id: m[2] }))
+  const headings = [...src.matchAll(/^### Version (.+?) \| (CELEX \S+|\S+)$/gm)].map((m) => ({ when: m[1], id: m[2] }))
   const blocks = [...src.matchAll(/```catala(?:-metadata)?\n([\s\S]*?)```/g)].map((m) => m[1])
   const d = parseDeclarations(blocks)
   const rel = path.relative(root, file)
@@ -338,6 +338,7 @@ const DOMAINS = [
   ['accounting', 'Accounting standards (ANC)', 'Plan comptable général and the other ANC regulations.'],
   ['forms', 'Tax and social forms', 'DGFiP and other forms, part by part and millésime by millésime.'],
   ['accords', 'Collective agreements', 'Agreements and joint texts: AGIRC-ARRCO, unemployment insurance, conventions.'],
+  ['eu', 'Texts of the European Union', 'Treaties, the VAT directive and its implementing regulation, the withdrawal and EEA agreements.'],
   ['openfisca', 'OpenFisca comparisons', 'Parameters compared with OpenFisca (tests only, never a source; not in the package).'],
 ]
 
@@ -348,6 +349,7 @@ function domainOf(mod) {
   if (r.startsWith('test/openfisca/')) return 'openfisca'
   if (r.startsWith('formulaires/')) return 'forms'
   if (r.startsWith('accords/')) return 'accords'
+  if (r.startsWith('eu/')) return 'eu'
   if (r.startsWith('normes/')) return 'accounting'
   if (has('code_du_travail', 'code_de_la_securite_sociale', 'plafond de la securite sociale', 'salaire minimum', 'avantages en nature',
     'declaration sociale', 'dette sociale', 'taxe sur les salaires', 'partage de la valeur', 'bulletin de paie', 'participation des employeurs')) return 'payroll'
@@ -462,6 +464,9 @@ ${body}
 
 const table = (head, rows) => rows.length ? `<div class="tablewrap"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>` : ''
 const legifrance = (id) => {
+  // A text of the European Union (eu/): its version on EUR-Lex.
+  const celex = id.match(/^CELEX (\S+)$/)
+  if (celex) return `https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:${celex[1]}`
   const m = id.match(/^(LEGIARTI|JORFARTI|KALIARTI)\d+$/)
   if (!m) return null
   return { LEGIARTI: 'https://www.legifrance.gouv.fr/codes/article_lc/', JORFARTI: 'https://www.legifrance.gouv.fr/jorf/article_jo/', KALIARTI: 'https://www.legifrance.gouv.fr/conv_coll/article/' }[m[1]] + id
@@ -584,7 +589,7 @@ ${f.retrieved ? `<div class="fact"><b>Retrieved</b>${esc(f.retrieved)} from ${es
   for (const p of pieces) {
     const m = p.match(/^```(catala(?:-metadata)?)\n([\s\S]*?)```$/)
     if (m) { text += `<pre class="${m[1]}"><code>${highlightCatala(m[2].replace(/\n$/, ''))}</code></pre>`; continue }
-    const mdText = p.replace(/^### Version (.+?) \| (\S+)$/gm, (_, w, id) => `### Version ${w} · ${legifrance(id) ? `[${id}](${legifrance(id)})` : id}`)
+    const mdText = p.replace(/^### Version (.+?) \| (CELEX \S+|\S+)$/gm, (_, w, id) => `### Version ${w} · ${legifrance(id) ? `[${id}](${legifrance(id)})` : id}`)
     text += renderMarkdown(mdText, mod.rel, 1, slugs)
   }
 
