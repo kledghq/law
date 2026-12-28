@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre Ier : Organisation administrative ; Titre Ier : Centre national du cinéma et de l'image animée ; Chapitre Ier : Statut et missions_
 
-### Version à compter du 2024-01-01 | LEGIARTI000048637824
+### Version à compter du 2026-12-25 | LEGIARTI000055340685
 
 Le président du Centre national du cinéma et de l'image animée dispose en
 propre, au nom de l'Etat, des prérogatives suivantes :
@@ -46,9 +46,9 @@ cinématographiques prévue par l'article L. 212-18 ;
 ententes de programmation cinématographique et homologue les engagements de
 programmation, conformément aux articles L. 212-19 à L. 212-26 ;
 
-10° Il délivre l'agrément préalable à la mise en place des formules d'accès au
-cinéma donnant droit à des entrées multiples, conformément aux articles L.
-212-27 à L. 212-31 ;
+10° Il homologue les contrats-types d'association à une formule d'accès au
+cinéma donnant droit à des entrées multiples conformément à l'article L.
+212-30 ;
 
 11° Il accorde l'autorisation relative à l'organisation de séances de
 spectacles cinématographiques en plein air, conformément à l'article L. 214-6

@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre III : Financement et fiscalité ; Titre Ier : Aides du Centre national du cinéma et de l'image animée ; Chapitre Ier : Dispositions générales_
 
-### Version à compter du 2020-12-24 | LEGIARTI000042726223
+### Version à compter du 2026-12-25 | LEGIARTI000055340670
 
 L'attribution des aides financières du Centre national du cinéma et de l'image
 animée est subordonnée à l'inclusion dans les contrats conclus avec les
@@ -25,3 +25,9 @@ de la demande d'aide est un auteur de nationalité étrangère domicilié hors d
 territoire français et que cet auteur est impérativement soumis à une
 réglementation incompatible avec l'inclusion des clauses types assurant le
 respect des dispositions et principes mentionnés à l'alinéa précédent.
+
+L'attribution des aides financières du Centre national du cinéma et de l'image
+animée est également subordonnée au respect, par les entreprises de production
+d'œuvres cinématographiques et audiovisuelles, des rémunérations minimales
+prévues par des accords étendus par arrêté du ministre chargé de la culture en
+application de l'article L. 132-25-2 du code de la propriété intellectuelle.

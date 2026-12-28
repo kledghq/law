@@ -2,14 +2,15 @@
 
 _Partie législative ; Livre II : Mutuelles et unions pratiquant des opérations d'assurance et de capitalisation ; Titre Ier : Règles de fonctionnement applicables aux mutuelles et unions pratiquant des opérations d'assurance et de capitalisation. ; Chapitre II : Fonctionnement. ; Section 1 : Régime financier et comptable._
 
-### Version à compter du 2016-01-01 | LEGIARTI000030438458
+### Version à compter du 2026-12-24 | LEGIARTI000055343027
 
 Les dispositions du titre III du livre III du code des assurances sont
 applicables aux mutuelles et unions mentionnées à l'article L. 211-11.
 
 Les dispositions du titre V du livre III et de l'article L. 310-12-4 du code
 des assurances sont applicables aux mutuelles et unions mentionnées à
-l'article L. 211-10.
+l'article L. 211-10 du présent code, à l'exception de l'article L. 354-1 du
+code des assurances.
 
 Les articles L. 310-2-1, L. 310-12-3 et L. 310-12-5 du code des assurances
 sont applicables aux mutuelles et unions visées aux deux précédents alinéas.

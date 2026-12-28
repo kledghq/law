@@ -2,7 +2,7 @@
 
 _Partie législative ; PARTIE 1 : PRINCIPES GÉNÉRAUX DE LA DÉFENSE. ; LIVRE III : MISE EN ŒUVRE DE LA DÉFENSE NON MILITAIRE ; TITRE III : DÉFENSE ÉCONOMIQUE ; Chapitre II : Protection des installations d'importance vitale ; Section 2 : Dispositions spécifiques à la sécurité des systèmes d'information_
 
-### Version à compter du 2013-12-20 | LEGIARTI000028342873
+### Version du 2013-12-20 au 2027-12-23 | LEGIARTI000028342873
 
 Pour répondre aux crises majeures menaçant ou affectant la sécurité des
 systèmes d'information, le Premier ministre peut décider des mesures que les

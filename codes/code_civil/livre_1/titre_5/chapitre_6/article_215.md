@@ -2,9 +2,10 @@
 
 _Livre Ier : Des personnes ; Titre V : Du mariage ; Chapitre VI : Des devoirs et des droits respectifs des époux_
 
-### Version à compter du 1976-01-01 | LEGIARTI000006422766
+### Version à compter du 2026-12-25 | LEGIARTI000055338810
 
-Les époux s'obligent mutuellement à une communauté de vie.
+Les époux s'obligent mutuellement à une communauté de vie. Cette communauté de
+vie ne crée aucune obligation pour les époux d'avoir des relations sexuelles.
 
 La résidence de la famille est au lieu qu'ils choisissent d'un commun accord.
 

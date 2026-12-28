@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre VI : Les institutions en matière bancaire et financière ; Titre Ier : Les institutions communes aux établissements de crédit et aux entreprises d'investissement ; Chapitre III : Commission bancaire ; Section 4 : Mise en oeuvre du fonds de garantie des dépôts ; Sous-section 3 : Dispositions relatives à l'élaboration des plans préventifs de résolution ; Paragraphe 1 : Dispositions communes_
 
-### Version à compter du 2020-12-28 | LEGIARTI000042734959
+### Version à compter du 2026-12-24 | LEGIARTI000055341314
 
 I. – Le collège de résolution établit des plans préventifs de résolution
 individuels pour les personnes tenues d'élaborer un plan préventif de
@@ -76,7 +76,8 @@ personne concernée ou du groupe auquel elle appartient depuis la dernière mise
 3° Un descriptif des modalités selon lesquelles les fonctions critiques et les
 activités fondamentales pourraient être juridiquement et économiquement
 dissociées des autres fonctions, dans la mesure nécessaire pour assurer leur
-continuité en cas de défaillance de la personne ou du groupe ;
+continuité et la résilience opérationnelle numérique en cas de défaillance de
+la personne ou du groupe ;
 
 4° Un calendrier de mise en œuvre du plan ;
 
@@ -142,7 +143,11 @@ exigence par la personne concernée ;
 
 17° Une description des principaux systèmes et opérations permettant de
 maintenir le fonctionnement permanent des processus opérationnels de la
-personne concernée ou du groupe ;
+personne concernée ou du groupe, y compris celui des réseaux et des systèmes
+d'information mentionnés dans le règlement (UE) 2022/2554 du Parlement
+européen et du Conseil du 14 décembre 2022 sur la résilience opérationnelle
+numérique du secteur financier et modifiant les règlements (CE) n° 1060/2009,
+(UE) n° 648/2012, (UE) n° 600/2014, (UE) n° 909/2014 et (UE) 2016/1011 ;
 
 18° Le cas échéant, tout avis exprimé par la personne concernée ou par le
 groupe à l'égard du plan préventif de résolution.

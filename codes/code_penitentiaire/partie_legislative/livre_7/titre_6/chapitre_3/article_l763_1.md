@@ -2,7 +2,7 @@
 
 _PARTIE LÉGISLATIVE ; Livre VII : DISPOSITIONS RELATIVES À L'OUTRE-MER ; Titre VI : DISPOSITIONS APPLICABLES EN POLYNÉSIE FRANÇAISE ; Chapitre III : DISPOSITIONS SPÉCIFIQUES RELATIVES AU LIVRE II_
 
-### Version à compter du 2025-06-15 | LEGIARTI000051749867
+### Version à compter du 2026-12-25 | LEGIARTI000055340811
 
 Sous réserve des adaptations prévues par le présent chapitre, les dispositions
 suivantes sont applicables en Polynésie française dans leur rédaction
@@ -39,7 +39,15 @@ L. 224-4 à L. 224-11
 la loi n° 2025-532 du 13 juin 2025 visant à sortir la France du piège du
 narcotrafic
 
-L. 225-1 à L. 231-3
+L. 225-1 à L. 226-2
+
+L. 227-1
+
+la loi n° 2026-1237 du 23 décembre 2026 visant à reconnaître une présomption
+de légitime défense pour les forces de l'ordre dans l'exercice de leurs
+fonctions
+
+L. 227-2 à L. 231-3
 
 L. 231-4
 

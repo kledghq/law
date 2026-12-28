@@ -2,25 +2,28 @@
 
 _Partie législative ; Première partie : La propriété littéraire et artistique ; Livre III : Dispositions générales relatives au droit d'auteur, aux droits voisins et droits des producteurs de bases de données ; Titre III : Procédures et sanctions ; Chapitre Ier : Dispositions générales ; Section 3 : Haute Autorité pour la diffusion des œuvres et la protection des droits sur internet ; Sous-section 3 : Mission de protection des œuvres et objets auxquels est attaché un droit d'auteur ou un droit voisin ; Paragraphe 3 : Lutte contre les sites miroirs_
 
-### Version à compter du 2022-01-01 | LEGIARTI000044259162
+### Version à compter du 2026-12-25 | LEGIARTI000055340714
 
-I.-Lorsqu'une décision judiciaire passée en force de chose jugée a ordonné
-toute mesure propre à empêcher l'accès à un service de communication au public
-en ligne en application de l'article L. 336-2, l'Autorité de régulation de la
-communication audiovisuelle et numérique, saisie par un titulaire de droits
-partie à la décision judiciaire, peut demander à toute personne visée par
-cette décision, pour une durée ne pouvant excéder celle restant à courir pour
-les mesures ordonnées par le juge, d'empêcher l'accès à tout service de
-communication au public en ligne reprenant en totalité ou de manière
-substantielle le contenu du service mentionné par ladite décision. Pour
-l'application du présent I, l'Autorité de régulation de la communication
-audiovisuelle et numérique communique précisément les données d'identification
-du service en cause, selon les modalités qu'elle définit.
+I. - Lorsqu'une décision judiciaire exécutoire a ordonné toute mesure propre à
+empêcher l'accès à un service de communication au public en ligne en
+application de l'article L. 336-2, l'Autorité de régulation de la
+communication audiovisuelle et numérique, saisie par toute personne qualifiée
+pour agir sur le fondement du même article L. 336-2, peut demander à toute
+personne visée par cette décision, pour une durée ne pouvant excéder celle
+restant à courir pour les mesures ordonnées par le juge, d'empêcher l'accès à
+tout service de communication au public en ligne reprenant en totalité ou de
+manière substantielle le contenu du service mentionné par ladite décision.
+Pour l'application du présent I, le président de l'autorité ou, en cas
+d'empêchement, tout membre du collège désigné par lui communique précisément
+les données d'identification du service en cause selon les modalités définies
+par l'autorité.
 
-Dans les mêmes conditions, l'autorité peut également demander à tout
-exploitant de moteur de recherche, annuaire ou autre service de référencement
-de faire cesser le référencement des adresses électroniques donnant accès à
-ces services de communication au public en ligne.
+Dans les mêmes conditions, le président de l'autorité ou, en cas
+d'empêchement, tout membre du collège de l'autorité désigné par lui peut
+également demander à tout exploitant de moteur de recherche, annuaire ou autre
+service de référencement de faire cesser le référencement des adresses
+électroniques donnant accès à ces services de communication au public en
+ligne.
 
 Pour faciliter l'exécution des décisions judiciaires mentionnées à l'article
 L. 336-2, l'autorité adopte des modèles d'accord, qu'elle invite les ayants
@@ -33,7 +36,16 @@ toute personne susceptible de contribuer à remédier aux atteintes aux droits
 d'auteur et droits voisins en ligne, partie à l'accord, à prendre les mesures
 prévues par la décision judiciaire.
 
-II.-En cas de difficulté relative à l'application des premier ou deuxième
+L'Autorité de régulation de la communication audiovisuelle et numérique tient
+à jour une liste des services de communication au public en ligne mentionnés
+au présent I qui ont fait l'objet de sa part d'une demande de blocage d'accès
+ou d'une demande de déréférencement ainsi que des données d'identification
+permettant l'accès à ces services et met cette liste à la disposition des
+signataires des accords mentionnés au troisième alinéa du présent I. Ces
+services sont inscrits sur cette liste pour la durée restant à courir des
+mesures ordonnées par l'autorité judiciaire.
+
+II. - En cas de difficulté relative à l'application des premier ou deuxième
 alinéas du I, l'Autorité de régulation de la communication audiovisuelle et
 numérique peut demander aux services de se justifier. Sans préjudice d'une
 telle demande, l'autorité judiciaire peut être saisie, en référé ou sur

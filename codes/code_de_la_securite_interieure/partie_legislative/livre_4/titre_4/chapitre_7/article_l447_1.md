@@ -2,12 +2,13 @@
 
 _Partie législative ; LIVRE IV : POLICE NATIONALE ET GENDARMERIE NATIONALE ; TITRE IV : DISPOSITIONS RELATIVES À L'OUTRE-MER ; Chapitre VII : Dispositions applicables à Wallis-et-Futuna_
 
-### Version à compter du 2026-08-19 | LEGIARTI000054704016
+### Version à compter du 2026-12-25 | LEGIARTI000055340722
 
 Sont applicables à Wallis-et-Futuna, dans leur rédaction résultant de la loi
-n° 2026-791 du 16 août 2026 actualisant la programmation militaire pour les
-années 2024 à 2030 et portant diverses dispositions intéressant la défense,
-les dispositions du présent livre, sous réserve des adaptations suivantes :
+n° 2026-1237 du 23 décembre 2026 visant à reconnaître une présomption de
+légitime défense pour les forces de l'ordre dans l'exercice de leurs
+fonctions, les dispositions du présent titre, sous réserve des adaptations
+suivantes :
 
 1° Lorsqu'ils sont exécutés dans les îles Wallis et Futuna, le contrat de
 droit public des policiers adjoints mentionné à l'article L. 411-5 et le

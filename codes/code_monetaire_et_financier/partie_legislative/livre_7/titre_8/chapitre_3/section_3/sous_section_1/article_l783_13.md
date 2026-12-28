@@ -2,9 +2,9 @@
 
 _Partie législative ; Livre VII : Dispositions relatives à l'outre-mer ; Titre VIII : CONDITIONS D'APPLICATION EN OUTRE-MER DES DISPOSITIONS DU LIVRE VI RELATIF AUX INSTITUTIONS EN MATIÈRE BANCAIRE ET FINANCIÈRE ; Chapitre III : DISPOSITIONS PARTICULIÈRES À LA NOUVELLE-CALÉDONIE ; Section 3 : Surveillance du système financier, coopération et échanges d'informations ; Sous-section 1 : Surveillance du système financier, coopération et échanges d'informations sur le territoire national_
 
-### Version à compter du 2026-04-10 | LEGIARTI000053786493
+### Version à compter du 2026-12-24 | LEGIARTI000055342969
 
-I.-Sous réserve des adaptations prévues au II et au III, sont applicables en
+I. - Sous réserve des adaptations prévues au II et au III, sont applicables en
 Nouvelle-Calédonie les articles mentionnés dans la colonne de gauche du
 tableau ci-après, dans leur rédaction indiquée dans la colonne de droite du
 même tableau :
@@ -15,7 +15,7 @@ Dans leur rédaction résultant de
 
 L. 631-1
 
-l'ordonnance n° 2026-255 du 8 avril 2026
+la loi n° 2026-1234 du 23 décembre 2026
 
 L. 631-2
 
@@ -33,11 +33,11 @@ L. 631-2-3
 
 la loi n° 2013-672 du 26 juillet 2013
 
-II.-Pour l'application du I, les références aux fonds de garantie institués
+II. - Pour l'application du I, les références aux fonds de garantie institués
 par les codes des assurances, de la sécurité sociale et de la mutualité ne
 sont pas applicables.
 
-III.-Pour l'application des articles mentionnés dans le tableau ci-dessus :
+III. - Pour l'application des articles mentionnés dans le tableau ci-dessus :
 
 1° A l'article L. 631-1 :
 
@@ -56,7 +56,7 @@ localement se communiquent les renseignements utiles à l'exercice de leurs
 missions respectives afin d'assurer le respect des opérations de virements et
 de prélèvements en euros définies à l'article L. 722-1."
 
-b) Les deux derniers alinéas du II sont supprimés ;
+b) Les cinquième et avant-dernier alinéas du II sont supprimés ;
 
 c) Au quatrième alinéa du III, les références aux procédures fiscales ainsi
 qu'aux procédures de sauvegarde, de redressement judiciaire ou de liquidation

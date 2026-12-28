@@ -2,7 +2,7 @@
 
 _Partie législative ; PARTIE 1 : PRINCIPES GÉNÉRAUX DE LA DÉFENSE. ; LIVRE III : MISE EN ŒUVRE DE LA DÉFENSE NON MILITAIRE ; TITRE III : DÉFENSE ÉCONOMIQUE ; Chapitre II : Protection des installations d'importance vitale ; Section 2 : Dispositions spécifiques à la sécurité des systèmes d'information_
 
-### Version à compter du 2015-07-30 | LEGIARTI000030949364
+### Version du 2015-07-30 au 2027-12-23 | LEGIARTI000030949364
 
 Le Premier ministre fixe les règles de sécurité nécessaires à la protection
 des systèmes d'information des opérateurs mentionnés aux articles L. 1332-1 et

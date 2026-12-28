@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre VII : Dispositions relatives à l'outre-mer ; Titre VII : CONDITIONS D'APPLICATION EN OUTRE-MER DES DISPOSITIONS DU LIVRE V RELATIF AUX PRESTATAIRES DE SERVICES ; Chapitre III : DISPOSITIONS PARTICULIÈRES À LA NOUVELLE-CALÉDONIE ; Section 2 : Prestataires de services bancaires ; Sous-section 1 : Dispositions générales ; Paragraphe 4 : Dispositions comptables et prudentielles_
 
-### Version du 2026-04-10 au 2027-01-11 | LEGIARTI000053785166
+### Version du 2026-12-24 au 2027-01-11 | LEGIARTI000055341728
 
 I.-Sont applicables en Nouvelle-Calédonie, sous réserve des dispositions
 prévues au II, les dispositions des articles mentionnés dans la colonne de
@@ -37,7 +37,15 @@ L. 511-41
 
 la loi n° 2022-401 du 21 mars 2022
 
-L. 511-41-1-A à L. 511-41-1-C
+L. 511-41-1-A
+
+l'ordonnance n° 2026-255 du 8 avril 2026
+
+L. 511-41-1-B
+
+la loi n° 2026-1234 du 23 décembre 2026
+
+L. 511-41-1-C
 
 l'ordonnance n° 2026-255 du 8 avril 2026
 

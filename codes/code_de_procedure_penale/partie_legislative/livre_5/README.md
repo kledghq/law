@@ -2,11 +2,11 @@
 
 [Code de procédure pénale](../../README.md) › [Partie législative](../README.md)
 
-424 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
+427 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Titre Ier : De l'exécution des sentences pénales](titre_1/README.md): 93 articles
+- [Titre Ier : De l'exécution des sentences pénales](titre_1/README.md): 95 articles
 - [Titre Ier bis : De la contrainte pénale](titre_1_bis/README.md): 8 articles
 - [Titre II : De la détention](titre_2/README.md): 144 articles
 - [Titre III : De la libération conditionnelle](titre_3/README.md): 13 articles
@@ -15,7 +15,7 @@
 - [Titre V : De la reconnaissance de l'identité des individus condamnés](titre_5/README.md): 1 article
 - [Titre VI : De la contrainte judiciaire](titre_6/README.md): 12 articles
 - [Titre VII : De l'interdiction de séjour](titre_7/README.md): 6 articles
-- [Titre VII bis : Du suivi socio-judiciaire](titre_7_bis/README.md): 10 articles
+- [Titre VII bis : Du suivi socio-judiciaire](titre_7_bis/README.md): 11 articles
 - [Titre VII ter : Du placement sous surveillance électronique mobile à titre de mesure de sûreté](titre_7_ter/README.md): 5 articles
 - [Titre VII quater : De l'exécution des condamnations et des décisions de probation en application de la décision-cadre du conseil de l'Union européenne du 27 novembre 2008](titre_7_quater/README.md): 43 articles
 - [Titre VII quinquies : De la peine de programme de mise en conformité](titre_7_quinquies/README.md): 1 article

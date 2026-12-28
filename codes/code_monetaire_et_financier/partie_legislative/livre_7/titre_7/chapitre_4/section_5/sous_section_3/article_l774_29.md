@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre VII : Dispositions relatives à l'outre-mer ; Titre VII : CONDITIONS D'APPLICATION EN OUTRE-MER DES DISPOSITIONS DU LIVRE V RELATIF AUX PRESTATAIRES DE SERVICES ; Chapitre IV : DISPOSITIONS PARTICULIÈRES À LA POLYNÉSIE FRANÇAISE ; Section 5 : Prestataires de services d'investissement ; Sous-section 3 : Conditions d'accès à la profession_
 
-### Version à compter du 2026-04-10 | LEGIARTI000053785343
+### Version à compter du 2026-12-24 | LEGIARTI000055342083
 
 I. - Sous réserve des dispositions prévues au II, sont applicables en
 Polynésie française les articles mentionnés dans la colonne de gauche du
@@ -76,7 +76,7 @@ l'ordonnance n° 2016-827 du 23 juin 2016
 
 L. 532-50
 
-l'ordonnance n° 2026-255 du 8 avril 2026
+la loi n° 2026-1234 du 23 décembre 2026
 
 L. 532-51
 

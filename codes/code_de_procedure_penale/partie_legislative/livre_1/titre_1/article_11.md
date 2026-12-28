@@ -2,7 +2,7 @@
 
 _Partie législative ; Livre Ier : De l'exercice de l'action publique et de l'instruction ; Titre Ier : Des autorités chargées de l'action publique et de l'instruction_
 
-### Version du 2021-12-24 au 2029-01-01 | LEGIARTI000044568210
+### Version du 2026-12-25 au 2029-01-01 | LEGIARTI000055339171
 
 Sauf dans le cas où la loi en dispose autrement et sans préjudice des droits
 de la défense, la procédure au cours de l'enquête et de l'instruction est
@@ -19,4 +19,8 @@ peut, d'office et à la demande de la juridiction d'instruction ou des parties,
 directement ou par l'intermédiaire d'un officier de police judiciaire agissant
 avec son accord et sous son contrôle, rendre publics des éléments objectifs
 tirés de la procédure ne comportant aucune appréciation sur le bien-fondé des
-charges retenues contre les personnes mises en cause.
+charges retenues contre les personnes mises en cause. Lorsque la procédure
+porte sur une infraction mentionnée à l'article 706-47 du présent code ou
+relevant de l'article 132-80 du code pénal, la victime et, le cas échéant, la
+partie civile sont préalablement informées des éléments qui seront rendus
+publics.

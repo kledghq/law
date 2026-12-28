@@ -2,9 +2,9 @@
 
 _Partie législative ; Livre VII : Dispositions relatives à l'outre-mer ; Titre VI : CONDITIONS D'APPLICATION EN OUTRE-MER DES DISPOSITIONS DU LIVRE IV RELATIF AUX MARCHÉS ; Chapitre IV : DISPOSITIONS PARTICULIÈRES AUX ÎLES WALLIS ET FUTUNA ; Section 2 : Plateformes de négociation ; Sous-section 2 : Marchés réglementés français_
 
-### Version à compter du 2026-01-01 | LEGIARTI000052092926
+### Version à compter du 2026-12-24 | LEGIARTI000055341623
 
-I.-Sont applicables dans les îles Wallis et Futuna, sous réserve des
+I. - Sont applicables dans les îles Wallis et Futuna, sous réserve des
 adaptations mentionnées au II, les dispositions des articles mentionnés dans
 la colonne de gauche du tableau ci-après, dans leur rédaction indiquée dans la
 colonne de droite du même tableau :
@@ -21,7 +21,15 @@ L. 421-2
 
 l'ordonnance n° 2024-936 du 15 octobre 2024
 
-L. 421-3 à L. 421-7-2
+L. 421-3
+
+l'ordonnance n° 2016-827 du 23 juin 2016
+
+L. 421-4
+
+la loi n° 2026-1234 du 23 décembre 2026
+
+L. 421-5 à L. 421-7-2
 
 l'ordonnance n° 2016-827 du 23 juin 2016
 
@@ -49,7 +57,7 @@ du travail, des transports et de l'agriculture
 
 L. 421-11
 
-l'ordonnance n° 2017-1107 du 22 juin 2017
+la loi n° 2026-1234 du 23 décembre 2026
 
 L. 421-12
 
@@ -79,7 +87,7 @@ L. 421-19
 
 l'ordonnance n° 2016-827 du 23 juin 2016
 
-II.-Pour l'application du I :
+II. - Pour l'application du I :
 
 1° A l'article L. 421-2, les mots : " sur le territoire de la France
 métropolitaine ou des départements d'outre-mer ou du Département-Région de

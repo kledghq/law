@@ -2,9 +2,9 @@
 
 _Partie législative ; Livre III : Les entreprises. ; Titre V : Libre prestation de services et coassurance relatives aux Etats parties à l'accord sur l'Espace économique européen non membres des Communautés européennes ; Chapitre VI : Exigences spécifiques aux groupes. ; Section IV : Système de gouvernance des groupes._
 
-### Version à compter du 2016-01-01 | LEGIARTI000030435700
+### Version à compter du 2026-12-24 | LEGIARTI000055342981
 
-I.-Les entreprises participantes et mères mentionnées respectivement aux
+I. - Les entreprises participantes et mères mentionnées respectivement aux
 deuxième et troisième alinéas de l'article L. 356-2 mettent en place un
 système de gouvernance garantissant une gestion saine et prudente de
 l'activité au niveau du groupe et faisant l'objet d'un réexamen interne
@@ -19,17 +19,21 @@ fonction d'audit interne et la fonction actuarielle.
 
 Les entreprises mentionnées à l'alinéa précédent élaborent des politiques
 écrites relatives, au moins, à la gestion des risques, au contrôle interne, à
-l'audit interne et, le cas échéant, à l'externalisation mentionnée à l'article
-L. 310-3, au niveau du groupe. Elles veillent à ce que ces politiques soient
-mises en œuvre.
+l'audit interne et, le cas échéant, à l'externalisation mentionnée au 13° de
+l'article L. 310-3, au niveau du groupe. Elles veillent à ce que ces
+politiques soient mises en œuvre.
 
 Les entreprises prennent des dispositions permettant d'assurer la continuité
 et la régularité dans l'exercice de leurs activités, ce qui inclut
 l'élaboration de plans d'urgence au niveau du groupe. Elles mettent en œuvre,
 à cette fin, des dispositifs, des ressources et des procédures appropriés et
-proportionnés.
+proportionnés et elles mettent en place et gèrent des réseaux et des systèmes
+d'information en application du règlement (UE) 2022/2554 du Parlement européen
+et du Conseil du 14 décembre 2022 sur la résilience opérationnelle numérique
+du secteur financier et modifiant les règlements (CE) n° 1060/2009, (UE) n°
+648/2012, (UE) n° 600/2014, (UE) n° 909/2014 et (UE) 2016/1011.
 
-II.-La direction effective des entreprises mentionnées au I est assurée par
+II. - La direction effective des entreprises mentionnées au I est assurée par
 deux personnes au moins.
 
 Ces entreprises désignent également au sein du groupe, au sens de l'article L.
