@@ -47,8 +47,9 @@ on `main`. The other workflows:
   the GitHub release from that section.
 
 Some checks stay local, because they need more than the repository: the
-Catala build (`scripts/generate.sh`, in Docker), `normes.py`, `formulaires.py`
-and `accords.py check` (the source PDFs and KALI, under `~/legal-data`).
+Catala build (`scripts/generate.sh`, in Docker), `normes.py`, `formulaires.py`,
+`accords.py` and `eu.py check` (the source PDFs, KALI and the EU texts, under
+`~/legal-data`).
 Run them before pushing a change to the Catala or a form.
 
 Dependabot keeps the actions of the workflows up to date

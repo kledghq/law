@@ -41,7 +41,8 @@ The code is the LEGI alias of the code: `CGI`, `CGIAN2` to `CGIAN4`, `LPF`,
 
 - an ANC regulation: `scripts/tools.sh normes.py implement normes/anc/.../article_214_13.md`;
 - a part of a form: `scripts/tools.sh formulaires.py implement formulaires/dgfip/.../article_cadre_b.md`;
-- an agreement: `scripts/tools.sh accords.py implement accords/.../article_32.md`.
+- an agreement: `scripts/tools.sh accords.py implement accords/.../article_32.md`;
+- a text of the European Union: `scripts/tools.sh eu.py implement eu/.../article_52.md`.
 
 ### 3. Write the summary, the scopes and the code
 
@@ -96,8 +97,8 @@ scripts/tools.sh law.py check
 `law.py sync` rewrites the READMEs of the tree and `modules/`. `law.py
 check` checks the structure of the file, its place, the dates and
 identifiers of its versions, and that every quote is the text of LEGI word
-for word; for the other texts, run `normes.py check`, `formulaires.py check`
-or `accords.py check`.
+for word; for the other texts, run `normes.py check`, `formulaires.py check`,
+`accords.py check` or `eu.py check`.
 
 ### 6. Compile it to TypeScript
 
