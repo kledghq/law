@@ -2,6 +2,8 @@
 
 > Usage de Cgi_4_a
 
+> Usage de Cgi_199_quater_a
+
 ## Code général des impôts, article 158
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 2e Sous-section : Revenu global ; I : Revenu imposable_
@@ -28,20 +30,39 @@ L'abattement est arrondi au centime le plus proche ; l'arrondi fiscal est
 laissé à l'appelant.
 
 Le champ BénéficiaireDeLAbattement dit, du côté de celui qui perçoit les
-revenus, s'ils ouvrent droit à l'abattement entre ses mains : les revenus du
-2° sont « réduits, pour le calcul de l'impôt sur le revenu », et ceux du 1°
-sont ceux « pris en compte dans l'assiette du revenu net global ». Lectures
-retenues : l'impôt sur le revenu est celui des personnes physiques (article
-1 A), une personne morale n'y ouvre pas droit ; la personne doit être
-passible de cet impôt à raison de ces revenus selon l'article 4 A (module
-Cgi_4_a : tous ses revenus si elle a son domicile fiscal en France, ses seuls
-revenus de source française sinon) ; le texte ne réserve pas l'abattement aux
-personnes domiciliées en France. Le résultat éligible ne dépend pas de
+revenus, s'ils ouvrent droit à l'abattement entre ses mains. Le 2° du 3 vise
+« les revenus mentionnés au 1° », qui sont « réduits, pour le calcul de
+l'impôt sur le revenu », et le 1° les revenus de capitaux mobiliers « pris en
+compte dans l'assiette du revenu net global ». Lectures retenues : ces
+revenus sont dans cette assiette quand le bénéficiaire est une personne
+physique (l'impôt sur le revenu est celui des personnes physiques, article
+1 A ; une personne morale n'y ouvre pas droit), passible de cet impôt à
+raison de ces revenus selon l'article 4 A (module Cgi_4_a : tous ses revenus
+s'il a son domicile fiscal en France, ses seuls revenus de source française
+sinon), et non libéré de cet impôt par la retenue à la source : l'article
+199 quater A (module Cgi_199_quater_a) libère le contribuable fiscalement
+domicilié hors de France de l'impôt sur le revenu dû en raison des sommes
+qui ont supporté la retenue du 2 de l'article 119 bis (au taux de l'article
+187). Les dividendes d'une société française versés à une personne physique
+domiciliée hors de France, qui supportent cette retenue, ne sont donc pas
+dans le revenu net global et n'ouvrent pas droit à l'abattement ; des
+revenus de source française qui n'ont pas supporté la retenue restent dans
+l'assiette et y ouvrent droit. Appui, non source : le Conseil d'État (CE, 11
+décembre 2020, n° 434038, mentionné aux tables du recueil Lebon) juge que la
+retenue est une imposition distincte de l'impôt sur le revenu, à la base de
+laquelle l'abattement ne s'applique pas ; la doctrine réserve l'abattement
+aux revenus pris en compte dans le revenu net global soumis au barème
+(BOI-RPPM-RCM-20-10-30-10 § 1, et § 480 qui renvoie les non-résidents au
+BOI-RPPM-RCM-30-30) et rappelle l'effet libératoire de la retenue
+(BOI-RPPM-RCM-30-30-10-80 § 1). Le résultat éligible ne dépend pas de
 l'option pour le barème, que le bénéficiaire exerce sur sa déclaration
 (BOI-RPPM-RCM-20-10-30-30 § 1 : les obligations de la société distributrice
 de l'article 243 bis valent quelle que soit l'option) ; le résultat
-abattement_appliqué la demande en plus (200 A, 2). L'éligibilité des revenus
-du côté de la société (champ ÉligibilitéAbattement) est une entrée.
+abattement_appliqué la demande en plus (200 A, 2). Sont des entrées :
+l'éligibilité des revenus du côté de la société (champ
+ÉligibilitéAbattement) et le fait que les sommes ont supporté la retenue
+(résultat dans_le_champ du champ RetenueSurLesProduitsDistribués de
+Cgi_119_bis).
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -103,6 +124,10 @@ déclaration champ d'application BénéficiaireDeLAbattement:
   entrée domicile_fiscal_en_france contenu booléen
   # Les revenus sont de source française (article 164 B, I, b).
   entrée revenus_de_source_française contenu booléen
+  # Les sommes ont supporté la retenue à la source prévue au 2 de l'article
+  # 119 bis (taux de l'article 187), qui libère de l'impôt sur le revenu le
+  # contribuable domicilié hors de France (article 199 quater A).
+  entrée revenus_ayant_supporté_la_retenue contenu booléen
   # Les revenus ouvrent droit à l'abattement du côté de la société
   # (champ ÉligibilitéAbattement).
   entrée revenus_éligibles contenu booléen
@@ -112,6 +137,11 @@ déclaration champ d'application BénéficiaireDeLAbattement:
   résultat applicable contenu booléen
   # Article 4 A.
   résultat passible_impôt_sur_le_revenu contenu booléen
+  # Article 199 quater A : libéré de l'impôt sur le revenu dû sur ces
+  # sommes par la retenue du 2 de l'article 119 bis.
+  résultat libéré_par_la_retenue contenu booléen
+  # 3, 1° : revenus « pris en compte dans l'assiette du revenu net global ».
+  résultat dans_le_revenu_net_global contenu booléen
   # Revenus éligibles à l'abattement entre les mains du bénéficiaire.
   résultat éligible contenu booléen
   # L'abattement s'applique au calcul de son impôt (option pour le barème).
@@ -5397,10 +5427,25 @@ champ d'application BénéficiaireDeLAbattement:
       -- date_appréciation: date_appréciation
       -- domicile_fiscal_en_france: domicile_fiscal_en_france
       -- revenu_de_source_française: revenus_de_source_française }).passible
-  # 3, 2° : « sont réduits, pour le calcul de l'impôt sur le revenu, d'un
-  # abattement égal à 40 % ».
+  # 199 quater A : « libère les contribuables fiscalement domiciliés hors
+  # de France de l'impôt sur le revenu dû en raison des sommes qui ont
+  # supporté cette retenue ».
+  définition libéré_par_la_retenue égal à
+    (résultat de Cgi_199_quater_a.Libération avec {
+      -- date_appréciation: date_appréciation
+      -- domicile_fiscal_hors_de_france: non domicile_fiscal_en_france
+      -- sommes_ayant_supporté_la_retenue: revenus_ayant_supporté_la_retenue
+    }).libéré
+  # 3, 1° : « Les revenus de capitaux mobiliers pris en compte dans
+  # l'assiette du revenu net global » : ceux des personnes passibles de
+  # l'impôt sur le revenu à raison de ces revenus, hors des sommes dont la
+  # retenue les libère.
+  définition dans_le_revenu_net_global égal à
+    passible_impôt_sur_le_revenu et non libéré_par_la_retenue
+  # 3, 2° : « Les revenus mentionnés au 1° [...] sont réduits, pour le
+  # calcul de l'impôt sur le revenu, d'un abattement égal à 40 % ».
   définition éligible égal à
-    applicable et revenus_éligibles et passible_impôt_sur_le_revenu
+    applicable et revenus_éligibles et dans_le_revenu_net_global
   # 3, 1° : les revenus « pour lesquels l'option globale prévue au 2 du même
   # article 200 A est exercée ».
   définition abattement_appliqué égal à éligible et option_barème
@@ -5493,9 +5538,15 @@ déclaration champ d'application TestBénéficiaire:
   résultat résident_pfu contenu BénéficiaireDeLAbattement
   résultat personne_morale contenu BénéficiaireDeLAbattement
   résultat non_résident contenu BénéficiaireDeLAbattement
+  résultat non_résident_sans_retenue contenu BénéficiaireDeLAbattement
+  résultat non_résident_veille_2026 contenu BénéficiaireDeLAbattement
+  résultat non_résident_2026 contenu BénéficiaireDeLAbattement
+  résultat non_résident_2027 contenu BénéficiaireDeLAbattement
+  résultat non_résident_source_étrangère contenu BénéficiaireDeLAbattement
   résultat non_éligibles contenu BénéficiaireDeLAbattement
   résultat veille contenu BénéficiaireDeLAbattement
   résultat premier_jour contenu BénéficiaireDeLAbattement
+  résultat non_résident_premier_jour contenu BénéficiaireDeLAbattement
 
 champ d'application TestBénéficiaire:
   # Président de SASU, personne physique domiciliée en France, dividendes
@@ -5503,42 +5554,103 @@ champ d'application TestBénéficiaire:
   définition résident égal à résultat de BénéficiaireDeLAbattement avec {
     -- date_appréciation: |2026-12-31| -- personne_physique: vrai
     -- domicile_fiscal_en_france: vrai -- revenus_de_source_française: vrai
+    -- revenus_ayant_supporté_la_retenue: faux
     -- revenus_éligibles: vrai -- option_barème: vrai }
   définition résident_pfu égal à résultat de BénéficiaireDeLAbattement avec {
     -- date_appréciation: |2027-01-01| -- personne_physique: vrai
     -- domicile_fiscal_en_france: vrai -- revenus_de_source_française: vrai
+    -- revenus_ayant_supporté_la_retenue: faux
     -- revenus_éligibles: vrai -- option_barème: faux }
   définition personne_morale égal à résultat de BénéficiaireDeLAbattement avec {
     -- date_appréciation: |2026-12-31| -- personne_physique: faux
     -- domicile_fiscal_en_france: vrai -- revenus_de_source_française: vrai
+    -- revenus_ayant_supporté_la_retenue: faux
     -- revenus_éligibles: vrai -- option_barème: vrai }
   # Personne physique domiciliée hors de France, dividendes d'une société
-  # française : passible à raison de ces revenus (4 A, second alinéa).
+  # française qui ont supporté la retenue des articles 119 bis, 2 et 187 :
+  # passible à raison de ces revenus (4 A, second alinéa) mais libérée par
+  # la retenue (199 quater A), donc hors du revenu net global (3, 1°).
   définition non_résident égal à résultat de BénéficiaireDeLAbattement avec {
     -- date_appréciation: |2026-12-31| -- personne_physique: vrai
     -- domicile_fiscal_en_france: faux -- revenus_de_source_française: vrai
+    -- revenus_ayant_supporté_la_retenue: vrai
+    -- revenus_éligibles: vrai -- option_barème: vrai }
+  # Revenus de source française qui n'ont pas supporté la retenue : rien ne
+  # libère le non-résident, ils restent dans le revenu net global.
+  définition non_résident_sans_retenue égal à
+    résultat de BénéficiaireDeLAbattement avec {
+    -- date_appréciation: |2026-12-31| -- personne_physique: vrai
+    -- domicile_fiscal_en_france: faux -- revenus_de_source_française: vrai
+    -- revenus_ayant_supporté_la_retenue: faux
+    -- revenus_éligibles: vrai -- option_barème: vrai }
+  définition non_résident_veille_2026 égal à
+    résultat de BénéficiaireDeLAbattement avec {
+    -- date_appréciation: |2026-06-30| -- personne_physique: vrai
+    -- domicile_fiscal_en_france: faux -- revenus_de_source_française: vrai
+    -- revenus_ayant_supporté_la_retenue: vrai
+    -- revenus_éligibles: vrai -- option_barème: vrai }
+  définition non_résident_2026 égal à
+    résultat de BénéficiaireDeLAbattement avec {
+    -- date_appréciation: |2026-07-01| -- personne_physique: vrai
+    -- domicile_fiscal_en_france: faux -- revenus_de_source_française: vrai
+    -- revenus_ayant_supporté_la_retenue: vrai
+    -- revenus_éligibles: vrai -- option_barème: vrai }
+  définition non_résident_2027 égal à
+    résultat de BénéficiaireDeLAbattement avec {
+    -- date_appréciation: |2027-01-01| -- personne_physique: vrai
+    -- domicile_fiscal_en_france: faux -- revenus_de_source_française: vrai
+    -- revenus_ayant_supporté_la_retenue: vrai
+    -- revenus_éligibles: vrai -- option_barème: vrai }
+  définition non_résident_source_étrangère égal à
+    résultat de BénéficiaireDeLAbattement avec {
+    -- date_appréciation: |2026-12-31| -- personne_physique: vrai
+    -- domicile_fiscal_en_france: faux -- revenus_de_source_française: faux
+    -- revenus_ayant_supporté_la_retenue: faux
     -- revenus_éligibles: vrai -- option_barème: vrai }
   définition non_éligibles égal à résultat de BénéficiaireDeLAbattement avec {
     -- date_appréciation: |2026-12-31| -- personne_physique: vrai
     -- domicile_fiscal_en_france: vrai -- revenus_de_source_française: vrai
+    -- revenus_ayant_supporté_la_retenue: faux
     -- revenus_éligibles: faux -- option_barème: vrai }
   définition veille égal à résultat de BénéficiaireDeLAbattement avec {
     -- date_appréciation: |2018-12-30| -- personne_physique: vrai
     -- domicile_fiscal_en_france: vrai -- revenus_de_source_française: vrai
+    -- revenus_ayant_supporté_la_retenue: faux
     -- revenus_éligibles: vrai -- option_barème: vrai }
   définition premier_jour égal à résultat de BénéficiaireDeLAbattement avec {
     -- date_appréciation: |2018-12-31| -- personne_physique: vrai
     -- domicile_fiscal_en_france: vrai -- revenus_de_source_française: vrai
+    -- revenus_ayant_supporté_la_retenue: faux
+    -- revenus_éligibles: vrai -- option_barème: vrai }
+  définition non_résident_premier_jour égal à
+    résultat de BénéficiaireDeLAbattement avec {
+    -- date_appréciation: |2018-12-31| -- personne_physique: vrai
+    -- domicile_fiscal_en_france: faux -- revenus_de_source_française: vrai
+    -- revenus_ayant_supporté_la_retenue: vrai
     -- revenus_éligibles: vrai -- option_barème: vrai }
   assertion résident.éligible et résident.abattement_appliqué
+  assertion résident.dans_le_revenu_net_global
+  assertion non résident.libéré_par_la_retenue
   assertion résident_pfu.éligible et non résident_pfu.abattement_appliqué
   assertion non personne_morale.passible_impôt_sur_le_revenu
+  assertion non personne_morale.dans_le_revenu_net_global
   assertion non personne_morale.éligible
   assertion non_résident.passible_impôt_sur_le_revenu
-  assertion non_résident.éligible
+  assertion non_résident.libéré_par_la_retenue
+  assertion non non_résident.dans_le_revenu_net_global
+  assertion non non_résident.éligible
+  assertion non non_résident.abattement_appliqué
+  assertion non_résident_sans_retenue.dans_le_revenu_net_global
+  assertion non_résident_sans_retenue.éligible
+  assertion non non_résident_veille_2026.éligible
+  assertion non non_résident_2026.éligible
+  assertion non non_résident_2027.éligible
+  assertion non non_résident_source_étrangère.passible_impôt_sur_le_revenu
+  assertion non non_résident_source_étrangère.éligible
   assertion non non_éligibles.éligible
   assertion non veille.applicable et non veille.éligible
   assertion premier_jour.éligible
+  assertion non non_résident_premier_jour.éligible
 
 déclaration champ d'application TestParamètres:
   résultat r contenu AbattementDividendes
