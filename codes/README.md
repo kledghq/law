@@ -99,7 +99,7 @@ Articles in force on 2026-12-28 or later. Written by `python3 -I law-tools/sync/
 - [Avis relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2999_01_01_756253/README.md): 1 article, 1 in Catala
 - [Avis relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2999_01_01_821890/README.md): 1 article, 1 in Catala
 - [Code civil](code_civil/README.md): 2900 articles, 3 in Catala
-- [Code de commerce](code_de_commerce/README.md): 7268 articles, 110 in Catala
+- [Code de commerce](code_de_commerce/README.md): 7298 articles, 110 in Catala
 - [Code de déontologie des architectes](code_de_deontologie_des_architectes/README.md): 48 articles
 - [Code de justice administrative](code_de_justice_administrative/README.md): 1280 articles
 - [Code de justice militaire (nouveau)](code_de_justice_militaire_nouveau/README.md): 735 articles
@@ -139,12 +139,12 @@ Articles in force on 2026-12-28 or later. Written by `python3 -I law-tools/sync/
 - [Code des juridictions financières](code_des_juridictions_financieres/README.md): 1310 articles
 - [Code des pensions civiles et militaires de retraite](code_des_pensions_civiles_et_militaires_de_retraite/README.md): 264 articles
 - [Code des pensions de retraite des marins français du commerce, de pêche ou de plaisance](code_des_pensions_de_retraite_des_marins_francais_du_commerce_de_peche_ou_de_plaisance/README.md): 32 articles
-- [Code des pensions militaires d'invalidité et des victimes de guerre](code_des_pensions_militaires_d_invalidite_et_des_victimes_de_guerre/README.md): 1179 articles
+- [Code des pensions militaires d'invalidité et des victimes de guerre](code_des_pensions_militaires_d_invalidite_et_des_victimes_de_guerre/README.md): 1180 articles
 - [Code des ports maritimes](code_des_ports_maritimes/README.md): 30 articles
 - [Code des postes et des communications électroniques](code_des_postes_et_des_communications_electroniques/README.md): 736 articles
 - [Code des procédures civiles d'exécution](code_des_procedures_civiles_d_execution/README.md): 768 articles
 - [Code des relations entre le public et l'administration](code_des_relations_entre_le_public_et_l_administration/README.md): 476 articles, 1 in Catala
-- [Code des transports](code_des_transports/README.md): 9288 articles
+- [Code des transports](code_des_transports/README.md): 9296 articles
 - [Code disciplinaire et pénal de la marine marchande](code_disciplinaire_et_penal_de_la_marine_marchande/README.md): 7 articles
 - [Code du cinéma et de l'image animée](code_du_cinema_et_de_l_image_animee/README.md): 2064 articles
 - [Code du domaine de l'Etat](code_du_domaine_de_l_etat/README.md): 473 articles
@@ -154,7 +154,7 @@ Articles in force on 2026-12-28 or later. Written by `python3 -I law-tools/sync/
 - [Code du service national](code_du_service_national/README.md): 624 articles
 - [Code du sport](code_du_sport/README.md): 1968 articles
 - [Code du tourisme](code_du_tourisme/README.md): 654 articles
-- [Code du travail](code_du_travail/README.md): 11595 articles, 74 in Catala
+- [Code du travail](code_du_travail/README.md): 11600 articles, 74 in Catala
 - [Code du travail maritime](code_du_travail_maritime/README.md): 4 articles
 - [Code électoral](code_electoral/README.md): 1255 articles
 - [Code forestier (nouveau)](code_forestier_nouveau/README.md): 1383 articles

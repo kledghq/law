@@ -2,13 +2,6 @@
 
 _Annexes de la partie réglementaire_
 
-### Version à compter du 2010-10-21 | LEGIARTI000022931938
-
-ÉLECTION DES DÉLÉGUÉS CONSULAIRES
-
-Vous pouvez consulter les clichés dans le JO n° 244 du 20/10/2010 texte numéro
-8.
-
 ### Version à compter du 2020-01-01 | LEGIARTI000041640418
 
 Siège et ressort des tribunaux mixtes de commerce dans les départements

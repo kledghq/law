@@ -2,7 +2,7 @@
 
 [Code de commerce](../README.md)
 
-33 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
+36 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
@@ -13,8 +13,10 @@
 - [Article Annexe 2-3](article_annexe_2_3.md)
 - [Article Annexe 3-1](article_annexe_3_1.md)
 - [Article Annexe 4-1](article_annexe_4_1.md)
+- [Article Annexe 4-2](article_annexe_4_2.md)
 - [Article Annexe 4-2-1](article_annexe_4_2_1.md)
 - [Article Annexe 4-2-2](article_annexe_4_2_2.md)
+- [Article Annexe 4-3](article_annexe_4_3.md)
 - [Article Annexe 4-4](article_annexe_4_4.md)
 - [Article Annexe 4-5](article_annexe_4_5.md)
 - [Article Annexe 4-6](article_annexe_4_6.md)
@@ -30,6 +32,7 @@
 - [Article Annexe 7-1-2](article_annexe_7_1_2.md)
 - [Article Annexe 7-2](article_annexe_7_2.md)
 - [Article Annexe 7-3](article_annexe_7_3.md)
+- [Article Annexe 7-4](article_annexe_7_4.md)
 - [Article Annexe 7-4-1](article_annexe_7_4_1.md)
 - [Article Annexe 8-1](article_annexe_8_1.md)
 - [Article Annexe 9-1](article_annexe_9_1.md)

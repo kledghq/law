@@ -2,11 +2,11 @@
 
 [Code des transports](../../README.md) › [PARTIE RÉGLEMENTAIRE](../README.md)
 
-1425 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
+1433 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [LIVRE IER : LE NAVIRE](livre_1/README.md): 265 articles
+- [LIVRE IER : LE NAVIRE](livre_1/README.md): 273 articles
 - [LIVRE II : LA NAVIGATION MARITIME](livre_2/README.md): 38 articles
 - [LIVRE III : LES PORTS MARITIMES](livre_3/README.md): 582 articles
 - [LIVRE IV : LE TRANSPORT MARITIME](livre_4/README.md): 98 articles

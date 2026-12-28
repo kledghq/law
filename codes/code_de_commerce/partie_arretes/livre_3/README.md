@@ -2,12 +2,13 @@
 
 [Code de commerce](../../README.md) › [Partie Arrêtés](../README.md)
 
-47 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
+48 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
 - [TITRE Ier : Des liquidations, des ventes au déballage, des soldes et des ventes en magasins d'usine.](titre_1/README.md): 9 articles
 - [TITRE II : Des ventes aux enchères publiques.](titre_2/README.md): 30 articles
+- [ANNEXE 3-1 (ANNEXE À L'ARTICLE A. 310-1)](annexe_3_1_annexe_a_l/README.md): 1 article
 - [ANNEXE 3-2 (ANNEXE À L'ARTICLE A. 310-3)](annexe_3_2_annexe_a_l/README.md): 1 article
 - [ANNEXE 3-2-1 (ANNEXE À L'ARTICLE A. 321-1)](annexe_3_2_1_annexe_a/README.md): 1 article
 - [ANNEXE 3-2-2 (ANNEXE À L'ARTICLE A. 321-1)](annexe_3_2_2_annexe_a/README.md): 1 article
