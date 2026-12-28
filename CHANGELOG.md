@@ -8,6 +8,19 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+## 0.70.0 - 2026-12-28
+
+### Added
+- EU texts in `eu/`, from the consolidated texts of the Publications Office: the Treaty on European Union, Implementing Regulation (EU) 282/2011, the Withdrawal Agreement and the EEA Agreement, beside the VAT directive. `eu/` now holds Catala like `codes/` and `accords/`.
+- `Eu_pays_types.Pays`: the member states named in TUE art. 52 and the EFTA states of the EEA, by ISO 3166-1 alpha-2 code.
+- `Tue_52.etatMembre`: whether a country is a member state of the Union on a date (28 states until 2020-01-31, 27 from 2020-02-01, through `Tue_50` and `Accord_retrait_185`). `Accord_retrait_127.referenceAuxEtatsMembres` keeps the United Kingdom in references to member states until 2020-12-31.
+- `Eee_2.etatDeLAele` and `Cgi_182_b.etatDuSiege`: the EEA states outside the Union (Iceland, Liechtenstein, Norway) for CGI 182 B, I bis; whether a convention of administrative assistance exists stays an input.
+- `Reglement_2011_282_61.modification`, with `Directive_2006_112_369_septies.periodeImposable` and `Directive_2006_112_369_octies.modificationUlterieure`: which OSS return and member state a correction of an earlier quarter goes to (by amending that return up to Q2 2021, in a later return from Q3 2021).
+- `Cgi_199_quater_a.liberation`: the withholding of CGI 119 bis, 2 discharges a person domiciled outside France of income tax on the sums that bore it.
+
+### Changed
+- `Cgi_158.beneficiaireDeLAbattement`: a natural person domiciled outside France whose distributions bore the withholding of 119 bis, 2 is no longer eligible to the 40 % allowance (CGI 158, 3, 1° and 199 quater A). Breaking: the new input `revenusAyantSupporteLaRetenueIn` is required; new outputs `libereParLaRetenue` and `dansLeRevenuNetGlobal`.
+
 ## 0.69.0 - 2026-12-28
 
 ### Added
