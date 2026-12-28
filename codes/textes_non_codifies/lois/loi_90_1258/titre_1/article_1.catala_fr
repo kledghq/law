@@ -17,13 +17,17 @@ actions simplifiée, la société en commandite par actions. Un appelant
 applique alors l'article du livre II de cette forme (par exemple l'article
 L227-9-1, commissaire aux comptes d'une société par actions simplifiée).
 
-Versions tenues : celles en vigueur depuis le 1er janvier 2019, du 2 avril
-2016 au 30 juin 2022 (LEGIARTI000032364574) et du 1er juillet 2022 au 31 août
-2024 (LEGIARTI000032646863) ; elles ont le même premier alinéa. L'article
-est abrogé le 1er septembre 2024 par l'ordonnance n° 2023-77 du 8 février
-2023 : à partir de ce jour, pas de règle ici (TexteApplicable donne
-AucunTexte, applicable est faux), le régime étant celui de l'ordonnance, que
-la base LEGI tenue ne contient pas. Avant le 2 avril 2016, pas de règle.
+Versions tenues : du 16 mai au 11 décembre 2001 (LEGIARTI000006907107), du
+12 décembre 2001 au 1er avril 2016 (LEGIARTI000006907108), du 2 avril 2016 au
+30 juin 2022 (LEGIARTI000032364574) et du 1er juillet 2022 au 31 août 2024
+(LEGIARTI000032646863) ; elles ont le même premier alinéa. Avant le 16 mai
+2001, pas de règle : la rédaction d'avant ne connaît pas la société par
+actions simplifiée et renvoie à la loi n° 66-537 du 24 juillet 1966, non au
+livre II du code de commerce. L'article est abrogé le 1er septembre 2024 par
+l'ordonnance n° 2023-77 du 8 février 2023 : à partir de ce jour, pas de règle
+ici (TexteApplicable donne AucunTexte, applicable est faux) ; l'article 40 de
+l'ordonnance donne la règle de ce jour, et son champ FormeDuLivreIIDuJour
+celle du texte en vigueur, l'un ou l'autre.
 
 Lectures retenues : la réserve des dispositions du titre Ier n'est pas
 écrite (l'appelant dit si une disposition de ce titre déroge à l'article du
@@ -35,6 +39,8 @@ comptes et le commissaire aux comptes).
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
+  -- Loi9012581_2001_05_16
+  -- Loi9012581_2001_12_12
   -- Loi9012581_2016_04_02
   -- Loi9012581_2022_07_01
 
@@ -70,18 +76,62 @@ champ d'application TexteApplicable:
 
   étiquette version_1
   exception avant_premiere_version
-  définition texte sous condition date_appréciation >= |2016-04-02|
-  conséquence égal à Loi9012581_2016_04_02
+  définition texte sous condition date_appréciation >= |2001-05-16|
+  conséquence égal à Loi9012581_2001_05_16
 
   étiquette version_2
   exception version_1
+  définition texte sous condition date_appréciation >= |2001-12-12|
+  conséquence égal à Loi9012581_2001_12_12
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2016-04-02|
+  conséquence égal à Loi9012581_2016_04_02
+
+  étiquette version_4
+  exception version_3
   définition texte sous condition date_appréciation >= |2022-07-01|
   conséquence égal à Loi9012581_2022_07_01
 
-  exception version_2
+  exception version_4
   définition texte sous condition date_appréciation >= |2024-09-01|
   conséquence égal à AucunTexte
 ```
+
+### Version du 2001-05-16 au 2001-12-12 | LEGIARTI000006907107
+
+Il peut être constitué, pour l'exercice d'une profession libérale soumise à un
+statut législatif ou réglementaire ou dont le titre est protégé, des sociétés
+à responsabilité limitée, des sociétés anonymes, des sociétés par actions
+simplifiées ou des sociétés en commandite par actions régies par la les
+dispositions du livre II du code de commerce, sous réserve des dispositions du
+titre Ier de la présente loi.
+
+Ces sociétés peuvent également, dans des conditions fixées par décret en
+Conseil d'Etat, avoir pour objet l'exercice en commun de plusieurs des
+professions libérales définies au premier alinéa.
+
+Elles ne peuvent accomplir les actes d'une profession déterminée que par
+l'intermédiaire d'un de leurs membres ayant qualité pour exercer cette
+profession.
+
+### Version du 2001-12-12 au 2016-04-02 | LEGIARTI000006907108
+
+Il peut être constitué, pour l'exercice d'une profession libérale soumise à un
+statut législatif ou réglementaire ou dont le titre est protégé, des sociétés
+à responsabilité limitée, des sociétés anonymes, des sociétés par actions
+simplifiées ou des sociétés en commandite par actions régies par la les
+dispositions du livre II du code de commerce, sous réserve des dispositions du
+titre Ier de la présente loi.
+
+Ces sociétés peuvent également, dans des conditions fixées par décret en
+Conseil d'Etat, avoir pour objet l'exercice en commun de plusieurs des
+professions libérales définies au premier alinéa.
+
+Elles ne peuvent accomplir les actes d'une profession déterminée que par
+l'intermédiaire d'un de leurs membres ayant qualité pour exercer cette
+profession.
 
 ### Version du 2016-04-02 au 2022-07-01 | LEGIARTI000032364574
 
@@ -135,7 +185,7 @@ champ d'application FormeDuLivreII:
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
   définition applicable égal à non (texte sous forme AucunTexte)
-  # Premier alinéa, le même dans les deux rédactions : « des sociétés à
+  # Premier alinéa, le même dans les quatre rédactions : « des sociétés à
   # responsabilité limitée, des sociétés anonymes, des sociétés par actions
   # simplifiées ou des sociétés en commandite par actions régies par la les
   # dispositions du livre II du code de commerce »
@@ -162,7 +212,7 @@ déclaration champ d'application TestAvant:
 champ d'application TestAvant:
   définition texte égal à
     (résultat de TexteApplicable avec
-      { -- date_appréciation: |2016-04-01| }).texte
+      { -- date_appréciation: |2001-05-15| }).texte
   assertion texte sous forme AucunTexte
 ```
 
@@ -174,8 +224,15 @@ déclaration champ d'application TestFormes:
   résultat selas_veille contenu FormeDuLivreII
   résultat selas_abrogée contenu FormeDuLivreII
   résultat selafa_avant contenu FormeDuLivreII
+  résultat selas_premier_jour contenu FormeDuLivreII
+  résultat selas_2009 contenu FormeDuLivreII
+  résultat selas_2016_04_01 contenu FormeDuLivreII
   résultat changement contenu Texte
   résultat veille_du_changement contenu Texte
+  résultat changement_2001 contenu Texte
+  résultat veille_du_changement_2001 contenu Texte
+  résultat changement_2016 contenu Texte
+  résultat veille_du_changement_2016 contenu Texte
 
 champ d'application TestFormes:
   # Exercice clos le 31 décembre 2023 : la SELAS suit les règles de la
@@ -207,10 +264,45 @@ champ d'application TestFormes:
   assertion non selas_abrogée.applicable
   assertion non selas_abrogée.régie_par_le_livre_ii
   assertion selas_abrogée.forme_du_livre_ii sous forme Absent
+  # Avant le 16 mai 2001 : pas de règle.
   définition selafa_avant égal à résultat de FormeDuLivreII avec {
-    -- date_appréciation: |2016-04-01|
+    -- date_appréciation: |2001-05-15|
     -- forme: SociétéDExerciceLibéralÀFormeAnonyme }
   assertion non selafa_avant.applicable
+  assertion selafa_avant.forme_du_livre_ii sous forme Absent
+  définition selas_premier_jour égal à résultat de FormeDuLivreII avec {
+    -- date_appréciation: |2001-05-16|
+    -- forme: SociétéDExerciceLibéralParActionsSimplifiée }
+  assertion selas_premier_jour.régie_par_le_livre_ii
+  # Exercice clos le 31 décembre 2009 (rédaction du 12 décembre 2001).
+  définition selas_2009 égal à résultat de FormeDuLivreII avec {
+    -- date_appréciation: |2009-12-31|
+    -- forme: SociétéDExerciceLibéralParActionsSimplifiée }
+  assertion selas_2009.applicable
+  assertion selon selas_2009.forme_du_livre_ii sous forme
+    -- Présent contenu f:
+      f sous forme Ccom_l232_10.FormeSociale.SociétéParActionsSimplifiée
+    -- Absent: faux
+  définition selas_2016_04_01 égal à résultat de FormeDuLivreII avec {
+    -- date_appréciation: |2016-04-01|
+    -- forme: SociétéDExerciceLibéralParActionsSimplifiée }
+  assertion selas_2016_04_01.régie_par_le_livre_ii
+  définition changement_2001 égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2001-12-12| }).texte
+  définition veille_du_changement_2001 égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2001-12-11| }).texte
+  assertion changement_2001 sous forme Loi9012581_2001_12_12
+  assertion veille_du_changement_2001 sous forme Loi9012581_2001_05_16
+  définition changement_2016 égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-04-02| }).texte
+  définition veille_du_changement_2016 égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-04-01| }).texte
+  assertion changement_2016 sous forme Loi9012581_2016_04_02
+  assertion veille_du_changement_2016 sous forme Loi9012581_2001_12_12
   définition changement égal à
     (résultat de TexteApplicable avec
       { -- date_appréciation: |2022-07-01| }).texte

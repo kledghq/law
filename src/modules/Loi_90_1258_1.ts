@@ -15,6 +15,18 @@ export type {
 
 /** The version of the text each case of Texte stands for, from the Catala file. */
 export const versions = {
+  "Loi9012581_2001_05_16": {
+    "source": "LEGIARTI000006907107",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006907107",
+    "from": "2001-05-16",
+    "to": "2001-12-12"
+  },
+  "Loi9012581_2001_12_12": {
+    "source": "LEGIARTI000006907108",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006907108",
+    "from": "2001-12-12",
+    "to": "2016-04-02"
+  },
   "Loi9012581_2016_04_02": {
     "source": "LEGIARTI000032364574",
     "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032364574",
