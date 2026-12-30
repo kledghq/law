@@ -6,10 +6,16 @@ Les États que nomment les textes de l'Union tenus ici, chacun sous son code
 ISO 3166-1 alpha-2 (la Grèce est GR, non EL, son préfixe de TVA) : les États
 membres que l'article 52 du traité sur l'Union européenne énumère (module
 Tue_52) et les États de l'AELE parties à l'accord sur l'Espace économique
-européen (article 2, b, de cet accord, module Eee_2). Tout autre pays est
-AutrePays. Les articles en Catala qui prennent un pays (Tue_52, Eee_2,
-Accord_retrait_127, Reglement_2011_282_61) prennent ce type, de sorte qu'un
-appelant passe le même pays à chacun.
+européen (article 2, b, de cet accord, module Eee_2). XI, qui n'est pas un
+code ISO 3166-1 mais le préfixe des numéros d'identification à la TVA de
+l'Irlande du Nord, est « le Royaume-Uni en ce qui concerne l'Irlande du
+Nord » du protocole sur l'Irlande et l'Irlande du Nord de l'accord de
+retrait : il n'est pas un État, et seul ce protocole le lit (module
+Protocole_irlande_13) ; les autres articles le prennent comme tout pays
+qu'ils ne nomment pas, et GB y est le Royaume-Uni entier. Tout autre pays
+est AutrePays. Les articles en Catala qui prennent un pays (Tue_52, Eee_2,
+Accord_retrait_127, Protocole_irlande_13, Reglement_2011_282_61) prennent
+ce type, de sorte qu'un appelant passe le même pays à chacun.
 
 ```catala-metadata
 déclaration énumération Pays:
@@ -75,6 +81,10 @@ déclaration énumération Pays:
   -- LI
   # Royaume de Norvège.
   -- NO
+  # Le Royaume-Uni en ce qui concerne l'Irlande du Nord (protocole sur
+  # l'Irlande et l'Irlande du Nord), sous le préfixe XI de ses numéros
+  # d'identification à la TVA.
+  -- XI
   # Tout autre pays.
   -- AutrePays
 ```
