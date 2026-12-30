@@ -51,6 +51,7 @@ export type Pays =
   | R.Enum<"IS", R.Unit>
   | R.Enum<"LI", R.Unit>
   | R.Enum<"NO", R.Unit>
+  | R.Enum<"XI", R.Unit>
   | R.Enum<"AutrePays", R.Unit>;
 export const Pays = {
   BE: (v: R.Unit): Pays => R.inj("BE", v, 0),
@@ -84,7 +85,8 @@ export const Pays = {
   IS: (v: R.Unit): Pays => R.inj("IS", v, 28),
   LI: (v: R.Unit): Pays => R.inj("LI", v, 29),
   NO: (v: R.Unit): Pays => R.inj("NO", v, 30),
-  AutrePays: (v: R.Unit): Pays => R.inj("AutrePays", v, 31),
+  XI: (v: R.Unit): Pays => R.inj("XI", v, 31),
+  AutrePays: (v: R.Unit): Pays => R.inj("AutrePays", v, 32),
 } as const
 
 /** Test scopes: each returns the scope's output. */

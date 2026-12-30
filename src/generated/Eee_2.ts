@@ -273,6 +273,9 @@ export function etatDeLAELE(etatDeLAELEIn: EtatDeLAELEIn): EtatDeLAELE {
   else if (pays.tag === "NO") {
     etatDeLAele__2 = true;
   }
+  else if (pays.tag === "XI") {
+    etatDeLAele__2 = false;
+  }
   else if (pays.tag === "AutrePays") {
     etatDeLAele__2 = false;
   }
@@ -363,7 +366,7 @@ export function testEtats(testEtatsIn: TestEtatsIn): TestEtats {
     arg = france__1.value;
     france = arg[0];
   }
-  result__5 = etatDeLAELE({ dateAppreciationIn: R.date(2026, 1, 1), paysIn: R.inj("AutrePays", R.UNIT, 31) });
+  result__5 = etatDeLAELE({ dateAppreciationIn: R.date(2026, 1, 1), paysIn: R.inj("AutrePays", R.UNIT, 32) });
   result1__5 = { etatDeLAele: result__5.etatDeLAele };
   autrePays__1 = R.present([result1__5.etatDeLAele, loc[20]] as const);
   if (autrePays__1.tag === "Absent") {

@@ -268,6 +268,9 @@ export function etatMembre(etatMembreIn: EtatMembreIn): EtatMembre {
   else if (pays.tag === "NO") {
     nommeAuParagraphe1__1 = false;
   }
+  else if (pays.tag === "XI") {
+    nommeAuParagraphe1__1 = false;
+  }
   else if (pays.tag === "AutrePays") {
     nommeAuParagraphe1__1 = false;
   }
@@ -497,7 +500,7 @@ export function testAujourdhui(testAujourdhuiIn: TestAujourdhuiIn): TestAujourdh
     arg = islande__1.value;
     islande = arg[0];
   }
-  result__4 = etatMembre({ dateAppreciationIn: R.date(2026, 1, 1), paysIn: R.inj("AutrePays", R.UNIT, 31) });
+  result__4 = etatMembre({ dateAppreciationIn: R.date(2026, 1, 1), paysIn: R.inj("AutrePays", R.UNIT, 32) });
   result1__4 = { etatMembre: result__4.etatMembre };
   autrePays__1 = R.present([result1__4.etatMembre, loc[40]] as const);
   if (autrePays__1.tag === "Absent") {

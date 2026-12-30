@@ -1118,7 +1118,7 @@ export function testEtatDuSiege(testEtatDuSiegeIn: TestEtatDuSiegeIn): TestEtatD
     arg = royaumeUni__1.value;
     royaumeUni = arg[0];
   }
-  result__4 = etatDuSiege({ dateAppreciationIn: R.date(2026, 6, 15), paysIn: R.inj("AutrePays", R.UNIT, 31), conventionDAssistanceAdministrativeIn: true });
+  result__4 = etatDuSiege({ dateAppreciationIn: R.date(2026, 6, 15), paysIn: R.inj("AutrePays", R.UNIT, 32), conventionDAssistanceAdministrativeIn: true });
   result1__4 = { etatMembre: result__4.etatMembre, autreEtatPartieALAccordEee: result__4.autreEtatPartieALAccordEee, siegeDansLUnionAvecConvention: result__4.siegeDansLUnionAvecConvention };
   suisse__1 = R.present([result1__4, loc[104]] as const);
   if (suisse__1.tag === "Absent") {
