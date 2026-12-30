@@ -8,6 +8,13 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+## 0.74.0 - 2026-12-30
+
+### Added
+- `Decret_2008_1354_2`: art. 2 of décret n° 2008-1354, the figures of a company category computed on an annual basis. `donneesAnnuelles` (a fiscal year of any length brought to twelve months: `dureeEnMois`, `chiffreDAffairesAnnuel`, `totalDeBilan`) and `dernierExerciceCloture` (the last year closed on the day).
+- `Decret_2008_1354_3.categorieDeLExercice`: the category of a company from the raw figures of one fiscal year (`exerciceIn` of `Decret_2008_1354_2.Exercice`, `effectifIn`): `dureeEnMois`, `chiffreDAffairesAnnuel`, `categorie`.
+- `Travail_d3324_4.capitauxPropres`: the capitaux propres of the special participation reserve (C. trav. art. D3324-4), with the capital changes of the year weighted by days, the current accounts of partnerships and sole proprietors, and the deduction for capital invested abroad. `capitauxPropresRetenus` is the input of `Travail_l3324_1.reserveSpeciale`.
+
 ## 0.73.0 - 2026-12-30
 
 ### Added
