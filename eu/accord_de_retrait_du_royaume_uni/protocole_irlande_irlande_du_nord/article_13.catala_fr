@@ -1,0 +1,529 @@
+> Module Protocole_irlande_13
+
+> Usage de Eu_pays_types
+> Usage de Accord_retrait_7
+> Usage de Accord_retrait_127
+> Usage de Protocole_irlande_8
+
+## Protocole sur l'Irlande et l'Irlande du Nord de l'accord sur le retrait du Royaume-Uni de Grande-Bretagne et d'Irlande du Nord de l'Union européenne et de la Communauté européenne de l'énergie atomique, Article 13, Dispositions communes
+
+**Si une référence aux États membres dans le droit de la TVA inclut un pays,
+l'Irlande du Nord comprise, pour des marchandises ou des services.**
+RéférenceAuxÉtatsMembres donne, pour une date d'appréciation, un pays
+(module Eu_pays_types, XI pour le Royaume-Uni en ce qui concerne l'Irlande
+du Nord) et l'objet d'une opération (des marchandises ou des services,
+module Protocole_irlande_8), si une référence aux États membres dans la
+directive 2006/112/CE et ses mesures d'exécution s'entend comme l'incluant.
+Pour un autre pays que XI, c'est la réponse de l'article 127 de l'accord
+(module Accord_retrait_127 : un État membre, ou le Royaume-Uni pendant la
+période de transition). Pour XI : tant que le protocole ne s'applique pas
+(jusqu'au 31 décembre 2020, article 185 de l'accord), l'Irlande du Nord est
+une partie du Royaume-Uni, et la référence l'inclut comme elle inclut le
+Royaume-Uni (lecture retenue : le pays GB de l'article 127) ; ensuite, la
+directive ne s'y applique que pour les marchandises (article 8 du
+protocole), et l'article 7, paragraphe 1, de l'accord (module
+Accord_retrait_7) inclut alors dans les références aux États membres le
+Royaume-Uni, qui s'entend du « Royaume-Uni en ce qui concerne l'Irlande du
+Nord » (paragraphe 1 du présent article). Les autres paragraphes ne sont pas
+écrits : le paragraphe 5 exclut le Royaume-Uni de l'accès aux réseaux,
+systèmes d'information et bases de données de l'Union, non des règles de la
+taxe ; le paragraphe 3 bis (procédure dite du frein Stormont, introduite par
+la décision n° 1/2023 du comité mixte) ne vise que des actes de l'annexe 2.
+Versions tenues : le texte publié au Journal officiel, en vigueur depuis le
+1er février 2020, et la version consolidée du 25 mars 2023 (cadre de
+Windsor), dont le paragraphe 1 est le même. Avant le 2020-02-01,
+TexteApplicable donne AucunTexte, et la référence est celle de l'article
+127 (aux seuls États membres, XI compris comme partie du Royaume-Uni).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Protocoleirlande13_2020_02_01
+  -- Protocoleirlande13_2023_03_25
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application RéférenceAuxÉtatsMembres:
+  entrée date_appréciation contenu date
+  entrée pays contenu Eu_pays_types.Pays
+  entrée objet contenu Protocole_irlande_8.Objet
+  interne texte contenu Texte
+  interne protocole_applicable contenu booléen
+  interne directive_applicable contenu booléen
+  résultat inclus contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2020-02-01|
+  conséquence égal à Protocoleirlande13_2020_02_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-03-25|
+  conséquence égal à Protocoleirlande13_2023_03_25
+```
+
+### Version du 2020-02-01 au 2023-03-25 | CELEX 12020W/TXT
+
+Source : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:12020W/TXT
+
+1. Aux fins du présent protocole, toute référence au Royaume-Uni figurant dans
+les dispositions applicables de l'accord de retrait s'entend comme faite au
+Royaume-Uni ou au Royaume-Uni en ce qui concerne l'Irlande du Nord, selon le
+cas.
+
+Nonobstant toute autre disposition du présent protocole, toute référence au
+territoire défini à l'article 4 du règlement (UE) n<sup>o</sup> 952/2013 dans
+les dispositions applicables de l'accord de retrait et du présent protocole,
+ainsi que dans les dispositions du droit de l'Union rendues applicables au
+Royaume-Uni et sur son territoire par le présent protocole s'entend comme
+comprenant la partie du territoire du Royaume-Uni à laquelle s'applique le
+règlement (UE) n<sup>o</sup> 952/2013 en vertu de l'article 5, paragraphe 3,
+du présent protocole.
+
+La troisième partie, titres I à III, et la sixième partie de l'accord de
+retrait s'appliquent sans préjudice des dispositions du présent protocole.
+
+2. Nonobstant l'article 4, paragraphes 4 et 5, de l'accord de retrait, les
+dispositions du présent protocole qui renvoient au droit de l'Union ou à des
+notions ou dispositions de celui-ci sont interprétées, aux fins de leur mise
+en œuvre et de leur application, conformément à la jurisprudence pertinente de
+la Cour de justice de l'Union européenne.
+
+3. Nonobstant l'article 6, paragraphe 1, de l'accord de retrait, et sauf
+disposition contraire, lorsque le présent protocole fait référence à un acte
+de l'Union, cette référence s'entend comme une référence à cet acte de l'Union
+tel que modifié ou remplacé.
+
+4. Lorsque l'Union adopte un acte nouveau qui relève du champ d'application du
+présent protocole mais qui ne modifie ni ne remplace aucun acte de l'Union
+énuméré dans les annexes du présent protocole, elle informe le Royaume-Uni de
+l'adoption dudit acte au sein du comité mixte. À la demande de l'Union ou du
+Royaume-Uni, le comité mixte procède, dans un délai de six semaines à compter
+de cette demande, à un échange de vues sur les conséquences de l'acte
+nouvellement adopté sur le bon fonctionnement du présent protocole.
+
+Dès que raisonnablement possible après que l'Union a informé le Royaume-Uni au
+sein du comité mixte, celui-ci:
+
+a) adopte une décision ajoutant la mention de l'acte nouvellement adopté à
+l'annexe pertinente du présent protocole; ou
+
+b) lorsqu'il est impossible de parvenir à un accord sur l'ajout de la mention
+de l'acte nouvellement adopté à l'annexe pertinente du présent protocole,
+examine tous les autres moyens de maintenir le bon fonctionnement du présent
+protocole et prend toute décision nécessaire à cet effet.
+
+Si le comité mixte n'a pas pris la décision visée au deuxième alinéa dans un
+délai raisonnable, l'Union est habilitée, après avoir avisé le Royaume-Uni, à
+prendre des mesures correctives adéquates. Ces mesures prennent effet au plus
+tôt six mois après que l'Union a informé le Royaume-Uni conformément au
+premier alinéa, ces mesures ne pouvant, en tout état de cause, prendre effet
+avant la date à laquelle l'acte nouvellement adopté est mis en œuvre au sein
+de l'Union.
+
+5. Par dérogation au paragraphe 1 du présent article et à l'article 7 de
+l'accord de retrait, sauf si l'Union considère qu'un accès partiel ou total du
+Royaume-Uni, ou du Royaume-Uni en ce qui concerne l'Irlande du Nord, selon le
+cas, est strictement nécessaire pour permettre au Royaume-Uni de se conformer
+à ses obligations en vertu du présent protocole, y compris lorsque cet accès
+est nécessaire parce que l'accès aux informations pertinentes ne peut être
+facilité par le groupe de travail visé à l'article 15 du présent protocole ni
+par d'autres moyens pratiques, en ce qui concerne l'accès à tout réseau, à
+tout système d'information ou à toute base de données établis sur la base du
+droit de l'Union, les références aux États membres et aux autorités
+compétentes des États membres dans les dispositions du droit de l'Union
+rendues applicables par le présent protocole s'entendent à l'exclusion du
+Royaume-Uni ou du Royaume-Uni en ce qui concerne l'Irlande du Nord, selon le
+cas.
+
+6. Les autorités du Royaume-Uni ne jouent pas le rôle de chef de file pour les
+analyses de risque, les examens, les approbations et les procédures
+d'autorisation prévues par le droit de l'Union rendu applicable par le présent
+protocole.
+
+7. Les articles 346 et 347 du TFUE s'appliquent au présent protocole pour ce
+qui est des mesures prises par un État membre ou par le Royaume-Uni en ce qui
+concerne l'Irlande du Nord.
+
+8. Tout accord ultérieur entre l'Union et le Royaume-Uni indique les parties
+du présent protocole qu'il remplace. Dès qu'un accord ultérieur entre l'Union
+et le Royaume-Uni devient applicable après l'entrée en vigueur de l'accord de
+retrait, le présent protocole, à compter de la date d'application d'un tel
+accord ultérieur et conformément aux dispositions dudit accord précisant
+l'effet dudit accord sur le présent protocole, ne s'applique alors pas, ou, le
+cas échéant, cesse de s'appliquer, en totalité ou en partie.
+
+### Version consolidée du 2023-03-25 | CELEX 02020W/TXT-20230325
+
+Source : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02020W/TXT-20230325
+
+1. Aux fins du présent protocole, toute référence au Royaume-Uni figurant dans
+les dispositions applicables de l'accord de retrait s'entend comme faite au
+Royaume-Uni ou au Royaume-Uni en ce qui concerne l'Irlande du Nord, selon le
+cas.
+
+Nonobstant toute autre disposition du présent protocole, toute référence au
+territoire défini à l'article 4 du règlement (UE) n<sup>o</sup> 952/2013 dans
+les dispositions applicables de l'accord de retrait et du présent protocole,
+ainsi que dans les dispositions du droit de l'Union rendues applicables au
+Royaume-Uni et sur son territoire par le présent protocole s'entend comme
+comprenant la partie du territoire du Royaume-Uni à laquelle s'applique le
+règlement (UE) n<sup>o</sup> 952/2013 en vertu de l'article 5, paragraphe 3,
+du présent protocole.
+
+La troisième partie, titres I à III, et la sixième partie de l'accord de
+retrait s'appliquent sans préjudice des dispositions du présent protocole.
+
+2. Nonobstant l'article 4, paragraphes 4 et 5, de l'accord de retrait, les
+dispositions du présent protocole qui renvoient au droit de l'Union ou à des
+notions ou dispositions de celui-ci sont interprétées, aux fins de leur mise
+en œuvre et de leur application, conformément à la jurisprudence pertinente de
+la Cour de justice de l'Union européenne.
+
+3. Nonobstant l'article 6, paragraphe 1, de l'accord de retrait, et sauf
+disposition contraire, lorsque le présent protocole fait référence à un acte
+de l'Union, cette référence s'entend comme une référence à cet acte de l'Union
+tel que modifié ou remplacé.
+
+3 bis. Par dérogation au paragraphe 3, et sous réserve du quatrième alinéa du
+présent paragraphe, un acte de l’Union couvert par le présent paragraphe qui a
+été modifié ou remplacé par un acte spécifique de l’Union (ci-après dénommé
+«acte spécifique de l’Union») ne s’applique pas tel que modifié ou remplacé
+par l’acte spécifique de l’Union à compter de deux semaines après le jour où
+le Royaume-Uni a notifié par écrit à l’Union, par l’intermédiaire du comité
+mixte, que la procédure prévue dans la déclaration unilatérale sur la
+participation des institutions de l’accord de 1998 faite par le Royaume-Uni,
+telle qu’elle a été annexée à l’annexe I de la décision n<sup>o</sup> 1/2023
+du comité mixte, a été suivie. Une telle notification intervient dans les deux
+mois suivant la publication de l’acte spécifique de l’Union et comprend une
+explication détaillée de l’évaluation du Royaume-Uni en ce qui concerne les
+conditions visées au troisième alinéa du présent paragraphe, ainsi que les
+mesures procédurales prises au sein du Royaume-Uni préalablement à la
+notification.
+
+Si l’Union estime que l’explication fournie par le Royaume-Uni est
+insuffisante en ce qui concerne les circonstances visées au troisième alinéa
+du présent paragraphe, elle peut demander des explications complémentaires
+dans les deux semaines suivant la date de notification et le Royaume-Uni
+fournit ces explications complémentaires dans les deux semaines suivant la
+date de la demande. Dans ce cas, l’acte de l’Union couvert par le présent
+paragraphe ne s’applique pas tel que modifié ou remplacé par l’acte spécifique
+de l’Union à compter du troisième jour suivant le jour où le Royaume-Uni a
+fourni cette explication complémentaire.
+
+Le Royaume-Uni procède à la notification visée au premier alinéa du présent
+paragraphe uniquement lorsque:
+
+a) le contenu ou le champ d’application de l’acte de l’Union tel que modifié
+ou remplacé par un acte spécifique de l’Union diffère sensiblement, en tout ou
+en partie, du contenu ou du champ d’application de l’acte de l’Union tel
+qu’applicable avant d’être modifié ou remplacé; et
+
+b) l’application, en Irlande du Nord, de l’acte de l’Union tel que modifié ou
+remplacé par l’acte spécifique de l’Union, ou de la partie pertinente de
+celui-ci, selon le cas, aurait une incidence significative spécifique,
+susceptible de persister, sur la vie quotidienne des communautés d’Irlande du
+Nord.
+
+Lorsque les conditions énoncées aux points a) et b) ne sont remplies que pour
+une partie de l’acte de l’Union tel que modifié ou remplacé par l’acte
+spécifique de l’Union, la notification ne porte que sur cette partie, pour
+autant que cette dernière soit séparable des autres parties de l’acte de
+l’Union tel que modifié ou remplacé par l’acte spécifique de l’Union. Si cette
+partie n’est pas séparable, la notification est effectuée pour le plus petit
+élément séparable de l’acte de l’Union tel que modifié ou remplacé par l’acte
+spécifique de l’Union contenant la partie en question.
+
+Lorsque la notification porte sur une partie de l’acte de l’Union tel que
+modifié ou remplacé par l’acte spécifique de l’Union, conformément à la
+deuxième phrase de l’alinéa précédent, l’acte de l’Union ne s’applique pas tel
+que modifié ou remplacé par l’acte spécifique de l’Union uniquement en ce qui
+concerne cette partie.
+
+Lorsque la notification visée au premier alinéa du présent paragraphe a été
+effectuée, le paragraphe 4 s’applique en ce qui concerne l’acte de l’Union tel
+que modifié ou remplacé par l’acte spécifique de l’Union; dans le cas où
+l’acte de l’Union tel que modifié ou remplacé par l’acte spécifique de l’Union
+est ajouté au présent protocole, il se substitue à l’acte de l’Union avant
+modification ou remplacement.
+
+Le présent paragraphe couvre les actes de l’Union visés au premier tiret de la
+rubrique 1 et aux rubriques 7 à 47 de l’annexe 2 du présent protocole, et
+l’article 5, paragraphe 1, troisième alinéa, dudit protocole.
+
+4. Lorsque l'Union adopte un acte nouveau qui relève du champ d'application du
+présent protocole mais qui ne modifie ni ne remplace aucun acte de l'Union
+énuméré dans les annexes du présent protocole, elle informe le Royaume-Uni de
+l'adoption dudit acte au sein du comité mixte. À la demande de l'Union ou du
+Royaume-Uni, le comité mixte procède, dans un délai de six semaines à compter
+de cette demande, à un échange de vues sur les conséquences de l'acte
+nouvellement adopté sur le bon fonctionnement du présent protocole.
+
+Dès que raisonnablement possible après que l'Union a informé le Royaume-Uni au
+sein du comité mixte, celui-ci:
+
+a) adopte une décision ajoutant la mention de l'acte nouvellement adopté à
+l'annexe pertinente du présent protocole; ou
+
+b) lorsqu'il est impossible de parvenir à un accord sur l'ajout de la mention
+de l'acte nouvellement adopté à l'annexe pertinente du présent protocole,
+examine tous les autres moyens de maintenir le bon fonctionnement du présent
+protocole et prend toute décision nécessaire à cet effet.
+
+Si le comité mixte n'a pas pris la décision visée au deuxième alinéa dans un
+délai raisonnable, l'Union est habilitée, après avoir avisé le Royaume-Uni, à
+prendre des mesures correctives adéquates. Ces mesures prennent effet au plus
+tôt six mois après que l'Union a informé le Royaume-Uni conformément au
+premier alinéa, ces mesures ne pouvant, en tout état de cause, prendre effet
+avant la date à laquelle l'acte nouvellement adopté est mis en œuvre au sein
+de l'Union.
+
+5. Par dérogation au paragraphe 1 du présent article et à l'article 7 de
+l'accord de retrait, sauf si l'Union considère qu'un accès partiel ou total du
+Royaume-Uni, ou du Royaume-Uni en ce qui concerne l'Irlande du Nord, selon le
+cas, est strictement nécessaire pour permettre au Royaume-Uni de se conformer
+à ses obligations en vertu du présent protocole, y compris lorsque cet accès
+est nécessaire parce que l'accès aux informations pertinentes ne peut être
+facilité par le groupe de travail visé à l'article 15 du présent protocole ni
+par d'autres moyens pratiques, en ce qui concerne l'accès à tout réseau, à
+tout système d'information ou à toute base de données établis sur la base du
+droit de l'Union, les références aux États membres et aux autorités
+compétentes des États membres dans les dispositions du droit de l'Union
+rendues applicables par le présent protocole s'entendent à l'exclusion du
+Royaume-Uni ou du Royaume-Uni en ce qui concerne l'Irlande du Nord, selon le
+cas.
+
+6. Les autorités du Royaume-Uni ne jouent pas le rôle de chef de file pour les
+analyses de risque, les examens, les approbations et les procédures
+d'autorisation prévues par le droit de l'Union rendu applicable par le présent
+protocole.
+
+7. Les articles 346 et 347 du TFUE s'appliquent au présent protocole pour ce
+qui est des mesures prises par un État membre ou par le Royaume-Uni en ce qui
+concerne l'Irlande du Nord.
+
+8. Tout accord ultérieur entre l'Union et le Royaume-Uni indique les parties
+du présent protocole qu'il remplace. Dès qu'un accord ultérieur entre l'Union
+et le Royaume-Uni devient applicable après l'entrée en vigueur de l'accord de
+retrait, le présent protocole, à compter de la date d'application d'un tel
+accord ultérieur et conformément aux dispositions dudit accord précisant
+l'effet dudit accord sur le présent protocole, ne s'applique alors pas, ou, le
+cas échéant, cesse de s'appliquer, en totalité ou en partie.
+
+```catala
+champ d'application RéférenceAuxÉtatsMembres:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition protocole_applicable égal à
+    (résultat de Protocole_irlande_8.DroitDeLaTvaApplicable avec {
+      -- date_appréciation: date_appréciation
+      -- objet: objet }).protocole_applicable
+  # Article 8 du protocole : la directive s'applique en Irlande du Nord
+  # « concernant les marchandises ».
+  définition directive_applicable égal à
+    (résultat de Protocole_irlande_8.DroitDeLaTvaApplicable avec {
+      -- date_appréciation: date_appréciation
+      -- objet: objet }).applicable
+
+  # Paragraphe 1 : « toute référence au Royaume-Uni figurant dans les
+  # dispositions applicables de l'accord de retrait s'entend comme faite
+  # [...] au Royaume-Uni en ce qui concerne l'Irlande du Nord, selon le
+  # cas » : celle de l'article 7, paragraphe 1, de l'accord, qui inclut le
+  # Royaume-Uni dans les références aux États membres du droit que l'accord
+  # rend applicable.
+  définition inclus égal à
+    si pays = Eu_pays_types.Pays.XI alors
+      (si protocole_applicable alors
+         non (texte = AucunTexte) et
+         (résultat de Accord_retrait_7.RéférenceAuxÉtatsMembres avec {
+           -- date_appréciation: date_appréciation
+           -- droit_rendu_applicable: directive_applicable
+         }).inclut_le_royaume_uni
+       sinon
+         (résultat de Accord_retrait_127.RéférenceAuxÉtatsMembres avec {
+           -- date_appréciation: date_appréciation
+           -- pays: Eu_pays_types.Pays.GB }).inclus)
+    sinon
+      (résultat de Accord_retrait_127.RéférenceAuxÉtatsMembres avec {
+        -- date_appréciation: date_appréciation
+        -- pays: pays }).inclus
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestIrlandeDuNord:
+  résultat avant_le_retrait_services contenu booléen
+  résultat transition_marchandises contenu booléen
+  résultat transition_services contenu booléen
+  résultat premier_jour_marchandises contenu booléen
+  résultat premier_jour_services contenu booléen
+  résultat veille_de_windsor_marchandises contenu booléen
+  résultat windsor_marchandises contenu booléen
+  résultat aujourd_hui_marchandises contenu booléen
+  résultat aujourd_hui_services contenu booléen
+
+champ d'application TestIrlandeDuNord:
+  définition avant_le_retrait_services égal à
+    (résultat de RéférenceAuxÉtatsMembres avec {
+      -- date_appréciation: |2019-06-01|
+      -- pays: Eu_pays_types.Pays.XI
+      -- objet: Protocole_irlande_8.Objet.Services }).inclus
+  définition transition_marchandises égal à
+    (résultat de RéférenceAuxÉtatsMembres avec {
+      -- date_appréciation: |2020-12-31|
+      -- pays: Eu_pays_types.Pays.XI
+      -- objet: Protocole_irlande_8.Objet.Marchandises }).inclus
+  définition transition_services égal à
+    (résultat de RéférenceAuxÉtatsMembres avec {
+      -- date_appréciation: |2020-12-31|
+      -- pays: Eu_pays_types.Pays.XI
+      -- objet: Protocole_irlande_8.Objet.Services }).inclus
+  définition premier_jour_marchandises égal à
+    (résultat de RéférenceAuxÉtatsMembres avec {
+      -- date_appréciation: |2021-01-01|
+      -- pays: Eu_pays_types.Pays.XI
+      -- objet: Protocole_irlande_8.Objet.Marchandises }).inclus
+  définition premier_jour_services égal à
+    (résultat de RéférenceAuxÉtatsMembres avec {
+      -- date_appréciation: |2021-01-01|
+      -- pays: Eu_pays_types.Pays.XI
+      -- objet: Protocole_irlande_8.Objet.Services }).inclus
+  définition veille_de_windsor_marchandises égal à
+    (résultat de RéférenceAuxÉtatsMembres avec {
+      -- date_appréciation: |2023-03-24|
+      -- pays: Eu_pays_types.Pays.XI
+      -- objet: Protocole_irlande_8.Objet.Marchandises }).inclus
+  définition windsor_marchandises égal à
+    (résultat de RéférenceAuxÉtatsMembres avec {
+      -- date_appréciation: |2023-03-25|
+      -- pays: Eu_pays_types.Pays.XI
+      -- objet: Protocole_irlande_8.Objet.Marchandises }).inclus
+  définition aujourd_hui_marchandises égal à
+    (résultat de RéférenceAuxÉtatsMembres avec {
+      -- date_appréciation: |2026-12-30|
+      -- pays: Eu_pays_types.Pays.XI
+      -- objet: Protocole_irlande_8.Objet.Marchandises }).inclus
+  définition aujourd_hui_services égal à
+    (résultat de RéférenceAuxÉtatsMembres avec {
+      -- date_appréciation: |2026-12-30|
+      -- pays: Eu_pays_types.Pays.XI
+      -- objet: Protocole_irlande_8.Objet.Services }).inclus
+  assertion avant_le_retrait_services
+  assertion transition_marchandises
+  assertion transition_services
+  assertion premier_jour_marchandises
+  assertion non premier_jour_services
+  assertion veille_de_windsor_marchandises
+  assertion windsor_marchandises
+  assertion aujourd_hui_marchandises
+  assertion non aujourd_hui_services
+```
+
+```catala
+#[test]
+déclaration champ d'application TestGrandeBretagne:
+  résultat transition_services contenu booléen
+  résultat après_la_transition_marchandises contenu booléen
+  résultat après_la_transition_services contenu booléen
+
+champ d'application TestGrandeBretagne:
+  définition transition_services égal à
+    (résultat de RéférenceAuxÉtatsMembres avec {
+      -- date_appréciation: |2020-12-31|
+      -- pays: Eu_pays_types.Pays.GB
+      -- objet: Protocole_irlande_8.Objet.Services }).inclus
+  définition après_la_transition_marchandises égal à
+    (résultat de RéférenceAuxÉtatsMembres avec {
+      -- date_appréciation: |2021-01-01|
+      -- pays: Eu_pays_types.Pays.GB
+      -- objet: Protocole_irlande_8.Objet.Marchandises }).inclus
+  définition après_la_transition_services égal à
+    (résultat de RéférenceAuxÉtatsMembres avec {
+      -- date_appréciation: |2021-01-01|
+      -- pays: Eu_pays_types.Pays.GB
+      -- objet: Protocole_irlande_8.Objet.Services }).inclus
+  assertion transition_services
+  assertion non après_la_transition_marchandises
+  assertion non après_la_transition_services
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAutresPays:
+  # Ce que l'article 127 répond déjà : un État membre pour les deux objets,
+  # la Norvège et tout autre pays pour aucun.
+  résultat allemagne_marchandises contenu booléen
+  résultat allemagne_services contenu booléen
+  résultat france_services contenu booléen
+  résultat norvège_marchandises contenu booléen
+  résultat autre_pays_marchandises contenu booléen
+
+champ d'application TestAutresPays:
+  définition allemagne_marchandises égal à
+    (résultat de RéférenceAuxÉtatsMembres avec {
+      -- date_appréciation: |2026-06-15|
+      -- pays: Eu_pays_types.Pays.DE
+      -- objet: Protocole_irlande_8.Objet.Marchandises }).inclus
+  définition allemagne_services égal à
+    (résultat de RéférenceAuxÉtatsMembres avec {
+      -- date_appréciation: |2026-06-15|
+      -- pays: Eu_pays_types.Pays.DE
+      -- objet: Protocole_irlande_8.Objet.Services }).inclus
+  définition france_services égal à
+    (résultat de RéférenceAuxÉtatsMembres avec {
+      -- date_appréciation: |2027-01-01|
+      -- pays: Eu_pays_types.Pays.FR
+      -- objet: Protocole_irlande_8.Objet.Services }).inclus
+  définition norvège_marchandises égal à
+    (résultat de RéférenceAuxÉtatsMembres avec {
+      -- date_appréciation: |2026-06-15|
+      -- pays: Eu_pays_types.Pays.NO
+      -- objet: Protocole_irlande_8.Objet.Marchandises }).inclus
+  définition autre_pays_marchandises égal à
+    (résultat de RéférenceAuxÉtatsMembres avec {
+      -- date_appréciation: |2026-06-15|
+      -- pays: Eu_pays_types.Pays.AutrePays
+      -- objet: Protocole_irlande_8.Objet.Marchandises }).inclus
+  assertion allemagne_marchandises
+  assertion allemagne_services
+  assertion france_services
+  assertion non norvège_marchandises
+  assertion non autre_pays_marchandises
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTexte:
+  résultat veille contenu Texte
+  résultat premier_jour contenu Texte
+  résultat veille_de_windsor contenu Texte
+  résultat windsor contenu Texte
+
+champ d'application TestTexte:
+  définition veille égal à
+    (résultat de TexteApplicable avec { -- date_appréciation: |2020-01-31| }).texte
+  définition premier_jour égal à
+    (résultat de TexteApplicable avec { -- date_appréciation: |2020-02-01| }).texte
+  définition veille_de_windsor égal à
+    (résultat de TexteApplicable avec { -- date_appréciation: |2023-03-24| }).texte
+  définition windsor égal à
+    (résultat de TexteApplicable avec { -- date_appréciation: |2023-03-25| }).texte
+  assertion veille = AucunTexte
+  assertion premier_jour = Protocoleirlande13_2020_02_01
+  assertion veille_de_windsor = Protocoleirlande13_2020_02_01
+  assertion windsor = Protocoleirlande13_2023_03_25
+```

@@ -9,12 +9,12 @@
 - [Article 5, Douanes, circulation des marchandises](article_5.md)
 - [Article 6, Protection du marché intérieur du Royaume-Uni](article_6.md)
 - [Article 7, Réglementations techniques, évaluations, enregistrements, certificats, approbations et autorisations](article_7.md)
-- [Article 8, TVA et accise](article_8.md)
+- [Article 8, TVA et accise](article_8.catala_fr): in Catala, module Protocole_irlande_8
 - [Article 9, Marché unique de l'électricité](article_9.md)
 - [Article 10, Aides d'État](article_10.md)
 - [Article 11, Autres domaines de coopération Nord-Sud](article_11.md)
 - [Article 12, Mise en œuvre, application, surveillance et contrôle de l'application](article_12.md)
-- [Article 13, Dispositions communes](article_13.md)
+- [Article 13, Dispositions communes](article_13.catala_fr): in Catala, module Protocole_irlande_13
 - [Article 14, Comité spécialisé](article_14.md)
 - [Article 15, Groupe de travail consultatif conjoint](article_15.md)
 - [Article 16, Contrôle de sécurité](article_16.md)
