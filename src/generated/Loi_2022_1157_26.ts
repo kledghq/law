@@ -17,6 +17,7 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as decret2008_1354_2 from "./Decret_2008_1354_2.js"
 import * as decret2008_1354_3 from "./Decret_2008_1354_3.js"
 
 const $P0 = R.pos("codes/textes_non_codifies/lois/loi_2022_1157/partie_2/titre_2/i_mesures_budgetaires_non_rattachees/article_26.catala_fr", 63, 12, 63, 17, ["LOI n° 2022-1157 du 16 août 2022 de finances rectificative pour 2022, article 26"])

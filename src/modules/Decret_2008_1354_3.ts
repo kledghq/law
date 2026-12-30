@@ -4,11 +4,14 @@ export {
   Categorie,
   Texte,
   categorieDEntreprise,
+  categorieDeLExercice,
   texteApplicable,
 } from '../generated/Decret_2008_1354_3.js'
 export type {
   CategorieDEntreprise,
   CategorieDEntrepriseIn,
+  CategorieDeLExercice,
+  CategorieDeLExerciceIn,
   TexteApplicable,
   TexteApplicableIn,
 } from '../generated/Decret_2008_1354_3.js'

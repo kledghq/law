@@ -1,5 +1,7 @@
 > Module Decret_2008_1354_3
 
+> Usage de Decret_2008_1354_2
+
 ## Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3
 
 __
@@ -13,7 +15,11 @@ d'affaires annuel hors taxes et son total de bilan, ceux du dernier exercice
 clôturé (article 2). L'appelant donne ces données pour l'entreprise au sens
 de l'article 1er (la plus petite combinaison d'unités légales autonome, qui
 peut réunir plusieurs sociétés d'un groupe) : leur agrégation n'est pas
-écrite ici.
+écrite ici. Le champ CatégorieDeLExercice compose les deux articles : il
+prend un exercice tel que la comptabilité le donne (ses dates, son chiffre
+d'affaires sur sa durée, son total de bilan), en ramène le chiffre
+d'affaires à douze mois (DonnéesAnnuelles de l'article 2) et classe
+l'entreprise ; il n'est applicable qu'à partir de la clôture de l'exercice.
 
 Lectures retenues : « occupent moins de 10 personnes » est un effectif
 strictement inférieur ; « n'excédant pas » admet l'égalité ; pour la
@@ -49,6 +55,19 @@ déclaration champ d'application CatégorieDEntreprise:
   résultat microentreprise contenu booléen
   résultat petite_et_moyenne_entreprise contenu booléen
   résultat entreprise_de_taille_intermédiaire contenu booléen
+  résultat catégorie contenu Catégorie
+
+déclaration champ d'application CatégorieDeLExercice:
+  entrée date_appréciation contenu date
+  # Effectif en unités de travail par année (article 2).
+  entrée effectif contenu décimal
+  # Le dernier exercice clôturé, ses montants sur sa durée (article 2).
+  entrée exercice contenu Decret_2008_1354_2.Exercice
+  interne données contenu Decret_2008_1354_2.DonnéesAnnuelles
+  interne critères contenu CatégorieDEntreprise
+  résultat applicable contenu booléen
+  résultat durée_en_mois contenu entier
+  résultat chiffre_d_affaires_annuel contenu argent
   résultat catégorie contenu Catégorie
 ```
 
@@ -119,6 +138,25 @@ champ d'application CatégorieDEntreprise:
     sinon GrandeEntreprise
 ```
 
+```catala
+champ d'application CatégorieDeLExercice:
+  # Article 2 : « celles afférentes au dernier exercice comptable clôturé
+  # et sont calculées sur une base annuelle ».
+  définition données égal à
+    résultat de Decret_2008_1354_2.DonnéesAnnuelles avec
+      { -- date_appréciation: date_appréciation -- exercice: exercice }
+  définition critères égal à
+    résultat de CatégorieDEntreprise avec
+      { -- date_appréciation: date_appréciation
+        -- effectif: effectif
+        -- chiffre_d_affaires: données.chiffre_d_affaires_annuel
+        -- total_de_bilan: données.total_de_bilan }
+  définition applicable égal à critères.applicable et données.pris_en_compte
+  définition durée_en_mois égal à données.durée_en_mois
+  définition chiffre_d_affaires_annuel égal à données.chiffre_d_affaires_annuel
+  définition catégorie égal à critères.catégorie
+```
+
 ### Tests
 
 ```catala
@@ -186,4 +224,48 @@ champ d'application TestAvantRègle:
     { -- date_appréciation: |2008-12-20| -- effectif: 1,0
       -- chiffre_d_affaires: 1 € -- total_de_bilan: 1 € }
   assertion non r.applicable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCatégorieDeLExercice:
+  résultat premier_exercice contenu CatégorieDeLExercice
+  résultat six_mois contenu CatégorieDeLExercice
+  résultat non_clôturé contenu CatégorieDeLExercice
+  résultat avant contenu CatégorieDeLExercice
+
+champ d'application TestCatégorieDeLExercice:
+  # Une SASU créée le 15 mars 2024, premier exercice clos le 31 décembre
+  # 2025 (22 mois) : 300 000 € de chiffre d'affaires, soit 163 636,36 € sur
+  # douze mois ; deux salariés, 80 000 € de bilan.
+  définition premier_exercice égal à résultat de CatégorieDeLExercice avec
+    { -- date_appréciation: |2025-12-31| -- effectif: 2,0
+      -- exercice: Decret_2008_1354_2.Exercice {
+        -- début: |2024-03-15| -- fin: |2025-12-31|
+        -- chiffre_d_affaires: 300 000 € -- total_de_bilan: 80 000 € } }
+  # 30 000 000 € sur six mois font 60 000 000 € : au-delà des 50 millions
+  # et des 43 millions de bilan, plus une PME.
+  définition six_mois égal à résultat de CatégorieDeLExercice avec
+    { -- date_appréciation: |2025-06-30| -- effectif: 100,0
+      -- exercice: Decret_2008_1354_2.Exercice {
+        -- début: |2025-01-01| -- fin: |2025-06-30|
+        -- chiffre_d_affaires: 30 000 000 € -- total_de_bilan: 45 000 000 € } }
+  définition non_clôturé égal à résultat de CatégorieDeLExercice avec
+    { -- date_appréciation: |2025-12-30| -- effectif: 2,0
+      -- exercice: Decret_2008_1354_2.Exercice {
+        -- début: |2025-01-01| -- fin: |2025-12-31|
+        -- chiffre_d_affaires: 300 000 € -- total_de_bilan: 80 000 € } }
+  définition avant égal à résultat de CatégorieDeLExercice avec
+    { -- date_appréciation: |2008-12-20| -- effectif: 2,0
+      -- exercice: Decret_2008_1354_2.Exercice {
+        -- début: |2008-01-01| -- fin: |2008-06-30|
+        -- chiffre_d_affaires: 300 000 € -- total_de_bilan: 80 000 € } }
+  assertion premier_exercice.applicable
+  assertion premier_exercice.durée_en_mois = 22
+  assertion premier_exercice.chiffre_d_affaires_annuel = 163 636,36 €
+  assertion premier_exercice.catégorie = Microentreprise
+  assertion six_mois.chiffre_d_affaires_annuel = 60 000 000 €
+  assertion six_mois.catégorie = EntrepriseDeTailleIntermédiaire
+  assertion non non_clôturé.applicable
+  assertion non avant.applicable
 ```

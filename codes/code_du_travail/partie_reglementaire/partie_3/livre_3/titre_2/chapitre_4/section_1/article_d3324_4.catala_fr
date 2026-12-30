@@ -1,0 +1,410 @@
+> Module Travail_d3324_4
+
+> Usage de Travail_l3324_1
+
+## Code du travail, article D3324-4
+
+_Partie réglementaire ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre III : Dividende du travail : intéressement, participation et épargne salariale ; Titre II : Participation aux résultats de l'entreprise ; Chapitre IV : Calcul et gestion de la participation ; Section 1 : Calcul de la réserve spéciale de participation._
+
+**Capitaux propres de la réserve spéciale de participation (C de l'article
+L3324-1).** Le champ CapitauxPropres donne, d'après les postes du bilan de
+clôture de l'exercice, les capitaux propres (capital et primes liées au
+capital social, à due proportion du temps quand le capital a varié au cours
+de l'exercice ; réserves ; report à nouveau ; provisions qui ont supporté
+l'impôt ; provisions réglementées), augmentés pour une société de personnes
+ou une entreprise individuelle de la moyenne des soldes trimestriels des
+comptes courants des associés ou de l'exploitant, puis les capitaux propres
+retenus pour la rémunération de 5 % : diminués de ceux investis à
+l'étranger. Le résultat capitaux_propres_retenus est l'entrée
+capitaux_propres de RéserveSpéciale (module Travail_l3324_1).
+
+Lectures retenues :
+- les postes sont donnés par l'appelant, aux valeurs du bilan de clôture ;
+  le résultat de l'exercice, les subventions d'investissement et les
+  provisions déductibles n'en sont pas (le texte ne les nomme pas) ; la
+  réserve spéciale de participation n'est comprise dans aucun poste donné ;
+- variation du capital : chaque variation donne le capital et les primes en
+  vigueur avant le jour où elle prend effet ; chaque montant compte pour le
+  nombre de jours où il est en vigueur dans l'exercice, rapporté au nombre de
+  jours de l'exercice, au centime le plus proche ; une variation hors de
+  l'exercice est ignorée ; sans variation, les montants de clôture ;
+- comptes courants : les soldes à la fin de chaque trimestre civil inclus
+  dans l'exercice, créditeurs en positif ; sans solde donné, rien ;
+- capitaux investis à l'étranger : le total des postes nets de l'actif des
+  établissements situés à l'étranger est donné par l'appelant, déjà calculé
+  à due proportion du temps en cas d'investissement en cours d'année ; il
+  est multiplié par le rapport des capitaux propres aux capitaux permanents
+  (capitaux propres et dettes à plus d'un an autres que celles incluses dans
+  les capitaux propres), au centime le plus proche ; quand les capitaux
+  permanents ne sont pas positifs, aucun capital n'est retranché.
+
+Une seule rédaction, en vigueur depuis le 1er mai 2008 ; avant, pas de
+règle : TexteApplicable donne AucunTexte et applicable est faux.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaild33244_2008_05_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration structure VariationDuCapital:
+  # Premier jour du nouveau montant.
+  donnée date_d_effet contenu date
+  # Capital et primes liées au capital social en vigueur avant ce jour.
+  donnée capital_avant contenu argent
+  donnée primes_avant contenu argent
+
+déclaration champ d'application CapitauxPropres:
+  # Jour de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  # Premier jour de l'exercice.
+  entrée début_de_l_exercice contenu date
+  # Postes du bilan de clôture.
+  entrée capital contenu argent
+  entrée primes_liées_au_capital_social contenu argent
+  entrée réserves contenu argent
+  entrée report_à_nouveau contenu argent
+  entrée provisions_ayant_supporté_l_impôt contenu argent
+  entrée provisions_réglementées contenu argent
+  # Variations du capital au cours de l'exercice ; aucune le plus souvent.
+  entrée variations_du_capital contenu liste de VariationDuCapital
+  entrée société_de_personnes_ou_entreprise_individuelle contenu booléen
+  # Soldes des comptes courants des associés ou de l'exploitant à la fin de
+  # chaque trimestre civil inclus dans l'exercice.
+  entrée soldes_des_comptes_courants contenu liste de argent
+  # Total des postes nets de l'actif des établissements situés à l'étranger.
+  entrée actif_net_à_l_étranger contenu argent
+  # Dettes à plus d'un an autres que celles incluses dans les capitaux
+  # propres.
+  entrée dettes_à_plus_d_un_an contenu argent
+  interne texte contenu Texte
+  interne lendemain_de_la_clôture contenu date
+  interne jours_de_l_exercice contenu décimal
+  interne variations contenu liste de VariationDuCapital
+  interne dernière_variation contenu date
+  résultat applicable contenu booléen
+  résultat capital_et_primes contenu argent
+  résultat avances_en_compte_courant contenu argent
+  résultat capitaux_propres contenu argent
+  résultat capitaux_permanents contenu argent
+  résultat capitaux_investis_à_l_étranger contenu argent
+  # Capitaux propres auxquels s'applique le taux de 5 %.
+  résultat capitaux_propres_retenus contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2008-05-01|
+  conséquence égal à Travaild33244_2008_05_01
+```
+
+### Version à compter du 2008-05-01 | LEGIARTI000018533284
+
+Les capitaux propres mentionnés au 2° de l'article L. 3324-1 comprennent le
+capital, les primes liées au capital social, les réserves, le report à
+nouveau, les provisions qui ont supporté l'impôt ainsi que les provisions
+réglementées constituées en franchise d'impôts par application d'une
+disposition particulière du code général des impôts. Leur montant est retenu
+d'après les valeurs figurant au bilan de clôture de l'exercice au titre duquel
+la réserve spéciale de participation est calculée. Toutefois, en cas de
+variation du capital au cours de l'exercice, le montant du capital et des
+primes liées au capital social est pris en compte à due proportion du temps.
+
+La réserve spéciale de participation des salariés ne figure pas parmi les
+capitaux propres.
+
+Pour les sociétés de personnes et les entreprises individuelles, la somme
+définie ci-dessus est augmentée des avances en compte courant faites par les
+associés ou l'exploitant. La quotité des avances à retenir au titre de chaque
+exercice est égale à la moyenne algébrique des soldes des comptes courants en
+cause tels que ces soldes existent à la fin de chaque trimestre civil inclus
+dans l'exercice considéré.
+
+Le montant des capitaux propres auxquels s'applique le taux de 5 % prévu au 2°
+de l'article susmentionné est obtenu en retranchant des capitaux propres
+définis aux alinéas précédents ceux qui sont investis à l'étranger calculés à
+due proportion du temps en cas d'investissement en cours d'année.
+
+Le montant de ces capitaux est égal au total des postes nets de l'actif
+correspondant aux établissements situés à l'étranger après application à ce
+total du rapport des capitaux propres aux capitaux permanents.
+
+Le montant des capitaux permanents est obtenu en ajoutant au montant des
+capitaux propres, les dettes à plus d'un an autres que celles incluses dans
+les capitaux propres.
+
+```catala
+champ d'application CapitauxPropres:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # « en cas de variation du capital au cours de l'exercice, le montant du
+  # capital et des primes liées au capital social est pris en compte à due
+  # proportion du temps ».
+  définition lendemain_de_la_clôture égal à date_appréciation + 1 jour
+  définition jours_de_l_exercice égal à
+    (lendemain_de_la_clôture - début_de_l_exercice) / 1 jour
+  définition variations égal à
+    liste de v parmi variations_du_capital
+      tel que v.date_d_effet > début_de_l_exercice
+        et v.date_d_effet <= date_appréciation
+  définition dernière_variation égal à
+    maximum de (transforme chaque v parmi variations en v.date_d_effet)
+      ou si liste vide alors début_de_l_exercice
+  définition capital_et_primes égal à
+    si nombre de variations = 0
+    alors capital + primes_liées_au_capital_social
+    sinon
+      (somme argent de
+        transforme chaque v parmi variations en
+          soit début égal à
+            maximum de
+              (transforme chaque w parmi
+                (liste de w parmi variations
+                  tel que w.date_d_effet < v.date_d_effet)
+               en w.date_d_effet)
+              ou si liste vide alors début_de_l_exercice dans
+          (v.capital_avant + v.primes_avant)
+          * (((v.date_d_effet - début) / 1 jour) / jours_de_l_exercice))
+      + (capital + primes_liées_au_capital_social)
+        * (((lendemain_de_la_clôture - dernière_variation) / 1 jour)
+           / jours_de_l_exercice)
+
+  # « Pour les sociétés de personnes et les entreprises individuelles, la
+  # somme définie ci-dessus est augmentée des avances en compte courant
+  # [...] égale à la moyenne algébrique des soldes ».
+  définition avances_en_compte_courant égal à
+    si société_de_personnes_ou_entreprise_individuelle
+       et nombre de soldes_des_comptes_courants > 0
+    alors (somme argent de soldes_des_comptes_courants)
+      / décimal de nombre de soldes_des_comptes_courants
+    sinon 0 €
+
+  définition capitaux_propres égal à
+    capital_et_primes + réserves + report_à_nouveau
+    + provisions_ayant_supporté_l_impôt + provisions_réglementées
+    + avances_en_compte_courant
+
+  # « en ajoutant au montant des capitaux propres, les dettes à plus d'un an
+  # autres que celles incluses dans les capitaux propres ».
+  définition capitaux_permanents égal à
+    capitaux_propres + dettes_à_plus_d_un_an
+  # « le total des postes nets de l'actif correspondant aux établissements
+  # situés à l'étranger après application à ce total du rapport des
+  # capitaux propres aux capitaux permanents ».
+  définition capitaux_investis_à_l_étranger égal à
+    si capitaux_permanents > 0 € et actif_net_à_l_étranger > 0 €
+    alors actif_net_à_l_étranger * (capitaux_propres / capitaux_permanents)
+    sinon 0 €
+  définition capitaux_propres_retenus égal à
+    capitaux_propres - capitaux_investis_à_l_étranger
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-04-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPremièreVersion:
+  résultat veille contenu Texte
+  résultat depuis contenu Texte
+
+champ d'application TestPremièreVersion:
+  définition veille égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-04-30| }).texte
+  définition depuis égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-05-01| }).texte
+  assertion veille sous forme AucunTexte
+  assertion depuis sous forme Travaild33244_2008_05_01
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCapitauxPropres:
+  résultat sasu contenu CapitauxPropres
+  résultat avant contenu CapitauxPropres
+  résultat augmentation contenu CapitauxPropres
+  résultat hors_exercice contenu CapitauxPropres
+  résultat deux_variations contenu CapitauxPropres
+  résultat société_de_personnes contenu CapitauxPropres
+  résultat sas_comptes_courants contenu CapitauxPropres
+  résultat étranger contenu CapitauxPropres
+  résultat report_négatif contenu CapitauxPropres
+  résultat grand contenu CapitauxPropres
+
+champ d'application TestCapitauxPropres:
+  # Une SASU, exercice civil : capital 1 000 €, réserve légale 100 €, report
+  # à nouveau 20 000 €, amortissements dérogatoires 5 000 €.
+  définition sasu égal à résultat de CapitauxPropres avec
+    { -- date_appréciation: |2025-12-31| -- début_de_l_exercice: |2025-01-01|
+      -- capital: 1 000 € -- primes_liées_au_capital_social: 0 €
+      -- réserves: 100 € -- report_à_nouveau: 20 000 €
+      -- provisions_ayant_supporté_l_impôt: 0 € -- provisions_réglementées: 5 000 €
+      -- variations_du_capital: []
+      -- société_de_personnes_ou_entreprise_individuelle: faux
+      -- soldes_des_comptes_courants: []
+      -- actif_net_à_l_étranger: 0 € -- dettes_à_plus_d_un_an: 0 € }
+  définition avant égal à résultat de CapitauxPropres avec
+    { -- date_appréciation: |2008-04-30| -- début_de_l_exercice: |2007-05-01|
+      -- capital: 1 000 € -- primes_liées_au_capital_social: 0 €
+      -- réserves: 0 € -- report_à_nouveau: 0 €
+      -- provisions_ayant_supporté_l_impôt: 0 € -- provisions_réglementées: 0 €
+      -- variations_du_capital: []
+      -- société_de_personnes_ou_entreprise_individuelle: faux
+      -- soldes_des_comptes_courants: []
+      -- actif_net_à_l_étranger: 0 € -- dettes_à_plus_d_un_an: 0 € }
+  # Capital de 10 000 € porté à 40 000 € et 10 000 € de primes le 2 juillet
+  # 2025 : 182 jours à 10 000 €, 183 jours à 50 000 €, sur 365.
+  définition augmentation égal à résultat de CapitauxPropres avec
+    { -- date_appréciation: |2025-12-31| -- début_de_l_exercice: |2025-01-01|
+      -- capital: 40 000 € -- primes_liées_au_capital_social: 10 000 €
+      -- réserves: 0 € -- report_à_nouveau: 0 €
+      -- provisions_ayant_supporté_l_impôt: 1 000 € -- provisions_réglementées: 0 €
+      -- variations_du_capital: [VariationDuCapital {
+        -- date_d_effet: |2025-07-02| -- capital_avant: 10 000 € -- primes_avant: 0 € }]
+      -- société_de_personnes_ou_entreprise_individuelle: faux
+      -- soldes_des_comptes_courants: []
+      -- actif_net_à_l_étranger: 0 € -- dettes_à_plus_d_un_an: 0 € }
+  définition hors_exercice égal à résultat de CapitauxPropres avec
+    { -- date_appréciation: |2025-12-31| -- début_de_l_exercice: |2025-01-01|
+      -- capital: 40 000 € -- primes_liées_au_capital_social: 10 000 €
+      -- réserves: 0 € -- report_à_nouveau: 0 €
+      -- provisions_ayant_supporté_l_impôt: 0 € -- provisions_réglementées: 0 €
+      -- variations_du_capital: [VariationDuCapital {
+        -- date_d_effet: |2025-01-01| -- capital_avant: 10 000 € -- primes_avant: 0 € }]
+      -- société_de_personnes_ou_entreprise_individuelle: faux
+      -- soldes_des_comptes_courants: []
+      -- actif_net_à_l_étranger: 0 € -- dettes_à_plus_d_un_an: 0 € }
+  # 10 000 € jusqu'au 31 mars (90 jours), 20 000 € jusqu'au 30 septembre
+  # (183 jours), 30 000 € ensuite (92 jours), données dans le désordre.
+  définition deux_variations égal à résultat de CapitauxPropres avec
+    { -- date_appréciation: |2025-12-31| -- début_de_l_exercice: |2025-01-01|
+      -- capital: 30 000 € -- primes_liées_au_capital_social: 0 €
+      -- réserves: 0 € -- report_à_nouveau: 0 €
+      -- provisions_ayant_supporté_l_impôt: 0 € -- provisions_réglementées: 0 €
+      -- variations_du_capital: [
+        VariationDuCapital {
+          -- date_d_effet: |2025-10-01| -- capital_avant: 20 000 € -- primes_avant: 0 € };
+        VariationDuCapital {
+          -- date_d_effet: |2025-04-01| -- capital_avant: 10 000 € -- primes_avant: 0 € } ]
+      -- société_de_personnes_ou_entreprise_individuelle: faux
+      -- soldes_des_comptes_courants: []
+      -- actif_net_à_l_étranger: 0 € -- dettes_à_plus_d_un_an: 0 € }
+  # Moyenne des quatre soldes trimestriels : 64 000 € / 4.
+  définition société_de_personnes égal à résultat de CapitauxPropres avec
+    { -- date_appréciation: |2025-12-31| -- début_de_l_exercice: |2025-01-01|
+      -- capital: 50 000 € -- primes_liées_au_capital_social: 0 €
+      -- réserves: 50 000 € -- report_à_nouveau: 0 €
+      -- provisions_ayant_supporté_l_impôt: 0 € -- provisions_réglementées: 0 €
+      -- variations_du_capital: []
+      -- société_de_personnes_ou_entreprise_individuelle: vrai
+      -- soldes_des_comptes_courants: [10 000 €; 20 000 €; -6 000 €; 40 000 €]
+      -- actif_net_à_l_étranger: 0 € -- dettes_à_plus_d_un_an: 0 € }
+  définition sas_comptes_courants égal à résultat de CapitauxPropres avec
+    { -- date_appréciation: |2025-12-31| -- début_de_l_exercice: |2025-01-01|
+      -- capital: 50 000 € -- primes_liées_au_capital_social: 0 €
+      -- réserves: 50 000 € -- report_à_nouveau: 0 €
+      -- provisions_ayant_supporté_l_impôt: 0 € -- provisions_réglementées: 0 €
+      -- variations_du_capital: []
+      -- société_de_personnes_ou_entreprise_individuelle: faux
+      -- soldes_des_comptes_courants: [10 000 €; 20 000 €; -6 000 €; 40 000 €]
+      -- actif_net_à_l_étranger: 0 € -- dettes_à_plus_d_un_an: 0 € }
+  # 500 000 € d'actif net à l'étranger × 1 000 000 / 1 250 000.
+  définition étranger égal à résultat de CapitauxPropres avec
+    { -- date_appréciation: |2025-12-31| -- début_de_l_exercice: |2025-01-01|
+      -- capital: 200 000 € -- primes_liées_au_capital_social: 100 000 €
+      -- réserves: 500 000 € -- report_à_nouveau: 200 000 €
+      -- provisions_ayant_supporté_l_impôt: 0 € -- provisions_réglementées: 0 €
+      -- variations_du_capital: []
+      -- société_de_personnes_ou_entreprise_individuelle: faux
+      -- soldes_des_comptes_courants: []
+      -- actif_net_à_l_étranger: 500 000 € -- dettes_à_plus_d_un_an: 250 000 € }
+  définition report_négatif égal à résultat de CapitauxPropres avec
+    { -- date_appréciation: |2025-12-31| -- début_de_l_exercice: |2025-01-01|
+      -- capital: 10 000 € -- primes_liées_au_capital_social: 0 €
+      -- réserves: 0 € -- report_à_nouveau: -50 000 €
+      -- provisions_ayant_supporté_l_impôt: 0 € -- provisions_réglementées: 0 €
+      -- variations_du_capital: []
+      -- société_de_personnes_ou_entreprise_individuelle: faux
+      -- soldes_des_comptes_courants: []
+      -- actif_net_à_l_étranger: 100 000 € -- dettes_à_plus_d_un_an: 20 000 € }
+  # Au-delà de 2^31 centimes.
+  définition grand égal à résultat de CapitauxPropres avec
+    { -- date_appréciation: |2025-12-31| -- début_de_l_exercice: |2025-01-01|
+      -- capital: 25 000 000 € -- primes_liées_au_capital_social: 5 000 000 €
+      -- réserves: 12 000 000,01 € -- report_à_nouveau: 3 000 000 €
+      -- provisions_ayant_supporté_l_impôt: 0 € -- provisions_réglementées: 0 €
+      -- variations_du_capital: []
+      -- société_de_personnes_ou_entreprise_individuelle: faux
+      -- soldes_des_comptes_courants: []
+      -- actif_net_à_l_étranger: 0 € -- dettes_à_plus_d_un_an: 0 € }
+  assertion sasu.applicable
+  assertion sasu.capitaux_propres = 26 100 €
+  assertion sasu.capitaux_propres_retenus = 26 100 €
+  assertion non avant.applicable
+  assertion augmentation.capital_et_primes = 30 054,79 €
+  assertion augmentation.capitaux_propres_retenus = 31 054,79 €
+  assertion hors_exercice.capital_et_primes = 50 000 €
+  # 2 465,75 € + 10 027,40 € + 7 561,64 €
+  assertion deux_variations.capital_et_primes = 20 054,79 €
+  assertion société_de_personnes.avances_en_compte_courant = 16 000 €
+  assertion société_de_personnes.capitaux_propres = 116 000 €
+  assertion sas_comptes_courants.avances_en_compte_courant = 0 €
+  assertion sas_comptes_courants.capitaux_propres = 100 000 €
+  assertion étranger.capitaux_permanents = 1 250 000 €
+  assertion étranger.capitaux_investis_à_l_étranger = 400 000 €
+  assertion étranger.capitaux_propres_retenus = 600 000 €
+  assertion report_négatif.capitaux_propres = -40 000 €
+  assertion report_négatif.capitaux_investis_à_l_étranger = 0 €
+  assertion report_négatif.capitaux_propres_retenus = -40 000 €
+  assertion grand.capitaux_propres_retenus = 45 000 000,01 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRéserveSpéciale:
+  résultat capitaux contenu CapitauxPropres
+  résultat réserve contenu Travail_l3324_1.RéserveSpéciale
+
+champ d'application TestRéserveSpéciale:
+  définition capitaux égal à résultat de CapitauxPropres avec
+    { -- date_appréciation: |2025-12-31| -- début_de_l_exercice: |2025-01-01|
+      -- capital: 100 000 € -- primes_liées_au_capital_social: 0 €
+      -- réserves: 10 000 € -- report_à_nouveau: 290 000 €
+      -- provisions_ayant_supporté_l_impôt: 0 € -- provisions_réglementées: 0 €
+      -- variations_du_capital: []
+      -- société_de_personnes_ou_entreprise_individuelle: faux
+      -- soldes_des_comptes_courants: []
+      -- actif_net_à_l_étranger: 0 € -- dettes_à_plus_d_un_an: 0 € }
+  # ½ (200 000 − 5 % × 400 000) × 1 000 000 / 2 000 000 = 45 000 €.
+  définition réserve égal à résultat de Travail_l3324_1.RéserveSpéciale avec
+    { -- date_appréciation: |2025-12-31| -- bénéfice_net: 200 000 €
+      -- capitaux_propres: capitaux.capitaux_propres_retenus
+      -- salaires: 1 000 000 € -- valeur_ajoutée: 2 000 000 € }
+  assertion réserve.réserve = 45 000 €
+```
