@@ -3,6 +3,7 @@
 export {
   Texte,
   contribution,
+  periodeDeVersement,
   seuilEffectif,
   seuilTauxMajore,
   tauxMajorePrisEnCompte,
@@ -11,6 +12,8 @@ export {
 export type {
   Contribution,
   ContributionIn,
+  PeriodeDeVersement,
+  PeriodeDeVersementIn,
   SeuilEffectif,
   SeuilEffectifIn,
   SeuilTauxMajore,

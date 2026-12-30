@@ -26,6 +26,9 @@ en entrée). La loi n° 2023-1250 du 26 décembre 2023 (article 18, VII)
 n'applique cette rédaction qu'aux cotisations et contributions dues au titre
 des périodes courant à compter du 1er janvier 2025 : avant, pas d'abattement
 (l'assiette est celle de l'article L. 131-6, cotisations réintégrées).
+PremièrePériodeAbattement donne ce premier jour, le 1er janvier 2025, quand
+une rédaction qui porte l'abattement (celles de 2023 et de 2025) est en
+vigueur à la date d'appréciation.
 
 AssietteDuNonSalarié applique l'abattement du III avec les bornes de l'article
 D. 136-5 (1,76 % et 130 % du plafond annuel de la sécurité sociale), le
@@ -86,6 +89,16 @@ déclaration champ d'application AssietteContribution:
   résultat taux_abattement contenu décimal
   résultat abattement contenu argent
   résultat assiette contenu argent
+
+# Loi n° 2023-1250, article 18, VII : premier jour des périodes auxquelles
+# s'applique la rédaction du III qui porte l'abattement.
+déclaration champ d'application PremièrePériodeAbattement:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  # Une rédaction portant l'abattement est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  # Premier jour des périodes concernées (la date d'appréciation sinon).
+  résultat premier_jour contenu date
 
 déclaration champ d'application AssietteDuNonSalarié:
   entrée date_appréciation contenu date
@@ -322,6 +335,18 @@ champ d'application PartDividendesAssujettie:
     sinon 0 €
   définition part_revenus_de_capitaux égal à dividendes - part_assujettie
 
+champ d'application PremièrePériodeAbattement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à
+    texte sous forme Securitesocialel1363_2023_12_28
+    ou texte sous forme Securitesocialel1363_2025_02_28
+  # Loi n° 2023-1250, article 18, VII : « aux cotisations et contributions
+  # dues au titre des périodes courant à compter du 1er janvier 2025 ».
+  définition premier_jour égal à
+    si applicable alors |2025-01-01| sinon date_appréciation
+
 champ d'application AssietteContribution:
   définition texte égal à
     (résultat de TexteApplicable avec
@@ -331,7 +356,9 @@ champ d'application AssietteContribution:
   définition abattement_applicable égal à
     (texte sous forme Securitesocialel1363_2023_12_28
      ou texte sous forme Securitesocialel1363_2025_02_28)
-    et date_appréciation >= |2025-01-01|
+    et date_appréciation >=
+      (résultat de PremièrePériodeAbattement avec
+        { -- date_appréciation: date_appréciation }).premier_jour
 
   # III : « un abattement de 26 % ».
   définition taux_abattement égal à
@@ -664,4 +691,36 @@ champ d'application TestPartDividendesDuJour:
   assertion premier_jour.article sous forme ArticleL136_3
   assertion premier_jour.part_assujettie = 18 500 €
   assertion grand.part_assujettie = 40 000 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPremièrePériodeAbattement:
+  résultat r_2024 contenu PremièrePériodeAbattement
+  résultat veille contenu PremièrePériodeAbattement
+  résultat le_jour contenu PremièrePériodeAbattement
+  résultat r_2026 contenu PremièrePériodeAbattement
+  résultat r_2027 contenu PremièrePériodeAbattement
+
+champ d'application TestPremièrePériodeAbattement:
+  # Un simulateur de 2024 qui lit les règles de la première période.
+  définition r_2024 égal à résultat de PremièrePériodeAbattement avec
+    { -- date_appréciation: |2024-01-01| }
+  assertion r_2024.applicable
+  assertion r_2024.premier_jour = |2025-01-01|
+  # Avant la rédaction de 2023 : pas de règle.
+  définition veille égal à résultat de PremièrePériodeAbattement avec
+    { -- date_appréciation: |2023-12-27| }
+  assertion non veille.applicable
+  assertion veille.premier_jour = |2023-12-27|
+  définition le_jour égal à résultat de PremièrePériodeAbattement avec
+    { -- date_appréciation: |2023-12-28| }
+  assertion le_jour.applicable
+  assertion le_jour.premier_jour = |2025-01-01|
+  définition r_2026 égal à résultat de PremièrePériodeAbattement avec
+    { -- date_appréciation: |2026-12-31| }
+  assertion r_2026.premier_jour = |2025-01-01|
+  définition r_2027 égal à résultat de PremièrePériodeAbattement avec
+    { -- date_appréciation: |2027-01-01| }
+  assertion r_2027.premier_jour = |2025-01-01|
 ```
