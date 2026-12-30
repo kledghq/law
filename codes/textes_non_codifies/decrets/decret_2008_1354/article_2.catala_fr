@@ -1,0 +1,359 @@
+> Module Decret_2008_1354_2
+
+## Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 2
+
+__
+
+**Données retenues pour la catégorie d'entreprise : le dernier exercice
+clôturé, sur une base annuelle.** Le champ DonnéesAnnuelles donne, pour un
+exercice (son premier et son dernier jour, son chiffre d'affaires et son
+total de bilan tels que l'exercice les donne), sa durée en mois, son chiffre
+d'affaires ramené à douze mois et son total de bilan, et s'il est pris en
+compte au jour d'appréciation (« à partir de la date de clôture des
+comptes »). Le champ DernierExerciceClôturé choisit, parmi les exercices
+donnés, le dernier clôturé au jour d'appréciation et en donne les mêmes
+données. L'effectif en unités de travail par année et le périmètre de
+l'entreprise au sens de l'article 1er (agrégation des unités légales) restent
+à l'appelant ; l'article 3 classe l'entreprise d'après ces données.
+
+Lectures retenues :
+- « sur une base annuelle » : le chiffre d'affaires d'un exercice qui ne dure
+  pas douze mois est ramené à douze mois, au prorata de sa durée en mois, au
+  centime le plus proche ; le total de bilan, valeur à la clôture, est
+  retenu tel quel ;
+- la durée en mois compte les mois entiers du premier jour de l'exercice au
+  lendemain de sa clôture, plus un mois quand il reste au moins quinze
+  jours, moins un quand il en manque au moins quinze ; elle est d'au moins
+  un mois (le texte ne fixe pas de méthode) ;
+- « prises en compte à partir de la date de clôture » : un exercice compte
+  dès son dernier jour, inclus.
+
+Une seule rédaction, en vigueur depuis le 21 décembre 2008 ; avant, pas de
+règle : TexteApplicable donne AucunTexte et applicable est faux.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Decret200813542_2008_12_21
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration structure Exercice:
+  donnée début contenu date
+  # Jour de clôture.
+  donnée fin contenu date
+  # Chiffre d'affaires hors taxes de l'exercice, sur sa durée.
+  donnée chiffre_d_affaires contenu argent
+  donnée total_de_bilan contenu argent
+
+déclaration champ d'application DonnéesAnnuelles:
+  # Jour où l'on détermine la catégorie.
+  entrée date_appréciation contenu date
+  entrée exercice contenu Exercice
+  interne texte contenu Texte
+  interne lendemain_de_la_clôture contenu date
+  interne mois_entiers contenu entier
+  interne jours_restants contenu entier
+  résultat applicable contenu booléen
+  # L'exercice est clôturé au jour d'appréciation.
+  résultat pris_en_compte contenu booléen
+  résultat durée_en_mois contenu entier
+  résultat chiffre_d_affaires_annuel contenu argent
+  résultat total_de_bilan contenu argent
+
+déclaration champ d'application DernierExerciceClôturé:
+  entrée date_appréciation contenu date
+  entrée exercices contenu liste de Exercice
+  interne texte contenu Texte
+  interne clôturés contenu liste de Exercice
+  résultat applicable contenu booléen
+  # Absent tant qu'aucun exercice n'est clôturé.
+  résultat exercice contenu optionnel de Exercice
+  résultat durée_en_mois contenu optionnel de entier
+  résultat chiffre_d_affaires_annuel contenu optionnel de argent
+  résultat total_de_bilan contenu optionnel de argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2008-12-21|
+  conséquence égal à Decret200813542_2008_12_21
+```
+
+### Version à compter du 2008-12-21 | LEGIARTI000019970721
+
+Les données retenues pour déterminer la catégorie d'entreprise au sein de
+laquelle une entreprise doit être affectée pour les besoins de l'analyse
+statistique et économique sont celles afférentes au dernier exercice comptable
+clôturé et sont calculées sur une base annuelle. Elles sont prises en compte à
+partir de la date de clôture des comptes et se conforment aux définitions
+suivantes :
+
+― l'effectif correspond au nombre d'unités de travail par année (UTA),
+c'est-à-dire au nombre de personnes ayant travaillé dans l'entreprise
+considérée ou pour le compte de cette entreprise à temps plein pendant toute
+l'année considérée. Le travail des personnes n'ayant pas travaillé toute
+l'année, ou ayant travaillé à temps partiel, quelle que soit sa durée, ou le
+travail saisonnier, est compté comme fractions d'UTA ;
+
+― le chiffre d'affaires retenu est calculé hors taxe sur la valeur ajoutée
+(TVA) et hors autres droits ou taxes indirects, pour le montant des
+facturations effectuées à l'endroit de personnes physiques et de personnes
+morales extérieures au périmètre de définition de l'entreprise, au sens de
+l'article 1er du présent décret ;
+
+― le total de bilan est considéré pour sa valeur consolidée au sein du
+périmètre de définition de l'entreprise, au sens de l'article 1er du présent
+décret.
+
+```catala
+champ d'application DonnéesAnnuelles:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « Elles sont prises en compte à partir de la date de clôture des
+  # comptes ».
+  définition pris_en_compte égal à
+    applicable et exercice.fin <= date_appréciation
+  # « calculées sur une base annuelle » : la durée de l'exercice en mois.
+  définition lendemain_de_la_clôture égal à exercice.fin + 1 jour
+  définition mois_entiers égal à
+    (Date.accès_année de lendemain_de_la_clôture
+      - Date.accès_année de exercice.début) * 12
+    + Date.accès_mois de lendemain_de_la_clôture
+    - Date.accès_mois de exercice.début
+  définition jours_restants égal à
+    Date.accès_jour de lendemain_de_la_clôture
+    - Date.accès_jour de exercice.début
+  définition durée_en_mois égal à
+    soit durée égal à
+      mois_entiers
+      + (si jours_restants >= 15 alors 1
+         sinon si jours_restants <= -15 alors -1
+         sinon 0) dans
+    si durée < 1 alors 1 sinon durée
+  définition chiffre_d_affaires_annuel égal à
+    si durée_en_mois = 12 alors exercice.chiffre_d_affaires
+    sinon exercice.chiffre_d_affaires
+      * (12,0 / décimal de durée_en_mois)
+  # Le total de bilan est une valeur à la clôture : il n'est pas ramené.
+  définition total_de_bilan égal à exercice.total_de_bilan
+
+champ d'application DernierExerciceClôturé:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « celles afférentes au dernier exercice comptable clôturé ».
+  définition clôturés égal à
+    liste de e parmi exercices tel que e.fin <= date_appréciation
+  définition exercice égal à
+    si nombre de clôturés = 0 alors Absent
+    sinon Présent contenu
+      (contenu de e parmi clôturés tel que e.fin est maximum
+        ou si liste vide alors
+          Exercice { -- début: date_appréciation -- fin: date_appréciation
+            -- chiffre_d_affaires: 0 € -- total_de_bilan: 0 € })
+  définition durée_en_mois égal à
+    selon exercice sous forme
+    -- Absent: Absent
+    -- Présent contenu e: Présent contenu
+      (résultat de DonnéesAnnuelles avec
+        { -- date_appréciation: date_appréciation -- exercice: e }).durée_en_mois
+  définition chiffre_d_affaires_annuel égal à
+    selon exercice sous forme
+    -- Absent: Absent
+    -- Présent contenu e: Présent contenu
+      (résultat de DonnéesAnnuelles avec
+        { -- date_appréciation: date_appréciation -- exercice: e }).chiffre_d_affaires_annuel
+  définition total_de_bilan égal à
+    selon exercice sous forme
+    -- Absent: Absent
+    -- Présent contenu e: Présent contenu e.total_de_bilan
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-12-20| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPremièreVersion:
+  résultat avant contenu DonnéesAnnuelles
+  résultat depuis contenu DonnéesAnnuelles
+
+champ d'application TestPremièreVersion:
+  définition avant égal à résultat de DonnéesAnnuelles avec
+    { -- date_appréciation: |2008-12-20|
+      -- exercice: Exercice { -- début: |2007-12-20| -- fin: |2008-12-19|
+        -- chiffre_d_affaires: 100 000 € -- total_de_bilan: 50 000 € } }
+  définition depuis égal à résultat de DonnéesAnnuelles avec
+    { -- date_appréciation: |2008-12-21|
+      -- exercice: Exercice { -- début: |2007-12-20| -- fin: |2008-12-19|
+        -- chiffre_d_affaires: 100 000 € -- total_de_bilan: 50 000 € } }
+  assertion non avant.applicable
+  assertion non avant.pris_en_compte
+  assertion depuis.applicable
+  assertion depuis.pris_en_compte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestBaseAnnuelle:
+  résultat civil contenu DonnéesAnnuelles
+  résultat six_mois contenu DonnéesAnnuelles
+  résultat dix_huit_mois contenu DonnéesAnnuelles
+  résultat sept_mois contenu DonnéesAnnuelles
+  résultat quatorze_jours contenu DonnéesAnnuelles
+  résultat quinze_jours contenu DonnéesAnnuelles
+  résultat quinze_jours_de_plus contenu DonnéesAnnuelles
+  résultat dix_jours contenu DonnéesAnnuelles
+  résultat grand contenu DonnéesAnnuelles
+
+champ d'application TestBaseAnnuelle:
+  définition civil égal à résultat de DonnéesAnnuelles avec
+    { -- date_appréciation: |2026-01-01|
+      -- exercice: Exercice { -- début: |2025-01-01| -- fin: |2025-12-31|
+        -- chiffre_d_affaires: 1 000 000 € -- total_de_bilan: 400 000 € } }
+  définition six_mois égal à résultat de DonnéesAnnuelles avec
+    { -- date_appréciation: |2026-01-01|
+      -- exercice: Exercice { -- début: |2025-01-01| -- fin: |2025-06-30|
+        -- chiffre_d_affaires: 600 000 € -- total_de_bilan: 400 000 € } }
+  définition dix_huit_mois égal à résultat de DonnéesAnnuelles avec
+    { -- date_appréciation: |2026-01-01|
+      -- exercice: Exercice { -- début: |2024-07-01| -- fin: |2025-12-31|
+        -- chiffre_d_affaires: 1 800 000 € -- total_de_bilan: 400 000 € } }
+  # 100 000 € × 12 / 7 = 171 428,571... €
+  définition sept_mois égal à résultat de DonnéesAnnuelles avec
+    { -- date_appréciation: |2026-01-01|
+      -- exercice: Exercice { -- début: |2025-06-01| -- fin: |2025-12-31|
+        -- chiffre_d_affaires: 100 000 € -- total_de_bilan: 400 000 € } }
+  # Du 15 janvier : il manque quatorze jours au douzième mois.
+  définition quatorze_jours égal à résultat de DonnéesAnnuelles avec
+    { -- date_appréciation: |2026-01-01|
+      -- exercice: Exercice { -- début: |2025-01-15| -- fin: |2025-12-31|
+        -- chiffre_d_affaires: 110 000 € -- total_de_bilan: 400 000 € } }
+  # Du 16 janvier : il en manque quinze, onze mois.
+  définition quinze_jours égal à résultat de DonnéesAnnuelles avec
+    { -- date_appréciation: |2026-01-01|
+      -- exercice: Exercice { -- début: |2025-01-16| -- fin: |2025-12-31|
+        -- chiffre_d_affaires: 110 000 € -- total_de_bilan: 400 000 € } }
+  # Du 1er janvier au 15 juillet : six mois et quinze jours, sept mois.
+  définition quinze_jours_de_plus égal à résultat de DonnéesAnnuelles avec
+    { -- date_appréciation: |2026-01-01|
+      -- exercice: Exercice { -- début: |2025-01-01| -- fin: |2025-07-15|
+        -- chiffre_d_affaires: 70 000 € -- total_de_bilan: 400 000 € } }
+  # Dix jours : au moins un mois.
+  définition dix_jours égal à résultat de DonnéesAnnuelles avec
+    { -- date_appréciation: |2026-01-01|
+      -- exercice: Exercice { -- début: |2025-12-22| -- fin: |2025-12-31|
+        -- chiffre_d_affaires: 1 000 € -- total_de_bilan: 400 000 € } }
+  # Au-delà de 2^31 centimes.
+  définition grand égal à résultat de DonnéesAnnuelles avec
+    { -- date_appréciation: |2026-01-01|
+      -- exercice: Exercice { -- début: |2025-07-01| -- fin: |2025-12-31|
+        -- chiffre_d_affaires: 25 000 000,01 € -- total_de_bilan: 30 000 000 € } }
+  assertion civil.durée_en_mois = 12
+  assertion civil.chiffre_d_affaires_annuel = 1 000 000 €
+  assertion civil.total_de_bilan = 400 000 €
+  assertion six_mois.durée_en_mois = 6
+  assertion six_mois.chiffre_d_affaires_annuel = 1 200 000 €
+  assertion six_mois.total_de_bilan = 400 000 €
+  assertion dix_huit_mois.durée_en_mois = 18
+  assertion dix_huit_mois.chiffre_d_affaires_annuel = 1 200 000 €
+  assertion sept_mois.durée_en_mois = 7
+  assertion sept_mois.chiffre_d_affaires_annuel = 171 428,57 €
+  assertion quatorze_jours.durée_en_mois = 12
+  assertion quatorze_jours.chiffre_d_affaires_annuel = 110 000 €
+  assertion quinze_jours.durée_en_mois = 11
+  assertion quinze_jours.chiffre_d_affaires_annuel = 120 000 €
+  assertion quinze_jours_de_plus.durée_en_mois = 7
+  assertion quinze_jours_de_plus.chiffre_d_affaires_annuel = 120 000 €
+  assertion dix_jours.durée_en_mois = 1
+  assertion dix_jours.chiffre_d_affaires_annuel = 12 000 €
+  assertion grand.durée_en_mois = 6
+  assertion grand.chiffre_d_affaires_annuel = 50 000 000,02 €
+  assertion grand.total_de_bilan = 30 000 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestClôture:
+  résultat la_veille contenu DonnéesAnnuelles
+  résultat le_jour contenu DonnéesAnnuelles
+
+champ d'application TestClôture:
+  définition la_veille égal à résultat de DonnéesAnnuelles avec
+    { -- date_appréciation: |2025-12-30|
+      -- exercice: Exercice { -- début: |2025-01-01| -- fin: |2025-12-31|
+        -- chiffre_d_affaires: 1 000 000 € -- total_de_bilan: 400 000 € } }
+  définition le_jour égal à résultat de DonnéesAnnuelles avec
+    { -- date_appréciation: |2025-12-31|
+      -- exercice: Exercice { -- début: |2025-01-01| -- fin: |2025-12-31|
+        -- chiffre_d_affaires: 1 000 000 € -- total_de_bilan: 400 000 € } }
+  assertion la_veille.applicable
+  assertion non la_veille.pris_en_compte
+  assertion le_jour.pris_en_compte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDernierExercice:
+  résultat trois contenu DernierExerciceClôturé
+  résultat clôture_du_jour contenu DernierExerciceClôturé
+  résultat aucun contenu DernierExerciceClôturé
+  résultat avant contenu DernierExerciceClôturé
+
+champ d'application TestDernierExercice:
+  définition trois égal à résultat de DernierExerciceClôturé avec
+    { -- date_appréciation: |2026-06-30|
+      -- exercices: [
+        Exercice { -- début: |2024-01-01| -- fin: |2024-12-31|
+          -- chiffre_d_affaires: 800 000 € -- total_de_bilan: 300 000 € };
+        Exercice { -- début: |2026-01-01| -- fin: |2026-12-31|
+          -- chiffre_d_affaires: 500 000 € -- total_de_bilan: 350 000 € };
+        Exercice { -- début: |2025-01-01| -- fin: |2025-06-30|
+          -- chiffre_d_affaires: 450 000 € -- total_de_bilan: 320 000 € } ] }
+  définition clôture_du_jour égal à résultat de DernierExerciceClôturé avec
+    { -- date_appréciation: |2026-12-31|
+      -- exercices: [
+        Exercice { -- début: |2025-01-01| -- fin: |2025-12-31|
+          -- chiffre_d_affaires: 800 000 € -- total_de_bilan: 300 000 € };
+        Exercice { -- début: |2026-01-01| -- fin: |2026-12-31|
+          -- chiffre_d_affaires: 500 000 € -- total_de_bilan: 350 000 € } ] }
+  définition aucun égal à résultat de DernierExerciceClôturé avec
+    { -- date_appréciation: |2026-06-30|
+      -- exercices: [
+        Exercice { -- début: |2026-01-01| -- fin: |2026-12-31|
+          -- chiffre_d_affaires: 500 000 € -- total_de_bilan: 350 000 € } ] }
+  définition avant égal à résultat de DernierExerciceClôturé avec
+    { -- date_appréciation: |2008-12-20| -- exercices: [] }
+  assertion trois.applicable
+  assertion trois.durée_en_mois = Présent contenu 6
+  assertion trois.chiffre_d_affaires_annuel = Présent contenu 900 000 €
+  assertion trois.total_de_bilan = Présent contenu 320 000 €
+  assertion clôture_du_jour.chiffre_d_affaires_annuel = Présent contenu 500 000 €
+  assertion aucun.exercice = Absent
+  assertion aucun.chiffre_d_affaires_annuel = Absent
+  assertion non avant.applicable
+```

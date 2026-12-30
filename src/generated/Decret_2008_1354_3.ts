@@ -17,57 +17,93 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as decret2008_1354_2 from "./Decret_2008_1354_2.js"
 
-const $P0 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 32, 12, 32, 17, ["Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P1 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 48, 12, 48, 22, ["Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P2 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 49, 12, 49, 27, ["Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P3 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 50, 12, 50, 40, ["Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P4 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 51, 12, 51, 46, ["Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P5 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 52, 12, 52, 21, ["Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P6 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 60, 27, 60, 37, ["Texte applicable", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P7 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 65, 22, 65, 48, ["Texte applicable", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P8 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 100, 5, 101, 57, ["Version à compter du 2008-12-21", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P9 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 102, 32, 102, 65, ["Version à compter du 2008-12-21", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P10 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 102, 37, 102, 42, ["Version à compter du 2008-12-21", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P11 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 104, 5, 105, 76, ["Version à compter du 2008-12-21", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P12 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 107, 5, 108, 78, ["Version à compter du 2008-12-21", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P13 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 110, 5, 113, 46, ["Version à compter du 2008-12-21", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P14 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 115, 5, 119, 27, ["Version à compter du 2008-12-21", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P15 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 127, 12, 127, 17, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P16 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 131, 5, 132, 52, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P17 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 133, 3, 133, 40, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P18 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 139, 12, 139, 17, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P19 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 140, 12, 140, 23, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P20 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 141, 12, 141, 19, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P21 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 142, 12, 142, 21, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P22 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 143, 12, 143, 15, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P23 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 144, 12, 144, 23, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P24 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 145, 12, 145, 23, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P25 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 148, 27, 150, 74, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P26 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 151, 33, 153, 77, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P27 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 154, 29, 156, 70, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P28 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 157, 31, 159, 76, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P29 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 160, 25, 162, 82, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P30 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 163, 33, 165, 74, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P31 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 166, 33, 168, 88, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P32 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 169, 3, 169, 46, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P33 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 169, 13, 169, 46, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P34 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 170, 3, 170, 52, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P35 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 170, 13, 170, 52, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P36 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 171, 3, 171, 58, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P37 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 171, 13, 171, 58, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P38 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 172, 3, 172, 60, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P39 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 172, 13, 172, 60, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P40 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 173, 3, 173, 60, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P41 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 173, 13, 173, 60, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P42 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 174, 3, 174, 53, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P43 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 174, 13, 174, 53, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P44 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 175, 3, 175, 53, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P45 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 175, 13, 175, 53, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P46 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 176, 3, 176, 29, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P47 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 182, 12, 182, 13, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P48 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 185, 23, 187, 58, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
-const $P49 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 188, 3, 188, 29, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P0 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 38, 12, 38, 17, ["Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P1 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 54, 12, 54, 22, ["Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P2 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 55, 12, 55, 27, ["Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P3 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 56, 12, 56, 40, ["Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P4 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 57, 12, 57, 46, ["Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P5 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 58, 12, 58, 21, ["Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P6 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 68, 12, 68, 22, ["Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P7 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 69, 12, 69, 25, ["Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P8 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 70, 12, 70, 37, ["Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P9 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 71, 12, 71, 21, ["Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P10 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 79, 27, 79, 37, ["Texte applicable", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P11 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 84, 22, 84, 48, ["Texte applicable", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P12 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 119, 5, 120, 57, ["Version à compter du 2008-12-21", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P13 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 121, 32, 121, 65, ["Version à compter du 2008-12-21", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P14 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 121, 37, 121, 42, ["Version à compter du 2008-12-21", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P15 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 123, 5, 124, 76, ["Version à compter du 2008-12-21", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P16 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 126, 5, 127, 78, ["Version à compter du 2008-12-21", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P17 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 129, 5, 132, 46, ["Version à compter du 2008-12-21", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P18 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 134, 5, 138, 27, ["Version à compter du 2008-12-21", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P19 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 146, 5, 147, 72, ["Version à compter du 2008-12-21", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P20 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 149, 5, 153, 52, ["Version à compter du 2008-12-21", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P21 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 152, 32, 152, 39, ["Version à compter du 2008-12-21", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P22 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 153, 28, 153, 35, ["Version à compter du 2008-12-21", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P23 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 154, 32, 154, 40, ["Version à compter du 2008-12-21", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P24 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 154, 32, 154, 77, ["Version à compter du 2008-12-21", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P25 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 154, 55, 154, 62, ["Version à compter du 2008-12-21", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P26 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 155, 35, 155, 42, ["Version à compter du 2008-12-21", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P27 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 155, 35, 155, 56, ["Version à compter du 2008-12-21", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P28 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 156, 47, 156, 54, ["Version à compter du 2008-12-21", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P29 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 156, 47, 156, 80, ["Version à compter du 2008-12-21", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P30 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 157, 31, 157, 39, ["Version à compter du 2008-12-21", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P31 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 157, 31, 157, 49, ["Version à compter du 2008-12-21", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P32 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 165, 12, 165, 17, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P33 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 169, 5, 170, 52, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P34 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 171, 3, 171, 40, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P35 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 177, 12, 177, 17, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P36 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 178, 12, 178, 23, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P37 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 179, 12, 179, 19, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P38 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 180, 12, 180, 21, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P39 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 181, 12, 181, 15, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P40 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 182, 12, 182, 23, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P41 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 183, 12, 183, 23, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P42 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 186, 27, 188, 74, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P43 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 189, 33, 191, 77, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P44 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 192, 29, 194, 70, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P45 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 195, 31, 197, 76, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P46 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 198, 25, 200, 82, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P47 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 201, 33, 203, 74, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P48 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 204, 33, 206, 88, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P49 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 207, 3, 207, 46, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P50 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 207, 13, 207, 46, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P51 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 208, 3, 208, 52, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P52 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 208, 13, 208, 52, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P53 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 209, 3, 209, 58, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P54 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 209, 13, 209, 58, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P55 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 210, 3, 210, 60, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P56 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 210, 13, 210, 60, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P57 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 211, 3, 211, 60, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P58 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 211, 13, 211, 60, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P59 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 212, 3, 212, 53, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P60 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 212, 13, 212, 53, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P61 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 213, 3, 213, 53, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P62 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 213, 13, 213, 53, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P63 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 214, 3, 214, 29, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P64 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 220, 12, 220, 13, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P65 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 223, 23, 225, 58, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P66 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 226, 3, 226, 29, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P67 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 232, 12, 232, 28, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P68 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 233, 12, 233, 20, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P69 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 234, 12, 234, 23, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P70 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 235, 12, 235, 17, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P71 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 241, 38, 245, 73, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P72 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 248, 30, 252, 80, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P73 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 253, 33, 257, 73, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P74 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 258, 27, 262, 73, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P75 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 263, 3, 263, 40, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P76 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 264, 3, 264, 48, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P77 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 265, 3, 265, 70, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P78 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 266, 3, 266, 57, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P79 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 266, 13, 266, 57, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P80 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 267, 3, 267, 62, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P81 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 268, 3, 268, 65, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P82 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 268, 13, 268, 65, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P83 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 269, 3, 269, 39, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
+const $P84 = R.pos("codes/textes_non_codifies/decrets/decret_2008_1354/article_3.catala_fr", 270, 3, 270, 33, ["Tests", "Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -101,6 +137,13 @@ export interface CategorieDEntreprise {
   readonly categorie: Categorie;
 }
 
+export interface CategorieDeLExercice {
+  readonly applicable: boolean;
+  readonly dureeEnMois: R.Integer;
+  readonly chiffreDAffairesAnnuel: R.Money;
+  readonly categorie: Categorie;
+}
+
 export interface TestAvant {
   readonly texte: Texte;
 }
@@ -119,6 +162,13 @@ export interface TestAvantRegle {
   readonly r: CategorieDEntreprise;
 }
 
+export interface TestCategorieDeLExercice {
+  readonly premierExercice: CategorieDeLExercice;
+  readonly sixMois: CategorieDeLExercice;
+  readonly nonCloture: CategorieDeLExercice;
+  readonly avant: CategorieDeLExercice;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -130,6 +180,12 @@ export interface CategorieDEntrepriseIn {
   readonly totalDeBilanIn: R.Money;
 }
 
+export interface CategorieDeLExerciceIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly effectifIn: R.Decimal;
+  readonly exerciceIn: decret2008_1354_2.Exercice;
+}
+
 export interface TestAvantIn {
 }
 
@@ -139,7 +195,10 @@ export interface TestCategoriesIn {
 export interface TestAvantRegleIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49];
+export interface TestCategorieDeLExerciceIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -150,12 +209,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2008, 12, 21)) >= 0)) {
-    texte1 = R.present([R.inj("Decret200813543_2008_12_21", R.UNIT, 1), loc[7]] as const);
+    texte1 = R.present([R.inj("Decret200813543_2008_12_21", R.UNIT, 1), loc[11]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[6]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[10]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -199,9 +258,9 @@ export function categorieDEntreprise(categorieDEntrepriseIn: CategorieDEntrepris
   totalDeBilan = categorieDEntrepriseIn.totalDeBilanIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[8]] as const);
+  texte = R.present([result1.texte, loc[12]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+    R.error("NoValue", loc[14]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -213,7 +272,7 @@ export function categorieDEntreprise(categorieDEntrepriseIn: CategorieDEntrepris
   else if (applicable1.tag === "Decret200813543_2008_12_21") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[9]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[13]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -221,7 +280,7 @@ export function categorieDEntreprise(categorieDEntrepriseIn: CategorieDEntrepris
     arg = applicable__2.value;
     applicable = arg[0];
   }
-  microentreprise__1 = R.present([((R.compareRat(effectif, R.Decimal.of("10")) < 0) && ((chiffreDAffaires <= BigInt(200000000)) || (totalDeBilan <= BigInt(200000000)))), loc[11]] as const);
+  microentreprise__1 = R.present([((R.compareRat(effectif, R.Decimal.of("10")) < 0) && ((chiffreDAffaires <= BigInt(200000000)) || (totalDeBilan <= BigInt(200000000)))), loc[15]] as const);
   if (microentreprise__1.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -229,7 +288,7 @@ export function categorieDEntreprise(categorieDEntrepriseIn: CategorieDEntrepris
     arg = microentreprise__1.value;
     microentreprise = arg[0];
   }
-  petiteEtMoyenneEntreprise__1 = R.present([((R.compareRat(effectif, R.Decimal.of("250")) < 0) && ((chiffreDAffaires <= BigInt(5000000000)) || (totalDeBilan <= BigInt(4300000000)))), loc[12]] as const);
+  petiteEtMoyenneEntreprise__1 = R.present([((R.compareRat(effectif, R.Decimal.of("250")) < 0) && ((chiffreDAffaires <= BigInt(5000000000)) || (totalDeBilan <= BigInt(4300000000)))), loc[16]] as const);
   if (petiteEtMoyenneEntreprise__1.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -237,7 +296,7 @@ export function categorieDEntreprise(categorieDEntrepriseIn: CategorieDEntrepris
     arg = petiteEtMoyenneEntreprise__1.value;
     petiteEtMoyenneEntreprise = arg[0];
   }
-  entrepriseDeTailleIntermediaire__1 = R.present([((!petiteEtMoyenneEntreprise) && ((R.compareRat(effectif, R.Decimal.of("5000")) < 0) && ((chiffreDAffaires <= BigInt(150000000000)) || (totalDeBilan <= BigInt(200000000000))))), loc[13]] as const);
+  entrepriseDeTailleIntermediaire__1 = R.present([((!petiteEtMoyenneEntreprise) && ((R.compareRat(effectif, R.Decimal.of("5000")) < 0) && ((chiffreDAffaires <= BigInt(150000000000)) || (totalDeBilan <= BigInt(200000000000))))), loc[17]] as const);
   if (entrepriseDeTailleIntermediaire__1.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -258,7 +317,7 @@ export function categorieDEntreprise(categorieDEntrepriseIn: CategorieDEntrepris
         }
      }
   }
-  categorie__2 = R.present([categorie__1, loc[14]] as const);
+  categorie__2 = R.present([categorie__1, loc[18]] as const);
   if (categorie__2.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -267,6 +326,125 @@ export function categorieDEntreprise(categorieDEntrepriseIn: CategorieDEntrepris
     categorie = arg[0];
   }
   return { applicable: applicable, microentreprise: microentreprise, petiteEtMoyenneEntreprise: petiteEtMoyenneEntreprise, entrepriseDeTailleIntermediaire: entrepriseDeTailleIntermediaire, categorie: categorie };
+}
+
+export function categorieDeLExercice(categorieDeLExerciceIn: CategorieDeLExerciceIn): CategorieDeLExercice {
+  let dateAppreciation!: R.CDate;
+  let effectif!: R.Decimal;
+  let exercice!: decret2008_1354_2.Exercice;
+  let donnees!: R.Option<readonly [decret2008_1354_2.DonneesAnnuelles, R.SourcePosition]>;
+  let result!: decret2008_1354_2.DonneesAnnuelles;
+  let result1!: decret2008_1354_2.DonneesAnnuelles;
+  let criteres!: R.Option<readonly [CategorieDEntreprise, R.SourcePosition]>;
+  let result__1!: CategorieDEntreprise;
+  let result1__1!: decret2008_1354_2.DonneesAnnuelles;
+  let arg!: any;
+  let result1__2!: decret2008_1354_2.DonneesAnnuelles;
+  let result1__3!: CategorieDEntreprise;
+  let applicable!: boolean;
+  let applicable__1!: CategorieDEntreprise;
+  let applicable__2!: decret2008_1354_2.DonneesAnnuelles;
+  let applicable__3!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let dureeEnMois!: R.Integer;
+  let dureeEnMois__1!: decret2008_1354_2.DonneesAnnuelles;
+  let dureeEnMois__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  let chiffreDAffairesAnnuel!: R.Money;
+  let chiffreDAffairesAnnuel__1!: decret2008_1354_2.DonneesAnnuelles;
+  let chiffreDAffairesAnnuel__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let categorie!: Categorie;
+  let categorie__1!: CategorieDEntreprise;
+  let categorie__2!: R.Option<readonly [Categorie, R.SourcePosition]>;
+  dateAppreciation = categorieDeLExerciceIn.dateAppreciationIn;
+  effectif = categorieDeLExerciceIn.effectifIn;
+  exercice = categorieDeLExerciceIn.exerciceIn;
+  result = decret2008_1354_2.donneesAnnuelles({ dateAppreciationIn: dateAppreciation, exerciceIn: exercice });
+  result1 = { applicable: result.applicable, prisEnCompte: result.prisEnCompte, dureeEnMois: result.dureeEnMois, chiffreDAffairesAnnuel: result.chiffreDAffairesAnnuel, totalDeBilan: result.totalDeBilan };
+  donnees = R.present([result1, loc[19]] as const);
+  if (donnees.tag === "Absent") {
+    R.error("NoValue", loc[21]);
+  }
+  else if (donnees.tag === "Present") {
+    arg = donnees.value;
+    result1__1 = arg[0];
+  }
+  if (donnees.tag === "Absent") {
+    R.error("NoValue", loc[22]);
+  }
+  else if (donnees.tag === "Present") {
+    arg = donnees.value;
+    result1__2 = arg[0];
+  }
+  result__1 = categorieDEntreprise({ dateAppreciationIn: dateAppreciation, effectifIn: effectif, chiffreDAffairesIn: result1__1.chiffreDAffairesAnnuel, totalDeBilanIn: result1__2.totalDeBilan });
+  result1__3 = { applicable: result__1.applicable, microentreprise: result__1.microentreprise, petiteEtMoyenneEntreprise: result__1.petiteEtMoyenneEntreprise, entrepriseDeTailleIntermediaire: result__1.entrepriseDeTailleIntermediaire, categorie: result__1.categorie };
+  criteres = R.present([result1__3, loc[20]] as const);
+  if (criteres.tag === "Absent") {
+    R.error("NoValue", loc[23]);
+  }
+  else if (criteres.tag === "Present") {
+    arg = criteres.value;
+    applicable__1 = arg[0];
+  }
+  if (donnees.tag === "Absent") {
+    R.error("NoValue", loc[25]);
+  }
+  else if (donnees.tag === "Present") {
+    arg = donnees.value;
+    applicable__2 = arg[0];
+  }
+  applicable__3 = R.present([(applicable__1.applicable && applicable__2.prisEnCompte), loc[24]] as const);
+  if (applicable__3.tag === "Absent") {
+    R.error("NoValue", loc[6]);
+  }
+  else if (applicable__3.tag === "Present") {
+    arg = applicable__3.value;
+    applicable = arg[0];
+  }
+  if (donnees.tag === "Absent") {
+    R.error("NoValue", loc[26]);
+  }
+  else if (donnees.tag === "Present") {
+    arg = donnees.value;
+    dureeEnMois__1 = arg[0];
+  }
+  dureeEnMois__2 = R.present([dureeEnMois__1.dureeEnMois, loc[27]] as const);
+  if (dureeEnMois__2.tag === "Absent") {
+    R.error("NoValue", loc[7]);
+  }
+  else if (dureeEnMois__2.tag === "Present") {
+    arg = dureeEnMois__2.value;
+    dureeEnMois = arg[0];
+  }
+  if (donnees.tag === "Absent") {
+    R.error("NoValue", loc[28]);
+  }
+  else if (donnees.tag === "Present") {
+    arg = donnees.value;
+    chiffreDAffairesAnnuel__1 = arg[0];
+  }
+  chiffreDAffairesAnnuel__2 = R.present([chiffreDAffairesAnnuel__1.chiffreDAffairesAnnuel, loc[29]] as const);
+  if (chiffreDAffairesAnnuel__2.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (chiffreDAffairesAnnuel__2.tag === "Present") {
+    arg = chiffreDAffairesAnnuel__2.value;
+    chiffreDAffairesAnnuel = arg[0];
+  }
+  if (criteres.tag === "Absent") {
+    R.error("NoValue", loc[30]);
+  }
+  else if (criteres.tag === "Present") {
+    arg = criteres.value;
+    categorie__1 = arg[0];
+  }
+  categorie__2 = R.present([categorie__1.categorie, loc[31]] as const);
+  if (categorie__2.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (categorie__2.tag === "Present") {
+    arg = categorie__2.value;
+    categorie = arg[0];
+  }
+  return { applicable: applicable, dureeEnMois: dureeEnMois, chiffreDAffairesAnnuel: chiffreDAffairesAnnuel, categorie: categorie };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -278,9 +456,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2008, 12, 20) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[16]] as const);
+  texte__1 = R.present([result1.texte, loc[33]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[32]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -294,7 +472,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[17]);
+    R.error("AssertionFailed", loc[34]);
   }
   return { texte: texte };
 }
@@ -331,9 +509,9 @@ export function testCategories(testCategoriesIn: TestCategoriesIn): TestCategori
   let geMontants__1!: R.Option<readonly [CategorieDEntreprise, R.SourcePosition]>;
   result = categorieDEntreprise({ dateAppreciationIn: R.date(2025, 1, 1), effectifIn: R.Decimal.of("19/2"), chiffreDAffairesIn: BigInt(200000000), totalDeBilanIn: BigInt(300000000) });
   result1 = { applicable: result.applicable, microentreprise: result.microentreprise, petiteEtMoyenneEntreprise: result.petiteEtMoyenneEntreprise, entrepriseDeTailleIntermediaire: result.entrepriseDeTailleIntermediaire, categorie: result.categorie };
-  micro__1 = R.present([result1, loc[25]] as const);
+  micro__1 = R.present([result1, loc[42]] as const);
   if (micro__1.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[35]);
   }
   else if (micro__1.tag === "Present") {
     arg = micro__1.value;
@@ -341,9 +519,9 @@ export function testCategories(testCategoriesIn: TestCategoriesIn): TestCategori
   }
   result__1 = categorieDEntreprise({ dateAppreciationIn: R.date(2025, 1, 1), effectifIn: R.Decimal.of("0"), chiffreDAffairesIn: BigInt(200000001), totalDeBilanIn: BigInt(200000000) });
   result1__1 = { applicable: result__1.applicable, microentreprise: result__1.microentreprise, petiteEtMoyenneEntreprise: result__1.petiteEtMoyenneEntreprise, entrepriseDeTailleIntermediaire: result__1.entrepriseDeTailleIntermediaire, categorie: result__1.categorie };
-  microBilan__1 = R.present([result1__1, loc[26]] as const);
+  microBilan__1 = R.present([result1__1, loc[43]] as const);
   if (microBilan__1.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[36]);
   }
   else if (microBilan__1.tag === "Present") {
     arg = microBilan__1.value;
@@ -351,9 +529,9 @@ export function testCategories(testCategoriesIn: TestCategoriesIn): TestCategori
   }
   result__2 = categorieDEntreprise({ dateAppreciationIn: R.date(2025, 1, 1), effectifIn: R.Decimal.of("10"), chiffreDAffairesIn: BigInt(10000000), totalDeBilanIn: BigInt(10000000) });
   result1__2 = { applicable: result__2.applicable, microentreprise: result__2.microentreprise, petiteEtMoyenneEntreprise: result__2.petiteEtMoyenneEntreprise, entrepriseDeTailleIntermediaire: result__2.entrepriseDeTailleIntermediaire, categorie: result__2.categorie };
-  pmeDix__1 = R.present([result1__2, loc[27]] as const);
+  pmeDix__1 = R.present([result1__2, loc[44]] as const);
   if (pmeDix__1.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[37]);
   }
   else if (pmeDix__1.tag === "Present") {
     arg = pmeDix__1.value;
@@ -361,9 +539,9 @@ export function testCategories(testCategoriesIn: TestCategoriesIn): TestCategori
   }
   result__3 = categorieDEntreprise({ dateAppreciationIn: R.date(2025, 1, 1), effectifIn: R.Decimal.of("2499/10"), chiffreDAffairesIn: BigInt(8000000000), totalDeBilanIn: BigInt(4300000000) });
   result1__3 = { applicable: result__3.applicable, microentreprise: result__3.microentreprise, petiteEtMoyenneEntreprise: result__3.petiteEtMoyenneEntreprise, entrepriseDeTailleIntermediaire: result__3.entrepriseDeTailleIntermediaire, categorie: result__3.categorie };
-  pmeBilan__1 = R.present([result1__3, loc[28]] as const);
+  pmeBilan__1 = R.present([result1__3, loc[45]] as const);
   if (pmeBilan__1.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[38]);
   }
   else if (pmeBilan__1.tag === "Present") {
     arg = pmeBilan__1.value;
@@ -371,9 +549,9 @@ export function testCategories(testCategoriesIn: TestCategoriesIn): TestCategori
   }
   result__4 = categorieDEntreprise({ dateAppreciationIn: R.date(2025, 1, 1), effectifIn: R.Decimal.of("250"), chiffreDAffairesIn: BigInt(150000000000), totalDeBilanIn: BigInt(300000000000) });
   result1__4 = { applicable: result__4.applicable, microentreprise: result__4.microentreprise, petiteEtMoyenneEntreprise: result__4.petiteEtMoyenneEntreprise, entrepriseDeTailleIntermediaire: result__4.entrepriseDeTailleIntermediaire, categorie: result__4.categorie };
-  eti__1 = R.present([result1__4, loc[29]] as const);
+  eti__1 = R.present([result1__4, loc[46]] as const);
   if (eti__1.tag === "Absent") {
-    R.error("NoValue", loc[22]);
+    R.error("NoValue", loc[39]);
   }
   else if (eti__1.tag === "Present") {
     arg = eti__1.value;
@@ -381,9 +559,9 @@ export function testCategories(testCategoriesIn: TestCategoriesIn): TestCategori
   }
   result__5 = categorieDEntreprise({ dateAppreciationIn: R.date(2025, 1, 1), effectifIn: R.Decimal.of("5000"), chiffreDAffairesIn: BigInt(100000000), totalDeBilanIn: BigInt(100000000) });
   result1__5 = { applicable: result__5.applicable, microentreprise: result__5.microentreprise, petiteEtMoyenneEntreprise: result__5.petiteEtMoyenneEntreprise, entrepriseDeTailleIntermediaire: result__5.entrepriseDeTailleIntermediaire, categorie: result__5.categorie };
-  geEffectif__1 = R.present([result1__5, loc[30]] as const);
+  geEffectif__1 = R.present([result1__5, loc[47]] as const);
   if (geEffectif__1.tag === "Absent") {
-    R.error("NoValue", loc[23]);
+    R.error("NoValue", loc[40]);
   }
   else if (geEffectif__1.tag === "Present") {
     arg = geEffectif__1.value;
@@ -391,45 +569,45 @@ export function testCategories(testCategoriesIn: TestCategoriesIn): TestCategori
   }
   result__6 = categorieDEntreprise({ dateAppreciationIn: R.date(2025, 1, 1), effectifIn: R.Decimal.of("100"), chiffreDAffairesIn: BigInt(150000000001), totalDeBilanIn: BigInt(200000000001) });
   result1__6 = { applicable: result__6.applicable, microentreprise: result__6.microentreprise, petiteEtMoyenneEntreprise: result__6.petiteEtMoyenneEntreprise, entrepriseDeTailleIntermediaire: result__6.entrepriseDeTailleIntermediaire, categorie: result__6.categorie };
-  geMontants__1 = R.present([result1__6, loc[31]] as const);
+  geMontants__1 = R.present([result1__6, loc[48]] as const);
   if (geMontants__1.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[41]);
   }
   else if (geMontants__1.tag === "Present") {
     arg = geMontants__1.value;
     geMontants = arg[0];
   }
-  if ((!R.eq(loc[33], micro.categorie, R.inj("Microentreprise", R.UNIT, 0)))) {
+  if ((!R.eq(loc[50], micro.categorie, R.inj("Microentreprise", R.UNIT, 0)))) {
     micro;
-    R.error("AssertionFailed", loc[32]);
+    R.error("AssertionFailed", loc[49]);
   }
-  if ((!R.eq(loc[35], microBilan.categorie, R.inj("Microentreprise", R.UNIT, 0)))) {
+  if ((!R.eq(loc[52], microBilan.categorie, R.inj("Microentreprise", R.UNIT, 0)))) {
     microBilan;
-    R.error("AssertionFailed", loc[34]);
+    R.error("AssertionFailed", loc[51]);
   }
-  if ((!R.eq(loc[37], pmeDix.categorie, R.inj("PetiteEtMoyenneEntreprise", R.UNIT, 1)))) {
+  if ((!R.eq(loc[54], pmeDix.categorie, R.inj("PetiteEtMoyenneEntreprise", R.UNIT, 1)))) {
     pmeDix;
-    R.error("AssertionFailed", loc[36]);
+    R.error("AssertionFailed", loc[53]);
   }
-  if ((!R.eq(loc[39], pmeBilan.categorie, R.inj("PetiteEtMoyenneEntreprise", R.UNIT, 1)))) {
+  if ((!R.eq(loc[56], pmeBilan.categorie, R.inj("PetiteEtMoyenneEntreprise", R.UNIT, 1)))) {
     pmeBilan;
-    R.error("AssertionFailed", loc[38]);
+    R.error("AssertionFailed", loc[55]);
   }
-  if ((!R.eq(loc[41], eti.categorie, R.inj("EntrepriseDeTailleIntermediaire", R.UNIT, 2)))) {
+  if ((!R.eq(loc[58], eti.categorie, R.inj("EntrepriseDeTailleIntermediaire", R.UNIT, 2)))) {
     eti;
-    R.error("AssertionFailed", loc[40]);
+    R.error("AssertionFailed", loc[57]);
   }
-  if ((!R.eq(loc[43], geEffectif.categorie, R.inj("GrandeEntreprise", R.UNIT, 3)))) {
+  if ((!R.eq(loc[60], geEffectif.categorie, R.inj("GrandeEntreprise", R.UNIT, 3)))) {
     geEffectif;
-    R.error("AssertionFailed", loc[42]);
+    R.error("AssertionFailed", loc[59]);
   }
-  if ((!R.eq(loc[45], geMontants.categorie, R.inj("GrandeEntreprise", R.UNIT, 3)))) {
+  if ((!R.eq(loc[62], geMontants.categorie, R.inj("GrandeEntreprise", R.UNIT, 3)))) {
     geMontants;
-    R.error("AssertionFailed", loc[44]);
+    R.error("AssertionFailed", loc[61]);
   }
   if ((!micro.applicable)) {
     micro;
-    R.error("AssertionFailed", loc[46]);
+    R.error("AssertionFailed", loc[63]);
   }
   return { micro: micro, microBilan: microBilan, pmeDix: pmeDix, pmeBilan: pmeBilan, eti: eti, geEffectif: geEffectif, geMontants: geMontants };
 }
@@ -442,9 +620,9 @@ export function testAvantRegle(testAvantRegleIn: TestAvantRegleIn): TestAvantReg
   let arg!: readonly [CategorieDEntreprise, R.SourcePosition];
   result = categorieDEntreprise({ dateAppreciationIn: R.date(2008, 12, 20), effectifIn: R.Decimal.of("1"), chiffreDAffairesIn: BigInt(100), totalDeBilanIn: BigInt(100) });
   result1 = { applicable: result.applicable, microentreprise: result.microentreprise, petiteEtMoyenneEntreprise: result.petiteEtMoyenneEntreprise, entrepriseDeTailleIntermediaire: result.entrepriseDeTailleIntermediaire, categorie: result.categorie };
-  r__1 = R.present([result1, loc[48]] as const);
+  r__1 = R.present([result1, loc[65]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[47]);
+    R.error("NoValue", loc[64]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -452,9 +630,102 @@ export function testAvantRegle(testAvantRegleIn: TestAvantRegleIn): TestAvantReg
   }
   if ((!(!r.applicable))) {
     r;
-    R.error("AssertionFailed", loc[49]);
+    R.error("AssertionFailed", loc[66]);
   }
   return { r: r };
+}
+
+export function testCategorieDeLExercice(testCategorieDeLExerciceIn: TestCategorieDeLExerciceIn): TestCategorieDeLExercice {
+  let premierExercice!: CategorieDeLExercice;
+  let result!: CategorieDeLExercice;
+  let result1!: CategorieDeLExercice;
+  let premierExercice__1!: R.Option<readonly [CategorieDeLExercice, R.SourcePosition]>;
+  let arg!: readonly [CategorieDeLExercice, R.SourcePosition];
+  let sixMois!: CategorieDeLExercice;
+  let result__1!: CategorieDeLExercice;
+  let result1__1!: CategorieDeLExercice;
+  let sixMois__1!: R.Option<readonly [CategorieDeLExercice, R.SourcePosition]>;
+  let nonCloture!: CategorieDeLExercice;
+  let result__2!: CategorieDeLExercice;
+  let result1__2!: CategorieDeLExercice;
+  let nonCloture__1!: R.Option<readonly [CategorieDeLExercice, R.SourcePosition]>;
+  let avant!: CategorieDeLExercice;
+  let result__3!: CategorieDeLExercice;
+  let result1__3!: CategorieDeLExercice;
+  let avant__1!: R.Option<readonly [CategorieDeLExercice, R.SourcePosition]>;
+  result = categorieDeLExercice({ dateAppreciationIn: R.date(2025, 12, 31), effectifIn: R.Decimal.of("2"), exerciceIn: { debut: R.date(2024, 3, 15), fin: R.date(2025, 12, 31), chiffreDAffaires: BigInt(30000000), totalDeBilan: BigInt(8000000) } });
+  result1 = { applicable: result.applicable, dureeEnMois: result.dureeEnMois, chiffreDAffairesAnnuel: result.chiffreDAffairesAnnuel, categorie: result.categorie };
+  premierExercice__1 = R.present([result1, loc[71]] as const);
+  if (premierExercice__1.tag === "Absent") {
+    R.error("NoValue", loc[67]);
+  }
+  else if (premierExercice__1.tag === "Present") {
+    arg = premierExercice__1.value;
+    premierExercice = arg[0];
+  }
+  result__1 = categorieDeLExercice({ dateAppreciationIn: R.date(2025, 6, 30), effectifIn: R.Decimal.of("100"), exerciceIn: { debut: R.date(2025, 1, 1), fin: R.date(2025, 6, 30), chiffreDAffaires: BigInt(3000000000), totalDeBilan: BigInt(4500000000) } });
+  result1__1 = { applicable: result__1.applicable, dureeEnMois: result__1.dureeEnMois, chiffreDAffairesAnnuel: result__1.chiffreDAffairesAnnuel, categorie: result__1.categorie };
+  sixMois__1 = R.present([result1__1, loc[72]] as const);
+  if (sixMois__1.tag === "Absent") {
+    R.error("NoValue", loc[68]);
+  }
+  else if (sixMois__1.tag === "Present") {
+    arg = sixMois__1.value;
+    sixMois = arg[0];
+  }
+  result__2 = categorieDeLExercice({ dateAppreciationIn: R.date(2025, 12, 30), effectifIn: R.Decimal.of("2"), exerciceIn: { debut: R.date(2025, 1, 1), fin: R.date(2025, 12, 31), chiffreDAffaires: BigInt(30000000), totalDeBilan: BigInt(8000000) } });
+  result1__2 = { applicable: result__2.applicable, dureeEnMois: result__2.dureeEnMois, chiffreDAffairesAnnuel: result__2.chiffreDAffairesAnnuel, categorie: result__2.categorie };
+  nonCloture__1 = R.present([result1__2, loc[73]] as const);
+  if (nonCloture__1.tag === "Absent") {
+    R.error("NoValue", loc[69]);
+  }
+  else if (nonCloture__1.tag === "Present") {
+    arg = nonCloture__1.value;
+    nonCloture = arg[0];
+  }
+  result__3 = categorieDeLExercice({ dateAppreciationIn: R.date(2008, 12, 20), effectifIn: R.Decimal.of("2"), exerciceIn: { debut: R.date(2008, 1, 1), fin: R.date(2008, 6, 30), chiffreDAffaires: BigInt(30000000), totalDeBilan: BigInt(8000000) } });
+  result1__3 = { applicable: result__3.applicable, dureeEnMois: result__3.dureeEnMois, chiffreDAffairesAnnuel: result__3.chiffreDAffairesAnnuel, categorie: result__3.categorie };
+  avant__1 = R.present([result1__3, loc[74]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[70]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  if ((!premierExercice.applicable)) {
+    premierExercice;
+    R.error("AssertionFailed", loc[75]);
+  }
+  if ((!(premierExercice.dureeEnMois === BigInt(22)))) {
+    premierExercice;
+    R.error("AssertionFailed", loc[76]);
+  }
+  if ((!(premierExercice.chiffreDAffairesAnnuel === BigInt(16363636)))) {
+    premierExercice;
+    R.error("AssertionFailed", loc[77]);
+  }
+  if ((!R.eq(loc[79], premierExercice.categorie, R.inj("Microentreprise", R.UNIT, 0)))) {
+    premierExercice;
+    R.error("AssertionFailed", loc[78]);
+  }
+  if ((!(sixMois.chiffreDAffairesAnnuel === BigInt(6000000000)))) {
+    sixMois;
+    R.error("AssertionFailed", loc[80]);
+  }
+  if ((!R.eq(loc[82], sixMois.categorie, R.inj("EntrepriseDeTailleIntermediaire", R.UNIT, 2)))) {
+    sixMois;
+    R.error("AssertionFailed", loc[81]);
+  }
+  if ((!(!nonCloture.applicable))) {
+    nonCloture;
+    R.error("AssertionFailed", loc[83]);
+  }
+  if ((!(!avant.applicable))) {
+    avant;
+    R.error("AssertionFailed", loc[84]);
+  }
+  return { premierExercice: premierExercice, sixMois: sixMois, nonCloture: nonCloture, avant: avant };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -463,9 +734,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[15], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[32], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[15], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[32], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -643,6 +914,77 @@ export const __tests: Record<string, () => unknown> = {
     }
     testAvantRegleTest = testAvantRegle1;
     return testAvantRegleTest;
+  },
+  "TestCatégorieDeLExercice": () => {
+    let testCategorieDeLExercice1!: TestCategorieDeLExercice;
+    let testCategorieDeLExerciceTest!: TestCategorieDeLExercice;
+    testCategorieDeLExercice1 = testCategorieDeLExercice({  });
+    if ((!(testCategorieDeLExercice1.premierExercice.applicable === true))) {
+      testCategorieDeLExercice1;
+      R.error("AssertionFailed", loc[6], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCategorieDeLExercice1.premierExercice.dureeEnMois === BigInt(22)))) {
+      testCategorieDeLExercice1;
+      R.error("AssertionFailed", loc[7], "Automatic test for durée_en_mois: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCategorieDeLExercice1.premierExercice.chiffreDAffairesAnnuel === BigInt(16363636)))) {
+      testCategorieDeLExercice1;
+      R.error("AssertionFailed", loc[8], "Automatic test for chiffre_d_affaires_annuel: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[9], testCategorieDeLExercice1.premierExercice.categorie, R.inj("Microentreprise", R.UNIT, 0)))) {
+      testCategorieDeLExercice1;
+      R.error("AssertionFailed", loc[9], "Automatic test for catégorie: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCategorieDeLExercice1.sixMois.applicable === true))) {
+      testCategorieDeLExercice1;
+      R.error("AssertionFailed", loc[6], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCategorieDeLExercice1.sixMois.dureeEnMois === BigInt(6)))) {
+      testCategorieDeLExercice1;
+      R.error("AssertionFailed", loc[7], "Automatic test for durée_en_mois: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCategorieDeLExercice1.sixMois.chiffreDAffairesAnnuel === BigInt(6000000000)))) {
+      testCategorieDeLExercice1;
+      R.error("AssertionFailed", loc[8], "Automatic test for chiffre_d_affaires_annuel: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[9], testCategorieDeLExercice1.sixMois.categorie, R.inj("EntrepriseDeTailleIntermediaire", R.UNIT, 2)))) {
+      testCategorieDeLExercice1;
+      R.error("AssertionFailed", loc[9], "Automatic test for catégorie: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCategorieDeLExercice1.nonCloture.applicable === false))) {
+      testCategorieDeLExercice1;
+      R.error("AssertionFailed", loc[6], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCategorieDeLExercice1.nonCloture.dureeEnMois === BigInt(12)))) {
+      testCategorieDeLExercice1;
+      R.error("AssertionFailed", loc[7], "Automatic test for durée_en_mois: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCategorieDeLExercice1.nonCloture.chiffreDAffairesAnnuel === BigInt(30000000)))) {
+      testCategorieDeLExercice1;
+      R.error("AssertionFailed", loc[8], "Automatic test for chiffre_d_affaires_annuel: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[9], testCategorieDeLExercice1.nonCloture.categorie, R.inj("Microentreprise", R.UNIT, 0)))) {
+      testCategorieDeLExercice1;
+      R.error("AssertionFailed", loc[9], "Automatic test for catégorie: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCategorieDeLExercice1.avant.applicable === false))) {
+      testCategorieDeLExercice1;
+      R.error("AssertionFailed", loc[6], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCategorieDeLExercice1.avant.dureeEnMois === BigInt(6)))) {
+      testCategorieDeLExercice1;
+      R.error("AssertionFailed", loc[7], "Automatic test for durée_en_mois: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCategorieDeLExercice1.avant.chiffreDAffairesAnnuel === BigInt(60000000)))) {
+      testCategorieDeLExercice1;
+      R.error("AssertionFailed", loc[8], "Automatic test for chiffre_d_affaires_annuel: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[9], testCategorieDeLExercice1.avant.categorie, R.inj("Microentreprise", R.UNIT, 0)))) {
+      testCategorieDeLExercice1;
+      R.error("AssertionFailed", loc[9], "Automatic test for catégorie: inconsistency between interpreter and runtime detected");
+    }
+    testCategorieDeLExerciceTest = testCategorieDeLExercice1;
+    return testCategorieDeLExerciceTest;
   },
 }
 
