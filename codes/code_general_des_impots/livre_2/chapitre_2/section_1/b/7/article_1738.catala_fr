@@ -12,7 +12,10 @@ sommes payées, selon un autre procédé que celui requis, sans être inférieur
 amendes des documents à produire simultanément ne pouvant être inférieur à 60
 € ni supérieur à 150 €. AmendeDéclarationDeTiers applique le 2 : 15 € par
 bénéficiaire pour une déclaration de sommes versées à un tiers (DAS2) qui
-n'est pas souscrite par voie électronique.
+n'est pas souscrite par voie électronique. ParamètresTéléprocédure donne
+les valeurs du 1 que MajorationTéléprocédure applique : le taux de la
+majoration, son minimum, l'amende par document et les bornes du total des
+amendes des documents produits simultanément.
 
 Lecture retenue : la majoration de 0,2 % est arrondie au centime. Laissé à
 l'appréciation : l'existence de l'obligation de téléprocédure, le 3
@@ -38,7 +41,23 @@ déclaration champ d'application MajorationTéléprocédure:
   # Documents à produire simultanément, déposés selon un autre procédé.
   entrée documents contenu entier
   interne texte contenu Texte
+  interne paramètres contenu ParamètresTéléprocédure
   résultat montant contenu argent
+
+# Valeurs du 1 ; MajorationTéléprocédure les lit ici. Zéro sans texte.
+déclaration champ d'application ParamètresTéléprocédure:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  # 1, premier alinéa : taux de la majoration des droits.
+  résultat taux_majoration contenu décimal
+  # 1, premier alinéa : minimum de la majoration.
+  résultat majoration_minimum contenu argent
+  # 1, second alinéa : amende par document en l'absence de droits.
+  résultat amende_par_document contenu argent
+  # 1, second alinéa : bornes du total des amendes des documents produits
+  # simultanément.
+  résultat total_amendes_minimum contenu argent
+  résultat total_amendes_maximum contenu argent
 
 # Amende par bénéficiaire du 2 ; AmendeDéclarationDeTiers la lit ici.
 déclaration champ d'application ParamètresDéclarationDeTiers:
@@ -107,22 +126,51 @@ télédéclaration de leurs revenus et de télépaiement de leurs impôts jusqu'
 31 décembre 2024.
 
 ```catala
+champ d'application ParamètresTéléprocédure:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # 1, premier alinéa : « une majoration de 0,2 % du montant des droits »
+  définition taux_majoration égal à
+    si texte sous forme AucunTexte alors 0,0 sinon 0,2 %
+  # « Le montant de la majoration ne peut être inférieur à 60 €. »
+  définition majoration_minimum égal à
+    si texte sous forme AucunTexte alors 0 € sinon 60 €
+  # 1, second alinéa : « une amende de 15 € par document »
+  définition amende_par_document égal à
+    si texte sous forme AucunTexte alors 0 € sinon 15 €
+  # « sans que le total des amendes [...] puisse être inférieur à 60 € ni
+  # supérieur à 150 € »
+  définition total_amendes_minimum égal à
+    si texte sous forme AucunTexte alors 0 € sinon 60 €
+  définition total_amendes_maximum égal à
+    si texte sous forme AucunTexte alors 0 € sinon 150 €
+
 champ d'application MajorationTéléprocédure:
   définition texte égal à
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
+  définition paramètres égal à
+    résultat de ParamètresTéléprocédure avec
+      { -- date_appréciation: date_appréciation }
 
   définition montant égal à
     si texte sous forme AucunTexte alors 0 €
     sinon si droits > 0 € alors
       # 1, premier alinéa : 0,2 % des droits, 60 € au moins.
-      (si droits * 0,2 % < 60 € alors 60 € sinon droits * 0,2 %)
+      (soit majoration égal à droits * paramètres.taux_majoration dans
+       si majoration < paramètres.majoration_minimum
+       alors paramètres.majoration_minimum
+       sinon majoration)
     sinon si documents <= 0 alors 0 €
     sinon
       # 1, second alinéa : 15 € par document, entre 60 € et 150 €.
-      (soit total égal à 15 € * décimal de documents dans
-       si total < 60 € alors 60 €
-       sinon si total > 150 € alors 150 €
+      (soit total égal à
+         paramètres.amende_par_document * décimal de documents dans
+       si total < paramètres.total_amendes_minimum
+       alors paramètres.total_amendes_minimum
+       sinon si total > paramètres.total_amendes_maximum
+       alors paramètres.total_amendes_maximum
        sinon total)
 
 champ d'application AmendeDéclarationDeTiers:
@@ -222,6 +270,48 @@ champ d'application TestDéclarationDeTiers:
   }
   assertion sept.amende = 105 €
   assertion aucun.amende = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParamètresTéléprocédure:
+  résultat avant contenu ParamètresTéléprocédure
+  résultat premier_jour contenu ParamètresTéléprocédure
+  résultat fin_2026 contenu ParamètresTéléprocédure
+  # Ce que Kledg calcule aujourd'hui : 0,2 % lu sur 10 000 000 € de droits
+  # (2 x 10^9 centimes au-delà de 2^31), 60 € lus sur un centime.
+  résultat sonde_taux contenu MajorationTéléprocédure
+  résultat sonde_minimum contenu MajorationTéléprocédure
+
+champ d'application TestParamètresTéléprocédure:
+  définition avant égal à résultat de ParamètresTéléprocédure avec
+    { -- date_appréciation: |2018-08-11| }
+  définition premier_jour égal à résultat de ParamètresTéléprocédure avec
+    { -- date_appréciation: |2018-08-12| }
+  définition fin_2026 égal à résultat de ParamètresTéléprocédure avec
+    { -- date_appréciation: |2026-12-31| }
+  définition sonde_taux égal à résultat de MajorationTéléprocédure avec {
+    -- date_appréciation: |2026-12-31|
+    -- droits: 10 000 000 €
+    -- documents: 1
+  }
+  définition sonde_minimum égal à résultat de MajorationTéléprocédure avec {
+    -- date_appréciation: |2026-12-31|
+    -- droits: 0,01 €
+    -- documents: 1
+  }
+  assertion avant.taux_majoration = 0,0
+  assertion avant.majoration_minimum = 0 €
+  assertion avant.total_amendes_maximum = 0 €
+  assertion premier_jour.taux_majoration = 0,2 %
+  assertion premier_jour.majoration_minimum = 60 €
+  assertion premier_jour.amende_par_document = 15 €
+  assertion premier_jour.total_amendes_minimum = 60 €
+  assertion premier_jour.total_amendes_maximum = 150 €
+  assertion fin_2026.taux_majoration = 0,002
+  assertion sonde_taux.montant = 20 000 €
+  assertion sonde_taux.montant = 10 000 000 € * fin_2026.taux_majoration
+  assertion sonde_minimum.montant = fin_2026.majoration_minimum
 ```
 
 ```catala

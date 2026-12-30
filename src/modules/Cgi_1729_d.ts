@@ -4,11 +4,14 @@ export {
   Manquement,
   Texte,
   amende,
+  parametresAmende,
   texteApplicable,
 } from '../generated/Cgi_1729_d.js'
 export type {
   Amende,
   AmendeIn,
+  ParametresAmende,
+  ParametresAmendeIn,
   TexteApplicable,
   TexteApplicableIn,
 } from '../generated/Cgi_1729_d.js'
