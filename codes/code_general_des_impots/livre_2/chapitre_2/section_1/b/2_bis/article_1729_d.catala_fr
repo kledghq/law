@@ -12,7 +12,9 @@ et si elle est plus élevée, une majoration de 10 % des droits mis à la
 charge du contribuable (I) ; et celle du défaut de transmission du fichier
 dans les délais et selon les modalités du 1 de l'article L. 47 AA (examen de
 comptabilité) : 5 000 € (II). L'appelant donne le manquement, s'il y a
-rectification et les droits mis à la charge. Lecture retenue : la majoration
+rectification et les droits mis à la charge. Le champ ParamètresAmende donne
+les valeurs que le champ Amende applique : l'amende du I, le taux de la
+majoration du I et l'amende du II. Lecture retenue : la majoration
 de 10 % est arrondie au centime. Rédaction en vigueur depuis le 1er janvier
 2017 ; avant, aucune règle.
 
@@ -31,6 +33,18 @@ déclaration énumération Manquement:
   # II : défaut de transmission selon le 1 de l'article L. 47 AA.
   -- DéfautDeTransmission
 
+# Valeurs du I et du II ; Amende les lit ici. Zéro sans texte.
+déclaration champ d'application ParamètresAmende:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  # I : amende du défaut de présentation.
+  résultat amende_défaut_de_présentation contenu argent
+  # I : taux de la majoration des droits mis à la charge, en cas de
+  # rectification.
+  résultat taux_majoration contenu décimal
+  # II : amende du défaut de transmission.
+  résultat amende_défaut_de_transmission contenu argent
+
 déclaration champ d'application Amende:
   entrée date_appréciation contenu date
   entrée manquement contenu Manquement
@@ -38,6 +52,7 @@ déclaration champ d'application Amende:
   # Droits mis à la charge du contribuable par la rectification.
   entrée droits contenu argent
   interne texte contenu Texte
+  interne paramètres contenu ParamètresAmende
   résultat amende contenu argent
 ```
 
@@ -67,10 +82,28 @@ les modalités prévus au 1 de l'article L. 47 AA du même livre entraîne
 l'application d'une amende de 5 000 €.
 
 ```catala
+champ d'application ParamètresAmende:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # I. « une amende égale à 5 000 € »
+  définition amende_défaut_de_présentation égal à
+    si texte sous forme AucunTexte alors 0 € sinon 5 000 €
+  # I. « d'une majoration de 10 % des droits mis à la charge du
+  # contribuable »
+  définition taux_majoration égal à
+    si texte sous forme AucunTexte alors 0,0 sinon 10 %
+  # II. « une amende de 5 000 € »
+  définition amende_défaut_de_transmission égal à
+    si texte sous forme AucunTexte alors 0 € sinon 5 000 €
+
 champ d'application Amende:
   définition texte égal à
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
+  définition paramètres égal à
+    résultat de ParamètresAmende avec
+      { -- date_appréciation: date_appréciation }
   définition amende égal à
     si texte sous forme AucunTexte alors 0 €
     sinon selon manquement sous forme
@@ -78,10 +111,12 @@ champ d'application Amende:
     # montant est plus élevé, d'une majoration de 10 % des droits mis à la
     # charge du contribuable »
     -- DéfautDePrésentation:
-      si rectification alors Argent.max de 5 000 €, (droits * 10 %)
-      sinon 5 000 €
+      si rectification
+      alors Argent.max de paramètres.amende_défaut_de_présentation,
+        (droits * paramètres.taux_majoration)
+      sinon paramètres.amende_défaut_de_présentation
     # II. « une amende de 5 000 € »
-    -- DéfautDeTransmission: 5 000 €
+    -- DéfautDeTransmission: paramètres.amende_défaut_de_transmission
 ```
 
 ### Tests
@@ -134,4 +169,35 @@ champ d'application TestAmende:
   assertion transmission.amende = 5 000 €
   assertion grand.amende = 30 000 000 €
   assertion veille.amende = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParamètres:
+  résultat avant contenu ParamètresAmende
+  résultat premier_jour contenu ParamètresAmende
+  résultat fin_2026 contenu ParamètresAmende
+  # Ce que Kledg calcule aujourd'hui : 10 % lus sur 100 000 000 € de droits
+  # (10^10 centimes, au-delà de 2^31).
+  résultat sonde contenu Amende
+
+champ d'application TestParamètres:
+  définition avant égal à résultat de ParamètresAmende avec
+    { -- date_appréciation: |2016-12-31| }
+  définition premier_jour égal à résultat de ParamètresAmende avec
+    { -- date_appréciation: |2017-01-01| }
+  définition fin_2026 égal à résultat de ParamètresAmende avec
+    { -- date_appréciation: |2026-12-31| }
+  définition sonde égal à résultat de Amende avec {
+    -- date_appréciation: |2026-12-31| -- manquement: DéfautDePrésentation
+    -- rectification: vrai -- droits: 100 000 000 € }
+  assertion avant.amende_défaut_de_présentation = 0 €
+  assertion avant.taux_majoration = 0,0
+  assertion avant.amende_défaut_de_transmission = 0 €
+  assertion premier_jour.amende_défaut_de_présentation = 5 000 €
+  assertion premier_jour.taux_majoration = 10 %
+  assertion premier_jour.amende_défaut_de_transmission = 5 000 €
+  assertion fin_2026.taux_majoration = 0,1
+  assertion sonde.amende = 10 000 000 €
+  assertion sonde.amende = 100 000 000 € * fin_2026.taux_majoration
 ```

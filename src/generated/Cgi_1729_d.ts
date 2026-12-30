@@ -18,34 +18,66 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 26, 12, 26, 17, ["Code général des impôts, article 1729 D"])
-const $P1 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 41, 12, 41, 18, ["Code général des impôts, article 1729 D"])
-const $P2 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 49, 27, 49, 37, ["Texte applicable", "Code général des impôts, article 1729 D"])
-const $P3 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 54, 22, 54, 41, ["Texte applicable", "Code général des impôts, article 1729 D"])
-const $P4 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 72, 5, 73, 57, ["Version à compter du 2017-01-01", "Code général des impôts, article 1729 D"])
-const $P5 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 75, 5, 84, 37, ["Version à compter du 2017-01-01", "Code général des impôts, article 1729 D"])
-const $P6 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 75, 8, 75, 13, ["Version à compter du 2017-01-01", "Code général des impôts, article 1729 D"])
-const $P7 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 92, 12, 92, 17, ["Tests", "Code général des impôts, article 1729 D"])
-const $P8 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 96, 5, 97, 52, ["Tests", "Code général des impôts, article 1729 D"])
-const $P9 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 98, 3, 98, 40, ["Tests", "Code général des impôts, article 1729 D"])
-const $P10 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 104, 12, 104, 19, ["Tests", "Code général des impôts, article 1729 D"])
-const $P11 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 105, 12, 105, 22, ["Tests", "Code général des impôts, article 1729 D"])
-const $P12 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 106, 12, 106, 30, ["Tests", "Code général des impôts, article 1729 D"])
-const $P13 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 107, 12, 107, 24, ["Tests", "Code général des impôts, article 1729 D"])
-const $P14 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 108, 12, 108, 17, ["Tests", "Code général des impôts, article 1729 D"])
-const $P15 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 109, 12, 109, 18, ["Tests", "Code général des impôts, article 1729 D"])
-const $P16 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 112, 29, 114, 49, ["Tests", "Code général des impôts, article 1729 D"])
-const $P17 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 115, 32, 117, 49, ["Tests", "Code général des impôts, article 1729 D"])
-const $P18 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 118, 40, 120, 49, ["Tests", "Code général des impôts, article 1729 D"])
-const $P19 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 121, 34, 123, 49, ["Tests", "Code général des impôts, article 1729 D"])
-const $P20 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 125, 27, 127, 54, ["Tests", "Code général des impôts, article 1729 D"])
-const $P21 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 128, 28, 130, 44, ["Tests", "Code général des impôts, article 1729 D"])
-const $P22 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 131, 3, 131, 37, ["Tests", "Code général des impôts, article 1729 D"])
-const $P23 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 132, 3, 132, 40, ["Tests", "Code général des impôts, article 1729 D"])
-const $P24 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 133, 3, 133, 48, ["Tests", "Code général des impôts, article 1729 D"])
-const $P25 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 134, 3, 134, 42, ["Tests", "Code général des impôts, article 1729 D"])
-const $P26 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 135, 3, 135, 40, ["Tests", "Code général des impôts, article 1729 D"])
-const $P27 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 136, 3, 136, 32, ["Tests", "Code général des impôts, article 1729 D"])
+const $P0 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 28, 12, 28, 17, ["Code général des impôts, article 1729 D"])
+const $P1 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 41, 12, 41, 41, ["Code général des impôts, article 1729 D"])
+const $P2 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 44, 12, 44, 27, ["Code général des impôts, article 1729 D"])
+const $P3 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 46, 12, 46, 41, ["Code général des impôts, article 1729 D"])
+const $P4 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 56, 12, 56, 18, ["Code général des impôts, article 1729 D"])
+const $P5 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 64, 27, 64, 37, ["Texte applicable", "Code général des impôts, article 1729 D"])
+const $P6 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 69, 22, 69, 41, ["Texte applicable", "Code général des impôts, article 1729 D"])
+const $P7 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 87, 5, 88, 57, ["Version à compter du 2017-01-01", "Code général des impôts, article 1729 D"])
+const $P8 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 91, 5, 91, 59, ["Version à compter du 2017-01-01", "Code général des impôts, article 1729 D"])
+const $P9 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 91, 8, 91, 13, ["Version à compter du 2017-01-01", "Code général des impôts, article 1729 D"])
+const $P10 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 95, 5, 95, 56, ["Version à compter du 2017-01-01", "Code général des impôts, article 1729 D"])
+const $P11 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 95, 8, 95, 13, ["Version à compter du 2017-01-01", "Code général des impôts, article 1729 D"])
+const $P12 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 98, 5, 98, 59, ["Version à compter du 2017-01-01", "Code général des impôts, article 1729 D"])
+const $P13 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 98, 8, 98, 13, ["Version à compter du 2017-01-01", "Code général des impôts, article 1729 D"])
+const $P14 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 102, 5, 103, 57, ["Version à compter du 2017-01-01", "Code général des impôts, article 1729 D"])
+const $P15 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 105, 5, 106, 50, ["Version à compter du 2017-01-01", "Code général des impôts, article 1729 D"])
+const $P16 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 108, 5, 119, 70, ["Version à compter du 2017-01-01", "Code général des impôts, article 1729 D"])
+const $P17 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 108, 8, 108, 13, ["Version à compter du 2017-01-01", "Code général des impôts, article 1729 D"])
+const $P18 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 115, 27, 115, 37, ["Version à compter du 2017-01-01", "Code général des impôts, article 1729 D"])
+const $P19 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 116, 19, 116, 29, ["Version à compter du 2017-01-01", "Code général des impôts, article 1729 D"])
+const $P20 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 117, 13, 117, 23, ["Version à compter du 2017-01-01", "Code général des impôts, article 1729 D"])
+const $P21 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 119, 30, 119, 40, ["Version à compter du 2017-01-01", "Code général des impôts, article 1729 D"])
+const $P22 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 127, 12, 127, 17, ["Tests", "Code général des impôts, article 1729 D"])
+const $P23 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 131, 5, 132, 52, ["Tests", "Code général des impôts, article 1729 D"])
+const $P24 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 133, 3, 133, 40, ["Tests", "Code général des impôts, article 1729 D"])
+const $P25 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 139, 12, 139, 19, ["Tests", "Code général des impôts, article 1729 D"])
+const $P26 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 140, 12, 140, 22, ["Tests", "Code général des impôts, article 1729 D"])
+const $P27 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 141, 12, 141, 30, ["Tests", "Code général des impôts, article 1729 D"])
+const $P28 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 142, 12, 142, 24, ["Tests", "Code général des impôts, article 1729 D"])
+const $P29 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 143, 12, 143, 17, ["Tests", "Code général des impôts, article 1729 D"])
+const $P30 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 144, 12, 144, 18, ["Tests", "Code général des impôts, article 1729 D"])
+const $P31 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 147, 29, 149, 49, ["Tests", "Code général des impôts, article 1729 D"])
+const $P32 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 150, 32, 152, 49, ["Tests", "Code général des impôts, article 1729 D"])
+const $P33 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 153, 40, 155, 49, ["Tests", "Code général des impôts, article 1729 D"])
+const $P34 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 156, 34, 158, 49, ["Tests", "Code général des impôts, article 1729 D"])
+const $P35 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 160, 27, 162, 54, ["Tests", "Code général des impôts, article 1729 D"])
+const $P36 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 163, 28, 165, 44, ["Tests", "Code général des impôts, article 1729 D"])
+const $P37 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 166, 3, 166, 37, ["Tests", "Code général des impôts, article 1729 D"])
+const $P38 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 167, 3, 167, 40, ["Tests", "Code général des impôts, article 1729 D"])
+const $P39 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 168, 3, 168, 48, ["Tests", "Code général des impôts, article 1729 D"])
+const $P40 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 169, 3, 169, 42, ["Tests", "Code général des impôts, article 1729 D"])
+const $P41 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 170, 3, 170, 40, ["Tests", "Code général des impôts, article 1729 D"])
+const $P42 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 171, 3, 171, 32, ["Tests", "Code général des impôts, article 1729 D"])
+const $P43 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 177, 12, 177, 17, ["Tests", "Code général des impôts, article 1729 D"])
+const $P44 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 178, 12, 178, 24, ["Tests", "Code général des impôts, article 1729 D"])
+const $P45 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 179, 12, 179, 20, ["Tests", "Code général des impôts, article 1729 D"])
+const $P46 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 182, 12, 182, 17, ["Tests", "Code général des impôts, article 1729 D"])
+const $P47 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 185, 27, 186, 43, ["Tests", "Code général des impôts, article 1729 D"])
+const $P48 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 187, 34, 188, 43, ["Tests", "Code général des impôts, article 1729 D"])
+const $P49 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 189, 30, 190, 43, ["Tests", "Code général des impôts, article 1729 D"])
+const $P50 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 191, 27, 193, 54, ["Tests", "Code général des impôts, article 1729 D"])
+const $P51 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 194, 3, 194, 54, ["Tests", "Code général des impôts, article 1729 D"])
+const $P52 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 195, 3, 195, 40, ["Tests", "Code général des impôts, article 1729 D"])
+const $P53 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 196, 3, 196, 54, ["Tests", "Code général des impôts, article 1729 D"])
+const $P54 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 197, 3, 197, 65, ["Tests", "Code général des impôts, article 1729 D"])
+const $P55 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 198, 3, 198, 48, ["Tests", "Code général des impôts, article 1729 D"])
+const $P56 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 199, 3, 199, 65, ["Tests", "Code général des impôts, article 1729 D"])
+const $P57 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 200, 3, 200, 43, ["Tests", "Code général des impôts, article 1729 D"])
+const $P58 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 201, 3, 201, 40, ["Tests", "Code général des impôts, article 1729 D"])
+const $P59 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/2_bis/article_1729_d.catala_fr", 202, 3, 202, 68, ["Tests", "Code général des impôts, article 1729 D"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -67,6 +99,12 @@ export interface TexteApplicable {
   readonly texte: Texte;
 }
 
+export interface ParametresAmende {
+  readonly amendeDefautDePresentation: R.Money;
+  readonly tauxMajoration: R.Decimal;
+  readonly amendeDefautDeTransmission: R.Money;
+}
+
 export interface Amende {
   readonly amende: R.Money;
 }
@@ -84,7 +122,18 @@ export interface TestAmende {
   readonly veille: Amende;
 }
 
+export interface TestParametres {
+  readonly avant: ParametresAmende;
+  readonly premierJour: ParametresAmende;
+  readonly fin2026: ParametresAmende;
+  readonly sonde: Amende;
+}
+
 export interface TexteApplicableIn {
+  readonly dateAppreciationIn: R.CDate;
+}
+
+export interface ParametresAmendeIn {
   readonly dateAppreciationIn: R.CDate;
 }
 
@@ -101,7 +150,10 @@ export interface TestAvantIn {
 export interface TestAmendeIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27];
+export interface TestParametresIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -112,12 +164,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2017, 1, 1)) >= 0)) {
-    texte1 = R.present([R.inj("Cgi1729d2017_01_01", R.UNIT, 1), loc[3]] as const);
+    texte1 = R.present([R.inj("Cgi1729d2017_01_01", R.UNIT, 1), loc[6]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[2]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[5]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -133,6 +185,112 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   return { texte: texte };
 }
 
+export function parametresAmende(parametresAmendeIn: ParametresAmendeIn): ParametresAmende {
+  let dateAppreciation!: R.CDate;
+  let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let amendeDefautDePresentation!: R.Money;
+  let amendeDefautDePresentation__1!: R.Money;
+  let amendeDefautDePresentation1!: boolean;
+  let amendeDefautDePresentation1__1!: Texte;
+  let arg!: any;
+  let amendeDefautDePresentation__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let tauxMajoration!: R.Decimal;
+  let tauxMajoration__1!: R.Decimal;
+  let tauxMajoration1!: boolean;
+  let tauxMajoration1__1!: Texte;
+  let tauxMajoration__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let amendeDefautDeTransmission!: R.Money;
+  let amendeDefautDeTransmission__1!: R.Money;
+  let amendeDefautDeTransmission1!: boolean;
+  let amendeDefautDeTransmission1__1!: Texte;
+  let amendeDefautDeTransmission__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  dateAppreciation = parametresAmendeIn.dateAppreciationIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  texte = R.present([result1.texte, loc[7]] as const);
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    amendeDefautDePresentation1__1 = arg[0];
+  }
+  if (amendeDefautDePresentation1__1.tag === "AucunTexte") {
+    amendeDefautDePresentation1 = true;
+  }
+  else if (amendeDefautDePresentation1__1.tag === "Cgi1729d2017_01_01") {
+    amendeDefautDePresentation1 = false;
+  }
+  if (amendeDefautDePresentation1) {
+    amendeDefautDePresentation__1 = BigInt(0);
+  } else {
+     amendeDefautDePresentation__1 = BigInt(500000);
+  }
+  amendeDefautDePresentation__2 = R.present([amendeDefautDePresentation__1, loc[8]] as const);
+  if (amendeDefautDePresentation__2.tag === "Absent") {
+    R.error("NoValue", loc[1]);
+  }
+  else if (amendeDefautDePresentation__2.tag === "Present") {
+    arg = amendeDefautDePresentation__2.value;
+    amendeDefautDePresentation = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[11]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    tauxMajoration1__1 = arg[0];
+  }
+  if (tauxMajoration1__1.tag === "AucunTexte") {
+    tauxMajoration1 = true;
+  }
+  else if (tauxMajoration1__1.tag === "Cgi1729d2017_01_01") {
+    tauxMajoration1 = false;
+  }
+  if (tauxMajoration1) {
+    tauxMajoration__1 = R.Decimal.of("0");
+  } else {
+     tauxMajoration__1 = R.Decimal.of("1/10");
+  }
+  tauxMajoration__2 = R.present([tauxMajoration__1, loc[10]] as const);
+  if (tauxMajoration__2.tag === "Absent") {
+    R.error("NoValue", loc[2]);
+  }
+  else if (tauxMajoration__2.tag === "Present") {
+    arg = tauxMajoration__2.value;
+    tauxMajoration = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[13]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    amendeDefautDeTransmission1__1 = arg[0];
+  }
+  if (amendeDefautDeTransmission1__1.tag === "AucunTexte") {
+    amendeDefautDeTransmission1 = true;
+  }
+  else if (amendeDefautDeTransmission1__1.tag === "Cgi1729d2017_01_01") {
+    amendeDefautDeTransmission1 = false;
+  }
+  if (amendeDefautDeTransmission1) {
+    amendeDefautDeTransmission__1 = BigInt(0);
+  } else {
+     amendeDefautDeTransmission__1 = BigInt(500000);
+  }
+  amendeDefautDeTransmission__2 = R.present([amendeDefautDeTransmission__1, loc[12]] as const);
+  if (amendeDefautDeTransmission__2.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (amendeDefautDeTransmission__2.tag === "Present") {
+    arg = amendeDefautDeTransmission__2.value;
+    amendeDefautDeTransmission = arg[0];
+  }
+  return { amendeDefautDePresentation: amendeDefautDePresentation, tauxMajoration: tauxMajoration, amendeDefautDeTransmission: amendeDefautDeTransmission };
+}
+
 export function amende(amendeIn: AmendeIn): Amende {
   let dateAppreciation!: R.CDate;
   let manquement!: Manquement;
@@ -141,11 +299,16 @@ export function amende(amendeIn: AmendeIn): Amende {
   let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
   let result!: TexteApplicable;
   let result1!: TexteApplicable;
+  let parametres!: R.Option<readonly [ParametresAmende, R.SourcePosition]>;
+  let result__1!: ParametresAmende;
+  let result1__1!: ParametresAmende;
   let amende1!: R.Money;
   let amende1__1!: R.Money;
   let amende11!: boolean;
   let amende11__1!: Texte;
   let arg!: any;
+  let amende11__2!: ParametresAmende;
+  let amende11__3!: ParametresAmende;
   let amende1__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   dateAppreciation = amendeIn.dateAppreciationIn;
   manquement = amendeIn.manquementIn;
@@ -153,9 +316,12 @@ export function amende(amendeIn: AmendeIn): Amende {
   droits = amendeIn.droitsIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[4]] as const);
+  texte = R.present([result1.texte, loc[14]] as const);
+  result__1 = parametresAmende({ dateAppreciationIn: dateAppreciation });
+  result1__1 = { amendeDefautDePresentation: result__1.amendeDefautDePresentation, tauxMajoration: result__1.tauxMajoration, amendeDefautDeTransmission: result__1.amendeDefautDeTransmission };
+  parametres = R.present([result1__1, loc[15]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[6]);
+    R.error("NoValue", loc[17]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -172,18 +338,46 @@ export function amende(amendeIn: AmendeIn): Amende {
   } else {
      if (manquement.tag === "DefautDePresentation") {
        if (rectification) {
-         amende1__1 = moneyFr.max(BigInt(500000), R.multMonRat(droits, R.Decimal.of("1/10")));
+         if (parametres.tag === "Absent") {
+           R.error("NoValue", loc[18]);
+         }
+         else if (parametres.tag === "Present") {
+           arg = parametres.value;
+           amende11__2 = arg[0];
+         }
+         if (parametres.tag === "Absent") {
+           R.error("NoValue", loc[19]);
+         }
+         else if (parametres.tag === "Present") {
+           arg = parametres.value;
+           amende11__3 = arg[0];
+         }
+         amende1__1 = moneyFr.max(amende11__2.amendeDefautDePresentation, R.multMonRat(droits, amende11__3.tauxMajoration));
        } else {
-          amende1__1 = BigInt(500000);
+          if (parametres.tag === "Absent") {
+            R.error("NoValue", loc[20]);
+          }
+          else if (parametres.tag === "Present") {
+            arg = parametres.value;
+            amende11__2 = arg[0];
+          }
+          amende1__1 = amende11__2.amendeDefautDePresentation;
        }
      }
      else if (manquement.tag === "DefautDeTransmission") {
-       amende1__1 = BigInt(500000);
+       if (parametres.tag === "Absent") {
+         R.error("NoValue", loc[21]);
+       }
+       else if (parametres.tag === "Present") {
+         arg = parametres.value;
+         amende11__2 = arg[0];
+       }
+       amende1__1 = amende11__2.amendeDefautDeTransmission;
      }
   }
-  amende1__2 = R.present([amende1__1, loc[5]] as const);
+  amende1__2 = R.present([amende1__1, loc[16]] as const);
   if (amende1__2.tag === "Absent") {
-    R.error("NoValue", loc[1]);
+    R.error("NoValue", loc[4]);
   }
   else if (amende1__2.tag === "Present") {
     arg = amende1__2.value;
@@ -201,9 +395,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2016, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[8]] as const);
+  texte__1 = R.present([result1.texte, loc[23]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[7]);
+    R.error("NoValue", loc[22]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -217,7 +411,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[9]);
+    R.error("AssertionFailed", loc[24]);
   }
   return { texte: texte };
 }
@@ -250,9 +444,9 @@ export function testAmende(testAmendeIn: TestAmendeIn): TestAmende {
   let veille__1!: R.Option<readonly [Amende, R.SourcePosition]>;
   result = amende({ dateAppreciationIn: R.date(2017, 1, 1), manquementIn: R.inj("DefautDePresentation", R.UNIT, 0), rectificationIn: true, droitsIn: BigInt(3000000) });
   result1 = { amende: result.amende };
-  forfait__1 = R.present([result1, loc[16]] as const);
+  forfait__1 = R.present([result1, loc[31]] as const);
   if (forfait__1.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+    R.error("NoValue", loc[25]);
   }
   else if (forfait__1.tag === "Present") {
     arg = forfait__1.value;
@@ -260,9 +454,9 @@ export function testAmende(testAmendeIn: TestAmendeIn): TestAmende {
   }
   result__1 = amende({ dateAppreciationIn: R.date(2026, 12, 14), manquementIn: R.inj("DefautDePresentation", R.UNIT, 0), rectificationIn: true, droitsIn: BigInt(8000000) });
   result1__1 = { amende: result__1.amende };
-  majoration__1 = R.present([result1__1, loc[17]] as const);
+  majoration__1 = R.present([result1__1, loc[32]] as const);
   if (majoration__1.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[26]);
   }
   else if (majoration__1.tag === "Present") {
     arg = majoration__1.value;
@@ -270,9 +464,9 @@ export function testAmende(testAmendeIn: TestAmendeIn): TestAmende {
   }
   result__2 = amende({ dateAppreciationIn: R.date(2026, 12, 14), manquementIn: R.inj("DefautDePresentation", R.UNIT, 0), rectificationIn: false, droitsIn: BigInt(8000000) });
   result1__2 = { amende: result__2.amende };
-  sansRectification__1 = R.present([result1__2, loc[18]] as const);
+  sansRectification__1 = R.present([result1__2, loc[33]] as const);
   if (sansRectification__1.tag === "Absent") {
-    R.error("NoValue", loc[12]);
+    R.error("NoValue", loc[27]);
   }
   else if (sansRectification__1.tag === "Present") {
     arg = sansRectification__1.value;
@@ -280,9 +474,9 @@ export function testAmende(testAmendeIn: TestAmendeIn): TestAmende {
   }
   result__3 = amende({ dateAppreciationIn: R.date(2026, 12, 14), manquementIn: R.inj("DefautDeTransmission", R.UNIT, 1), rectificationIn: true, droitsIn: BigInt(8000000) });
   result1__3 = { amende: result__3.amende };
-  transmission__1 = R.present([result1__3, loc[19]] as const);
+  transmission__1 = R.present([result1__3, loc[34]] as const);
   if (transmission__1.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[28]);
   }
   else if (transmission__1.tag === "Present") {
     arg = transmission__1.value;
@@ -290,9 +484,9 @@ export function testAmende(testAmendeIn: TestAmendeIn): TestAmende {
   }
   result__4 = amende({ dateAppreciationIn: R.date(2026, 12, 14), manquementIn: R.inj("DefautDePresentation", R.UNIT, 0), rectificationIn: true, droitsIn: BigInt(30000000000) });
   result1__4 = { amende: result__4.amende };
-  grand__1 = R.present([result1__4, loc[20]] as const);
+  grand__1 = R.present([result1__4, loc[35]] as const);
   if (grand__1.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[29]);
   }
   else if (grand__1.tag === "Present") {
     arg = grand__1.value;
@@ -300,9 +494,9 @@ export function testAmende(testAmendeIn: TestAmendeIn): TestAmende {
   }
   result__5 = amende({ dateAppreciationIn: R.date(2016, 12, 31), manquementIn: R.inj("DefautDeTransmission", R.UNIT, 1), rectificationIn: false, droitsIn: BigInt(0) });
   result1__5 = { amende: result__5.amende };
-  veille__1 = R.present([result1__5, loc[21]] as const);
+  veille__1 = R.present([result1__5, loc[36]] as const);
   if (veille__1.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[30]);
   }
   else if (veille__1.tag === "Present") {
     arg = veille__1.value;
@@ -310,29 +504,127 @@ export function testAmende(testAmendeIn: TestAmendeIn): TestAmende {
   }
   if ((!(forfait.amende === BigInt(500000)))) {
     forfait;
-    R.error("AssertionFailed", loc[22]);
+    R.error("AssertionFailed", loc[37]);
   }
   if ((!(majoration.amende === BigInt(800000)))) {
     majoration;
-    R.error("AssertionFailed", loc[23]);
+    R.error("AssertionFailed", loc[38]);
   }
   if ((!(sansRectification.amende === BigInt(500000)))) {
     sansRectification;
-    R.error("AssertionFailed", loc[24]);
+    R.error("AssertionFailed", loc[39]);
   }
   if ((!(transmission.amende === BigInt(500000)))) {
     transmission;
-    R.error("AssertionFailed", loc[25]);
+    R.error("AssertionFailed", loc[40]);
   }
   if ((!(grand.amende === BigInt(3000000000)))) {
     grand;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[41]);
   }
   if ((!(veille.amende === BigInt(0)))) {
     veille;
-    R.error("AssertionFailed", loc[27]);
+    R.error("AssertionFailed", loc[42]);
   }
   return { forfait: forfait, majoration: majoration, sansRectification: sansRectification, transmission: transmission, grand: grand, veille: veille };
+}
+
+export function testParametres(testParametresIn: TestParametresIn): TestParametres {
+  let avant!: ParametresAmende;
+  let result!: ParametresAmende;
+  let result1!: ParametresAmende;
+  let avant__1!: R.Option<readonly [ParametresAmende, R.SourcePosition]>;
+  let arg!: any;
+  let premierJour!: ParametresAmende;
+  let result__1!: ParametresAmende;
+  let result1__1!: ParametresAmende;
+  let premierJour__1!: R.Option<readonly [ParametresAmende, R.SourcePosition]>;
+  let fin2026!: ParametresAmende;
+  let result__2!: ParametresAmende;
+  let result1__2!: ParametresAmende;
+  let fin2026__1!: R.Option<readonly [ParametresAmende, R.SourcePosition]>;
+  let sonde!: Amende;
+  let result__3!: Amende;
+  let result1__3!: Amende;
+  let sonde__1!: R.Option<readonly [Amende, R.SourcePosition]>;
+  result = parametresAmende({ dateAppreciationIn: R.date(2016, 12, 31) });
+  result1 = { amendeDefautDePresentation: result.amendeDefautDePresentation, tauxMajoration: result.tauxMajoration, amendeDefautDeTransmission: result.amendeDefautDeTransmission };
+  avant__1 = R.present([result1, loc[47]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[43]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  result__1 = parametresAmende({ dateAppreciationIn: R.date(2017, 1, 1) });
+  result1__1 = { amendeDefautDePresentation: result__1.amendeDefautDePresentation, tauxMajoration: result__1.tauxMajoration, amendeDefautDeTransmission: result__1.amendeDefautDeTransmission };
+  premierJour__1 = R.present([result1__1, loc[48]] as const);
+  if (premierJour__1.tag === "Absent") {
+    R.error("NoValue", loc[44]);
+  }
+  else if (premierJour__1.tag === "Present") {
+    arg = premierJour__1.value;
+    premierJour = arg[0];
+  }
+  result__2 = parametresAmende({ dateAppreciationIn: R.date(2026, 12, 31) });
+  result1__2 = { amendeDefautDePresentation: result__2.amendeDefautDePresentation, tauxMajoration: result__2.tauxMajoration, amendeDefautDeTransmission: result__2.amendeDefautDeTransmission };
+  fin2026__1 = R.present([result1__2, loc[49]] as const);
+  if (fin2026__1.tag === "Absent") {
+    R.error("NoValue", loc[45]);
+  }
+  else if (fin2026__1.tag === "Present") {
+    arg = fin2026__1.value;
+    fin2026 = arg[0];
+  }
+  result__3 = amende({ dateAppreciationIn: R.date(2026, 12, 31), manquementIn: R.inj("DefautDePresentation", R.UNIT, 0), rectificationIn: true, droitsIn: BigInt(10000000000) });
+  result1__3 = { amende: result__3.amende };
+  sonde__1 = R.present([result1__3, loc[50]] as const);
+  if (sonde__1.tag === "Absent") {
+    R.error("NoValue", loc[46]);
+  }
+  else if (sonde__1.tag === "Present") {
+    arg = sonde__1.value;
+    sonde = arg[0];
+  }
+  if ((!(avant.amendeDefautDePresentation === BigInt(0)))) {
+    avant;
+    R.error("AssertionFailed", loc[51]);
+  }
+  if ((!(R.compareRat(avant.tauxMajoration, R.Decimal.of("0")) === 0))) {
+    avant;
+    R.error("AssertionFailed", loc[52]);
+  }
+  if ((!(avant.amendeDefautDeTransmission === BigInt(0)))) {
+    avant;
+    R.error("AssertionFailed", loc[53]);
+  }
+  if ((!(premierJour.amendeDefautDePresentation === BigInt(500000)))) {
+    premierJour;
+    R.error("AssertionFailed", loc[54]);
+  }
+  if ((!(R.compareRat(premierJour.tauxMajoration, R.Decimal.of("1/10")) === 0))) {
+    premierJour;
+    R.error("AssertionFailed", loc[55]);
+  }
+  if ((!(premierJour.amendeDefautDeTransmission === BigInt(500000)))) {
+    premierJour;
+    R.error("AssertionFailed", loc[56]);
+  }
+  if ((!(R.compareRat(fin2026.tauxMajoration, R.Decimal.of("1/10")) === 0))) {
+    fin2026;
+    R.error("AssertionFailed", loc[57]);
+  }
+  if ((!(sonde.amende === BigInt(1000000000)))) {
+    sonde;
+    R.error("AssertionFailed", loc[58]);
+  }
+  if ((!(sonde.amende === R.multMonRat(BigInt(10000000000), fin2026.tauxMajoration)))) {
+    sonde;
+    fin2026;
+    R.error("AssertionFailed", loc[59]);
+  }
+  return { avant: avant, premierJour: premierJour, fin2026: fin2026, sonde: sonde };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -341,9 +633,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[7], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[22], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[7], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[22], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -354,30 +646,77 @@ export const __tests: Record<string, () => unknown> = {
     testAmende1 = testAmende({  });
     if ((!(testAmende1.forfait.amende === BigInt(500000)))) {
       testAmende1;
-      R.error("AssertionFailed", loc[1], "Automatic test for amende: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for amende: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAmende1.majoration.amende === BigInt(800000)))) {
       testAmende1;
-      R.error("AssertionFailed", loc[1], "Automatic test for amende: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for amende: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAmende1.sansRectification.amende === BigInt(500000)))) {
       testAmende1;
-      R.error("AssertionFailed", loc[1], "Automatic test for amende: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for amende: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAmende1.transmission.amende === BigInt(500000)))) {
       testAmende1;
-      R.error("AssertionFailed", loc[1], "Automatic test for amende: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for amende: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAmende1.grand.amende === BigInt(3000000000)))) {
       testAmende1;
-      R.error("AssertionFailed", loc[1], "Automatic test for amende: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for amende: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAmende1.veille.amende === BigInt(0)))) {
       testAmende1;
-      R.error("AssertionFailed", loc[1], "Automatic test for amende: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for amende: inconsistency between interpreter and runtime detected");
     }
     testAmendeTest = testAmende1;
     return testAmendeTest;
+  },
+  "TestParamètres": () => {
+    let testParametres1!: TestParametres;
+    let testParametresTest!: TestParametres;
+    testParametres1 = testParametres({  });
+    if ((!(testParametres1.avant.amendeDefautDePresentation === BigInt(0)))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[1], "Automatic test for amende_défaut_de_présentation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testParametres1.avant.tauxMajoration, R.Decimal.of("0")) === 0))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[2], "Automatic test for taux_majoration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametres1.avant.amendeDefautDeTransmission === BigInt(0)))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[3], "Automatic test for amende_défaut_de_transmission: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametres1.premierJour.amendeDefautDePresentation === BigInt(500000)))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[1], "Automatic test for amende_défaut_de_présentation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testParametres1.premierJour.tauxMajoration, R.Decimal.of("1/10")) === 0))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[2], "Automatic test for taux_majoration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametres1.premierJour.amendeDefautDeTransmission === BigInt(500000)))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[3], "Automatic test for amende_défaut_de_transmission: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametres1.fin2026.amendeDefautDePresentation === BigInt(500000)))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[1], "Automatic test for amende_défaut_de_présentation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testParametres1.fin2026.tauxMajoration, R.Decimal.of("1/10")) === 0))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[2], "Automatic test for taux_majoration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametres1.fin2026.amendeDefautDeTransmission === BigInt(500000)))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[3], "Automatic test for amende_défaut_de_transmission: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametres1.sonde.amende === BigInt(1000000000)))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[4], "Automatic test for amende: inconsistency between interpreter and runtime detected");
+    }
+    testParametresTest = testParametres1;
+    return testParametresTest;
   },
 }
 
