@@ -22,8 +22,9 @@ agents de l'Union) ne le concernent pas et ne sont pas écrites, pas plus que
 les « disposition[s] contraire[s] » d'autres articles de l'accord. Après la
 période de transition, le protocole sur l'Irlande et l'Irlande du Nord
 applique encore la directive aux biens en Irlande du Nord (article 8 et
-annexe 3 du protocole) : il n'est pas tenu ici, et ce champ prend le
-Royaume-Uni entier. Versions tenues : le texte publié au Journal officiel,
+annexe 3 du protocole) : ce champ ne le lit pas (XI y est un pays qu'il ne
+nomme pas) ; Protocole_irlande_13.RéférenceAuxÉtatsMembres le lit et donne
+la réponse du présent champ pour tout autre pays. Versions tenues : le texte publié au Journal officiel,
 en vigueur depuis le 1er février 2020. Avant le 2020-02-01, TexteApplicable
 donne AucunTexte, et la référence est aux seuls États membres.
 
