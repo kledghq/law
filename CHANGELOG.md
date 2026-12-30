@@ -8,6 +8,12 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+## 0.72.0 - 2026-12-30
+
+### Added
+- `Cvae1329ac_2024_releve`: the relevé d'acompte de CVAE 1329-AC-SD, millésime 2024 (cerfa 14044*15, notice 51533#14). The dispatch `Cvae1329ac_releve` covers 2024 to 2026; `cadreO` and `tauxContributionComplementaire` are absent in 2024 (box O is the frais de gestion).
+- `Ts2502_2024_declaration`: the déclaration annuelle de taxe sur les salaires 2502-SD, millésime 2024 (cerfa 11824*24, notice 50937#23). The dispatch `Ts2502_declaration` covers 2024 to 2026.
+
 ## 0.71.0 - 2026-12-30
 
 ### Added
