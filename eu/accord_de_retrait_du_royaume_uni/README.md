@@ -8,7 +8,7 @@
 - [Article 4, Méthodes et principes relatifs à l'effet, à la mise en œuvre et à l'application du présent accord](partie_i/article_4.md)
 - [Article 5, Bonne foi](partie_i/article_5.md)
 - [Article 6, Références au droit de l'Union](partie_i/article_6.md)
-- [Article 7, Références à l'Union et aux États membres](partie_i/article_7.md)
+- [Article 7, Références à l'Union et aux États membres](partie_i/article_7.catala_fr): in Catala, module Accord_retrait_7
 - [Article 8, Accès aux réseaux, systèmes d'information et bases de données](partie_i/article_8.md)
 - [Article 9, Définitions](partie_ii/titre_i/article_9.md)
 - [Article 10, Champ d'application personnel](partie_ii/titre_i/article_10.md)

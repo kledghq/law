@@ -1,0 +1,140 @@
+> Module Accord_retrait_7
+
+## Accord sur le retrait du Royaume-Uni de Grande-Bretagne et d'Irlande du Nord de l'Union européenne et de la Communauté européenne de l'énergie atomique, Article 7, Références à l'Union et aux États membres
+
+_PREMIÈRE PARTIE DISPOSITIONS COMMUNES_
+
+**Si une référence aux États membres dans le droit de l'Union que l'accord
+rend applicable inclut le Royaume-Uni.** RéférenceAuxÉtatsMembres donne,
+pour une date d'appréciation et une disposition du droit de l'Union dont
+l'appelant dit si l'accord la rend applicable (ses protocoles compris,
+article 182 : la directive 2006/112/CE pour les marchandises en Irlande du
+Nord, article 8 du protocole sur l'Irlande et l'Irlande du Nord, module
+Protocole_irlande_8), si une référence aux États membres dans cette
+disposition s'entend comme incluant le Royaume-Uni (paragraphe 1). Les
+exceptions des points a) à c) (institutions, organes et comités de l'Union)
+ne concernent pas le droit de la taxe sur la valeur ajoutée et ne sont pas
+écrites, pas plus que le paragraphe 2. Pendant la période de transition,
+l'article 127, paragraphe 6 (module Accord_retrait_127), inclut le
+Royaume-Uni dans toute référence aux États membres. Versions tenues : le
+texte publié au Journal officiel, en vigueur depuis le 1er février 2020, que
+ses versions consolidées ne modifient pas. Avant le 2020-02-01,
+TexteApplicable donne AucunTexte, et la référence n'inclut pas le
+Royaume-Uni à ce titre.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Accordretrait7_2020_02_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application RéférenceAuxÉtatsMembres:
+  entrée date_appréciation contenu date
+  # La disposition du droit de l'Union est rendue applicable par l'accord.
+  entrée droit_rendu_applicable contenu booléen
+  interne texte contenu Texte
+  résultat inclut_le_royaume_uni contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2020-02-01|
+  conséquence égal à Accordretrait7_2020_02_01
+```
+
+### Version du 2020-02-01 | CELEX 12020W/TXT
+
+Source : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:12020W/TXT
+
+1. Aux fins du présent accord, toutes les références aux États membres et aux
+autorités compétentes des États membres dans les dispositions du droit de
+l'Union rendues applicables par le présent accord s'entendent comme incluant
+le Royaume-Uni et ses autorités compétentes, sauf en ce qui concerne:
+
+a) la nomination, la désignation ou l'élection des membres des institutions,
+organes et organismes de l'Union, ainsi que la participation au processus
+décisionnel et aux réunions des institutions;
+
+b) la participation au processus décisionnel et à la gouvernance des organes
+et organismes de l'Union;
+
+c) la participation aux réunions des comités visés à l'Article 3, paragraphe
+2, du règlement (UE) n<sup>o</sup> 182/2011 du Parlement européen et du
+Conseil, des groupes d'experts de la Commission ou d'autres entités
+similaires, ou aux réunions des groupes d'experts ou d'entités similaires des
+organes et organismes de l'Union, sauf disposition contraire du présent
+accord.
+
+2. Sauf disposition contraire du présent accord, toute référence à l'Union
+s'entend comme incluant Euratom.
+
+```catala
+champ d'application RéférenceAuxÉtatsMembres:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Paragraphe 1 : « toutes les références aux États membres [...] dans les
+  # dispositions du droit de l'Union rendues applicables par le présent
+  # accord s'entendent comme incluant le Royaume-Uni ».
+  définition inclut_le_royaume_uni égal à
+    texte = Accordretrait7_2020_02_01 et droit_rendu_applicable
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestRéférence:
+  résultat avant_l_accord contenu booléen
+  résultat premier_jour contenu booléen
+  résultat droit_non_rendu_applicable contenu booléen
+  résultat après_la_transition contenu booléen
+
+champ d'application TestRéférence:
+  définition avant_l_accord égal à
+    (résultat de RéférenceAuxÉtatsMembres avec {
+      -- date_appréciation: |2020-01-31|
+      -- droit_rendu_applicable: vrai }).inclut_le_royaume_uni
+  définition premier_jour égal à
+    (résultat de RéférenceAuxÉtatsMembres avec {
+      -- date_appréciation: |2020-02-01|
+      -- droit_rendu_applicable: vrai }).inclut_le_royaume_uni
+  définition droit_non_rendu_applicable égal à
+    (résultat de RéférenceAuxÉtatsMembres avec {
+      -- date_appréciation: |2021-01-01|
+      -- droit_rendu_applicable: faux }).inclut_le_royaume_uni
+  définition après_la_transition égal à
+    (résultat de RéférenceAuxÉtatsMembres avec {
+      -- date_appréciation: |2021-01-01|
+      -- droit_rendu_applicable: vrai }).inclut_le_royaume_uni
+  assertion non avant_l_accord
+  assertion premier_jour
+  assertion non droit_non_rendu_applicable
+  assertion après_la_transition
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTexte:
+  résultat veille contenu Texte
+  résultat premier_jour contenu Texte
+
+champ d'application TestTexte:
+  définition veille égal à
+    (résultat de TexteApplicable avec { -- date_appréciation: |2020-01-31| }).texte
+  définition premier_jour égal à
+    (résultat de TexteApplicable avec { -- date_appréciation: |2020-02-01| }).texte
+  assertion veille = AucunTexte
+  assertion premier_jour = Accordretrait7_2020_02_01
+```
