@@ -5,6 +5,7 @@ export {
   amendeDeclarationDeTiers,
   majorationTeleprocedure,
   parametresDeclarationDeTiers,
+  parametresTeleprocedure,
   texteApplicable,
 } from '../generated/Cgi_1738.js'
 export type {
@@ -14,6 +15,8 @@ export type {
   MajorationTeleprocedureIn,
   ParametresDeclarationDeTiers,
   ParametresDeclarationDeTiersIn,
+  ParametresTeleprocedure,
+  ParametresTeleprocedureIn,
   TexteApplicable,
   TexteApplicableIn,
 } from '../generated/Cgi_1738.js'

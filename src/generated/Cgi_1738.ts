@@ -18,49 +18,96 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 31, 12, 31, 17, ["Code général des impôts, article 1738"])
-const $P1 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 41, 12, 41, 19, ["Code général des impôts, article 1738"])
-const $P2 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 47, 12, 47, 35, ["Code général des impôts, article 1738"])
-const $P3 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 53, 12, 53, 35, ["Code général des impôts, article 1738"])
-const $P4 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 54, 12, 54, 18, ["Code général des impôts, article 1738"])
-const $P5 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 62, 27, 62, 37, ["Texte applicable", "Code général des impôts, article 1738"])
-const $P6 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 67, 22, 67, 40, ["Texte applicable", "Code général des impôts, article 1738"])
-const $P7 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 112, 5, 113, 57, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
-const $P8 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 116, 5, 126, 20, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
-const $P9 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 116, 8, 116, 13, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
-const $P10 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 130, 5, 131, 57, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
-const $P11 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 135, 5, 136, 75, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
-const $P12 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 140, 5, 141, 57, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
-const $P13 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 144, 5, 144, 56, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
-const $P14 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 144, 8, 144, 13, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
-const $P15 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 148, 5, 149, 61, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
-const $P16 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 157, 12, 157, 17, ["Tests", "Code général des impôts, article 1738"])
-const $P17 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 161, 5, 162, 52, ["Tests", "Code général des impôts, article 1738"])
-const $P18 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 163, 3, 163, 40, ["Tests", "Code général des impôts, article 1738"])
-const $P19 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 169, 12, 169, 25, ["Tests", "Code général des impôts, article 1738"])
-const $P20 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 170, 12, 170, 25, ["Tests", "Code général des impôts, article 1738"])
-const $P21 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 171, 12, 171, 23, ["Tests", "Code général des impôts, article 1738"])
-const $P22 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 172, 12, 172, 25, ["Tests", "Code général des impôts, article 1738"])
-const $P23 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 173, 12, 173, 27, ["Tests", "Code général des impôts, article 1738"])
-const $P24 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 177, 35, 181, 4, ["Tests", "Code général des impôts, article 1738"])
-const $P25 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 183, 35, 187, 4, ["Tests", "Code général des impôts, article 1738"])
-const $P26 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 188, 33, 192, 4, ["Tests", "Code général des impôts, article 1738"])
-const $P27 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 193, 35, 197, 4, ["Tests", "Code général des impôts, article 1738"])
-const $P28 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 198, 37, 202, 4, ["Tests", "Code général des impôts, article 1738"])
-const $P29 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 203, 3, 203, 41, ["Tests", "Code général des impôts, article 1738"])
-const $P30 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 204, 3, 204, 45, ["Tests", "Code général des impôts, article 1738"])
-const $P31 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 205, 3, 205, 39, ["Tests", "Code général des impôts, article 1738"])
-const $P32 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 206, 3, 206, 41, ["Tests", "Code général des impôts, article 1738"])
-const $P33 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 207, 3, 207, 44, ["Tests", "Code général des impôts, article 1738"])
-const $P34 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 211, 12, 211, 16, ["Tests", "Code général des impôts, article 1738"])
-const $P35 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 212, 12, 212, 17, ["Tests", "Code général des impôts, article 1738"])
-const $P36 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 215, 26, 218, 4, ["Tests", "Code général des impôts, article 1738"])
-const $P37 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 219, 27, 222, 4, ["Tests", "Code général des impôts, article 1738"])
-const $P38 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 223, 3, 223, 32, ["Tests", "Code général des impôts, article 1738"])
-const $P39 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 224, 3, 224, 31, ["Tests", "Code général des impôts, article 1738"])
-const $P40 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 230, 12, 230, 13, ["Tests", "Code général des impôts, article 1738"])
-const $P41 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 233, 23, 234, 43, ["Tests", "Code général des impôts, article 1738"])
-const $P42 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 235, 3, 235, 45, ["Tests", "Code général des impôts, article 1738"])
+const $P0 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 34, 12, 34, 17, ["Code général des impôts, article 1738"])
+const $P1 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 45, 12, 45, 19, ["Code général des impôts, article 1738"])
+const $P2 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 52, 12, 52, 27, ["Code général des impôts, article 1738"])
+const $P3 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 54, 12, 54, 30, ["Code général des impôts, article 1738"])
+const $P4 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 56, 12, 56, 31, ["Code général des impôts, article 1738"])
+const $P5 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 59, 12, 59, 33, ["Code général des impôts, article 1738"])
+const $P6 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 60, 12, 60, 33, ["Code général des impôts, article 1738"])
+const $P7 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 66, 12, 66, 35, ["Code général des impôts, article 1738"])
+const $P8 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 72, 12, 72, 35, ["Code général des impôts, article 1738"])
+const $P9 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 73, 12, 73, 18, ["Code général des impôts, article 1738"])
+const $P10 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 81, 27, 81, 37, ["Texte applicable", "Code général des impôts, article 1738"])
+const $P11 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 86, 22, 86, 40, ["Texte applicable", "Code général des impôts, article 1738"])
+const $P12 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 131, 5, 132, 57, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
+const $P13 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 135, 5, 135, 57, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
+const $P14 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 135, 8, 135, 13, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
+const $P15 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 138, 5, 138, 56, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
+const $P16 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 138, 8, 138, 13, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
+const $P17 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 141, 5, 141, 56, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
+const $P18 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 141, 8, 141, 13, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
+const $P19 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 145, 5, 145, 56, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
+const $P20 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 145, 8, 145, 13, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
+const $P21 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 147, 5, 147, 57, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
+const $P22 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 147, 8, 147, 13, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
+const $P23 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 151, 5, 152, 57, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
+const $P24 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 154, 5, 155, 50, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
+const $P25 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 158, 5, 174, 20, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
+const $P26 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 158, 8, 158, 13, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
+const $P27 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 161, 40, 161, 50, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
+const $P28 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 162, 24, 162, 34, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
+const $P29 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 163, 14, 163, 24, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
+const $P30 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 169, 10, 169, 20, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
+const $P31 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 170, 19, 170, 29, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
+const $P32 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 171, 14, 171, 24, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
+const $P33 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 172, 25, 172, 35, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
+const $P34 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 173, 14, 173, 24, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
+const $P35 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 178, 5, 179, 57, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
+const $P36 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 183, 5, 184, 75, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
+const $P37 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 188, 5, 189, 57, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
+const $P38 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 192, 5, 192, 56, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
+const $P39 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 192, 8, 192, 13, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
+const $P40 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 196, 5, 197, 61, ["Version à compter du 2018-08-12", "Code général des impôts, article 1738"])
+const $P41 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 205, 12, 205, 17, ["Tests", "Code général des impôts, article 1738"])
+const $P42 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 209, 5, 210, 52, ["Tests", "Code général des impôts, article 1738"])
+const $P43 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 211, 3, 211, 40, ["Tests", "Code général des impôts, article 1738"])
+const $P44 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 217, 12, 217, 25, ["Tests", "Code général des impôts, article 1738"])
+const $P45 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 218, 12, 218, 25, ["Tests", "Code général des impôts, article 1738"])
+const $P46 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 219, 12, 219, 23, ["Tests", "Code général des impôts, article 1738"])
+const $P47 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 220, 12, 220, 25, ["Tests", "Code général des impôts, article 1738"])
+const $P48 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 221, 12, 221, 27, ["Tests", "Code général des impôts, article 1738"])
+const $P49 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 225, 35, 229, 4, ["Tests", "Code général des impôts, article 1738"])
+const $P50 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 231, 35, 235, 4, ["Tests", "Code général des impôts, article 1738"])
+const $P51 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 236, 33, 240, 4, ["Tests", "Code général des impôts, article 1738"])
+const $P52 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 241, 35, 245, 4, ["Tests", "Code général des impôts, article 1738"])
+const $P53 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 246, 37, 250, 4, ["Tests", "Code général des impôts, article 1738"])
+const $P54 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 251, 3, 251, 41, ["Tests", "Code général des impôts, article 1738"])
+const $P55 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 252, 3, 252, 45, ["Tests", "Code général des impôts, article 1738"])
+const $P56 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 253, 3, 253, 39, ["Tests", "Code général des impôts, article 1738"])
+const $P57 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 254, 3, 254, 41, ["Tests", "Code général des impôts, article 1738"])
+const $P58 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 255, 3, 255, 44, ["Tests", "Code général des impôts, article 1738"])
+const $P59 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 259, 12, 259, 16, ["Tests", "Code général des impôts, article 1738"])
+const $P60 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 260, 12, 260, 17, ["Tests", "Code général des impôts, article 1738"])
+const $P61 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 263, 26, 266, 4, ["Tests", "Code général des impôts, article 1738"])
+const $P62 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 267, 27, 270, 4, ["Tests", "Code général des impôts, article 1738"])
+const $P63 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 271, 3, 271, 32, ["Tests", "Code général des impôts, article 1738"])
+const $P64 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 272, 3, 272, 31, ["Tests", "Code général des impôts, article 1738"])
+const $P65 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 278, 12, 278, 17, ["Tests", "Code général des impôts, article 1738"])
+const $P66 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 279, 12, 279, 24, ["Tests", "Code général des impôts, article 1738"])
+const $P67 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 280, 12, 280, 20, ["Tests", "Code général des impôts, article 1738"])
+const $P68 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 283, 12, 283, 22, ["Tests", "Code général des impôts, article 1738"])
+const $P69 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 284, 12, 284, 25, ["Tests", "Code général des impôts, article 1738"])
+const $P70 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 287, 27, 288, 43, ["Tests", "Code général des impôts, article 1738"])
+const $P71 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 289, 34, 290, 43, ["Tests", "Code général des impôts, article 1738"])
+const $P72 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 291, 30, 292, 43, ["Tests", "Code général des impôts, article 1738"])
+const $P73 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 293, 32, 297, 4, ["Tests", "Code général des impôts, article 1738"])
+const $P74 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 298, 35, 302, 4, ["Tests", "Code général des impôts, article 1738"])
+const $P75 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 303, 3, 303, 40, ["Tests", "Code général des impôts, article 1738"])
+const $P76 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 304, 3, 304, 43, ["Tests", "Code général des impôts, article 1738"])
+const $P77 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 305, 3, 305, 46, ["Tests", "Code général des impôts, article 1738"])
+const $P78 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 306, 3, 306, 49, ["Tests", "Code général des impôts, article 1738"])
+const $P79 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 307, 3, 307, 51, ["Tests", "Code général des impôts, article 1738"])
+const $P80 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 308, 3, 308, 52, ["Tests", "Code général des impôts, article 1738"])
+const $P81 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 309, 3, 309, 54, ["Tests", "Code général des impôts, article 1738"])
+const $P82 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 310, 3, 310, 55, ["Tests", "Code général des impôts, article 1738"])
+const $P83 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 311, 3, 311, 45, ["Tests", "Code général des impôts, article 1738"])
+const $P84 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 312, 3, 312, 42, ["Tests", "Code général des impôts, article 1738"])
+const $P85 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 313, 3, 313, 73, ["Tests", "Code général des impôts, article 1738"])
+const $P86 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 314, 3, 314, 64, ["Tests", "Code général des impôts, article 1738"])
+const $P87 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 320, 12, 320, 13, ["Tests", "Code général des impôts, article 1738"])
+const $P88 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 323, 23, 324, 43, ["Tests", "Code général des impôts, article 1738"])
+const $P89 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr", 325, 3, 325, 45, ["Tests", "Code général des impôts, article 1738"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -76,6 +123,14 @@ export interface TexteApplicable {
 
 export interface MajorationTeleprocedure {
   readonly montant: R.Money;
+}
+
+export interface ParametresTeleprocedure {
+  readonly tauxMajoration: R.Decimal;
+  readonly majorationMinimum: R.Money;
+  readonly amendeParDocument: R.Money;
+  readonly totalAmendesMinimum: R.Money;
+  readonly totalAmendesMaximum: R.Money;
 }
 
 export interface ParametresDeclarationDeTiers {
@@ -104,6 +159,14 @@ export interface TestDeclarationDeTiers {
   readonly aucun: AmendeDeclarationDeTiers;
 }
 
+export interface TestParametresTeleprocedure {
+  readonly avant: ParametresTeleprocedure;
+  readonly premierJour: ParametresTeleprocedure;
+  readonly fin2026: ParametresTeleprocedure;
+  readonly sondeTaux: MajorationTeleprocedure;
+  readonly sondeMinimum: MajorationTeleprocedure;
+}
+
 export interface TestParametres {
   readonly r: ParametresDeclarationDeTiers;
 }
@@ -116,6 +179,10 @@ export interface MajorationTeleprocedureIn {
   readonly dateAppreciationIn: R.CDate;
   readonly droitsIn: R.Money;
   readonly documentsIn: R.Integer;
+}
+
+export interface ParametresTeleprocedureIn {
+  readonly dateAppreciationIn: R.CDate;
 }
 
 export interface ParametresDeclarationDeTiersIn {
@@ -136,10 +203,13 @@ export interface TestMajorationIn {
 export interface TestDeclarationDeTiersIn {
 }
 
+export interface TestParametresTeleprocedureIn {
+}
+
 export interface TestParametresIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -150,12 +220,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2018, 8, 12)) >= 0)) {
-    texte1 = R.present([R.inj("Cgi1738_2018_08_12", R.UNIT, 1), loc[6]] as const);
+    texte1 = R.present([R.inj("Cgi1738_2018_08_12", R.UNIT, 1), loc[11]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[5]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[10]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -171,6 +241,174 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   return { texte: texte };
 }
 
+export function parametresTeleprocedure(parametresTeleprocedureIn: ParametresTeleprocedureIn): ParametresTeleprocedure {
+  let dateAppreciation!: R.CDate;
+  let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let tauxMajoration!: R.Decimal;
+  let tauxMajoration__1!: R.Decimal;
+  let tauxMajoration1!: boolean;
+  let tauxMajoration1__1!: Texte;
+  let arg!: any;
+  let tauxMajoration__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let majorationMinimum!: R.Money;
+  let majorationMinimum__1!: R.Money;
+  let majorationMinimum1!: boolean;
+  let majorationMinimum1__1!: Texte;
+  let majorationMinimum__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let amendeParDocument!: R.Money;
+  let amendeParDocument__1!: R.Money;
+  let amendeParDocument1!: boolean;
+  let amendeParDocument1__1!: Texte;
+  let amendeParDocument__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let totalAmendesMinimum!: R.Money;
+  let totalAmendesMinimum__1!: R.Money;
+  let totalAmendesMinimum1!: boolean;
+  let totalAmendesMinimum1__1!: Texte;
+  let totalAmendesMinimum__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let totalAmendesMaximum!: R.Money;
+  let totalAmendesMaximum__1!: R.Money;
+  let totalAmendesMaximum1!: boolean;
+  let totalAmendesMaximum1__1!: Texte;
+  let totalAmendesMaximum__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  dateAppreciation = parametresTeleprocedureIn.dateAppreciationIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  texte = R.present([result1.texte, loc[12]] as const);
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[14]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    tauxMajoration1__1 = arg[0];
+  }
+  if (tauxMajoration1__1.tag === "AucunTexte") {
+    tauxMajoration1 = true;
+  }
+  else if (tauxMajoration1__1.tag === "Cgi1738_2018_08_12") {
+    tauxMajoration1 = false;
+  }
+  if (tauxMajoration1) {
+    tauxMajoration__1 = R.Decimal.of("0");
+  } else {
+     tauxMajoration__1 = R.Decimal.of("1/500");
+  }
+  tauxMajoration__2 = R.present([tauxMajoration__1, loc[13]] as const);
+  if (tauxMajoration__2.tag === "Absent") {
+    R.error("NoValue", loc[2]);
+  }
+  else if (tauxMajoration__2.tag === "Present") {
+    arg = tauxMajoration__2.value;
+    tauxMajoration = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[16]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    majorationMinimum1__1 = arg[0];
+  }
+  if (majorationMinimum1__1.tag === "AucunTexte") {
+    majorationMinimum1 = true;
+  }
+  else if (majorationMinimum1__1.tag === "Cgi1738_2018_08_12") {
+    majorationMinimum1 = false;
+  }
+  if (majorationMinimum1) {
+    majorationMinimum__1 = BigInt(0);
+  } else {
+     majorationMinimum__1 = BigInt(6000);
+  }
+  majorationMinimum__2 = R.present([majorationMinimum__1, loc[15]] as const);
+  if (majorationMinimum__2.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (majorationMinimum__2.tag === "Present") {
+    arg = majorationMinimum__2.value;
+    majorationMinimum = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[18]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    amendeParDocument1__1 = arg[0];
+  }
+  if (amendeParDocument1__1.tag === "AucunTexte") {
+    amendeParDocument1 = true;
+  }
+  else if (amendeParDocument1__1.tag === "Cgi1738_2018_08_12") {
+    amendeParDocument1 = false;
+  }
+  if (amendeParDocument1) {
+    amendeParDocument__1 = BigInt(0);
+  } else {
+     amendeParDocument__1 = BigInt(1500);
+  }
+  amendeParDocument__2 = R.present([amendeParDocument__1, loc[17]] as const);
+  if (amendeParDocument__2.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (amendeParDocument__2.tag === "Present") {
+    arg = amendeParDocument__2.value;
+    amendeParDocument = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[20]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    totalAmendesMinimum1__1 = arg[0];
+  }
+  if (totalAmendesMinimum1__1.tag === "AucunTexte") {
+    totalAmendesMinimum1 = true;
+  }
+  else if (totalAmendesMinimum1__1.tag === "Cgi1738_2018_08_12") {
+    totalAmendesMinimum1 = false;
+  }
+  if (totalAmendesMinimum1) {
+    totalAmendesMinimum__1 = BigInt(0);
+  } else {
+     totalAmendesMinimum__1 = BigInt(6000);
+  }
+  totalAmendesMinimum__2 = R.present([totalAmendesMinimum__1, loc[19]] as const);
+  if (totalAmendesMinimum__2.tag === "Absent") {
+    R.error("NoValue", loc[5]);
+  }
+  else if (totalAmendesMinimum__2.tag === "Present") {
+    arg = totalAmendesMinimum__2.value;
+    totalAmendesMinimum = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[22]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    totalAmendesMaximum1__1 = arg[0];
+  }
+  if (totalAmendesMaximum1__1.tag === "AucunTexte") {
+    totalAmendesMaximum1 = true;
+  }
+  else if (totalAmendesMaximum1__1.tag === "Cgi1738_2018_08_12") {
+    totalAmendesMaximum1 = false;
+  }
+  if (totalAmendesMaximum1) {
+    totalAmendesMaximum__1 = BigInt(0);
+  } else {
+     totalAmendesMaximum__1 = BigInt(15000);
+  }
+  totalAmendesMaximum__2 = R.present([totalAmendesMaximum__1, loc[21]] as const);
+  if (totalAmendesMaximum__2.tag === "Absent") {
+    R.error("NoValue", loc[6]);
+  }
+  else if (totalAmendesMaximum__2.tag === "Present") {
+    arg = totalAmendesMaximum__2.value;
+    totalAmendesMaximum = arg[0];
+  }
+  return { tauxMajoration: tauxMajoration, majorationMinimum: majorationMinimum, amendeParDocument: amendeParDocument, totalAmendesMinimum: totalAmendesMinimum, totalAmendesMaximum: totalAmendesMaximum };
+}
+
 export function majorationTeleprocedure(majorationTeleprocedureIn: MajorationTeleprocedureIn): MajorationTeleprocedure {
   let dateAppreciation!: R.CDate;
   let droits!: R.Money;
@@ -178,21 +416,33 @@ export function majorationTeleprocedure(majorationTeleprocedureIn: MajorationTel
   let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
   let result!: TexteApplicable;
   let result1!: TexteApplicable;
+  let parametres!: R.Option<readonly [ParametresTeleprocedure, R.SourcePosition]>;
+  let result__1!: ParametresTeleprocedure;
+  let result1__1!: ParametresTeleprocedure;
   let montant!: R.Money;
   let montant__1!: R.Money;
   let montant1!: boolean;
   let montant1__1!: Texte;
   let arg!: any;
+  let majoration!: R.Money;
+  let majoration__1!: ParametresTeleprocedure;
+  let montant1__2!: ParametresTeleprocedure;
+  let montant1__3!: ParametresTeleprocedure;
   let total!: R.Money;
+  let total__1!: ParametresTeleprocedure;
+  let montant1__4!: ParametresTeleprocedure;
   let montant__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   dateAppreciation = majorationTeleprocedureIn.dateAppreciationIn;
   droits = majorationTeleprocedureIn.droitsIn;
   documents = majorationTeleprocedureIn.documentsIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[7]] as const);
+  texte = R.present([result1.texte, loc[23]] as const);
+  result__1 = parametresTeleprocedure({ dateAppreciationIn: dateAppreciation });
+  result1__1 = { tauxMajoration: result__1.tauxMajoration, majorationMinimum: result__1.majorationMinimum, amendeParDocument: result__1.amendeParDocument, totalAmendesMinimum: result__1.totalAmendesMinimum, totalAmendesMaximum: result__1.totalAmendesMaximum };
+  parametres = R.present([result1__1, loc[24]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[9]);
+    R.error("NoValue", loc[26]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -208,21 +458,78 @@ export function majorationTeleprocedure(majorationTeleprocedureIn: MajorationTel
     montant__1 = BigInt(0);
   } else {
      if ((droits > BigInt(0))) {
-       if ((R.multMonRat(droits, R.Decimal.of("1/500")) < BigInt(6000))) {
-         montant__1 = BigInt(6000);
+       if (parametres.tag === "Absent") {
+         R.error("NoValue", loc[27]);
+       }
+       else if (parametres.tag === "Present") {
+         arg = parametres.value;
+         majoration__1 = arg[0];
+       }
+       majoration = R.multMonRat(droits, majoration__1.tauxMajoration);
+       if (parametres.tag === "Absent") {
+         R.error("NoValue", loc[28]);
+       }
+       else if (parametres.tag === "Present") {
+         arg = parametres.value;
+         montant1__2 = arg[0];
+       }
+       if ((majoration < montant1__2.majorationMinimum)) {
+         if (parametres.tag === "Absent") {
+           R.error("NoValue", loc[29]);
+         }
+         else if (parametres.tag === "Present") {
+           arg = parametres.value;
+           montant1__3 = arg[0];
+         }
+         montant__1 = montant1__3.majorationMinimum;
        } else {
-          montant__1 = R.multMonRat(droits, R.Decimal.of("1/500"));
+          montant__1 = majoration;
        }
      } else {
         if ((documents <= BigInt(0))) {
           montant__1 = BigInt(0);
         } else {
-           total = R.multMonRat(BigInt(1500), R.decimalOfInteger(documents));
-           if ((total < BigInt(6000))) {
-             montant__1 = BigInt(6000);
+           if (parametres.tag === "Absent") {
+             R.error("NoValue", loc[30]);
+           }
+           else if (parametres.tag === "Present") {
+             arg = parametres.value;
+             total__1 = arg[0];
+           }
+           total = R.multMonRat(total__1.amendeParDocument, R.decimalOfInteger(documents));
+           if (parametres.tag === "Absent") {
+             R.error("NoValue", loc[31]);
+           }
+           else if (parametres.tag === "Present") {
+             arg = parametres.value;
+             montant1__2 = arg[0];
+           }
+           if ((total < montant1__2.totalAmendesMinimum)) {
+             if (parametres.tag === "Absent") {
+               R.error("NoValue", loc[32]);
+             }
+             else if (parametres.tag === "Present") {
+               arg = parametres.value;
+               montant1__3 = arg[0];
+             }
+             montant__1 = montant1__3.totalAmendesMinimum;
            } else {
-              if ((total > BigInt(15000))) {
-                montant__1 = BigInt(15000);
+              if (parametres.tag === "Absent") {
+                R.error("NoValue", loc[33]);
+              }
+              else if (parametres.tag === "Present") {
+                arg = parametres.value;
+                montant1__3 = arg[0];
+              }
+              if ((total > montant1__3.totalAmendesMaximum)) {
+                if (parametres.tag === "Absent") {
+                  R.error("NoValue", loc[34]);
+                }
+                else if (parametres.tag === "Present") {
+                  arg = parametres.value;
+                  montant1__4 = arg[0];
+                }
+                montant__1 = montant1__4.totalAmendesMaximum;
               } else {
                  montant__1 = total;
               }
@@ -230,7 +537,7 @@ export function majorationTeleprocedure(majorationTeleprocedureIn: MajorationTel
         }
      }
   }
-  montant__2 = R.present([montant__1, loc[8]] as const);
+  montant__2 = R.present([montant__1, loc[25]] as const);
   if (montant__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -255,9 +562,9 @@ export function parametresDeclarationDeTiers(parametresDeclarationDeTiersIn: Par
   dateAppreciation = parametresDeclarationDeTiersIn.dateAppreciationIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[12]] as const);
+  texte = R.present([result1.texte, loc[37]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[39]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -274,9 +581,9 @@ export function parametresDeclarationDeTiers(parametresDeclarationDeTiersIn: Par
   } else {
      amendeParBeneficiaire__1 = BigInt(1500);
   }
-  amendeParBeneficiaire__2 = R.present([amendeParBeneficiaire__1, loc[13]] as const);
+  amendeParBeneficiaire__2 = R.present([amendeParBeneficiaire__1, loc[38]] as const);
   if (amendeParBeneficiaire__2.tag === "Absent") {
-    R.error("NoValue", loc[2]);
+    R.error("NoValue", loc[7]);
   }
   else if (amendeParBeneficiaire__2.tag === "Present") {
     arg = amendeParBeneficiaire__2.value;
@@ -303,12 +610,12 @@ export function amendeDeclarationDeTiers(amendeDeclarationDeTiersIn: AmendeDecla
   beneficiaires = amendeDeclarationDeTiersIn.beneficiairesIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[10]] as const);
+  texte = R.present([result1.texte, loc[35]] as const);
   result__1 = parametresDeclarationDeTiers({ dateAppreciationIn: dateAppreciation });
   result1__1 = { amendeParBeneficiaire: result__1.amendeParBeneficiaire };
-  amendeParBeneficiaire__1 = R.present([result1__1.amendeParBeneficiaire, loc[11]] as const);
+  amendeParBeneficiaire__1 = R.present([result1__1.amendeParBeneficiaire, loc[36]] as const);
   if (amendeParBeneficiaire__1.tag === "Absent") {
-    R.error("NoValue", loc[3]);
+    R.error("NoValue", loc[8]);
   }
   else if (amendeParBeneficiaire__1.tag === "Present") {
     arg = amendeParBeneficiaire__1.value;
@@ -319,9 +626,9 @@ export function amendeDeclarationDeTiers(amendeDeclarationDeTiersIn: AmendeDecla
   } else {
      amende__1 = R.multMonRat(amendeParBeneficiaire, R.decimalOfInteger(beneficiaires));
   }
-  amende__2 = R.present([amende__1, loc[15]] as const);
+  amende__2 = R.present([amende__1, loc[40]] as const);
   if (amende__2.tag === "Absent") {
-    R.error("NoValue", loc[4]);
+    R.error("NoValue", loc[9]);
   }
   else if (amende__2.tag === "Present") {
     arg = amende__2.value;
@@ -339,9 +646,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2018, 8, 11) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[17]] as const);
+  texte__1 = R.present([result1.texte, loc[42]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[41]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -355,7 +662,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[18]);
+    R.error("AssertionFailed", loc[43]);
   }
   return { texte: texte };
 }
@@ -384,9 +691,9 @@ export function testMajoration(testMajorationIn: TestMajorationIn): TestMajorati
   let douzeDocuments__1!: R.Option<readonly [MajorationTeleprocedure, R.SourcePosition]>;
   result = majorationTeleprocedure({ dateAppreciationIn: R.date(2019, 1, 1), droitsIn: BigInt(1000000), documentsIn: BigInt(1) });
   result1 = { montant: result.montant };
-  petitsDroits__1 = R.present([result1, loc[24]] as const);
+  petitsDroits__1 = R.present([result1, loc[49]] as const);
   if (petitsDroits__1.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[44]);
   }
   else if (petitsDroits__1.tag === "Present") {
     arg = petitsDroits__1.value;
@@ -394,9 +701,9 @@ export function testMajoration(testMajorationIn: TestMajorationIn): TestMajorati
   }
   result__1 = majorationTeleprocedure({ dateAppreciationIn: R.date(2026, 12, 31), droitsIn: BigInt(3000000000), documentsIn: BigInt(1) });
   result1__1 = { montant: result__1.montant };
-  grandsDroits__1 = R.present([result1__1, loc[25]] as const);
+  grandsDroits__1 = R.present([result1__1, loc[50]] as const);
   if (grandsDroits__1.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[45]);
   }
   else if (grandsDroits__1.tag === "Present") {
     arg = grandsDroits__1.value;
@@ -404,9 +711,9 @@ export function testMajoration(testMajorationIn: TestMajorationIn): TestMajorati
   }
   result__2 = majorationTeleprocedure({ dateAppreciationIn: R.date(2026, 12, 31), droitsIn: BigInt(0), documentsIn: BigInt(1) });
   result1__2 = { montant: result__2.montant };
-  unDocument__1 = R.present([result1__2, loc[26]] as const);
+  unDocument__1 = R.present([result1__2, loc[51]] as const);
   if (unDocument__1.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[46]);
   }
   else if (unDocument__1.tag === "Present") {
     arg = unDocument__1.value;
@@ -414,9 +721,9 @@ export function testMajoration(testMajorationIn: TestMajorationIn): TestMajorati
   }
   result__3 = majorationTeleprocedure({ dateAppreciationIn: R.date(2026, 12, 31), droitsIn: BigInt(0), documentsIn: BigInt(6) });
   result1__3 = { montant: result__3.montant };
-  sixDocuments__1 = R.present([result1__3, loc[27]] as const);
+  sixDocuments__1 = R.present([result1__3, loc[52]] as const);
   if (sixDocuments__1.tag === "Absent") {
-    R.error("NoValue", loc[22]);
+    R.error("NoValue", loc[47]);
   }
   else if (sixDocuments__1.tag === "Present") {
     arg = sixDocuments__1.value;
@@ -424,9 +731,9 @@ export function testMajoration(testMajorationIn: TestMajorationIn): TestMajorati
   }
   result__4 = majorationTeleprocedure({ dateAppreciationIn: R.date(2026, 12, 31), droitsIn: BigInt(0), documentsIn: BigInt(12) });
   result1__4 = { montant: result__4.montant };
-  douzeDocuments__1 = R.present([result1__4, loc[28]] as const);
+  douzeDocuments__1 = R.present([result1__4, loc[53]] as const);
   if (douzeDocuments__1.tag === "Absent") {
-    R.error("NoValue", loc[23]);
+    R.error("NoValue", loc[48]);
   }
   else if (douzeDocuments__1.tag === "Present") {
     arg = douzeDocuments__1.value;
@@ -434,23 +741,23 @@ export function testMajoration(testMajorationIn: TestMajorationIn): TestMajorati
   }
   if ((!(petitsDroits.montant === BigInt(6000)))) {
     petitsDroits;
-    R.error("AssertionFailed", loc[29]);
+    R.error("AssertionFailed", loc[54]);
   }
   if ((!(grandsDroits.montant === BigInt(6000000)))) {
     grandsDroits;
-    R.error("AssertionFailed", loc[30]);
+    R.error("AssertionFailed", loc[55]);
   }
   if ((!(unDocument.montant === BigInt(6000)))) {
     unDocument;
-    R.error("AssertionFailed", loc[31]);
+    R.error("AssertionFailed", loc[56]);
   }
   if ((!(sixDocuments.montant === BigInt(9000)))) {
     sixDocuments;
-    R.error("AssertionFailed", loc[32]);
+    R.error("AssertionFailed", loc[57]);
   }
   if ((!(douzeDocuments.montant === BigInt(15000)))) {
     douzeDocuments;
-    R.error("AssertionFailed", loc[33]);
+    R.error("AssertionFailed", loc[58]);
   }
   return { petitsDroits: petitsDroits, grandsDroits: grandsDroits, unDocument: unDocument, sixDocuments: sixDocuments, douzeDocuments: douzeDocuments };
 }
@@ -467,9 +774,9 @@ export function testDeclarationDeTiers(testDeclarationDeTiersIn: TestDeclaration
   let aucun__1!: R.Option<readonly [AmendeDeclarationDeTiers, R.SourcePosition]>;
   result = amendeDeclarationDeTiers({ dateAppreciationIn: R.date(2026, 12, 31), beneficiairesIn: BigInt(7) });
   result1 = { amendeParBeneficiaire: result.amendeParBeneficiaire, amende: result.amende };
-  sept__1 = R.present([result1, loc[36]] as const);
+  sept__1 = R.present([result1, loc[61]] as const);
   if (sept__1.tag === "Absent") {
-    R.error("NoValue", loc[34]);
+    R.error("NoValue", loc[59]);
   }
   else if (sept__1.tag === "Present") {
     arg = sept__1.value;
@@ -477,9 +784,9 @@ export function testDeclarationDeTiers(testDeclarationDeTiersIn: TestDeclaration
   }
   result__1 = amendeDeclarationDeTiers({ dateAppreciationIn: R.date(2026, 12, 31), beneficiairesIn: BigInt(0) });
   result1__1 = { amendeParBeneficiaire: result__1.amendeParBeneficiaire, amende: result__1.amende };
-  aucun__1 = R.present([result1__1, loc[37]] as const);
+  aucun__1 = R.present([result1__1, loc[62]] as const);
   if (aucun__1.tag === "Absent") {
-    R.error("NoValue", loc[35]);
+    R.error("NoValue", loc[60]);
   }
   else if (aucun__1.tag === "Present") {
     arg = aucun__1.value;
@@ -487,13 +794,138 @@ export function testDeclarationDeTiers(testDeclarationDeTiersIn: TestDeclaration
   }
   if ((!(sept.amende === BigInt(10500)))) {
     sept;
-    R.error("AssertionFailed", loc[38]);
+    R.error("AssertionFailed", loc[63]);
   }
   if ((!(aucun.amende === BigInt(0)))) {
     aucun;
-    R.error("AssertionFailed", loc[39]);
+    R.error("AssertionFailed", loc[64]);
   }
   return { sept: sept, aucun: aucun };
+}
+
+export function testParametresTeleprocedure(testParametresTeleprocedureIn: TestParametresTeleprocedureIn): TestParametresTeleprocedure {
+  let avant!: ParametresTeleprocedure;
+  let result!: ParametresTeleprocedure;
+  let result1!: ParametresTeleprocedure;
+  let avant__1!: R.Option<readonly [ParametresTeleprocedure, R.SourcePosition]>;
+  let arg!: any;
+  let premierJour!: ParametresTeleprocedure;
+  let result__1!: ParametresTeleprocedure;
+  let result1__1!: ParametresTeleprocedure;
+  let premierJour__1!: R.Option<readonly [ParametresTeleprocedure, R.SourcePosition]>;
+  let fin2026!: ParametresTeleprocedure;
+  let result__2!: ParametresTeleprocedure;
+  let result1__2!: ParametresTeleprocedure;
+  let fin2026__1!: R.Option<readonly [ParametresTeleprocedure, R.SourcePosition]>;
+  let sondeTaux!: MajorationTeleprocedure;
+  let result__3!: MajorationTeleprocedure;
+  let result1__3!: MajorationTeleprocedure;
+  let sondeTaux__1!: R.Option<readonly [MajorationTeleprocedure, R.SourcePosition]>;
+  let sondeMinimum!: MajorationTeleprocedure;
+  let result__4!: MajorationTeleprocedure;
+  let result1__4!: MajorationTeleprocedure;
+  let sondeMinimum__1!: R.Option<readonly [MajorationTeleprocedure, R.SourcePosition]>;
+  result = parametresTeleprocedure({ dateAppreciationIn: R.date(2018, 8, 11) });
+  result1 = { tauxMajoration: result.tauxMajoration, majorationMinimum: result.majorationMinimum, amendeParDocument: result.amendeParDocument, totalAmendesMinimum: result.totalAmendesMinimum, totalAmendesMaximum: result.totalAmendesMaximum };
+  avant__1 = R.present([result1, loc[70]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[65]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  result__1 = parametresTeleprocedure({ dateAppreciationIn: R.date(2018, 8, 12) });
+  result1__1 = { tauxMajoration: result__1.tauxMajoration, majorationMinimum: result__1.majorationMinimum, amendeParDocument: result__1.amendeParDocument, totalAmendesMinimum: result__1.totalAmendesMinimum, totalAmendesMaximum: result__1.totalAmendesMaximum };
+  premierJour__1 = R.present([result1__1, loc[71]] as const);
+  if (premierJour__1.tag === "Absent") {
+    R.error("NoValue", loc[66]);
+  }
+  else if (premierJour__1.tag === "Present") {
+    arg = premierJour__1.value;
+    premierJour = arg[0];
+  }
+  result__2 = parametresTeleprocedure({ dateAppreciationIn: R.date(2026, 12, 31) });
+  result1__2 = { tauxMajoration: result__2.tauxMajoration, majorationMinimum: result__2.majorationMinimum, amendeParDocument: result__2.amendeParDocument, totalAmendesMinimum: result__2.totalAmendesMinimum, totalAmendesMaximum: result__2.totalAmendesMaximum };
+  fin2026__1 = R.present([result1__2, loc[72]] as const);
+  if (fin2026__1.tag === "Absent") {
+    R.error("NoValue", loc[67]);
+  }
+  else if (fin2026__1.tag === "Present") {
+    arg = fin2026__1.value;
+    fin2026 = arg[0];
+  }
+  result__3 = majorationTeleprocedure({ dateAppreciationIn: R.date(2026, 12, 31), droitsIn: BigInt(1000000000), documentsIn: BigInt(1) });
+  result1__3 = { montant: result__3.montant };
+  sondeTaux__1 = R.present([result1__3, loc[73]] as const);
+  if (sondeTaux__1.tag === "Absent") {
+    R.error("NoValue", loc[68]);
+  }
+  else if (sondeTaux__1.tag === "Present") {
+    arg = sondeTaux__1.value;
+    sondeTaux = arg[0];
+  }
+  result__4 = majorationTeleprocedure({ dateAppreciationIn: R.date(2026, 12, 31), droitsIn: BigInt(1), documentsIn: BigInt(1) });
+  result1__4 = { montant: result__4.montant };
+  sondeMinimum__1 = R.present([result1__4, loc[74]] as const);
+  if (sondeMinimum__1.tag === "Absent") {
+    R.error("NoValue", loc[69]);
+  }
+  else if (sondeMinimum__1.tag === "Present") {
+    arg = sondeMinimum__1.value;
+    sondeMinimum = arg[0];
+  }
+  if ((!(R.compareRat(avant.tauxMajoration, R.Decimal.of("0")) === 0))) {
+    avant;
+    R.error("AssertionFailed", loc[75]);
+  }
+  if ((!(avant.majorationMinimum === BigInt(0)))) {
+    avant;
+    R.error("AssertionFailed", loc[76]);
+  }
+  if ((!(avant.totalAmendesMaximum === BigInt(0)))) {
+    avant;
+    R.error("AssertionFailed", loc[77]);
+  }
+  if ((!(R.compareRat(premierJour.tauxMajoration, R.Decimal.of("1/500")) === 0))) {
+    premierJour;
+    R.error("AssertionFailed", loc[78]);
+  }
+  if ((!(premierJour.majorationMinimum === BigInt(6000)))) {
+    premierJour;
+    R.error("AssertionFailed", loc[79]);
+  }
+  if ((!(premierJour.amendeParDocument === BigInt(1500)))) {
+    premierJour;
+    R.error("AssertionFailed", loc[80]);
+  }
+  if ((!(premierJour.totalAmendesMinimum === BigInt(6000)))) {
+    premierJour;
+    R.error("AssertionFailed", loc[81]);
+  }
+  if ((!(premierJour.totalAmendesMaximum === BigInt(15000)))) {
+    premierJour;
+    R.error("AssertionFailed", loc[82]);
+  }
+  if ((!(R.compareRat(fin2026.tauxMajoration, R.Decimal.of("1/500")) === 0))) {
+    fin2026;
+    R.error("AssertionFailed", loc[83]);
+  }
+  if ((!(sondeTaux.montant === BigInt(2000000)))) {
+    sondeTaux;
+    R.error("AssertionFailed", loc[84]);
+  }
+  if ((!(sondeTaux.montant === R.multMonRat(BigInt(1000000000), fin2026.tauxMajoration)))) {
+    sondeTaux;
+    fin2026;
+    R.error("AssertionFailed", loc[85]);
+  }
+  if ((!(sondeMinimum.montant === fin2026.majorationMinimum))) {
+    sondeMinimum;
+    fin2026;
+    R.error("AssertionFailed", loc[86]);
+  }
+  return { avant: avant, premierJour: premierJour, fin2026: fin2026, sondeTaux: sondeTaux, sondeMinimum: sondeMinimum };
 }
 
 export function testParametres(testParametresIn: TestParametresIn): TestParametres {
@@ -504,9 +936,9 @@ export function testParametres(testParametresIn: TestParametresIn): TestParametr
   let arg!: readonly [ParametresDeclarationDeTiers, R.SourcePosition];
   result = parametresDeclarationDeTiers({ dateAppreciationIn: R.date(2018, 8, 12) });
   result1 = { amendeParBeneficiaire: result.amendeParBeneficiaire };
-  r__1 = R.present([result1, loc[41]] as const);
+  r__1 = R.present([result1, loc[88]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[40]);
+    R.error("NoValue", loc[87]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -514,7 +946,7 @@ export function testParametres(testParametresIn: TestParametresIn): TestParametr
   }
   if ((!(r.amendeParBeneficiaire === BigInt(1500)))) {
     r;
-    R.error("AssertionFailed", loc[42]);
+    R.error("AssertionFailed", loc[89]);
   }
   return { r: r };
 }
@@ -525,9 +957,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[16], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[41], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[16], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[41], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -565,22 +997,97 @@ export const __tests: Record<string, () => unknown> = {
     testDeclarationDeTiers1 = testDeclarationDeTiers({  });
     if ((!(testDeclarationDeTiers1.sept.amendeParBeneficiaire === BigInt(1500)))) {
       testDeclarationDeTiers1;
-      R.error("AssertionFailed", loc[3], "Automatic test for amende_par_bénéficiaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for amende_par_bénéficiaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDeclarationDeTiers1.sept.amende === BigInt(10500)))) {
       testDeclarationDeTiers1;
-      R.error("AssertionFailed", loc[4], "Automatic test for amende: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for amende: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDeclarationDeTiers1.aucun.amendeParBeneficiaire === BigInt(1500)))) {
       testDeclarationDeTiers1;
-      R.error("AssertionFailed", loc[3], "Automatic test for amende_par_bénéficiaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for amende_par_bénéficiaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDeclarationDeTiers1.aucun.amende === BigInt(0)))) {
       testDeclarationDeTiers1;
-      R.error("AssertionFailed", loc[4], "Automatic test for amende: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for amende: inconsistency between interpreter and runtime detected");
     }
     testDeclarationDeTiersTest = testDeclarationDeTiers1;
     return testDeclarationDeTiersTest;
+  },
+  "TestParamètresTéléprocédure": () => {
+    let testParametresTeleprocedure1!: TestParametresTeleprocedure;
+    let testParametresTeleprocedureTest!: TestParametresTeleprocedure;
+    testParametresTeleprocedure1 = testParametresTeleprocedure({  });
+    if ((!(R.compareRat(testParametresTeleprocedure1.avant.tauxMajoration, R.Decimal.of("0")) === 0))) {
+      testParametresTeleprocedure1;
+      R.error("AssertionFailed", loc[2], "Automatic test for taux_majoration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametresTeleprocedure1.avant.majorationMinimum === BigInt(0)))) {
+      testParametresTeleprocedure1;
+      R.error("AssertionFailed", loc[3], "Automatic test for majoration_minimum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametresTeleprocedure1.avant.amendeParDocument === BigInt(0)))) {
+      testParametresTeleprocedure1;
+      R.error("AssertionFailed", loc[4], "Automatic test for amende_par_document: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametresTeleprocedure1.avant.totalAmendesMinimum === BigInt(0)))) {
+      testParametresTeleprocedure1;
+      R.error("AssertionFailed", loc[5], "Automatic test for total_amendes_minimum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametresTeleprocedure1.avant.totalAmendesMaximum === BigInt(0)))) {
+      testParametresTeleprocedure1;
+      R.error("AssertionFailed", loc[6], "Automatic test for total_amendes_maximum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testParametresTeleprocedure1.premierJour.tauxMajoration, R.Decimal.of("1/500")) === 0))) {
+      testParametresTeleprocedure1;
+      R.error("AssertionFailed", loc[2], "Automatic test for taux_majoration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametresTeleprocedure1.premierJour.majorationMinimum === BigInt(6000)))) {
+      testParametresTeleprocedure1;
+      R.error("AssertionFailed", loc[3], "Automatic test for majoration_minimum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametresTeleprocedure1.premierJour.amendeParDocument === BigInt(1500)))) {
+      testParametresTeleprocedure1;
+      R.error("AssertionFailed", loc[4], "Automatic test for amende_par_document: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametresTeleprocedure1.premierJour.totalAmendesMinimum === BigInt(6000)))) {
+      testParametresTeleprocedure1;
+      R.error("AssertionFailed", loc[5], "Automatic test for total_amendes_minimum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametresTeleprocedure1.premierJour.totalAmendesMaximum === BigInt(15000)))) {
+      testParametresTeleprocedure1;
+      R.error("AssertionFailed", loc[6], "Automatic test for total_amendes_maximum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testParametresTeleprocedure1.fin2026.tauxMajoration, R.Decimal.of("1/500")) === 0))) {
+      testParametresTeleprocedure1;
+      R.error("AssertionFailed", loc[2], "Automatic test for taux_majoration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametresTeleprocedure1.fin2026.majorationMinimum === BigInt(6000)))) {
+      testParametresTeleprocedure1;
+      R.error("AssertionFailed", loc[3], "Automatic test for majoration_minimum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametresTeleprocedure1.fin2026.amendeParDocument === BigInt(1500)))) {
+      testParametresTeleprocedure1;
+      R.error("AssertionFailed", loc[4], "Automatic test for amende_par_document: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametresTeleprocedure1.fin2026.totalAmendesMinimum === BigInt(6000)))) {
+      testParametresTeleprocedure1;
+      R.error("AssertionFailed", loc[5], "Automatic test for total_amendes_minimum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametresTeleprocedure1.fin2026.totalAmendesMaximum === BigInt(15000)))) {
+      testParametresTeleprocedure1;
+      R.error("AssertionFailed", loc[6], "Automatic test for total_amendes_maximum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametresTeleprocedure1.sondeTaux.montant === BigInt(2000000)))) {
+      testParametresTeleprocedure1;
+      R.error("AssertionFailed", loc[1], "Automatic test for montant: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametresTeleprocedure1.sondeMinimum.montant === BigInt(6000)))) {
+      testParametresTeleprocedure1;
+      R.error("AssertionFailed", loc[1], "Automatic test for montant: inconsistency between interpreter and runtime detected");
+    }
+    testParametresTeleprocedureTest = testParametresTeleprocedure1;
+    return testParametresTeleprocedureTest;
   },
   "TestParamètres": () => {
     let testParametres1!: TestParametres;
@@ -588,7 +1095,7 @@ export const __tests: Record<string, () => unknown> = {
     testParametres1 = testParametres({  });
     if ((!(testParametres1.r.amendeParBeneficiaire === BigInt(1500)))) {
       testParametres1;
-      R.error("AssertionFailed", loc[2], "Automatic test for amende_par_bénéficiaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for amende_par_bénéficiaire: inconsistency between interpreter and runtime detected");
     }
     testParametresTest = testParametres1;
     return testParametresTest;
