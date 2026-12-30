@@ -8,6 +8,20 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+## 0.71.0 - 2026-12-30
+
+### Added
+- The protocol on Ireland and Northern Ireland of the withdrawal agreement, under `eu/accord_de_retrait_du_royaume_uni/protocole_irlande_irlande_du_nord/` (19 articles, 7 annexes; art. 13 in its version of the Windsor Framework from 2023-03-25).
+- `Accord_retrait_7.referenceAuxEtatsMembres`: art. 7, 1 of the agreement, the United Kingdom in the references to the member states of the law the agreement makes applicable.
+- `Protocole_irlande_8.droitDeLaTvaApplicable` and the enum `Protocole_irlande_8.Objet` (`Marchandises`, `Services`): art. 8 of the protocol, the Union law on VAT for goods in Northern Ireland from 2021-01-01.
+- `Protocole_irlande_13.referenceAuxEtatsMembres` (inputs `dateAppreciationIn`, `paysIn`, `objetIn`; output `inclus`): whether a reference to the member states includes a country, Northern Ireland included for goods from 2021-01-01, and the answer of `Accord_retrait_127` for any other country.
+
+### Changed
+- `Eu_pays_types.Pays` has a case `XI` (Northern Ireland, the VAT prefix). The scopes that took a country read it as a country they do not name, as before.
+
+### Fixed
+- Articles 1 to 19 of the withdrawal agreement no longer hold the article of the same number of the protocol as a second version.
+
 ## 0.70.0 - 2026-12-28
 
 ### Added
