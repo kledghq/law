@@ -19,55 +19,70 @@ import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 import * as constructionEtDeLHabitationL313_5 from "./Construction_et_de_l_habitation_l313_5.js"
 
-const $P0 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 35, 12, 35, 17, ["Code de la construction et de l'habitation, article L313-4"])
-const $P1 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 47, 12, 47, 22, ["Code de la construction et de l'habitation, article L313-4"])
-const $P2 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 48, 12, 48, 24, ["Code de la construction et de l'habitation, article L313-4"])
-const $P3 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 49, 12, 49, 27, ["Code de la construction et de l'habitation, article L313-4"])
-const $P4 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 50, 12, 50, 22, ["Code de la construction et de l'habitation, article L313-4"])
-const $P5 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 51, 12, 51, 38, ["Code de la construction et de l'habitation, article L313-4"])
-const $P6 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 52, 12, 52, 33, ["Code de la construction et de l'habitation, article L313-4"])
-const $P7 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 60, 27, 60, 37, ["Texte applicable", "Code de la construction et de l'habitation, article L313-4"])
-const $P8 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 65, 22, 65, 65, ["Texte applicable", "Code de la construction et de l'habitation, article L313-4"])
-const $P9 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 70, 22, 70, 65, ["Texte applicable", "Code de la construction et de l'habitation, article L313-4"])
-const $P10 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 75, 22, 75, 65, ["Texte applicable", "Code de la construction et de l'habitation, article L313-4"])
-const $P11 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 144, 5, 145, 57, ["Règles", "Code de la construction et de l'habitation, article L313-4"])
-const $P12 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 146, 32, 146, 65, ["Règles", "Code de la construction et de l'habitation, article L313-4"])
-const $P13 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 146, 37, 146, 42, ["Règles", "Code de la construction et de l'habitation, article L313-4"])
-const $P14 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 149, 5, 150, 76, ["Règles", "Code de la construction et de l'habitation, article L313-4"])
-const $P15 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 153, 5, 153, 76, ["Règles", "Code de la construction et de l'habitation, article L313-4"])
-const $P16 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 158, 5, 159, 54, ["Règles", "Code de la construction et de l'habitation, article L313-4"])
-const $P17 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 159, 27, 159, 54, ["Règles", "Code de la construction et de l'habitation, article L313-4"])
-const $P18 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 161, 32, 161, 52, ["Règles", "Code de la construction et de l'habitation, article L313-4"])
-const $P19 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 166, 5, 166, 32, ["Règles", "Code de la construction et de l'habitation, article L313-4"])
-const $P20 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 166, 5, 166, 86, ["Règles", "Code de la construction et de l'habitation, article L313-4"])
-const $P21 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 174, 12, 174, 17, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
-const $P22 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 178, 5, 179, 52, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
-const $P23 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 180, 3, 180, 40, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
-const $P24 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 186, 12, 186, 24, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
-const $P25 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 187, 12, 187, 18, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
-const $P26 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 188, 12, 188, 24, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
-const $P27 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 189, 12, 189, 17, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
-const $P28 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 190, 12, 190, 17, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
-const $P29 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 193, 34, 195, 45, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
-const $P30 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 196, 3, 196, 47, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
-const $P31 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 197, 3, 197, 67, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
-const $P32 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 198, 3, 198, 62, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
-const $P33 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 199, 28, 201, 49, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
-const $P34 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 202, 3, 202, 47, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
-const $P35 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 203, 3, 203, 41, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
-const $P36 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 204, 34, 206, 49, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
-const $P37 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 207, 3, 207, 42, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
-const $P38 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 208, 27, 210, 45, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
-const $P39 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 211, 3, 211, 33, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
-const $P40 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 212, 3, 212, 35, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
-const $P41 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 214, 27, 216, 49, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
-const $P42 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 217, 3, 217, 44, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
-const $P43 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 223, 12, 223, 18, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
-const $P44 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 224, 12, 224, 19, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
-const $P45 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 227, 28, 228, 50, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
-const $P46 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 229, 3, 229, 74, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
-const $P47 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 230, 29, 231, 50, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
-const $P48 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 232, 3, 232, 75, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P0 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 36, 12, 36, 17, ["Code de la construction et de l'habitation, article L313-4"])
+const $P1 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 48, 12, 48, 22, ["Code de la construction et de l'habitation, article L313-4"])
+const $P2 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 50, 12, 50, 16, ["Code de la construction et de l'habitation, article L313-4"])
+const $P3 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 51, 12, 51, 24, ["Code de la construction et de l'habitation, article L313-4"])
+const $P4 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 52, 12, 52, 27, ["Code de la construction et de l'habitation, article L313-4"])
+const $P5 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 53, 12, 53, 22, ["Code de la construction et de l'habitation, article L313-4"])
+const $P6 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 54, 12, 54, 38, ["Code de la construction et de l'habitation, article L313-4"])
+const $P7 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 55, 12, 55, 33, ["Code de la construction et de l'habitation, article L313-4"])
+const $P8 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 63, 27, 63, 37, ["Texte applicable", "Code de la construction et de l'habitation, article L313-4"])
+const $P9 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 68, 22, 68, 65, ["Texte applicable", "Code de la construction et de l'habitation, article L313-4"])
+const $P10 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 73, 22, 73, 65, ["Texte applicable", "Code de la construction et de l'habitation, article L313-4"])
+const $P11 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 78, 22, 78, 65, ["Texte applicable", "Code de la construction et de l'habitation, article L313-4"])
+const $P12 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 147, 5, 148, 57, ["Règles", "Code de la construction et de l'habitation, article L313-4"])
+const $P13 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 149, 32, 149, 65, ["Règles", "Code de la construction et de l'habitation, article L313-4"])
+const $P14 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 149, 37, 149, 42, ["Règles", "Code de la construction et de l'habitation, article L313-4"])
+const $P15 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 152, 5, 153, 76, ["Règles", "Code de la construction et de l'habitation, article L313-4"])
+const $P16 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 156, 5, 156, 76, ["Règles", "Code de la construction et de l'habitation, article L313-4"])
+const $P17 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 161, 5, 162, 54, ["Règles", "Code de la construction et de l'habitation, article L313-4"])
+const $P18 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 162, 27, 162, 54, ["Règles", "Code de la construction et de l'habitation, article L313-4"])
+const $P19 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 164, 26, 164, 58, ["Règles", "Code de la construction et de l'habitation, article L313-4"])
+const $P20 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 166, 32, 166, 54, ["Règles", "Code de la construction et de l'habitation, article L313-4"])
+const $P21 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 171, 5, 171, 32, ["Règles", "Code de la construction et de l'habitation, article L313-4"])
+const $P22 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 171, 5, 171, 86, ["Règles", "Code de la construction et de l'habitation, article L313-4"])
+const $P23 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 179, 12, 179, 17, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P24 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 183, 5, 184, 52, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P25 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 185, 3, 185, 40, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P26 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 191, 12, 191, 24, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P27 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 192, 12, 192, 18, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P28 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 193, 12, 193, 24, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P29 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 194, 12, 194, 17, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P30 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 195, 12, 195, 17, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P31 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 198, 34, 200, 45, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P32 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 201, 3, 201, 47, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P33 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 202, 3, 202, 35, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P34 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 203, 3, 203, 67, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P35 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 204, 3, 204, 62, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P36 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 205, 28, 207, 49, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P37 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 208, 3, 208, 47, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P38 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 209, 3, 209, 41, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P39 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 210, 34, 212, 49, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P40 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 213, 3, 213, 42, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P41 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 214, 27, 216, 45, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P42 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 217, 3, 217, 33, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P43 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 218, 3, 218, 29, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P44 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 219, 3, 219, 35, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P45 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 221, 27, 223, 49, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P46 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 224, 3, 224, 44, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P47 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 230, 12, 230, 18, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P48 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 231, 12, 231, 19, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P49 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 234, 28, 235, 50, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P50 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 236, 3, 236, 74, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P51 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 237, 29, 238, 50, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P52 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 239, 3, 239, 75, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P53 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 245, 12, 245, 19, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P54 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 246, 12, 246, 18, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P55 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 247, 12, 247, 19, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P56 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 252, 29, 254, 43, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P57 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 255, 3, 255, 30, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P58 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 256, 3, 256, 48, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P59 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 257, 3, 257, 41, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P60 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 258, 28, 260, 41, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P61 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 261, 3, 261, 29, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P62 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 262, 29, 264, 41, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
+const $P63 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_3/titre_1/chapitre_3/section_1/article_l313_4.catala_fr", 265, 3, 265, 30, ["Tests", "Code de la construction et de l'habitation, article L313-4"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -87,6 +102,7 @@ export interface TexteApplicable {
 
 export interface Cotisation {
   readonly applicable: boolean;
+  readonly taux: R.Decimal;
   readonly insuffisance: R.Money;
   readonly baseCotisation: R.Money;
   readonly cotisation: R.Money;
@@ -111,6 +127,12 @@ export interface TestVersions {
   readonly leJour: Texte;
 }
 
+export interface TestTaux {
+  readonly exemple: Cotisation;
+  readonly veille: Cotisation;
+  readonly leJour: Cotisation;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -131,7 +153,10 @@ export interface TestCotisationIn {
 export interface TestVersionsIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48];
+export interface TestTauxIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -144,13 +169,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2027, 1, 1)) >= 0)) {
-    texte11 = R.present([R.inj("Constructionetdelhabitationl3134_2027_01_01", R.UNIT, 3), loc[10]] as const);
+    texte11 = R.present([R.inj("Constructionetdelhabitationl3134_2027_01_01", R.UNIT, 3), loc[11]] as const);
   } else {
      texte11 = R.absent;
   }
   if (texte11.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2019, 1, 1)) >= 0)) {
-      texte1__1 = R.present([R.inj("Constructionetdelhabitationl3134_2019_01_01", R.UNIT, 2), loc[9]] as const);
+      texte1__1 = R.present([R.inj("Constructionetdelhabitationl3134_2019_01_01", R.UNIT, 2), loc[10]] as const);
     } else {
        texte1__1 = R.absent;
     }
@@ -161,7 +186,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2014, 4, 1)) >= 0)) {
-      texte1 = R.present([R.inj("Constructionetdelhabitationl3134_2014_04_01", R.UNIT, 1), loc[8]] as const);
+      texte1 = R.present([R.inj("Constructionetdelhabitationl3134_2014_04_01", R.UNIT, 1), loc[9]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -171,7 +196,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[7]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[8]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -200,6 +225,9 @@ export function cotisation(cotisationIn: CotisationIn): Cotisation {
   let applicable1!: Texte;
   let arg!: any;
   let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let taux!: R.Decimal;
+  let taux__1!: R.Decimal;
+  let taux__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
   let insuffisance!: R.Money;
   let insuffisance__1!: R.Money;
   let insuffisance__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
@@ -220,9 +248,9 @@ export function cotisation(cotisationIn: CotisationIn): Cotisation {
   investi = cotisationIn.investiIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[11]] as const);
+  texte = R.present([result1.texte, loc[12]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[14]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -240,7 +268,7 @@ export function cotisation(cotisationIn: CotisationIn): Cotisation {
   else if (applicable1.tag === "Constructionetdelhabitationl3134_2027_01_01") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[12]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[13]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -249,13 +277,26 @@ export function cotisation(cotisationIn: CotisationIn): Cotisation {
     applicable = arg[0];
   }
   if (applicable) {
+    taux__1 = R.Decimal.of("1/50");
+  } else {
+     taux__1 = R.Decimal.of("0");
+  }
+  taux__2 = R.present([taux__1, loc[19]] as const);
+  if (taux__2.tag === "Absent") {
+    R.error("NoValue", loc[2]);
+  }
+  else if (taux__2.tag === "Present") {
+    arg = taux__2.value;
+    taux = arg[0];
+  }
+  if (applicable) {
     insuffisance__1 = moneyFr.max((obligation - investi), BigInt(0));
   } else {
      insuffisance__1 = BigInt(0);
   }
-  insuffisance__2 = R.present([insuffisance__1, loc[15]] as const);
+  insuffisance__2 = R.present([insuffisance__1, loc[16]] as const);
   if (insuffisance__2.tag === "Absent") {
-    R.error("NoValue", loc[2]);
+    R.error("NoValue", loc[3]);
   }
   else if (insuffisance__2.tag === "Present") {
     arg = insuffisance__2.value;
@@ -264,19 +305,19 @@ export function cotisation(cotisationIn: CotisationIn): Cotisation {
   if ((insuffisance === BigInt(0))) {
     baseCotisation__1 = BigInt(0);
   } else {
-     baseCotisation__1 = R.multMonRat(remunerations, R.divMonMon(loc[17], insuffisance, obligation));
+     baseCotisation__1 = R.multMonRat(remunerations, R.divMonMon(loc[18], insuffisance, obligation));
   }
-  baseCotisation__2 = R.present([baseCotisation__1, loc[16]] as const);
+  baseCotisation__2 = R.present([baseCotisation__1, loc[17]] as const);
   if (baseCotisation__2.tag === "Absent") {
-    R.error("NoValue", loc[3]);
+    R.error("NoValue", loc[4]);
   }
   else if (baseCotisation__2.tag === "Present") {
     arg = baseCotisation__2.value;
     baseCotisation = arg[0];
   }
-  cotisation1__1 = R.present([R.multMonRat(baseCotisation, R.Decimal.of("1/50")), loc[18]] as const);
+  cotisation1__1 = R.present([R.multMonRat(baseCotisation, taux), loc[20]] as const);
   if (cotisation1__1.tag === "Absent") {
-    R.error("NoValue", loc[4]);
+    R.error("NoValue", loc[5]);
   }
   else if (cotisation1__1.tag === "Present") {
     arg = cotisation1__1.value;
@@ -284,23 +325,23 @@ export function cotisation(cotisationIn: CotisationIn): Cotisation {
   }
   result__1 = constructionEtDeLHabitationL313_5.calendrier({ dateAppreciationIn: dateAppreciation });
   result1__1 = { applicable: result__1.applicable, dateLimiteInvestissement: result__1.dateLimiteInvestissement };
-  dateLimiteInvestissement__1 = R.present([result1__1.dateLimiteInvestissement, loc[14]] as const);
+  dateLimiteInvestissement__1 = R.present([result1__1.dateLimiteInvestissement, loc[15]] as const);
   if (dateLimiteInvestissement__1.tag === "Absent") {
-    R.error("NoValue", loc[5]);
+    R.error("NoValue", loc[6]);
   }
   else if (dateLimiteInvestissement__1.tag === "Present") {
     arg = dateLimiteInvestissement__1.value;
     dateLimiteInvestissement = arg[0];
   }
-  dateLimiteBordereau__1 = R.present([dateFr.depuisAnneeMoisJour(loc[19], (dateFr.accesAnnee(dateAppreciation) + BigInt(2)), BigInt(4), BigInt(30)), loc[20]] as const);
+  dateLimiteBordereau__1 = R.present([dateFr.depuisAnneeMoisJour(loc[21], (dateFr.accesAnnee(dateAppreciation) + BigInt(2)), BigInt(4), BigInt(30)), loc[22]] as const);
   if (dateLimiteBordereau__1.tag === "Absent") {
-    R.error("NoValue", loc[6]);
+    R.error("NoValue", loc[7]);
   }
   else if (dateLimiteBordereau__1.tag === "Present") {
     arg = dateLimiteBordereau__1.value;
     dateLimiteBordereau = arg[0];
   }
-  return { applicable: applicable, insuffisance: insuffisance, baseCotisation: baseCotisation, cotisation: cotisation1, dateLimiteInvestissement: dateLimiteInvestissement, dateLimiteBordereau: dateLimiteBordereau };
+  return { applicable: applicable, taux: taux, insuffisance: insuffisance, baseCotisation: baseCotisation, cotisation: cotisation1, dateLimiteInvestissement: dateLimiteInvestissement, dateLimiteBordereau: dateLimiteBordereau };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -312,9 +353,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2014, 3, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[22]] as const);
+  texte__1 = R.present([result1.texte, loc[24]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[23]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -334,7 +375,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[23]);
+    R.error("AssertionFailed", loc[25]);
   }
   return { texte: texte };
 }
@@ -362,50 +403,50 @@ export function testCotisation(testCotisationIn: TestCotisationIn): TestCotisati
   let result1__4!: Cotisation;
   let grand__1!: R.Option<readonly [Cotisation, R.SourcePosition]>;
   result = cotisation({ dateAppreciationIn: R.date(2025, 6, 30), remunerationsIn: BigInt(100000000), obligationIn: BigInt(450000), investiIn: BigInt(0) });
-  result1 = { applicable: result.applicable, insuffisance: result.insuffisance, baseCotisation: result.baseCotisation, cotisation: result.cotisation, dateLimiteInvestissement: result.dateLimiteInvestissement, dateLimiteBordereau: result.dateLimiteBordereau };
-  rienInvesti__1 = R.present([result1, loc[29]] as const);
+  result1 = { applicable: result.applicable, taux: result.taux, insuffisance: result.insuffisance, baseCotisation: result.baseCotisation, cotisation: result.cotisation, dateLimiteInvestissement: result.dateLimiteInvestissement, dateLimiteBordereau: result.dateLimiteBordereau };
+  rienInvesti__1 = R.present([result1, loc[31]] as const);
   if (rienInvesti__1.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[26]);
   }
   else if (rienInvesti__1.tag === "Present") {
     arg = rienInvesti__1.value;
     rienInvesti = arg[0];
   }
   result__1 = cotisation({ dateAppreciationIn: R.date(2018, 6, 30), remunerationsIn: BigInt(100000000), obligationIn: BigInt(450000), investiIn: BigInt(225000) });
-  result1__1 = { applicable: result__1.applicable, insuffisance: result__1.insuffisance, baseCotisation: result__1.baseCotisation, cotisation: result__1.cotisation, dateLimiteInvestissement: result__1.dateLimiteInvestissement, dateLimiteBordereau: result__1.dateLimiteBordereau };
-  moitie__1 = R.present([result1__1, loc[33]] as const);
+  result1__1 = { applicable: result__1.applicable, taux: result__1.taux, insuffisance: result__1.insuffisance, baseCotisation: result__1.baseCotisation, cotisation: result__1.cotisation, dateLimiteInvestissement: result__1.dateLimiteInvestissement, dateLimiteBordereau: result__1.dateLimiteBordereau };
+  moitie__1 = R.present([result1__1, loc[36]] as const);
   if (moitie__1.tag === "Absent") {
-    R.error("NoValue", loc[25]);
+    R.error("NoValue", loc[27]);
   }
   else if (moitie__1.tag === "Present") {
     arg = moitie__1.value;
     moitie = arg[0];
   }
   result__2 = cotisation({ dateAppreciationIn: R.date(2026, 6, 30), remunerationsIn: BigInt(100000000), obligationIn: BigInt(450000), investiIn: BigInt(450000) });
-  result1__2 = { applicable: result__2.applicable, insuffisance: result__2.insuffisance, baseCotisation: result__2.baseCotisation, cotisation: result__2.cotisation, dateLimiteInvestissement: result__2.dateLimiteInvestissement, dateLimiteBordereau: result__2.dateLimiteBordereau };
-  toutInvesti__1 = R.present([result1__2, loc[36]] as const);
+  result1__2 = { applicable: result__2.applicable, taux: result__2.taux, insuffisance: result__2.insuffisance, baseCotisation: result__2.baseCotisation, cotisation: result__2.cotisation, dateLimiteInvestissement: result__2.dateLimiteInvestissement, dateLimiteBordereau: result__2.dateLimiteBordereau };
+  toutInvesti__1 = R.present([result1__2, loc[39]] as const);
   if (toutInvesti__1.tag === "Absent") {
-    R.error("NoValue", loc[26]);
+    R.error("NoValue", loc[28]);
   }
   else if (toutInvesti__1.tag === "Present") {
     arg = toutInvesti__1.value;
     toutInvesti = arg[0];
   }
   result__3 = cotisation({ dateAppreciationIn: R.date(2014, 3, 31), remunerationsIn: BigInt(100000000), obligationIn: BigInt(450000), investiIn: BigInt(0) });
-  result1__3 = { applicable: result__3.applicable, insuffisance: result__3.insuffisance, baseCotisation: result__3.baseCotisation, cotisation: result__3.cotisation, dateLimiteInvestissement: result__3.dateLimiteInvestissement, dateLimiteBordereau: result__3.dateLimiteBordereau };
-  avant__1 = R.present([result1__3, loc[38]] as const);
+  result1__3 = { applicable: result__3.applicable, taux: result__3.taux, insuffisance: result__3.insuffisance, baseCotisation: result__3.baseCotisation, cotisation: result__3.cotisation, dateLimiteInvestissement: result__3.dateLimiteInvestissement, dateLimiteBordereau: result__3.dateLimiteBordereau };
+  avant__1 = R.present([result1__3, loc[41]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[27]);
+    R.error("NoValue", loc[29]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
     avant = arg[0];
   }
   result__4 = cotisation({ dateAppreciationIn: R.date(2027, 6, 30), remunerationsIn: BigInt(200000000000), obligationIn: BigInt(900000000), investiIn: BigInt(0) });
-  result1__4 = { applicable: result__4.applicable, insuffisance: result__4.insuffisance, baseCotisation: result__4.baseCotisation, cotisation: result__4.cotisation, dateLimiteInvestissement: result__4.dateLimiteInvestissement, dateLimiteBordereau: result__4.dateLimiteBordereau };
-  grand__1 = R.present([result1__4, loc[41]] as const);
+  result1__4 = { applicable: result__4.applicable, taux: result__4.taux, insuffisance: result__4.insuffisance, baseCotisation: result__4.baseCotisation, cotisation: result__4.cotisation, dateLimiteInvestissement: result__4.dateLimiteInvestissement, dateLimiteBordereau: result__4.dateLimiteBordereau };
+  grand__1 = R.present([result1__4, loc[45]] as const);
   if (grand__1.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[30]);
   }
   else if (grand__1.tag === "Present") {
     arg = grand__1.value;
@@ -413,39 +454,47 @@ export function testCotisation(testCotisationIn: TestCotisationIn): TestCotisati
   }
   if ((!(rienInvesti.cotisation === BigInt(2000000)))) {
     rienInvesti;
-    R.error("AssertionFailed", loc[30]);
+    R.error("AssertionFailed", loc[32]);
+  }
+  if ((!(R.compareRat(rienInvesti.taux, R.Decimal.of("1/50")) === 0))) {
+    rienInvesti;
+    R.error("AssertionFailed", loc[33]);
   }
   if ((!(R.compareDate(rienInvesti.dateLimiteInvestissement, R.date(2026, 12, 31)) === 0))) {
     rienInvesti;
-    R.error("AssertionFailed", loc[31]);
+    R.error("AssertionFailed", loc[34]);
   }
   if ((!(R.compareDate(rienInvesti.dateLimiteBordereau, R.date(2027, 4, 30)) === 0))) {
     rienInvesti;
-    R.error("AssertionFailed", loc[32]);
+    R.error("AssertionFailed", loc[35]);
   }
   if ((!(moitie.baseCotisation === BigInt(50000000)))) {
     moitie;
-    R.error("AssertionFailed", loc[34]);
+    R.error("AssertionFailed", loc[37]);
   }
   if ((!(moitie.cotisation === BigInt(1000000)))) {
     moitie;
-    R.error("AssertionFailed", loc[35]);
+    R.error("AssertionFailed", loc[38]);
   }
   if ((!(toutInvesti.cotisation === BigInt(0)))) {
     toutInvesti;
-    R.error("AssertionFailed", loc[37]);
+    R.error("AssertionFailed", loc[40]);
   }
   if ((!(!avant.applicable))) {
     avant;
-    R.error("AssertionFailed", loc[39]);
+    R.error("AssertionFailed", loc[42]);
+  }
+  if ((!(R.compareRat(avant.taux, R.Decimal.of("0")) === 0))) {
+    avant;
+    R.error("AssertionFailed", loc[43]);
   }
   if ((!(avant.cotisation === BigInt(0)))) {
     avant;
-    R.error("AssertionFailed", loc[40]);
+    R.error("AssertionFailed", loc[44]);
   }
   if ((!(grand.cotisation === BigInt(4000000000)))) {
     grand;
-    R.error("AssertionFailed", loc[42]);
+    R.error("AssertionFailed", loc[46]);
   }
   return { rienInvesti: rienInvesti, moitie: moitie, toutInvesti: toutInvesti, avant: avant, grand: grand };
 }
@@ -464,9 +513,9 @@ export function testVersions(testVersionsIn: TestVersionsIn): TestVersions {
   let testVersions__2!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2026, 12, 31) });
   result1 = { texte: result.texte };
-  veille__1 = R.present([result1.texte, loc[45]] as const);
+  veille__1 = R.present([result1.texte, loc[49]] as const);
   if (veille__1.tag === "Absent") {
-    R.error("NoValue", loc[43]);
+    R.error("NoValue", loc[47]);
   }
   else if (veille__1.tag === "Present") {
     arg = veille__1.value;
@@ -474,9 +523,9 @@ export function testVersions(testVersionsIn: TestVersionsIn): TestVersions {
   }
   result__1 = texteApplicable({ dateAppreciationIn: R.date(2027, 1, 1) });
   result1__1 = { texte: result__1.texte };
-  leJour__1 = R.present([result1__1.texte, loc[47]] as const);
+  leJour__1 = R.present([result1__1.texte, loc[51]] as const);
   if (leJour__1.tag === "Absent") {
-    R.error("NoValue", loc[44]);
+    R.error("NoValue", loc[48]);
   }
   else if (leJour__1.tag === "Present") {
     arg = leJour__1.value;
@@ -496,7 +545,7 @@ export function testVersions(testVersionsIn: TestVersionsIn): TestVersions {
   }
   if ((!testVersions__1)) {
     veille;
-    R.error("AssertionFailed", loc[46]);
+    R.error("AssertionFailed", loc[50]);
   }
   if (leJour.tag === "AucunTexte") {
     testVersions__2 = false;
@@ -512,9 +561,76 @@ export function testVersions(testVersionsIn: TestVersionsIn): TestVersions {
   }
   if ((!testVersions__2)) {
     leJour;
-    R.error("AssertionFailed", loc[48]);
+    R.error("AssertionFailed", loc[52]);
   }
   return { veille: veille, leJour: leJour };
+}
+
+export function testTaux(testTauxIn: TestTauxIn): TestTaux {
+  let exemple!: Cotisation;
+  let result!: Cotisation;
+  let result1!: Cotisation;
+  let exemple__1!: R.Option<readonly [Cotisation, R.SourcePosition]>;
+  let arg!: readonly [Cotisation, R.SourcePosition];
+  let veille!: Cotisation;
+  let result__1!: Cotisation;
+  let result1__1!: Cotisation;
+  let veille__1!: R.Option<readonly [Cotisation, R.SourcePosition]>;
+  let leJour!: Cotisation;
+  let result__2!: Cotisation;
+  let result1__2!: Cotisation;
+  let leJour__1!: R.Option<readonly [Cotisation, R.SourcePosition]>;
+  result = cotisation({ dateAppreciationIn: R.date(2026, 6, 30), remunerationsIn: BigInt(10000000), obligationIn: BigInt(45000), investiIn: BigInt(0) });
+  result1 = { applicable: result.applicable, taux: result.taux, insuffisance: result.insuffisance, baseCotisation: result.baseCotisation, cotisation: result.cotisation, dateLimiteInvestissement: result.dateLimiteInvestissement, dateLimiteBordereau: result.dateLimiteBordereau };
+  exemple__1 = R.present([result1, loc[56]] as const);
+  if (exemple__1.tag === "Absent") {
+    R.error("NoValue", loc[53]);
+  }
+  else if (exemple__1.tag === "Present") {
+    arg = exemple__1.value;
+    exemple = arg[0];
+  }
+  result__1 = cotisation({ dateAppreciationIn: R.date(2026, 12, 31), remunerationsIn: BigInt(0), obligationIn: BigInt(0), investiIn: BigInt(0) });
+  result1__1 = { applicable: result__1.applicable, taux: result__1.taux, insuffisance: result__1.insuffisance, baseCotisation: result__1.baseCotisation, cotisation: result__1.cotisation, dateLimiteInvestissement: result__1.dateLimiteInvestissement, dateLimiteBordereau: result__1.dateLimiteBordereau };
+  veille__1 = R.present([result1__1, loc[60]] as const);
+  if (veille__1.tag === "Absent") {
+    R.error("NoValue", loc[54]);
+  }
+  else if (veille__1.tag === "Present") {
+    arg = veille__1.value;
+    veille = arg[0];
+  }
+  result__2 = cotisation({ dateAppreciationIn: R.date(2027, 1, 1), remunerationsIn: BigInt(0), obligationIn: BigInt(0), investiIn: BigInt(0) });
+  result1__2 = { applicable: result__2.applicable, taux: result__2.taux, insuffisance: result__2.insuffisance, baseCotisation: result__2.baseCotisation, cotisation: result__2.cotisation, dateLimiteInvestissement: result__2.dateLimiteInvestissement, dateLimiteBordereau: result__2.dateLimiteBordereau };
+  leJour__1 = R.present([result1__2, loc[62]] as const);
+  if (leJour__1.tag === "Absent") {
+    R.error("NoValue", loc[55]);
+  }
+  else if (leJour__1.tag === "Present") {
+    arg = leJour__1.value;
+    leJour = arg[0];
+  }
+  if ((!(R.compareRat(exemple.taux, R.Decimal.of("1/50")) === 0))) {
+    exemple;
+    R.error("AssertionFailed", loc[57]);
+  }
+  if ((!(exemple.baseCotisation === BigInt(10000000)))) {
+    exemple;
+    R.error("AssertionFailed", loc[58]);
+  }
+  if ((!(exemple.cotisation === BigInt(200000)))) {
+    exemple;
+    R.error("AssertionFailed", loc[59]);
+  }
+  if ((!(R.compareRat(veille.taux, R.Decimal.of("1/50")) === 0))) {
+    veille;
+    R.error("AssertionFailed", loc[61]);
+  }
+  if ((!(R.compareRat(leJour.taux, R.Decimal.of("1/50")) === 0))) {
+    leJour;
+    R.error("AssertionFailed", loc[63]);
+  }
+  return { exemple: exemple, veille: veille, leJour: leJour };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -523,9 +639,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[21], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[23], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[21], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[23], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -538,121 +654,141 @@ export const __tests: Record<string, () => unknown> = {
       testCotisation1;
       R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(testCotisation1.rienInvesti.taux, R.Decimal.of("1/50")) === 0))) {
+      testCotisation1;
+      R.error("AssertionFailed", loc[2], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testCotisation1.rienInvesti.insuffisance === BigInt(450000)))) {
       testCotisation1;
-      R.error("AssertionFailed", loc[2], "Automatic test for insuffisance: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for insuffisance: inconsistency between interpreter and runtime detected");
     }
     if ((!(testCotisation1.rienInvesti.baseCotisation === BigInt(100000000)))) {
       testCotisation1;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_cotisation: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for base_cotisation: inconsistency between interpreter and runtime detected");
     }
     if ((!(testCotisation1.rienInvesti.cotisation === BigInt(2000000)))) {
       testCotisation1;
-      R.error("AssertionFailed", loc[4], "Automatic test for cotisation: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for cotisation: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testCotisation1.rienInvesti.dateLimiteInvestissement, R.date(2026, 12, 31)) === 0))) {
       testCotisation1;
-      R.error("AssertionFailed", loc[5], "Automatic test for date_limite_investissement: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for date_limite_investissement: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testCotisation1.rienInvesti.dateLimiteBordereau, R.date(2027, 4, 30)) === 0))) {
       testCotisation1;
-      R.error("AssertionFailed", loc[6], "Automatic test for date_limite_bordereau: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for date_limite_bordereau: inconsistency between interpreter and runtime detected");
     }
     if ((!(testCotisation1.moitie.applicable === true))) {
       testCotisation1;
       R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(testCotisation1.moitie.taux, R.Decimal.of("1/50")) === 0))) {
+      testCotisation1;
+      R.error("AssertionFailed", loc[2], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testCotisation1.moitie.insuffisance === BigInt(225000)))) {
       testCotisation1;
-      R.error("AssertionFailed", loc[2], "Automatic test for insuffisance: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for insuffisance: inconsistency between interpreter and runtime detected");
     }
     if ((!(testCotisation1.moitie.baseCotisation === BigInt(50000000)))) {
       testCotisation1;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_cotisation: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for base_cotisation: inconsistency between interpreter and runtime detected");
     }
     if ((!(testCotisation1.moitie.cotisation === BigInt(1000000)))) {
       testCotisation1;
-      R.error("AssertionFailed", loc[4], "Automatic test for cotisation: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for cotisation: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testCotisation1.moitie.dateLimiteInvestissement, R.date(2019, 12, 31)) === 0))) {
       testCotisation1;
-      R.error("AssertionFailed", loc[5], "Automatic test for date_limite_investissement: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for date_limite_investissement: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testCotisation1.moitie.dateLimiteBordereau, R.date(2020, 4, 30)) === 0))) {
       testCotisation1;
-      R.error("AssertionFailed", loc[6], "Automatic test for date_limite_bordereau: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for date_limite_bordereau: inconsistency between interpreter and runtime detected");
     }
     if ((!(testCotisation1.toutInvesti.applicable === true))) {
       testCotisation1;
       R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(testCotisation1.toutInvesti.taux, R.Decimal.of("1/50")) === 0))) {
+      testCotisation1;
+      R.error("AssertionFailed", loc[2], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testCotisation1.toutInvesti.insuffisance === BigInt(0)))) {
       testCotisation1;
-      R.error("AssertionFailed", loc[2], "Automatic test for insuffisance: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for insuffisance: inconsistency between interpreter and runtime detected");
     }
     if ((!(testCotisation1.toutInvesti.baseCotisation === BigInt(0)))) {
       testCotisation1;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_cotisation: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for base_cotisation: inconsistency between interpreter and runtime detected");
     }
     if ((!(testCotisation1.toutInvesti.cotisation === BigInt(0)))) {
       testCotisation1;
-      R.error("AssertionFailed", loc[4], "Automatic test for cotisation: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for cotisation: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testCotisation1.toutInvesti.dateLimiteInvestissement, R.date(2027, 12, 31)) === 0))) {
       testCotisation1;
-      R.error("AssertionFailed", loc[5], "Automatic test for date_limite_investissement: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for date_limite_investissement: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testCotisation1.toutInvesti.dateLimiteBordereau, R.date(2028, 4, 30)) === 0))) {
       testCotisation1;
-      R.error("AssertionFailed", loc[6], "Automatic test for date_limite_bordereau: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for date_limite_bordereau: inconsistency between interpreter and runtime detected");
     }
     if ((!(testCotisation1.avant.applicable === false))) {
       testCotisation1;
       R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(testCotisation1.avant.taux, R.Decimal.of("0")) === 0))) {
+      testCotisation1;
+      R.error("AssertionFailed", loc[2], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testCotisation1.avant.insuffisance === BigInt(0)))) {
       testCotisation1;
-      R.error("AssertionFailed", loc[2], "Automatic test for insuffisance: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for insuffisance: inconsistency between interpreter and runtime detected");
     }
     if ((!(testCotisation1.avant.baseCotisation === BigInt(0)))) {
       testCotisation1;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_cotisation: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for base_cotisation: inconsistency between interpreter and runtime detected");
     }
     if ((!(testCotisation1.avant.cotisation === BigInt(0)))) {
       testCotisation1;
-      R.error("AssertionFailed", loc[4], "Automatic test for cotisation: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for cotisation: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testCotisation1.avant.dateLimiteInvestissement, R.date(2015, 12, 31)) === 0))) {
       testCotisation1;
-      R.error("AssertionFailed", loc[5], "Automatic test for date_limite_investissement: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for date_limite_investissement: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testCotisation1.avant.dateLimiteBordereau, R.date(2016, 4, 30)) === 0))) {
       testCotisation1;
-      R.error("AssertionFailed", loc[6], "Automatic test for date_limite_bordereau: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for date_limite_bordereau: inconsistency between interpreter and runtime detected");
     }
     if ((!(testCotisation1.grand.applicable === true))) {
       testCotisation1;
       R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(testCotisation1.grand.taux, R.Decimal.of("1/50")) === 0))) {
+      testCotisation1;
+      R.error("AssertionFailed", loc[2], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testCotisation1.grand.insuffisance === BigInt(900000000)))) {
       testCotisation1;
-      R.error("AssertionFailed", loc[2], "Automatic test for insuffisance: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for insuffisance: inconsistency between interpreter and runtime detected");
     }
     if ((!(testCotisation1.grand.baseCotisation === BigInt(200000000000)))) {
       testCotisation1;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_cotisation: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for base_cotisation: inconsistency between interpreter and runtime detected");
     }
     if ((!(testCotisation1.grand.cotisation === BigInt(4000000000)))) {
       testCotisation1;
-      R.error("AssertionFailed", loc[4], "Automatic test for cotisation: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for cotisation: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testCotisation1.grand.dateLimiteInvestissement, R.date(2028, 12, 31)) === 0))) {
       testCotisation1;
-      R.error("AssertionFailed", loc[5], "Automatic test for date_limite_investissement: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for date_limite_investissement: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testCotisation1.grand.dateLimiteBordereau, R.date(2029, 4, 30)) === 0))) {
       testCotisation1;
-      R.error("AssertionFailed", loc[6], "Automatic test for date_limite_bordereau: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for date_limite_bordereau: inconsistency between interpreter and runtime detected");
     }
     testCotisationTest = testCotisation1;
     return testCotisationTest;
@@ -661,16 +797,107 @@ export const __tests: Record<string, () => unknown> = {
     let testVersions1!: TestVersions;
     let testVersionsTest!: TestVersions;
     testVersions1 = testVersions({  });
-    if ((!R.eq(loc[43], testVersions1.veille, R.inj("Constructionetdelhabitationl3134_2019_01_01", R.UNIT, 2)))) {
+    if ((!R.eq(loc[47], testVersions1.veille, R.inj("Constructionetdelhabitationl3134_2019_01_01", R.UNIT, 2)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[43], "Automatic test for veille: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[47], "Automatic test for veille: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[44], testVersions1.leJour, R.inj("Constructionetdelhabitationl3134_2027_01_01", R.UNIT, 3)))) {
+    if ((!R.eq(loc[48], testVersions1.leJour, R.inj("Constructionetdelhabitationl3134_2027_01_01", R.UNIT, 3)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[44], "Automatic test for le_jour: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[48], "Automatic test for le_jour: inconsistency between interpreter and runtime detected");
     }
     testVersionsTest = testVersions1;
     return testVersionsTest;
+  },
+  "TestTaux": () => {
+    let testTaux1!: TestTaux;
+    let testTauxTest!: TestTaux;
+    testTaux1 = testTaux({  });
+    if ((!(testTaux1.exemple.applicable === true))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTaux1.exemple.taux, R.Decimal.of("1/50")) === 0))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[2], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaux1.exemple.insuffisance === BigInt(45000)))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[3], "Automatic test for insuffisance: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaux1.exemple.baseCotisation === BigInt(10000000)))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[4], "Automatic test for base_cotisation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaux1.exemple.cotisation === BigInt(200000)))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[5], "Automatic test for cotisation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testTaux1.exemple.dateLimiteInvestissement, R.date(2027, 12, 31)) === 0))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[6], "Automatic test for date_limite_investissement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testTaux1.exemple.dateLimiteBordereau, R.date(2028, 4, 30)) === 0))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[7], "Automatic test for date_limite_bordereau: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaux1.veille.applicable === true))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTaux1.veille.taux, R.Decimal.of("1/50")) === 0))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[2], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaux1.veille.insuffisance === BigInt(0)))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[3], "Automatic test for insuffisance: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaux1.veille.baseCotisation === BigInt(0)))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[4], "Automatic test for base_cotisation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaux1.veille.cotisation === BigInt(0)))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[5], "Automatic test for cotisation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testTaux1.veille.dateLimiteInvestissement, R.date(2027, 12, 31)) === 0))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[6], "Automatic test for date_limite_investissement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testTaux1.veille.dateLimiteBordereau, R.date(2028, 4, 30)) === 0))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[7], "Automatic test for date_limite_bordereau: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaux1.leJour.applicable === true))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTaux1.leJour.taux, R.Decimal.of("1/50")) === 0))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[2], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaux1.leJour.insuffisance === BigInt(0)))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[3], "Automatic test for insuffisance: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaux1.leJour.baseCotisation === BigInt(0)))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[4], "Automatic test for base_cotisation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaux1.leJour.cotisation === BigInt(0)))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[5], "Automatic test for cotisation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testTaux1.leJour.dateLimiteInvestissement, R.date(2028, 12, 31)) === 0))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[6], "Automatic test for date_limite_investissement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testTaux1.leJour.dateLimiteBordereau, R.date(2029, 4, 30)) === 0))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[7], "Automatic test for date_limite_bordereau: inconsistency between interpreter and runtime detected");
+    }
+    testTauxTest = testTaux1;
+    return testTauxTest;
   },
 }
 

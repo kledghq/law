@@ -18,7 +18,8 @@ versement des rémunérations ; quand une partie seulement de l'obligation a
 été investie, la cotisation porte sur la part des rémunérations
 correspondant à l'insuffisance (base × insuffisance / obligation) ; le
 minimum et les sommes investies dans le délai sont des entrées (article L.
-313-1) ; la cotisation est au centime le plus proche. Le recouvrement (comme
+313-1) ; la cotisation est au centime le plus proche. Le résultat taux donne
+le taux de 2 % (0 quand aucune rédaction n'est en vigueur). Le recouvrement (comme
 les taxes sur le chiffre d'affaires, puis à compter de 2027 comme les taxes
 sur les biens et services) ne change pas le montant. Rédactions en vigueur
 depuis le 1er avril 2014 ; avant, aucune règle.
@@ -45,6 +46,8 @@ déclaration champ d'application Cotisation:
   entrée investi contenu argent
   interne texte contenu Texte
   résultat applicable contenu booléen
+  # « une cotisation de 2 p. 100 » (0 sans rédaction en vigueur).
+  résultat taux contenu décimal
   résultat insuffisance contenu argent
   résultat base_cotisation contenu argent
   résultat cotisation contenu argent
@@ -158,7 +161,9 @@ champ d'application Cotisation:
     si insuffisance = 0 € alors 0 €
     sinon rémunérations * (insuffisance / obligation)
 
-  définition cotisation égal à base_cotisation * 2%
+  définition taux égal à si applicable alors 2% sinon 0,0
+
+  définition cotisation égal à base_cotisation * taux
 
   # « déposé au plus tard le 30 avril de la deuxième année qui suit [celle
   # du] versement des rémunérations »
@@ -194,6 +199,7 @@ champ d'application TestCotisation:
     -- date_appréciation: |2025-06-30| -- rémunérations: 1 000 000 €
     -- obligation: 4 500 € -- investi: 0 € }
   assertion rien_investi.cotisation = 20 000 €
+  assertion rien_investi.taux = 2%
   assertion rien_investi.date_limite_investissement = |2026-12-31|
   assertion rien_investi.date_limite_bordereau = |2027-04-30|
   définition moitié égal à résultat de Cotisation avec {
@@ -209,6 +215,7 @@ champ d'application TestCotisation:
     -- date_appréciation: |2014-03-31| -- rémunérations: 1 000 000 €
     -- obligation: 4 500 € -- investi: 0 € }
   assertion non avant.applicable
+  assertion avant.taux = 0,0
   assertion avant.cotisation = 0 €
   # Au-delà de 2^31 centimes.
   définition grand égal à résultat de Cotisation avec {
@@ -230,4 +237,30 @@ champ d'application TestVersions:
   définition le_jour égal à (résultat de TexteApplicable avec
     { -- date_appréciation: |2027-01-01| }).texte
   assertion le_jour sous forme Constructionetdelhabitationl3134_2027_01_01
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaux:
+  résultat exemple contenu Cotisation
+  résultat veille contenu Cotisation
+  résultat le_jour contenu Cotisation
+
+champ d'application TestTaux:
+  # Rémunérations de 100 000 €, minimum de 450 €, rien d'investi : 2 000 €
+  # sur une base de 100 000 €, soit 2 %.
+  définition exemple égal à résultat de Cotisation avec {
+    -- date_appréciation: |2026-06-30| -- rémunérations: 100 000 €
+    -- obligation: 450 € -- investi: 0 € }
+  assertion exemple.taux = 2%
+  assertion exemple.base_cotisation = 100 000 €
+  assertion exemple.cotisation = 2 000 €
+  définition veille égal à résultat de Cotisation avec {
+    -- date_appréciation: |2026-12-31| -- rémunérations: 0 €
+    -- obligation: 0 € -- investi: 0 € }
+  assertion veille.taux = 2%
+  définition le_jour égal à résultat de Cotisation avec {
+    -- date_appréciation: |2027-01-01| -- rémunérations: 0 €
+    -- obligation: 0 € -- investi: 0 € }
+  assertion le_jour.taux = 2%
 ```
