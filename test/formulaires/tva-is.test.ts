@@ -323,8 +323,17 @@ describe('the CVAE forms', () => {
     const group = ac({ y: 2026, turnover: 1_000_000 * E, actual: 750_000 * E, group: 8_000_000 * E, addedValue: 500_000 * E, exemptions: 31 * E, increase: 1_000 * E, exemptFromAdditionalTax: true })
     expect(group).toMatchObject({ boxB: 0.21, boxD: 600_000, boxE: 1_050, boxF: 431, boxI: 400, boxL: 1_400, boxM: 0, line19: 1_400 })
     expect(group.boxO).toBe(0)
-    expect(() => ac({ y: 2024, turnover: 0, addedValue: 0 })).toThrow(CatalaError)
+    expect(() => ac({ y: 2023, turnover: 0, addedValue: 0 })).toThrow(CatalaError)
   })
+
+  it('computes the 2024 instalment as the relevé of 2024 lays it out (rates, dégrèvement and taxe additionnelle of 2026)', () => {
+    expect(ac({ y: 2024, turnover: 20_000_000_000 * E, addedValue: 16_000_000_000 * E }))
+      .toMatchObject({ boxB: 0.28, boxD: 17_000_000_000, boxE: 44_800_000, boxF: 22_400_000, boxM: 2_067_520, boxO: 0, boxP: 24_467_520, exempt: false, line19: 24_467_520 })
+    expect(ac({ y: 2024, turnover: 60_000_000 * E, addedValue: 10_000_000 * E, exemptions: 520 * E }))
+      .toMatchObject({ boxE: 28_000, boxF: 14_000, boxI: 13_480, boxL: 13_480, boxM: 1_244, boxP: 14_724 })
+    expect(ac({ y: 2024, turnover: 2_700_000 * E, addedValue: 1_717_000 * E })).toMatchObject({ boxF: 687, boxM: 63, boxP: 750, exempt: true, line19: 0 })
+  })
+
 
   it('computes the 2025 instalments, with the complementary contribution in September', () => {
     const base = { y: 2025, turnover: 20_000_000_000 * E, addedValue: 16_000_000_000 * E }

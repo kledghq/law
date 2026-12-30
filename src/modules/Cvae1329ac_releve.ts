@@ -19,6 +19,37 @@ export type {
 
 /** The form of each millésime this part is held in, by millésime: the `formulaire` of the module of that millésime. */
 export const formulaires = {
+  "2024": {
+    "form": "1329-AC-SD",
+    "millesime": 2024,
+    "part": "releve",
+    "title": "Relevé d’acompte",
+    "formTitle": "Cotisation sur la valeur ajoutée des entreprises, relevé d'acompte",
+    "cerfa": "14044*15",
+    "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-ac-sd/2024/1329-ac-sd_4742.pdf",
+    "notice": "51533#14",
+    "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-ac-sd/2024/1329-ac-sd_4728.pdf",
+    "site": "impots.gouv.fr",
+    "retrieved": "2026-12-30",
+    "files": [
+      {
+        "file": "1329-ac-sd_4742.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-ac-sd/2024/1329-ac-sd_4742.pdf",
+        "pages": [
+          1,
+          3
+        ]
+      },
+      {
+        "file": "1329-ac-sd_4728.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-ac-sd/2024/1329-ac-sd_4728.pdf",
+        "pages": [
+          1,
+          10
+        ]
+      }
+    ]
+  },
   "2025": {
     "form": "1329-AC-SD",
     "millesime": 2025,
