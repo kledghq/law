@@ -7,6 +7,7 @@ export {
   assietteDuNonSalarie,
   partDividendesAssujettie,
   partDividendesDuJour,
+  premierePeriodeAbattement,
   texteApplicable,
 } from '../generated/Securite_sociale_l136_3.js'
 export type {
@@ -18,6 +19,8 @@ export type {
   PartDividendesAssujettieIn,
   PartDividendesDuJour,
   PartDividendesDuJourIn,
+  PremierePeriodeAbattement,
+  PremierePeriodeAbattementIn,
   TexteApplicable,
   TexteApplicableIn,
 } from '../generated/Securite_sociale_l136_3.js'
