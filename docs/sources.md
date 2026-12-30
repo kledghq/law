@@ -8,7 +8,7 @@ accounting law rests on:
 | `codes/textes_non_codifies/` | Laws, ordinances, decrees and orders outside the codes that apps rely on, including orders published only in the Journal officiel | LEGI and JORF (DILA) | `law.py sync` |
 | `normes/anc/` | Accounting standards of the ANC: the consolidated collections and every regulation since 2018 as published | ANC | `normes.py sync` |
 | `bofip/` | The tax administration's doctrine in force (BOFiP-Impôts), 6 363 documents | data.economie.gouv.fr, bofip-vigueur | `bofip.py sync` |
-| `eu/` | Texts of the European Union: the treaty on European Union, the VAT directive 2006/112/CE (with its versions to come, 2027 and 2030) and its implementing regulation n° 282/2011, the withdrawal agreement of the United Kingdom, the agreement on the European Economic Area; every consolidated version since 2019 | Publications Office (Cellar) | `eu.py sync` |
+| `eu/` | Texts of the European Union: the treaty on European Union, the VAT directive 2006/112/CE (with its versions to come, 2027 and 2030) and its implementing regulation n° 282/2011, the withdrawal agreement of the United Kingdom and its protocol on Ireland and Northern Ireland, the agreement on the European Economic Area; every consolidated version since 2019 | Publications Office (Cellar) | `eu.py sync` |
 | `accords/` | Collective agreements and texts of the social partners that set payroll rates: the AGIRC-ARRCO agreement and the prévoyance des cadres agreement of 17 November 2017, the conventions d'assurance chômage of 2017 and 2024, the règlement annexed to décret n° 2019-797, the Agirc-Arrco circular 2019-1-DRJ and the circulars of the parameters of the year (APEC contribution), the decisions of the AGS on its rate | KALI and LEGI (DILA); PDF and pages of Unédic, Agirc-Arrco and AGS | `accords.py sync` |
 
 Each script has a `check` that compares the folder with its source.
@@ -132,6 +132,7 @@ imports one.
 | `directive_2006_112_tva` | Council directive 2006/112/CE on the common system of VAT | 32006L0112 |
 | `reglement_execution_2011_282_tva` | Council implementing regulation (UE) n° 282/2011 | 32011R0282 |
 | `accord_de_retrait_du_royaume_uni` | Agreement on the withdrawal of the United Kingdom, its articles without the protocols, from 2020-02-01 (the notice of its entry into force follows article 185) | 12020W/TXT |
+| `accord_de_retrait_du_royaume_uni/protocole_irlande_irlande_du_nord` | Its protocol on Ireland and Northern Ireland, articles and annexes (numbered from 1), from 2020-02-01, read from the versions of the agreement (the Windsor Framework, decision No 1/2023 of the Joint Committee, from 2023-03-25) | 12020W/TXT |
 | `accord_sur_l_espace_economique_europeen` | Agreement on the European Economic Area | 21994A0103(01) |
 
 `eu.py fetch` downloads, from the Cellar of the Publications Office, the

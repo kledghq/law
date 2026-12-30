@@ -12,7 +12,8 @@ accords/        agreements of the social partners and other social texts (accord
 bofip/          doctrine of the tax administration in force (bofip.py), text only
 eu/             texts of the European Union (eu.py): the treaty on European Union, the VAT
                 directive and its implementing regulation, the withdrawal agreement of the
-                United Kingdom, the EEA agreement; one folder per text, the countries they
+                United Kingdom (its protocol on Ireland and Northern Ireland in a folder of
+                its own), the EEA agreement; one folder per text, the countries they
                 name (article_pays_types, module Eu_pays_types) next to them
 ```
 
