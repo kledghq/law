@@ -1,0 +1,192 @@
+> Module Protocole_irlande_8
+
+> Usage de Accord_retrait_126
+
+## Protocole sur l'Irlande et l'Irlande du Nord de l'accord sur le retrait du Royaume-Uni de Grande-Bretagne et d'Irlande du Nord de l'Union européenne et de la Communauté européenne de l'énergie atomique, Article 8, TVA et accise
+
+**Si la directive TVA s'applique au Royaume-Uni en ce qui concerne
+l'Irlande du Nord, pour des marchandises ou des services.**
+DroitDeLaTvaApplicable donne, pour une date d'appréciation et l'objet d'une
+opération (des marchandises ou des services), si les dispositions du droit
+de l'Union que l'annexe 3 du protocole énumère pour la taxe sur la valeur
+ajoutée (la directive 2006/112/CE en tête, rubrique 1) s'appliquent au
+Royaume-Uni et sur son territoire en ce qui concerne l'Irlande du Nord
+(premier alinéa) : pour les marchandises seules (« concernant les
+marchandises »), et à partir de la fin de la période de transition, le
+1er janvier 2021 (article 185 de l'accord, cinquième alinéa : le protocole
+« s'applique à partir de la fin de la période de transition », hors des
+dispositions qu'il énumère, dont l'article 8 n'est pas ; module
+Accord_retrait_126 pour la fin de la période). Les marchandises
+comprennent les livraisons de biens, leurs acquisitions intracommunautaires,
+leurs ventes à distance et leurs importations ; les prestations de services
+sont hors du protocole (lecture retenue de « concernant les
+marchandises »). Les autres alinéas (perception par les autorités du
+Royaume-Uni, exonérations et taux de l'Irlande, comité mixte) ne sont pas
+écrits, ni l'accise de l'annexe 3, rubrique 2. Versions tenues : le texte
+publié au Journal officiel, en vigueur depuis le 1er février 2020, que ses
+versions consolidées ne modifient pas (la décision n° 1/2023 du comité
+mixte, cadre de Windsor, modifie l'annexe 3, non l'article 8). Avant le
+2020-02-01, TexteApplicable donne AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Protocoleirlande8_2020_02_01
+
+déclaration énumération Objet:
+  # Des marchandises : livraison, acquisition intracommunautaire, vente à
+  # distance, importation.
+  -- Marchandises
+  # Des services.
+  -- Services
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DroitDeLaTvaApplicable:
+  entrée date_appréciation contenu date
+  entrée objet contenu Objet
+  interne texte contenu Texte
+  # Le protocole s'applique (article 185 de l'accord, cinquième alinéa).
+  résultat protocole_applicable contenu booléen
+  résultat applicable contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2020-02-01|
+  conséquence égal à Protocoleirlande8_2020_02_01
+```
+
+### Version du 2020-02-01 | CELEX 12020W/TXT
+
+Source : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:12020W/TXT
+
+Les dispositions du droit de l'Union énumérées à l'annexe 3 du présent
+protocole concernant les marchandises s'appliquent au Royaume-Uni et sur son
+territoire en ce qui concerne l'Irlande du Nord.
+
+En ce qui concerne l'Irlande du Nord, les autorités du Royaume-Uni sont
+chargées de l'application et de la mise en œuvre des dispositions énumérées à
+l'annexe 3 du présent protocole, y compris le recouvrement de la TVA et des
+accises. Dans les conditions énoncées dans lesdites dispositions, les recettes
+provenant de transactions imposables en Irlande du Nord ne sont pas
+transférées à l'Union.
+
+Par dérogation au premier alinéa, le Royaume-Uni peut appliquer aux livraisons
+de marchandises imposables en Irlande du Nord des exemptions et des taux
+réduits applicables en Irlande conformément aux dispositions énumérées à
+l'annexe 3 du présent protocole.
+
+Le comité mixte examine régulièrement la mise en œuvre du présent article, y
+compris en ce qui concerne les réductions et exemptions prévues dans les
+dispositions visées au premier alinéa, et adopte, le cas échéant, les mesures
+nécessaires à sa bonne application.
+
+Le comité joint peut réexaminer l'application du présent article, en tenant
+compte du fait que l'Irlande du Nord fait partie intégrante du marché
+intérieur du Royaume-Uni, et peut adopter, le cas échéant, les mesures
+nécessaires.
+
+```catala
+champ d'application DroitDeLaTvaApplicable:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Article 185 de l'accord, cinquième alinéa : « Le protocole sur
+  # l'Irlande et l'Irlande du Nord s'applique à partir de la fin de la
+  # période de transition », le lendemain de son dernier jour.
+  définition protocole_applicable égal à
+    texte = Protocoleirlande8_2020_02_01 et
+    date_appréciation >
+      (résultat de Accord_retrait_126.PériodeDeTransition avec
+        { -- date_appréciation: date_appréciation }).fin
+
+  # Premier alinéa : « Les dispositions du droit de l'Union énumérées à
+  # l'annexe 3 du présent protocole concernant les marchandises
+  # s'appliquent au Royaume-Uni et sur son territoire en ce qui concerne
+  # l'Irlande du Nord. »
+  définition applicable égal à
+    protocole_applicable et objet = Marchandises
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestApplication:
+  résultat avant_l_accord contenu booléen
+  résultat dernier_jour_de_transition contenu booléen
+  résultat premier_jour_marchandises contenu booléen
+  résultat premier_jour_services contenu booléen
+  résultat après_windsor_marchandises contenu booléen
+  résultat après_windsor_services contenu booléen
+  résultat protocole_premier_jour contenu booléen
+  résultat protocole_veille contenu booléen
+
+champ d'application TestApplication:
+  définition avant_l_accord égal à
+    (résultat de DroitDeLaTvaApplicable avec {
+      -- date_appréciation: |2019-06-01|
+      -- objet: Marchandises }).applicable
+  définition dernier_jour_de_transition égal à
+    (résultat de DroitDeLaTvaApplicable avec {
+      -- date_appréciation: |2020-12-31|
+      -- objet: Marchandises }).applicable
+  définition premier_jour_marchandises égal à
+    (résultat de DroitDeLaTvaApplicable avec {
+      -- date_appréciation: |2021-01-01|
+      -- objet: Marchandises }).applicable
+  définition premier_jour_services égal à
+    (résultat de DroitDeLaTvaApplicable avec {
+      -- date_appréciation: |2021-01-01|
+      -- objet: Services }).applicable
+  définition après_windsor_marchandises égal à
+    (résultat de DroitDeLaTvaApplicable avec {
+      -- date_appréciation: |2023-03-25|
+      -- objet: Marchandises }).applicable
+  définition après_windsor_services égal à
+    (résultat de DroitDeLaTvaApplicable avec {
+      -- date_appréciation: |2026-06-15|
+      -- objet: Services }).applicable
+  définition protocole_premier_jour égal à
+    (résultat de DroitDeLaTvaApplicable avec {
+      -- date_appréciation: |2021-01-01|
+      -- objet: Services }).protocole_applicable
+  définition protocole_veille égal à
+    (résultat de DroitDeLaTvaApplicable avec {
+      -- date_appréciation: |2020-12-31|
+      -- objet: Marchandises }).protocole_applicable
+  assertion non avant_l_accord
+  assertion non dernier_jour_de_transition
+  assertion premier_jour_marchandises
+  assertion non premier_jour_services
+  assertion après_windsor_marchandises
+  assertion non après_windsor_services
+  assertion protocole_premier_jour
+  assertion non protocole_veille
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTexte:
+  résultat veille contenu Texte
+  résultat premier_jour contenu Texte
+
+champ d'application TestTexte:
+  définition veille égal à
+    (résultat de TexteApplicable avec { -- date_appréciation: |2020-01-31| }).texte
+  définition premier_jour égal à
+    (résultat de TexteApplicable avec { -- date_appréciation: |2020-02-01| }).texte
+  assertion veille = AucunTexte
+  assertion premier_jour = Protocoleirlande8_2020_02_01
+```
