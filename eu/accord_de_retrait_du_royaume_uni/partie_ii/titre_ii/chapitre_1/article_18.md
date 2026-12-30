@@ -2,7 +2,7 @@
 
 _DEUXIÈME PARTIE DROITS DES CITOYENS > TITRE II DROITS ET OBLIGATIONS > Chapitre 1 DROITS LIÉS AU SÉJOUR, TITRES DE SÉJOUR_
 
-### Version du 2020-02-01 au 2020-02-01 | CELEX 12020W/TXT
+### Version du 2020-02-01 au 2020-06-13 | CELEX 12020W/TXT
 
 1. L'État d'accueil peut exiger des citoyens de l'Union ou des ressortissants du Royaume-Uni, des membres de leur famille respective et des autres personnes qui résident sur son territoire dans les conditions énoncées au présent titre, qu'ils demandent un nouveau statut de résident qui leur confère les droits prévus au présent titre et un document attestant ce statut, qui peut être sous forme numérique.
 
@@ -105,24 +105,6 @@ r) le demandeur a accès aux voies de recours juridictionnelles et, le cas éch�
 3. Dans l'attente d'une décision définitive des autorités compétentes sur toute demande visée au paragraphe 1, ou d'un jugement définitif en cas de recours juridictionnel contre tout rejet d'une telle demande par les autorités administratives compétentes, tous les droits prévus dans la présente partie sont réputés s'appliquer au demandeur, y compris l'Article 21 sur les garanties et le droit de recours, sous réserve des conditions énoncées à l'Article 20, paragraphe 4.
 
 4. Lorsqu'un État d'accueil a choisi de ne pas exiger des citoyens de l'Union ou des ressortissants du Royaume-Uni, des membres de leur famille et des autres personnes séjournant sur son territoire conformément aux conditions énoncées au présent titre de demander le nouveau statut de résident visé au paragraphe 1 comme condition de séjour légal, les personnes pouvant bénéficier d'un droit de séjour en vertu du présent titre ont le droit de recevoir, conformément aux conditions énoncées dans la directive 2004/38/CE, un titre de séjour, pouvant être sous forme numérique, qui comprend une déclaration indiquant qu'il a été délivré conformément au présent accord.
-
-### Version du 2020-02-01 au 2020-06-13 | CELEX 12020W/TXT
-
-1. Dans les deux mois précédant la fin du délai initial et de tout délai ultérieur, le Royaume-Uni offre la possibilité qu'un consentement démocratique à la poursuite de l'application des articles 5 à 10 soit exprimé en Irlande du Nord.
-
-2. Aux fins du paragraphe 1, le Royaume-Uni s'efforce de recueillir le consentement démocratique en Irlande du Nord de manière conforme à l'accord de 1998. Une décision exprimant le consentement démocratique est prise dans le strict respect de la déclaration unilatérale relative à la mise en œuvre de la disposition intitulée "Consentement démocratique en Irlande du Nord", figurant dans le protocole sur l'Irlande et l'Irlande du Nord, formulée par le Royaume-Uni le 17 octobre 2019, y compris en ce qui concerne les rôles de l'organe exécutif et de l'Assemblée d'Irlande du Nord.
-
-3. Le Royaume-Uni notifie à l'Union, avant la fin du délai pertinent visé au paragraphe 5, le résultat du processus visé au paragraphe 1.
-
-4. Lorsque le processus visé au paragraphe 1 a été entrepris et qu'une décision a été prise conformément au paragraphe 2, et que le Royaume-Uni notifie à l'Union que le processus visé au paragraphe 1 n'a pas abouti à une décision selon laquelle les articles du présent protocole visés audit paragraphe devraient continuer à s'appliquer en Irlande du Nord, lesdits articles et d'autres dispositions du présent protocole, dans la mesure où l'application de ces dispositions dépend desdits articles, cessent de s'appliquer deux ans après la fin du délai pertinent visé au paragraphe 5. Dans ce cas, le comité mixte adresse à l'Union et au Royaume-Uni des recommandations sur les mesures nécessaires, en tenant compte des obligations qui incombent aux parties en vertu de l'accord de 1998. Avant de le faire, le comité mixte peut demander l'avis des institutions créées par l'accord de 1998.
-
-5. Aux fins du présent article, le délai initial prend fin quatre ans après la fin de la période de transition. Lorsque la décision prise dans un délai donné a été adoptée sur la base d'une majorité des membres présents et votants de l'Assemblée d'Irlande du Nord, le délai ultérieur prend fin quatre ans après l'expiration dudit délai, aussi longtemps que les articles 5 à 10 continuent à s'appliquer. Lorsque la décision prise dans un délai donné bénéficie d'un soutien intercommunautaire, le délai ultérieur prend fin huit ans après l'expiration dudit délai, aussi longtemps que les articles 5 à 10 continuent à s'appliquer.
-
-6. Aux fins du paragraphe 5, on entend par "soutien intercommunautaire":
-
-a) une majorité des membres présents et votants de l'Assemblée législative, y compris une majorité des membres désignés comme unionistes et nationalistes présents et votants; ou
-
-b) une majorité pondérée (60 %) des membres présents et votants de l'Assemblée législative, y compris au moins 40 % des membres désignés comme unionistes et au moins 40 % des membres désignés comme nationalistes, présents et votants.ARTICLE19AnnexesLes annexes 1 à 7 font partie intégrante du présent protocole.
 
 ### Version consolidée du 2020-06-13 | CELEX 02020W/TXT-20200613
 

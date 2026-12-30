@@ -2,7 +2,7 @@
 
 _PREMIÈRE PARTIE DISPOSITIONS COMMUNES_
 
-### Version du 2020-02-01 au 2020-02-01 | CELEX 12020W/TXT
+### Version du 2020-02-01 au 2020-06-13 | CELEX 12020W/TXT
 
 Aux fins du présent accord, on entend par:
 
@@ -45,12 +45,6 @@ d) "ressortissant du Royaume-Uni", un ressortissant du Royaume-Uni, tel que déf
 e) "période de transition", la période prévue à l'Article 126;
 
 f) "jour", un jour calendrier, sauf disposition contraire prévue dans le présent accord ou dans des dispositions du droit de l'Union rendues applicables par le présent accord.
-
-### Version du 2020-02-01 au 2020-06-13 | CELEX 12020W/TXT
-
-1. Le Royaume-Uni veille à ce que son retrait de l'Union n'entraîne aucune diminution des droits et garanties ou de l'égalité des chances, tels qu'énoncés dans la partie de l'accord de 1998 intitulée "Droits, garanties et égalité des chances", y compris dans le domaine de la protection contre la discrimination, telle que consacrée dans les dispositions du droit de l'Union énumérées à l'annexe 1 du présent protocole, et met en œuvre le présent paragraphe au moyen de mécanismes spécifiques.
-
-2. Le Royaume-Uni continue de faciliter les travaux y afférents des institutions et organismes créés en vertu de l'accord de 1998, y compris la Commission des droits de l'homme d'Irlande du Nord, la Commission pour l'égalité en Irlande du Nord et le comité mixte de représentants des commissions des droits de l'homme d'Irlande du Nord et de l'Irlande, en vue de favoriser le respect des normes en matière de droits de l'homme et d'égalité.
 
 ### Version consolidée du 2020-06-13 | CELEX 02020W/TXT-20200613
 

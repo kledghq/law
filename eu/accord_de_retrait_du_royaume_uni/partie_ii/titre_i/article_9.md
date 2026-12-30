@@ -2,7 +2,7 @@
 
 _DEUXIÈME PARTIE DROITS DES CITOYENS > TITRE I DISPOSITIONS GÉNÉRALES_
 
-### Version du 2020-02-01 au 2020-02-01 | CELEX 12020W/TXT
+### Version du 2020-02-01 au 2020-06-13 | CELEX 12020W/TXT
 
 Aux fins de la présente partie, et sans préjudice du titre III, on entend par:
 
@@ -39,10 +39,6 @@ i) pour les citoyens de l'Union, le Royaume-Uni, s'ils y ont exercé une activit
 ii) pour les ressortissants du Royaume-Uni, un État membre dans lequel ils ont exercé une activité économique en tant que travailleurs frontaliers avant la fin de la période de transition et dans lequel ils continuent de le faire par la suite;
 
 e) "droit de garde", le droit de garde au sens de l'Article 2, point 9), du règlement (CE) n<sup>o</sup> 2201/2003 du Conseil, y compris le droit de garde résultant d'une décision judiciaire, d'une attribution de plein droit ou d'un accord en vigueur.
-
-### Version du 2020-02-01 au 2020-06-13 | CELEX 12020W/TXT
-
-Les dispositions du droit de l'Union applicables aux marchés de gros de l'électricité énumérées à l'annexe 4 du présent protocole s'appliquent, dans les conditions énoncées à ladite annexe, au Royaume-Uni et sur son territoire en ce qui concerne l'Irlande du Nord.
 
 ### Version consolidée du 2020-06-13 | CELEX 02020W/TXT-20200613
 
