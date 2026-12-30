@@ -334,7 +334,6 @@ describe('the CVAE forms', () => {
     expect(ac({ y: 2024, turnover: 2_700_000 * E, addedValue: 1_717_000 * E })).toMatchObject({ boxF: 687, boxM: 63, boxP: 750, exempt: true, line19: 0 })
   })
 
-
   it('computes the 2025 instalments, with the complementary contribution in September', () => {
     const base = { y: 2025, turnover: 20_000_000_000 * E, addedValue: 16_000_000_000 * E }
     expect(ac({ ...base, september: true }))
@@ -478,7 +477,16 @@ describe('the 2502-SD (taxe sur les salaires)', () => {
       nextYearPeriodicity: 'Trimestrielle',
     })
     expect(ts({ baseAIn: money(40_000 * E), employeurArticle1679AIn: true })).toMatchObject({ lineK: 255, lineL: 1_445, lineM: 0 })
-    expect(() => ts({}, 2024)).toThrow(CatalaError)
+    expect(() => ts({}, 2023)).toThrow(CatalaError)
+  })
+
+  it('takes the allowance of 2024 on the millésime 2024', () => {
+    expect(ts({ baseAIn: money(705_882 * E), employeurArticle1679AIn: true, acomptesVersesIn: money(4_000 * E), soldeDejaVerseIn: money(1_000 * E), remboursementDejaDemandeIn: money(200 * E) }, 2024)).toMatchObject({
+      lineI: 30_000, lineL: 23_616, lineM: 6_384, lineP: 1_584, nextYearPeriodicity: 'Trimestrielle',
+    })
+    // Notice 2024, example 3: 180 000 euros paid to one employee.
+    expect(ts({ baseAIn: money(180_000 * E), baseA1In: money(8_951 * E), baseA2In: money(162_064 * E) }, 2024)).toMatchObject({ lineD0: 7_650, lineD1: 380, lineD2: 15_153, lineG: 23_183, lineI: 23_183 })
+    expect(ts({ baseAIn: money(600_000_000 * E), baseA1In: money(100_000_000 * E), baseA2In: money(400_000_000 * E) }, 2024)).toMatchObject({ lineI: 67_150_000 })
   })
 })
 

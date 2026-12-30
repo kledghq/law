@@ -6,13 +6,14 @@ Catala of the part computes or describes them. Written by
 stale. The rule (what counts as a box, when it is covered) is in
 [README.md](README.md#coverage).
 
-Total: 4028 of 4067 boxes (99 %).
+Total: 4082 of 4121 boxes (99 %).
 
 | Form | Millésime | Parts in Catala | Boxes | In Catala | % |
 |---|---|---|---|---|---|
 | [10443 (BPF)](dgefp/10443/2026/README.md) | 2026 | 5 of 5 | 19 | 19 | 100 |
 | [1329-AC-SD](dgfip/1329_ac_sd/2026/README.md) | 2026 | 1 of 1 | 25 | 25 | 100 |
 | [1329-AC-SD](dgfip/1329_ac_sd/2025/README.md) | 2025 | 1 of 1 | 25 | 25 | 100 |
+| [1329-AC-SD](dgfip/1329_ac_sd/2024/README.md) | 2024 | 1 of 1 | 25 | 25 | 100 |
 | [1329-DEF](dgfip/1329_def/2025/README.md) | 2025 | 1 of 1 | 45 | 45 | 100 |
 | [1329-DEF](dgfip/1329_def/2024/README.md) | 2024 | 1 of 1 | 45 | 45 | 100 |
 | [1330-CVAE-SD](dgfip/1330_cvae_sd/2026/README.md) | 2026 | 1 of 1 | 13 | 13 | 100 |
@@ -34,6 +35,7 @@ Total: 4028 of 4067 boxes (99 %).
 | [2494-SD](dgfip/2494_sd/2026/README.md) | 2026 | 1 of 1 | 3 | 3 | 100 |
 | [2502-SD](dgfip/2502_sd/2026/README.md) | 2026 | 1 of 1 | 29 | 29 | 100 |
 | [2502-SD](dgfip/2502_sd/2025/README.md) | 2025 | 1 of 1 | 29 | 29 | 100 |
+| [2502-SD](dgfip/2502_sd/2024/README.md) | 2024 | 1 of 1 | 29 | 29 | 100 |
 | [2561](dgfip/2561/2026/README.md) | 2026 | 1 of 1 | 83 | 83 | 100 |
 | [2571-SD](dgfip/2571_sd/2026/README.md) | 2026 | 1 of 1 | 23 | 23 | 100 |
 | [2571-SD](dgfip/2571_sd/2025/README.md) | 2025 | 1 of 1 | 22 | 22 | 100 |
@@ -346,3 +348,11 @@ Total: 4028 of 4067 boxes (99 %).
 
 - [déclaration](dgfip/1329_def/2024/article_declaration.catala_fr) (in Catala): 45 of 45 boxes
   - in Catala: 27, 28, 01, A1, 02, A2, 03, A3, 05, D0, 06, 07, 08, 09, 10, 11, I1, 12, I2, 13, I3, 14, I4, J0, 15, J1, 16, J2, 17, J3, 18, J4, KO, 19, 20, L1, 21, L2, 22, L3, 23, L4, 24, 25, 26
+### 1329-AC-SD 2024
+
+- [relevé](dgfip/1329_ac_sd/2024/article_releve.catala_fr) (in Catala): 25 of 25 boxes
+  - in Catala: 19, 01, A1, 02, A2, 03, A3, 05, JU, D0, 06, 07, 08, 09, 10, 11, 12, 13, 14, M0, 15, N0, 16, 17, 18
+### 2502-SD 2024
+
+- [déclaration](dgfip/2502_sd/2024/article_declaration.catala_fr) (in Catala): 29 of 29 boxes
+  - in Catala: 01, 02, A1, 03, A2, 04, 05, 06, D0, 07, D1, 08, D2, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 26, 27, 20, 21, 22, 23
