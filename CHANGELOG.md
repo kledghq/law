@@ -8,6 +8,15 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+## 0.73.0 - 2026-12-30
+
+### Added
+- `Construction_et_de_l_habitation_l313_4.cotisation`: new output `taux`, the rate of the PEEC cotisation (2 %; 0 when no version is in force).
+- `Travail_l6242_1.periodeDeVersement`: the activity period with which the contribution supplémentaire à l'apprentissage is paid (L6242-1, VIII): `applicable`, `numeroDuMois` (3, March) and `periodeDActivite` (1 March of the next year). No rule under the 2014 version or while the article was repealed (2019-08-23 to 2021-12-31).
+- `Securite_sociale_l136_3.premierePeriodeAbattement`: the first period of the 26 % abatement of the assiette unique (loi n° 2023-1250 art. 18, VII): `applicable` (from 2023-12-28) and `premierJour` (2025-01-01). `AssietteContribution` reads it.
+- `Cgi_1738.parametresTeleprocedure`: the figures of art. 1738 (`tauxMajoration`, `majorationMinimum`, `amendeParDocument`, `totalAmendesMinimum`, `totalAmendesMaximum`); `majorationTeleprocedure` reads them.
+- `Cgi_1729_d.parametresAmende`: the figures of art. 1729 D (`amendeDefautDePresentation`, `tauxMajoration`, `amendeDefautDeTransmission`); `amende` reads them.
+
 ## 0.72.0 - 2026-12-30
 
 ### Added
