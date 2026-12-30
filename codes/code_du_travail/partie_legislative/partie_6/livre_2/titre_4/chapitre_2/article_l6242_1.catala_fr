@@ -54,6 +54,16 @@ du seuil suit les cinq années civiles consécutives du II de l'article L.
 130-1 du code de la sécurité sociale (module Securite_sociale_l130_1), par
 le renvoi que fait le texte et quand ce II est en vigueur.
 
+Le champ PériodeDeVersement donne la période d'activité avec les cotisations
+de laquelle la contribution fait l'objet de son versement unique (VIII) : le
+mois de mars de l'année qui suit celle au titre de laquelle elle est due
+(rédactions de 2022 et de 2023 ; la rédaction de 2014 ne régit pas cette
+contribution). Lecture retenue : la date d'appréciation est un jour de
+l'année au titre de laquelle la contribution est due, comme pour le champ
+Contribution ; la déclaration et l'échéance de cette période sont celles de
+la déclaration sociale nominative du mois (article R. 133-14 du code de la
+sécurité sociale, module Securite_sociale_r133_14).
+
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
@@ -88,6 +98,19 @@ déclaration champ d'application Contribution:
   résultat montant contenu argent
   résultat assiette_déclarée contenu argent
   résultat montant_déclaré contenu argent
+
+# VIII : versement unique avec les cotisations de la période d'activité du
+# mois de mars de l'année suivante.
+déclaration champ d'application PériodeDeVersement:
+  # Un jour de l'année au titre de laquelle la contribution est due.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  # Une rédaction en vigueur à la date d'appréciation fixe cette période.
+  résultat applicable contenu booléen
+  # Mois (1 à 12) de la période d'activité, dans l'année suivante.
+  résultat numéro_du_mois contenu entier
+  # Premier jour de cette période d'activité.
+  résultat période_d_activité contenu date
 
 # I : « entreprises d'au moins deux cent cinquante salariés ».
 déclaration champ d'application SeuilEffectif:
@@ -407,6 +430,26 @@ champ d'application SeuilTauxMajoré:
   définition seuil égal à 2000
 ```
 
+### Période du versement
+
+```catala
+champ d'application PériodeDeVersement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à
+    texte sous forme Travaill62421_2022_01_01
+    ou texte sous forme Travaill62421_2023_12_31
+  # VIII : « versées au titre de la période d'activité du mois de mars de
+  # l'année suivant celle au titre de laquelle elle est due ».
+  définition numéro_du_mois égal à si applicable alors 3 sinon 0
+  définition période_d_activité égal à
+    si applicable alors
+      Date.depuis_année_mois_jour de
+        (Date.accès_année de date_appréciation + 1, 3, 1)
+    sinon date_appréciation
+```
+
 ### Plus de deux mille salariés depuis cinq ans
 
 ```catala
@@ -689,4 +732,42 @@ champ d'application TestRègleDesCinqAns:
   assertion r_2026.règle_des_cinq_ans
   assertion r_2027.règle_des_cinq_ans
   assertion non r_2019.règle_des_cinq_ans
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPériodeDeVersement:
+  résultat r_2025 contenu PériodeDeVersement
+  résultat r_2023 contenu PériodeDeVersement
+  résultat veille contenu PériodeDeVersement
+  résultat le_jour contenu PériodeDeVersement
+  résultat r_2021 contenu PériodeDeVersement
+  résultat r_2018 contenu PériodeDeVersement
+
+champ d'application TestPériodeDeVersement:
+  # Contribution de 2025 : cotisations de la période de mars 2026.
+  définition r_2025 égal à résultat de PériodeDeVersement avec
+    { -- date_appréciation: |2025-12-31| }
+  assertion r_2025.applicable
+  assertion r_2025.numéro_du_mois = 3
+  assertion r_2025.période_d_activité = |2026-03-01|
+  définition r_2023 égal à résultat de PériodeDeVersement avec
+    { -- date_appréciation: |2023-06-30| }
+  assertion r_2023.période_d_activité = |2024-03-01|
+  # De part et d'autre du 31 décembre 2023 (rédaction de 2023).
+  définition veille égal à résultat de PériodeDeVersement avec
+    { -- date_appréciation: |2023-12-30| }
+  assertion veille.période_d_activité = |2024-03-01|
+  définition le_jour égal à résultat de PériodeDeVersement avec
+    { -- date_appréciation: |2023-12-31| }
+  assertion le_jour.période_d_activité = |2024-03-01|
+  # Article abrogé du 23 août 2019 au 31 décembre 2021.
+  définition r_2021 égal à résultat de PériodeDeVersement avec
+    { -- date_appréciation: |2021-12-31| }
+  assertion non r_2021.applicable
+  assertion r_2021.numéro_du_mois = 0
+  # La rédaction de 2014 ne régit pas la contribution.
+  définition r_2018 égal à résultat de PériodeDeVersement avec
+    { -- date_appréciation: |2018-06-30| }
+  assertion non r_2018.applicable
 ```
