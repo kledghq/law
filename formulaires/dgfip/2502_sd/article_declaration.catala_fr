@@ -2,6 +2,8 @@
 
 > Usage de Ts2502_declaration_types
 
+> Usage de Ts2502_2024_declaration
+
 > Usage de Ts2502_2025_declaration
 
 > Usage de Ts2502_2026_declaration
@@ -9,9 +11,9 @@
 ## Formulaire n° 2502-SD, déclaration : Liquidation et régularisation, par millésime
 
 Les champs d'application de cette partie du formulaire, pour le millésime
-donné : 2025 ou 2026, chacun pris au module de son millésime
-(Ts2502_2025_declaration, Ts2502_2026_declaration). Ces millésimes ont les mêmes
-entrées et les mêmes résultats. Seul le champ du millésime donné est
+donné : 2024, 2025 ou 2026, chacun pris au module de son millésime
+(Ts2502_2024_declaration, Ts2502_2025_declaration, Ts2502_2026_declaration).
+Ces millésimes ont les mêmes entrées et les mêmes résultats. Seul le champ du millésime donné est
 calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
 les millésimes tenus.
 Les énumérations et les structures de ces champs sont celles du module
@@ -24,7 +26,7 @@ déclaration champ d'application MillésimesDisponibles:
 
 ```catala
 champ d'application MillésimesDisponibles:
-  définition millésimes égal à [2025; 2026]
+  définition millésimes égal à [2024; 2025; 2026]
 ```
 
 ```catala-metadata
@@ -40,6 +42,7 @@ déclaration champ d'application Liquidation:
   entrée acomptes_versés contenu argent
   entrée solde_déjà_versé contenu argent
   entrée remboursement_déjà_demandé contenu argent
+  interne champ_2024 contenu optionnel de Ts2502_2024_declaration.Liquidation
   interne champ_2025 contenu optionnel de Ts2502_2025_declaration.Liquidation
   interne champ_2026 contenu optionnel de Ts2502_2026_declaration.Liquidation
   résultat ligne_a contenu argent
@@ -66,7 +69,20 @@ déclaration champ d'application Liquidation:
 
 ```catala
 champ d'application Liquidation:
-  assertion millésime = 2025 ou millésime = 2026
+  assertion millésime = 2024 ou millésime = 2025 ou millésime = 2026
+  définition champ_2024 égal à
+    si millésime = 2024 alors Présent contenu (résultat de Ts2502_2024_declaration.Liquidation avec {
+      -- base_a: base_a
+      -- base_a1: base_a1
+      -- base_a2: base_a2
+      -- base_b: base_b
+      -- base_c: base_c
+      -- pourcentage_d_imposition: pourcentage_d_imposition
+      -- employeur_article_1679_a: employeur_article_1679_a
+      -- acomptes_versés: acomptes_versés
+      -- solde_déjà_versé: solde_déjà_versé
+      -- remboursement_déjà_demandé: remboursement_déjà_demandé
+    }) sinon Absent
   définition champ_2025 égal à
     si millésime = 2025 alors Présent contenu (résultat de Ts2502_2025_declaration.Liquidation avec {
       -- base_a: base_a
@@ -94,145 +110,205 @@ champ d'application Liquidation:
       -- remboursement_déjà_demandé: remboursement_déjà_demandé
     }) sinon Absent
   définition ligne_a égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_a
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_a
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_a
+        -- Absent: impossible
   définition ligne_a1 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_a1
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_a1
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_a1
+        -- Absent: impossible
   définition ligne_a2 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_a2
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_a2
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_a2
+        -- Absent: impossible
   définition ligne_b égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_b
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_b
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_b
+        -- Absent: impossible
   définition ligne_c égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_c
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_c
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_c
+        -- Absent: impossible
   définition ligne_d0 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_d0
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_d0
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_d0
+        -- Absent: impossible
   définition ligne_d1 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_d1
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_d1
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_d1
+        -- Absent: impossible
   définition ligne_d2 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_d2
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_d2
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_d2
+        -- Absent: impossible
   définition ligne_e égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_e
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_e
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_e
+        -- Absent: impossible
   définition ligne_f égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_f
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_f
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_f
+        -- Absent: impossible
   définition ligne_g égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_g
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_g
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_g
+        -- Absent: impossible
   définition ligne_i égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_i
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_i
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_i
+        -- Absent: impossible
   définition ligne_j égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_j
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_j
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_j
+        -- Absent: impossible
   définition ligne_k égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_k
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_k
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_k
+        -- Absent: impossible
   définition ligne_l égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_l
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_l
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_l
+        -- Absent: impossible
   définition ligne_m égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_m
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_m
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_m
+        -- Absent: impossible
   définition ligne_n égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_n
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_n
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_n
+        -- Absent: impossible
   définition ligne_p égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_p
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_p
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_p
+        -- Absent: impossible
   définition ligne_q égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_q
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_q
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_q
+        -- Absent: impossible
   définition périodicité_de_l_année_suivante égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.périodicité_de_l_année_suivante
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.périodicité_de_l_année_suivante
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.périodicité_de_l_année_suivante
+        -- Absent: impossible
 ```
 
 ```catala-metadata
@@ -242,6 +318,7 @@ déclaration champ d'application ExcédentDeVersement:
   entrée remboursement contenu argent
   entrée imputation contenu argent
   entrée report contenu argent
+  interne champ_2024 contenu optionnel de Ts2502_2024_declaration.ExcédentDeVersement
   interne champ_2025 contenu optionnel de Ts2502_2025_declaration.ExcédentDeVersement
   interne champ_2026 contenu optionnel de Ts2502_2026_declaration.ExcédentDeVersement
   résultat ligne_22 contenu argent
@@ -252,7 +329,14 @@ déclaration champ d'application ExcédentDeVersement:
 
 ```catala
 champ d'application ExcédentDeVersement:
-  assertion millésime = 2025 ou millésime = 2026
+  assertion millésime = 2024 ou millésime = 2025 ou millésime = 2026
+  définition champ_2024 égal à
+    si millésime = 2024 alors Présent contenu (résultat de Ts2502_2024_declaration.ExcédentDeVersement avec {
+      -- ligne_q: ligne_q
+      -- remboursement: remboursement
+      -- imputation: imputation
+      -- report: report
+    }) sinon Absent
   définition champ_2025 égal à
     si millésime = 2025 alors Présent contenu (résultat de Ts2502_2025_declaration.ExcédentDeVersement avec {
       -- ligne_q: ligne_q
@@ -268,33 +352,45 @@ champ d'application ExcédentDeVersement:
       -- report: report
     }) sinon Absent
   définition ligne_22 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_22
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_22
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_22
+        -- Absent: impossible
   définition ligne_22_bis égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_22_bis
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_22_bis
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_22_bis
+        -- Absent: impossible
   définition ligne_23 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_23
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_23
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_23
+        -- Absent: impossible
   définition excédent_réparti égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.excédent_réparti
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.excédent_réparti
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.excédent_réparti
+        -- Absent: impossible
 ```
 
 LiquidationParSecteurs : les colonnes de plusieurs secteurs et du personnel
@@ -308,6 +404,7 @@ déclaration champ d'application LiquidationParSecteurs:
   entrée acomptes_versés contenu argent
   entrée solde_déjà_versé contenu argent
   entrée remboursement_déjà_demandé contenu argent
+  interne champ_2024 contenu optionnel de Ts2502_2024_declaration.LiquidationParSecteurs
   interne champ_2025 contenu optionnel de Ts2502_2025_declaration.LiquidationParSecteurs
   interne champ_2026 contenu optionnel de Ts2502_2026_declaration.LiquidationParSecteurs
   résultat lignes_des_colonnes contenu liste de Ts2502_declaration_types.LignesDeColonne
@@ -335,7 +432,15 @@ déclaration champ d'application LiquidationParSecteurs:
 
 ```catala
 champ d'application LiquidationParSecteurs:
-  assertion millésime = 2025 ou millésime = 2026
+  assertion millésime = 2024 ou millésime = 2025 ou millésime = 2026
+  définition champ_2024 égal à
+    si millésime = 2024 alors Présent contenu (résultat de Ts2502_2024_declaration.LiquidationParSecteurs avec {
+      -- colonnes: colonnes
+      -- employeur_article_1679_a: employeur_article_1679_a
+      -- acomptes_versés: acomptes_versés
+      -- solde_déjà_versé: solde_déjà_versé
+      -- remboursement_déjà_demandé: remboursement_déjà_demandé
+    }) sinon Absent
   définition champ_2025 égal à
     si millésime = 2025 alors Présent contenu (résultat de Ts2502_2025_declaration.LiquidationParSecteurs avec {
       -- colonnes: colonnes
@@ -353,152 +458,215 @@ champ d'application LiquidationParSecteurs:
       -- remboursement_déjà_demandé: remboursement_déjà_demandé
     }) sinon Absent
   définition lignes_des_colonnes égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.lignes_des_colonnes
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.lignes_des_colonnes
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.lignes_des_colonnes
+        -- Absent: impossible
   définition ligne_a égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_a
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_a
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_a
+        -- Absent: impossible
   définition ligne_a1 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_a1
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_a1
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_a1
+        -- Absent: impossible
   définition ligne_a2 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_a2
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_a2
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_a2
+        -- Absent: impossible
   définition ligne_b égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_b
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_b
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_b
+        -- Absent: impossible
   définition ligne_c égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_c
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_c
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_c
+        -- Absent: impossible
   définition ligne_d0 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_d0
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_d0
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_d0
+        -- Absent: impossible
   définition ligne_d1 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_d1
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_d1
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_d1
+        -- Absent: impossible
   définition ligne_d2 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_d2
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_d2
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_d2
+        -- Absent: impossible
   définition ligne_e égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_e
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_e
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_e
+        -- Absent: impossible
   définition ligne_f égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_f
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_f
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_f
+        -- Absent: impossible
   définition ligne_g égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_g
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_g
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_g
+        -- Absent: impossible
   définition ligne_i égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_i
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_i
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_i
+        -- Absent: impossible
   définition ligne_j égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_j
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_j
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_j
+        -- Absent: impossible
   définition ligne_k égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_k
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_k
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_k
+        -- Absent: impossible
   définition ligne_l égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_l
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_l
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_l
+        -- Absent: impossible
   définition ligne_m égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_m
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_m
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_m
+        -- Absent: impossible
   définition ligne_n égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_n
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_n
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_n
+        -- Absent: impossible
   définition ligne_p égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_p
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_p
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_p
+        -- Absent: impossible
   définition ligne_q égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_q
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_q
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_q
+        -- Absent: impossible
   définition périodicité_de_l_année_suivante égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.périodicité_de_l_année_suivante
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.périodicité_de_l_année_suivante
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.périodicité_de_l_année_suivante
+        -- Absent: impossible
 ```
 
 ### Tests
@@ -510,7 +678,7 @@ déclaration champ d'application TestMillésimesDisponibles:
 
 champ d'application TestMillésimesDisponibles:
   définition r égal à résultat de MillésimesDisponibles
-  assertion r.millésimes = [2025; 2026]
+  assertion r.millésimes = [2024; 2025; 2026]
 ```
 
 ```catala
@@ -740,4 +908,65 @@ champ d'application TestLiquidationParSecteurs:
   assertion d_2026.ligne_p = m_2026.ligne_p
   assertion d_2026.ligne_q = m_2026.ligne_q
   assertion d_2026.périodicité_de_l_année_suivante = m_2026.périodicité_de_l_année_suivante
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMillésime2024:
+  résultat d contenu Liquidation
+  résultat m contenu Ts2502_2024_declaration.Liquidation
+  résultat e contenu ExcédentDeVersement
+  résultat s contenu LiquidationParSecteurs
+
+champ d'application TestMillésime2024:
+  # 30 000 € de taxe d'une association : abattement de 23 616 € en 2024.
+  définition d égal à résultat de Liquidation avec {
+    -- millésime: 2024
+    -- base_a: 705 882 €
+    -- base_a1: 0 €
+    -- base_a2: 0 €
+    -- base_b: 0 €
+    -- base_c: 0 €
+    -- pourcentage_d_imposition: 100,0
+    -- employeur_article_1679_a: vrai
+    -- acomptes_versés: 0 €
+    -- solde_déjà_versé: 0 €
+    -- remboursement_déjà_demandé: 0 €
+  }
+  définition m égal à résultat de Ts2502_2024_declaration.Liquidation avec {
+    -- base_a: 705 882 €
+    -- base_a1: 0 €
+    -- base_a2: 0 €
+    -- base_b: 0 €
+    -- base_c: 0 €
+    -- pourcentage_d_imposition: 100,0
+    -- employeur_article_1679_a: vrai
+    -- acomptes_versés: 0 €
+    -- solde_déjà_versé: 0 €
+    -- remboursement_déjà_demandé: 0 €
+  }
+  assertion d.ligne_i = m.ligne_i
+  assertion d.ligne_l = m.ligne_l
+  assertion d.ligne_m = m.ligne_m
+  assertion d.ligne_p = m.ligne_p
+  assertion d.ligne_l = 23 616 €
+  assertion d.ligne_m = 6 384 €
+  définition e égal à résultat de ExcédentDeVersement avec {
+    -- millésime: 2024
+    -- ligne_q: 1 000 €
+    -- remboursement: 600 €
+    -- imputation: 0 €
+    -- report: 400 €
+  }
+  assertion e.excédent_réparti
+  définition s égal à résultat de LiquidationParSecteurs avec {
+    -- millésime: 2024
+    -- colonnes: [ Ts2502_declaration_types.ColonneDeSecteur { -- base_a: 705 882 € -- base_a1: 0 € -- base_a2: 0 € -- base_b: 0 € -- base_c: 0 € -- pourcentage_d_imposition: 100,0 } ]
+    -- employeur_article_1679_a: vrai
+    -- acomptes_versés: 0 €
+    -- solde_déjà_versé: 0 €
+    -- remboursement_déjà_demandé: 0 €
+  }
+  assertion s.ligne_i = d.ligne_i
+  assertion s.ligne_l = 23 616 €
 ```

@@ -3,12 +3,14 @@
 ## Formulaire n° 1329-AC-SD, relevé : Relevé d’acompte, types des millésimes
 
 Les énumérations et les structures de cette partie du formulaire, les mêmes
-pour chaque millésime tenu (2025 et 2026) : chaque module de millésime
-(Cvae1329ac_2025_releve, Cvae1329ac_2026_releve) les prend ici, de sorte
-qu'un champ d'application qui choisit le millésime (module de la partie, à
-côté de celui-ci) donne les mêmes types pour chacun.
+pour chaque millésime tenu (2024, 2025 et 2026) : chaque module de
+millésime (Cvae1329ac_2024_releve, Cvae1329ac_2025_releve,
+Cvae1329ac_2026_releve) les prend ici, de sorte qu'un champ d'application
+qui choisit le millésime (module de la partie, à côté de celui-ci) donne les
+mêmes types pour chacun.
 Les millésimes ont les mêmes cases ; seule la nature de la case O diffère
-(acompte de contribution complémentaire en 2025, cadre réservé en 2026).
+(frais de gestion en 2024, acompte de contribution complémentaire en 2025,
+cadre réservé en 2026).
 
 ```catala-metadata
 # Les cases du relevé, par leur lettre (les deux cases de la période de

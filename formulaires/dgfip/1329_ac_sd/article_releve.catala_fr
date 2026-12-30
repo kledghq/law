@@ -1,5 +1,7 @@
 > Module Cvae1329ac_releve
 
+> Usage de Cvae1329ac_2024_releve
+
 > Usage de Cvae1329ac_2025_releve
 
 > Usage de Cvae1329ac_2026_releve
@@ -9,9 +11,9 @@
 ## Formulaire n° 1329-AC-SD, relevé : Relevé d’acompte, par millésime
 
 Les champs d'application de cette partie du formulaire, pour le millésime
-donné : 2025 ou 2026, chacun pris au module de son millésime
-(Cvae1329ac_2025_releve, Cvae1329ac_2026_releve). Ces millésimes ont les mêmes
-entrées et les mêmes résultats. Seul le champ du millésime donné est
+donné : 2024, 2025 ou 2026, chacun pris au module de son millésime
+(Cvae1329ac_2024_releve, Cvae1329ac_2025_releve, Cvae1329ac_2026_releve).
+Ces millésimes ont les mêmes entrées et les mêmes résultats. Seul le champ du millésime donné est
 calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
 les millésimes tenus.
 
@@ -22,14 +24,16 @@ déclaration champ d'application MillésimesDisponibles:
 
 ```catala
 champ d'application MillésimesDisponibles:
-  définition millésimes égal à [2025; 2026]
+  définition millésimes égal à [2024; 2025; 2026]
 ```
 
 RelevéDAcompte : les millésimes n'ont pas tous les mêmes cases. Le champ prend
 et donne celles de chacun. Un fait (vrai ou faux) qu'un millésime ne demande
 pas n'y sert pas : acompte_de_septembre (millésime 2025 seulement). Un
 résultat qu'un millésime n'a pas y est absent : cadre_o (millésime 2025
-seulement), taux_contribution_complémentaire (millésime 2025 seulement).
+seulement ; frais de gestion où « Aucun montant ne doit être mentionné » en
+2024, cadre réservé en 2026), taux_contribution_complémentaire (millésime
+2025 seulement).
 
 ```catala-metadata
 déclaration champ d'application RelevéDAcompte:
@@ -47,6 +51,7 @@ déclaration champ d'application RelevéDAcompte:
   entrée augmentation contenu argent
   entrée diminution contenu argent
   entrée case_m0 contenu booléen
+  interne champ_2024 contenu optionnel de Cvae1329ac_2024_releve.RelevéDAcompte
   interne champ_2025 contenu optionnel de Cvae1329ac_2025_releve.RelevéDAcompte
   interne champ_2026 contenu optionnel de Cvae1329ac_2026_releve.RelevéDAcompte
   résultat cadre_b contenu décimal
@@ -68,7 +73,22 @@ déclaration champ d'application RelevéDAcompte:
 
 ```catala
 champ d'application RelevéDAcompte:
-  assertion millésime = 2025 ou millésime = 2026
+  assertion millésime = 2024 ou millésime = 2025 ou millésime = 2026
+  définition champ_2024 égal à
+    si millésime = 2024 alors Présent contenu (résultat de Cvae1329ac_2024_releve.RelevéDAcompte avec {
+      -- chiffre_d_affaires_a1: chiffre_d_affaires_a1
+      -- période_différente_de_douze_mois: période_différente_de_douze_mois
+      -- chiffre_d_affaires_réel_a2: chiffre_d_affaires_réel_a2
+      -- membre_d_un_groupe: membre_d_un_groupe
+      -- chiffre_d_affaires_groupe_a3: chiffre_d_affaires_groupe_a3
+      -- valeur_ajoutée: valeur_ajoutée
+      -- case_d0: case_d0
+      -- exonérations: exonérations
+      -- réduction_supplémentaire: réduction_supplémentaire
+      -- augmentation: augmentation
+      -- diminution: diminution
+      -- case_m0: case_m0
+    }) sinon Absent
   définition champ_2025 égal à
     si millésime = 2025 alors Présent contenu (résultat de Cvae1329ac_2025_releve.RelevéDAcompte avec {
       -- acompte_de_septembre: acompte_de_septembre
@@ -101,110 +121,155 @@ champ d'application RelevéDAcompte:
       -- case_m0: case_m0
     }) sinon Absent
   définition cadre_b égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.cadre_b
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.cadre_b
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.cadre_b
+        -- Absent: impossible
   définition cadre_c égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.cadre_c
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.cadre_c
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.cadre_c
+        -- Absent: impossible
   définition cadre_d égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.cadre_d
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.cadre_d
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.cadre_d
+        -- Absent: impossible
   définition cadre_e égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.cadre_e
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.cadre_e
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.cadre_e
+        -- Absent: impossible
   définition cadre_f égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.cadre_f
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.cadre_f
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.cadre_f
+        -- Absent: impossible
   définition cadre_i égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.cadre_i
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.cadre_i
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.cadre_i
+        -- Absent: impossible
   définition cadre_l égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.cadre_l
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.cadre_l
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.cadre_l
+        -- Absent: impossible
   définition cadre_m égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.cadre_m
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.cadre_m
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.cadre_m
+        -- Absent: impossible
   définition cadre_o égal à
-    selon champ_2025 sous forme
-    -- Présent contenu r: Présent contenu (r.cadre_o)
+    selon champ_2024 sous forme
+    -- Présent contenu r: Absent
     -- Absent:
-      selon champ_2026 sous forme
-      -- Présent contenu r: Absent
-      -- Absent: impossible
+      selon champ_2025 sous forme
+      -- Présent contenu r: Présent contenu (r.cadre_o)
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: Absent
+        -- Absent: impossible
   définition cadre_p égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.cadre_p
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.cadre_p
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.cadre_p
+        -- Absent: impossible
   définition taux_taxe_additionnelle égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.taux_taxe_additionnelle
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.taux_taxe_additionnelle
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.taux_taxe_additionnelle
+        -- Absent: impossible
   définition taux_contribution_complémentaire égal à
-    selon champ_2025 sous forme
-    -- Présent contenu r: Présent contenu (r.taux_contribution_complémentaire)
+    selon champ_2024 sous forme
+    -- Présent contenu r: Absent
     -- Absent:
-      selon champ_2026 sous forme
-      -- Présent contenu r: Absent
-      -- Absent: impossible
+      selon champ_2025 sous forme
+      -- Présent contenu r: Présent contenu (r.taux_contribution_complémentaire)
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: Absent
+        -- Absent: impossible
   définition seuil_dispense égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.seuil_dispense
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.seuil_dispense
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.seuil_dispense
+        -- Absent: impossible
   définition dispensé_de_paiement égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.dispensé_de_paiement
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.dispensé_de_paiement
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.dispensé_de_paiement
+        -- Absent: impossible
   définition ligne_19 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_19
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_19
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_19
+        -- Absent: impossible
 ```
 
 LignesDuRelevé : les millésimes n'ont pas tous les mêmes cases. Le champ prend
@@ -227,6 +292,7 @@ déclaration champ d'application LignesDuRelevé:
   entrée augmentation contenu argent
   entrée diminution contenu argent
   entrée case_m0 contenu booléen
+  interne champ_2024 contenu optionnel de Cvae1329ac_2024_releve.LignesDuRelevé
   interne champ_2025 contenu optionnel de Cvae1329ac_2025_releve.LignesDuRelevé
   interne champ_2026 contenu optionnel de Cvae1329ac_2026_releve.LignesDuRelevé
   résultat ligne_01 contenu argent
@@ -252,7 +318,22 @@ déclaration champ d'application LignesDuRelevé:
 
 ```catala
 champ d'application LignesDuRelevé:
-  assertion millésime = 2025 ou millésime = 2026
+  assertion millésime = 2024 ou millésime = 2025 ou millésime = 2026
+  définition champ_2024 égal à
+    si millésime = 2024 alors Présent contenu (résultat de Cvae1329ac_2024_releve.LignesDuRelevé avec {
+      -- chiffre_d_affaires_a1: chiffre_d_affaires_a1
+      -- période_différente_de_douze_mois: période_différente_de_douze_mois
+      -- chiffre_d_affaires_réel_a2: chiffre_d_affaires_réel_a2
+      -- membre_d_un_groupe: membre_d_un_groupe
+      -- chiffre_d_affaires_groupe_a3: chiffre_d_affaires_groupe_a3
+      -- valeur_ajoutée: valeur_ajoutée
+      -- case_d0: case_d0
+      -- exonérations: exonérations
+      -- réduction_supplémentaire: réduction_supplémentaire
+      -- augmentation: augmentation
+      -- diminution: diminution
+      -- case_m0: case_m0
+    }) sinon Absent
   définition champ_2025 égal à
     si millésime = 2025 alors Présent contenu (résultat de Cvae1329ac_2025_releve.LignesDuRelevé avec {
       -- acompte_de_septembre: acompte_de_septembre
@@ -285,138 +366,195 @@ champ d'application LignesDuRelevé:
       -- case_m0: case_m0
     }) sinon Absent
   définition ligne_01 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_01
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_01
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_01
+        -- Absent: impossible
   définition ligne_02 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_02
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_02
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_02
+        -- Absent: impossible
   définition ligne_03 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_03
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_03
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_03
+        -- Absent: impossible
   définition ligne_04 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_04
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_04
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_04
+        -- Absent: impossible
   définition ligne_05 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_05
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_05
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_05
+        -- Absent: impossible
   définition ligne_06 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_06
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_06
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_06
+        -- Absent: impossible
   définition ligne_07 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_07
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_07
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_07
+        -- Absent: impossible
   définition ligne_08 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_08
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_08
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_08
+        -- Absent: impossible
   définition ligne_09 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_09
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_09
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_09
+        -- Absent: impossible
   définition ligne_10 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_10
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_10
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_10
+        -- Absent: impossible
   définition ligne_11 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_11
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_11
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_11
+        -- Absent: impossible
   définition ligne_12 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_12
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_12
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_12
+        -- Absent: impossible
   définition ligne_13 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_13
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_13
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_13
+        -- Absent: impossible
   définition ligne_14 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_14
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_14
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_14
+        -- Absent: impossible
   définition ligne_15 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_15
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_15
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_15
+        -- Absent: impossible
   définition case_n0 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.case_n0
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.case_n0
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.case_n0
+        -- Absent: impossible
   définition ligne_16 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_16
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_16
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_16
+        -- Absent: impossible
   définition ligne_17 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_17
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_17
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_17
+        -- Absent: impossible
   définition ligne_18 égal à
-    selon champ_2025 sous forme
+    selon champ_2024 sous forme
     -- Présent contenu r: r.ligne_18
     -- Absent:
-      selon champ_2026 sous forme
+      selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_18
-      -- Absent: impossible
+      -- Absent:
+        selon champ_2026 sous forme
+        -- Présent contenu r: r.ligne_18
+        -- Absent: impossible
 ```
 
 CasesDuRelevé : les cases du relevé du millésime donné, par leur lettre, avec le
@@ -430,9 +568,10 @@ déclaration champ d'application CasesDuRelevé:
 
 ```catala
 champ d'application CasesDuRelevé:
-  assertion millésime = 2025 ou millésime = 2026
+  assertion millésime = 2024 ou millésime = 2025 ou millésime = 2026
   définition cases égal à
-    si millésime = 2025 alors (résultat de Cvae1329ac_2025_releve.CasesDuRelevé).cases
+    si millésime = 2024 alors (résultat de Cvae1329ac_2024_releve.CasesDuRelevé).cases
+    sinon si millésime = 2025 alors (résultat de Cvae1329ac_2025_releve.CasesDuRelevé).cases
     sinon si millésime = 2026 alors (résultat de Cvae1329ac_2026_releve.CasesDuRelevé).cases
     sinon impossible
 ```
@@ -446,7 +585,7 @@ déclaration champ d'application TestMillésimesDisponibles:
 
 champ d'application TestMillésimesDisponibles:
   définition r égal à résultat de MillésimesDisponibles
-  assertion r.millésimes = [2025; 2026]
+  assertion r.millésimes = [2024; 2025; 2026]
 ```
 
 ```catala
@@ -676,4 +815,101 @@ champ d'application TestCasesDuRelevé:
     c = Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: Cvae1329ac_releve_types.CaseDuFormulaire.O -- ligne: Présent contenu 17 -- nature: Cvae1329ac_releve_types.NatureDeLaCase.Montant }
   assertion existe c parmi d_2026.cases tel que
     c = Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: Cvae1329ac_releve_types.CaseDuFormulaire.O -- ligne: Présent contenu 17 -- nature: Cvae1329ac_releve_types.NatureDeLaCase.CadreRéservé }
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMillésime2024:
+  résultat d contenu RelevéDAcompte
+  résultat m contenu Cvae1329ac_2024_releve.RelevéDAcompte
+  résultat l contenu LignesDuRelevé
+  résultat ml contenu Cvae1329ac_2024_releve.LignesDuRelevé
+  résultat c contenu CasesDuRelevé
+
+champ d'application TestMillésime2024:
+  définition d égal à résultat de RelevéDAcompte avec {
+    -- millésime: 2024
+    -- acompte_de_septembre: vrai
+    -- chiffre_d_affaires_a1: 60 000 000 €
+    -- période_différente_de_douze_mois: faux
+    -- chiffre_d_affaires_réel_a2: 0 €
+    -- membre_d_un_groupe: faux
+    -- chiffre_d_affaires_groupe_a3: 0 €
+    -- valeur_ajoutée: 10 000 000 €
+    -- case_d0: faux
+    -- exonérations: 0 €
+    -- réduction_supplémentaire: 0 €
+    -- augmentation: 0 €
+    -- diminution: 0 €
+    -- case_m0: faux
+  }
+  définition m égal à résultat de Cvae1329ac_2024_releve.RelevéDAcompte avec {
+    -- chiffre_d_affaires_a1: 60 000 000 €
+    -- période_différente_de_douze_mois: faux
+    -- chiffre_d_affaires_réel_a2: 0 €
+    -- membre_d_un_groupe: faux
+    -- chiffre_d_affaires_groupe_a3: 0 €
+    -- valeur_ajoutée: 10 000 000 €
+    -- case_d0: faux
+    -- exonérations: 0 €
+    -- réduction_supplémentaire: 0 €
+    -- augmentation: 0 €
+    -- diminution: 0 €
+    -- case_m0: faux
+  }
+  assertion d.cadre_b = m.cadre_b
+  assertion d.cadre_e = m.cadre_e
+  assertion d.cadre_f = m.cadre_f
+  assertion d.cadre_i = m.cadre_i
+  assertion d.cadre_l = m.cadre_l
+  assertion d.cadre_m = m.cadre_m
+  assertion d.cadre_o sous forme Absent
+  assertion d.cadre_p = m.cadre_p
+  assertion d.taux_contribution_complémentaire sous forme Absent
+  assertion d.seuil_dispense = 750 €
+  assertion d.dispensé_de_paiement = m.dispensé_de_paiement
+  assertion d.ligne_19 = m.ligne_19
+  # Le cas de 60 000 000 € de chiffre d'affaires : F = 14 000 €, I = L =
+  # 14 000 €, M = 1 292 €, P = 15 292 €.
+  assertion d.cadre_f = 14 000 €
+  assertion d.cadre_i = 14 000 €
+  assertion d.cadre_p = 15 292 €
+  définition l égal à résultat de LignesDuRelevé avec {
+    -- millésime: 2024
+    -- acompte_de_septembre: faux
+    -- chiffre_d_affaires_a1: 60 000 000 €
+    -- période_différente_de_douze_mois: faux
+    -- chiffre_d_affaires_réel_a2: 0 €
+    -- membre_d_un_groupe: faux
+    -- chiffre_d_affaires_groupe_a3: 0 €
+    -- valeur_ajoutée: 10 000 000 €
+    -- case_d0: faux
+    -- exonérations: 0 €
+    -- réduction_supplémentaire: 0 €
+    -- augmentation: 0 €
+    -- diminution: 0 €
+    -- case_m0: faux
+  }
+  définition ml égal à résultat de Cvae1329ac_2024_releve.LignesDuRelevé avec {
+    -- chiffre_d_affaires_a1: 60 000 000 €
+    -- période_différente_de_douze_mois: faux
+    -- chiffre_d_affaires_réel_a2: 0 €
+    -- membre_d_un_groupe: faux
+    -- chiffre_d_affaires_groupe_a3: 0 €
+    -- valeur_ajoutée: 10 000 000 €
+    -- case_d0: faux
+    -- exonérations: 0 €
+    -- réduction_supplémentaire: 0 €
+    -- augmentation: 0 €
+    -- diminution: 0 €
+    -- case_m0: faux
+  }
+  assertion l.ligne_14 = ml.ligne_14
+  assertion l.ligne_17 = ml.ligne_17
+  assertion l.ligne_18 = ml.ligne_18
+  assertion l.ligne_18 = 15 292 €
+  définition c égal à résultat de CasesDuRelevé avec { -- millésime: 2024 }
+  assertion c.cases = (résultat de Cvae1329ac_2024_releve.CasesDuRelevé).cases
+  assertion existe x parmi c.cases tel que
+    x = Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: Cvae1329ac_releve_types.CaseDuFormulaire.O -- ligne: Présent contenu 17 -- nature: Cvae1329ac_releve_types.NatureDeLaCase.FraisDeGestion }
 ```

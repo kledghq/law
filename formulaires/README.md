@@ -77,3 +77,5 @@ printed on the form and whether the Catala of the part computes or describes the
 - [Formulaire n° 2502-SD, millésime 2025](dgfip/2502_sd/2025/README.md)
 - [Formulaire n° DAS2-T-SD, millésime 2025](dgfip/das2_t_sd/2025/README.md)
 - [Formulaire n° 1329-DEF, millésime 2024](dgfip/1329_def/2024/README.md)
+- [Formulaire n° 1329-AC-SD, millésime 2024](dgfip/1329_ac_sd/2024/README.md)
+- [Formulaire n° 2502-SD, millésime 2024](dgfip/2502_sd/2024/README.md)

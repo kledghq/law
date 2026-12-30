@@ -323,7 +323,15 @@ describe('the CVAE forms', () => {
     const group = ac({ y: 2026, turnover: 1_000_000 * E, actual: 750_000 * E, group: 8_000_000 * E, addedValue: 500_000 * E, exemptions: 31 * E, increase: 1_000 * E, exemptFromAdditionalTax: true })
     expect(group).toMatchObject({ boxB: 0.21, boxD: 600_000, boxE: 1_050, boxF: 431, boxI: 400, boxL: 1_400, boxM: 0, line19: 1_400 })
     expect(group.boxO).toBe(0)
-    expect(() => ac({ y: 2024, turnover: 0, addedValue: 0 })).toThrow(CatalaError)
+    expect(() => ac({ y: 2023, turnover: 0, addedValue: 0 })).toThrow(CatalaError)
+  })
+
+  it('computes the 2024 instalment as the relevé of 2024 lays it out (rates, dégrèvement and taxe additionnelle of 2026)', () => {
+    expect(ac({ y: 2024, turnover: 20_000_000_000 * E, addedValue: 16_000_000_000 * E }))
+      .toMatchObject({ boxB: 0.28, boxD: 17_000_000_000, boxE: 44_800_000, boxF: 22_400_000, boxM: 2_067_520, boxO: 0, boxP: 24_467_520, exempt: false, line19: 24_467_520 })
+    expect(ac({ y: 2024, turnover: 60_000_000 * E, addedValue: 10_000_000 * E, exemptions: 520 * E }))
+      .toMatchObject({ boxE: 28_000, boxF: 14_000, boxI: 13_480, boxL: 13_480, boxM: 1_244, boxP: 14_724 })
+    expect(ac({ y: 2024, turnover: 2_700_000 * E, addedValue: 1_717_000 * E })).toMatchObject({ boxF: 687, boxM: 63, boxP: 750, exempt: true, line19: 0 })
   })
 
   it('computes the 2025 instalments, with the complementary contribution in September', () => {
@@ -469,7 +477,16 @@ describe('the 2502-SD (taxe sur les salaires)', () => {
       nextYearPeriodicity: 'Trimestrielle',
     })
     expect(ts({ baseAIn: money(40_000 * E), employeurArticle1679AIn: true })).toMatchObject({ lineK: 255, lineL: 1_445, lineM: 0 })
-    expect(() => ts({}, 2024)).toThrow(CatalaError)
+    expect(() => ts({}, 2023)).toThrow(CatalaError)
+  })
+
+  it('takes the allowance of 2024 on the millésime 2024', () => {
+    expect(ts({ baseAIn: money(705_882 * E), employeurArticle1679AIn: true, acomptesVersesIn: money(4_000 * E), soldeDejaVerseIn: money(1_000 * E), remboursementDejaDemandeIn: money(200 * E) }, 2024)).toMatchObject({
+      lineI: 30_000, lineL: 23_616, lineM: 6_384, lineP: 1_584, nextYearPeriodicity: 'Trimestrielle',
+    })
+    // Notice 2024, example 3: 180 000 euros paid to one employee.
+    expect(ts({ baseAIn: money(180_000 * E), baseA1In: money(8_951 * E), baseA2In: money(162_064 * E) }, 2024)).toMatchObject({ lineD0: 7_650, lineD1: 380, lineD2: 15_153, lineG: 23_183, lineI: 23_183 })
+    expect(ts({ baseAIn: money(600_000_000 * E), baseA1In: money(100_000_000 * E), baseA2In: money(400_000_000 * E) }, 2024)).toMatchObject({ lineI: 67_150_000 })
   })
 })
 

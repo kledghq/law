@@ -19,6 +19,37 @@ export type {
 
 /** The form of each millésime this part is held in, by millésime: the `formulaire` of the module of that millésime. */
 export const formulaires = {
+  "2024": {
+    "form": "2502-SD",
+    "millesime": 2024,
+    "part": "declaration",
+    "title": "Liquidation et régularisation",
+    "formTitle": "Taxe sur les salaires, déclaration annuelle de liquidation et de régularisation",
+    "cerfa": "11824*24",
+    "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2502-sd/2024/2502-sd_4866.pdf",
+    "notice": "50937#23",
+    "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/2502-sd/2024/2502-sd_4867.pdf",
+    "site": "impots.gouv.fr",
+    "retrieved": "2026-12-30",
+    "files": [
+      {
+        "file": "2502-sd_4866.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2502-sd/2024/2502-sd_4866.pdf",
+        "pages": [
+          1,
+          2
+        ]
+      },
+      {
+        "file": "2502-sd_4867.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2502-sd/2024/2502-sd_4867.pdf",
+        "pages": [
+          1,
+          3
+        ]
+      }
+    ]
+  },
   "2025": {
     "form": "2502-SD",
     "millesime": 2025,
